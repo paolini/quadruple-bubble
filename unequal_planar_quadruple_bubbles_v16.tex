@@ -1,0 +1,2622 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{aliascnt}
+\usepackage{cleveref}
+
+\geometry{margin=1in}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,
+pdftitle={The planar four-bubble problem for arbitrary areas},
+pdfauthor={Matteo Novaga and Emanuele Paolini},
+pdfsubject={Planar isoperimetric clusters},
+pdfkeywords={planar clusters, quadruple bubble, perimeter minimization}}
+\setlist{nosep}
+
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\newaliascnt{conjecture}{theorem}
+\newtheorem{conjecture}[conjecture]{Conjecture}
+\aliascntresetthe{conjecture}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\crefname{theorem}{theorem}{theorems}
+\crefname{proposition}{proposition}{propositions}
+\crefname{lemma}{lemma}{lemmas}
+\crefname{corollary}{corollary}{corollaries}
+\crefname{definition}{definition}{definitions}
+\crefname{remark}{remark}{remarks}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\CA}{A_0}
+\newcommand{\Ch}{\widehat{\mathbb C}}
+
+
+\title{The planar four-bubble problem for arbitrary areas}
+\author{Matteo Novaga \and Emanuele Paolini}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that, for four prescribed positive areas, the perimeter-minimizing planar cluster is unique up to isometries and equal-area relabeling.
+It is a sandwich, with the two largest chambers quadrangular and the
+two smallest triangular. The proof combines
+a construction by triangular decoration, a convex pressure potential,
+and comparison of circular triangles with signed curvatures. A uniform
+finite-transfer inequality rules out disconnected chambers, including
+at transitions between chamber roles. The argument is entirely analytic.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 49Q10, 53A10, 49Q05.\quad
+\textbf{Keywords.} planar clusters, quadruple bubble, perimeter minimization,
+stationary sandwich, pressure comparison.
+
+\section{Introduction and main theorem}
+A planar $N$-cluster is a family $E=(E_1,\ldots,E_N)$ of pairwise
+disjoint measurable sets of finite area and finite perimeter, with
+disjointness understood up to null sets. Its exterior is
+$E_0=\R^2\setminus\bigcup_{i=1}^N E_i$, its area vector is
+$a(E)=(|E_1|,\ldots,|E_N|)$, and its perimeter is
+\[
+ P(E)=\frac12\sum_{i=0}^N P(E_i).
+\]
+Thus each interface is counted once. We write
+\[
+ I_N(a)=\inf\{P(E):a(E)=a\},\qquad a\in(0,\infty)^N.
+\]
+The competitors may be disconnected, and no a priori boundedness or
+topological restriction is imposed. Existence and planar regularity
+give minimizers with bounded chambers and finitely many circular arcs
+or straight segments meeting in triples at $120^\circ$; see
+\cite[Theorems~2.1--2.2]{PaoliniTortorelli2020}. For these regular
+representatives, the first variation gives one pressure $p_i$ per label,
+normalized by $p_0=0$, with inward interface curvature $p_i-p_j$.
+We use ``stationary'' with this global pressure compatibility included.
+A weak minimizer for targets $a$ minimizes perimeter under the
+inequalities $|E_i|\ge a_i$.
+
+A standard double bubble is a stationary cluster with three interfaces
+joining two triple junctions. A standard triple bubble has the tetrahedral
+adjacency pattern, with three bounded triangular chambers and a connected
+exterior. A sandwich is a cluster of four simply connected bounded chambers with
+the adjacency pattern of \cref{fig:sandwich-schematic}: two adjacent
+quadrangular chambers, two nonadjacent triangular chambers, each sharing
+an edge with both quadrangular chambers, and one exterior edge per
+chamber. It is called ordered if the quadrangular areas are at least
+the triangular areas. We always use regular representatives when
+referring to connected components or counting edges. Our result
+identifies the unrestricted perimeter minimum for every four-area vector.
+\begin{theorem}[Planar four-bubble theorem]\label{main}
+For every vector $a=(a_1,a_2,a_3,a_4)\in(0,\infty)^4$, the perimeter-minimizing planar four-cluster is the ordered stationary sandwich, up to Euclidean isometry, modification on null sets, and relabeling chambers of equal area. In particular, writing $J(a)$ for its perimeter, the unrestricted isoperimetric profile satisfies $I_4(a)=J(a)$.
+\end{theorem}
+The ordered assignment places the two largest areas in the quadrangular
+chambers. A schematic of the nine interfaces appears in
+\cref{fig:sandwich-schematic}. The planar double-bubble minimization theorem
+was established by Foisy et al. \cite{FoisyEtAl1993}. For three chambers,
+Wichiramala proved the minimization theorem, and Montesinos Amilibia
+established existence and uniqueness of standard clusters of prescribed
+areas; Lawlor subsequently gave a proof based on continuous and discrete
+unification \cite{Wichiramala2004,Montesinos2001,Lawlor2019}.
+For four equal-area chambers, Paolini--Tamagnini proved connectivity
+and identified the minimizing topology \cite{PaoliniTamagnini2018};
+uniqueness was established computationally in
+\cite{PaoliniTamagniniComputation2018} and analytically by
+Paolini--Tortorelli \cite{PaoliniTortorelli2020}.
+Earlier partial results for four unequal areas include the restrictions
+of Kaewkhao--Wichiramala \cite{KaewkhaoWichiramala2007}; see also the
+multi-bubble survey \cite[Section~4]{Milman2026}. The difficulty of
+extending the result to unequal areas includes the fact that the
+combinatorial role of a prescribed label can change when its area
+crosses another. We use Lawlor's continuous and discrete unification
+method \cite{Lawlor2019}, but require new quantitative estimates to
+handle these role changes and exclude disconnected competitors.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,line width=0.8pt]
+  \coordinate (A) at (0,1.12); \coordinate (D) at (0,-1.12);
+  \coordinate (L) at (-1.25,0.65); \coordinate (R) at (1.25,0.65);
+  \coordinate (B) at (-1.25,-0.65); \coordinate (C) at (1.25,-0.65);
+  \draw (L) .. controls (-0.75,1.85) and (0.75,1.85) .. (R);
+  \draw (L) .. controls (-0.78,1.05) .. (A);
+  \draw (A) .. controls (0.78,1.05) .. (R);
+  \draw (B) .. controls (-0.75,-1.85) and (0.75,-1.85) .. (C);
+  \draw (B) .. controls (-0.78,-1.05) .. (D);
+  \draw (D) .. controls (0.78,-1.05) .. (C);
+  \draw (L) .. controls (-1.92,0.25) and (-1.92,-0.25) .. (B);
+  \draw (R) .. controls (1.92,0.25) and (1.92,-0.25) .. (C);
+  \draw (A) -- (D);
+  \node at (-0.89,0.00) {$E_1$};
+  \node at (0.89,0.00) {$E_2$};
+  \node at (0,1.34) {$E_3$};
+  \node at (0,-1.34) {$E_4$};
+  \node at (2.25,0.00) {$E_0$};
+  \foreach \q in {A,B,C,D,L,R} \fill (\q) circle (1.3pt);
+\end{tikzpicture}
+\caption{Combinatorial schematic of the ordered sandwich: two quadrangular
+chambers, two triangular chambers, six triple junctions and nine interfaces.
+The drawing does not encode the metric curvature or angle conditions.}
+\label{fig:sandwich-schematic}
+\end{figure}
+
+In \cref{sec:geometry} we construct the ordered stationary sandwich
+using triangular decoration and Brouwer's theorem. In \cref{sec:profile}
+we prove uniqueness through a convex pressure potential, whose Stieltjes
+Hessian yields a globally concave symmetric perimeter profile $J$.
+In \cref{sec:comparison} we minimize the quotient $P/J$ over all positive
+area vectors and compare triangular components at such a minimum. In
+\cref{outcome} we exclude disconnected quotient minimizers by relabeling
+a proper component and proving a uniform finite-transfer inequality.
+Finally, \cref{sec:completion} uses a structural theorem for weak
+minimizers to obtain a triangular chamber and complete the proof.
+
+Two quantitative estimates control changes of role. The full decoration
+area satisfies $sf_\theta'(s)>(15/8)f_\theta(s)$ in the range needed
+for ordered sandwiches. This bounds the middle-wall pressure jump by
+$(4/15)/\sqrt{a_4}$. A sharper drift estimate when a recipient has
+comparable area compensates for that jump, giving the explicit transfer
+constant $53/15<2\sqrt\pi$. Every estimate is proved analytically.
+
+
+\section{Geometric preliminaries and the stationary model}\label{sec:geometry}
+\subsection{A sharp Reuleaux inequality for circular triangles}\label{sec:triangle-shape}
+
+We recall the curvature--angle coordinates of a strictly convex circular
+triangle and prove the only shape estimate needed in the global argument.
+
+Let $T$ be a strictly convex circular-arc triangle with interior angles $2\pi/3$, positive boundary curvatures $k_1,k_2,k_3$, and arc turning angles
+\[
+ \theta_i=k_iL_i>0.
+\]
+Gauss--Bonnet gives
+\[
+ \theta_1+\theta_2+\theta_3=\pi.
+\]
+Put
+\[
+ a_i=\frac{\theta_i}{2},\qquad a_i>0,\qquad a_1+a_2+a_3=\frac\pi2,
+\]
+and define
+\begin{equation}\label{eq:f-angle}
+ f(a):=\frac{\sin a}{\sin(a+\pi/6)}.
+\end{equation}
+The chord of the $i$-th arc has length $2\sin a_i/k_i$, while the corresponding chord-triangle angle is $a_i+\pi/6$.  The Euclidean sine law therefore yields a common constant $C>0$ such that
+\begin{equation}\label{eq:k-angle}
+ \boxed{k_i=Cf(a_i),\qquad i=1,2,3.}
+\end{equation}
+Conversely, the positive triple $(a_1,a_2,a_3)$ with sum $\pi/2$, together with $C$, reconstructs the convex circular triangle up to a rigid motion.
+
+Let
+\[
+ F(a_1,a_2,a_3)=\sum_{i=1}^3f(a_i).
+\]
+The area is the area of the chord triangle plus the three circular segments, hence
+\begin{equation}\label{eq:triangle-area-angle}
+ |T|=\frac1{C^2}\left[
+ 2\prod_{i=1}^3\sin\left(a_i+\frac\pi6\right)
+ +\sum_{i=1}^3
+ \frac{a_i-\sin a_i\cos a_i}{f(a_i)^2}
+ \right].
+\end{equation}
+Since the mean curvature is
+\[
+ m=\frac C3F,
+\]
+we obtain the scale-free shape functional
+\begin{equation}\label{eq:Phi-shape}
+ \boxed{
+ \Phi(a_1,a_2,a_3):=|T|m^2
+ =\frac{F^2}{9}\left[
+ 2\prod_{i=1}^3\sin\left(a_i+\frac\pi6\right)
+ +\sum_{i=1}^3
+ \frac{a_i-\sin a_i\cos a_i}{f(a_i)^2}
+ \right].}
+\end{equation}
+At the symmetric point
+\[
+ a_1=a_2=a_3=\frac\pi6
+\]
+one has
+\[
+ \Phi=\CA.
+\]
+The inequality below is the essential shape input for the
+uniform transfer estimate.
+
+\begin{theorem}[Mean-curvature Reuleaux inequality]\label{thm:reuleaux-mean}
+Every strictly convex circular triangle with $120^\circ$ corners satisfies
+\begin{equation}\label{eq:global-reuleaux}
+ \boxed{|T|m(T)^2\le\CA,\qquad \CA=\frac{\pi-\sqrt3}{2}.}
+\end{equation}
+Equality holds if and only if the three side curvatures are equal, equivalently if and only if $T$ is a Reuleaux triangle.
+\end{theorem}
+
+\begin{proof}
+Retain the angle notation $a_i>0$, $a_1+a_2+a_3=\pi/2$, and set
+\[
+ f_i=f(a_i)=\frac{\sin a_i}{\sin(a_i+\pi/6)},\qquad F=f_1+f_2+f_3.
+\]
+We first prove
+\begin{equation}\label{eq:Fbound}
+ F\le\sqrt3,
+\end{equation}
+with equality only at $a_1=a_2=a_3=\pi/6$.  Put $x_i=\tan a_i$.  Since $a_1+a_2+a_3=\pi/2$,
+\[
+ x_1x_2+x_2x_3+x_3x_1=1,
+\]
+and
+\[
+ f_i=\frac{2x_i}{1+\sqrt3x_i}.
+\]
+A direct elimination gives the exact identity
+\begin{equation}\label{eq:f-e2}
+ f_1f_2+f_2f_3+f_3f_1=\sqrt3F-2.
+\end{equation}
+Since $F^2\ge3(f_1f_2+f_2f_3+f_3f_1)$,
+\[
+ (F-\sqrt3)(F-2\sqrt3)\ge0.
+\]
+On the other hand $0<f_i<2/\sqrt3$, and hence $F<2\sqrt3$.  This proves \eqref{eq:Fbound}; equality in the quadratic inequality forces $f_1=f_2=f_3$, hence $a_1=a_2=a_3$.
+
+It remains to control the normalized area factor in \eqref{eq:Phi-shape}.  Put
+\[
+ g(a)=\frac{a-\sin a\cos a}{f(a)^2}
+\]
+and
+\begin{equation}\label{eq:Kdef}
+ K(a)=\frac12\sin\left(2a+\frac\pi3\right)+g(a).
+\end{equation}
+Because $A_i:=a_i+\pi/6$ satisfy $A_1+A_2+A_3=\pi$, the classical identity
+\[
+ \sin(2A_1)+\sin(2A_2)+\sin(2A_3)
+ =4\sin A_1\sin A_2\sin A_3
+\]
+shows that the square bracket in \eqref{eq:Phi-shape} is exactly
+\begin{equation}\label{eq:BsumK}
+ B(a_1,a_2,a_3)=K(a_1)+K(a_2)+K(a_3).
+\end{equation}
+We claim that $K$ is strictly concave on $(0,\pi/2)$.  Differentiation gives
+\begin{equation}\label{eq:Ksecond}
+ K''(a)=\frac{N(2a)}{4\sin^4a},
+\end{equation}
+where, for $0<s<\pi$,
+\begin{equation}\label{eq:Ndef}
+ N(s)=s(2+\cos s+\sqrt3\sin s)-3\sin s+2\sqrt3(\cos s-1).
+\end{equation}
+We prove $N(s)<0$.  One has $N(0)=N'(0)=N''(0)=0$ and
+\begin{align}
+ N'(s)&=2s\cos(s+\pi/6)-\sqrt3\sin s-2\cos s+2,\label{eq:Nprime}\\
+ N''(s)&=\sin s-2s\sin(s+\pi/6),\label{eq:Nsecond}\\
+ N^{(3)}(s)&=-2s\cos(s+\pi/6)-\sqrt3\sin s.\label{eq:Nthird}
+\end{align}
+For $0<s\le\pi/3$, \eqref{eq:Nthird} is strictly negative, so $N''<0$ and then $N'<0$.  For $\pi/3\le s\le2\pi/3$, one has $\sin(s+\pi/6)\ge1/2$ and therefore
+\[
+ N''(s)\le\sin s-s<0.
+\]
+Hence $N'<0$ throughout $(0,2\pi/3]$.  Finally, for $2\pi/3\le s<\pi$,
+\[
+ \cos(s+\pi/6)\le-\frac{\sqrt3}{2},
+\]
+so
+\[
+ N'(s)\le-H(s),
+ \qquad
+ H(s):=\sqrt3(s+\sin s)-2(1-\cos s).
+\]
+Moreover
+\[
+ H'(s)=2\cos\frac s2\left(\sqrt3\cos\frac s2-2\sin\frac s2\right)<0
+\]
+on this interval, while $H(\pi)=\sqrt3\pi-4>0$.  Thus $H>0$ and $N'<0$ also on $[2\pi/3,\pi)$.  Since $N(0)=0$, this proves $N<0$, hence $K''<0$.
+
+Jensen's inequality and \eqref{eq:BsumK} now give
+\begin{equation}\label{eq:Bbound}
+ B\le3K(\pi/6)=3\CA,
+\end{equation}
+with equality only at the symmetric point.  Combining \eqref{eq:Fbound}, \eqref{eq:Bbound}, and $\Phi=F^2B/9$ yields
+\[
+ \Phi\le\frac{(\sqrt3)^2(3\CA)}9=\CA.
+\]
+The equality statement follows from either strict step above.
+\end{proof}
+
+\subsection{M\"obius normal form of decorations}\label{sec:mobius-decoration}
+
+Throughout, M\"obius maps act on $\Ch=\mathbb C\cup\{\infty\}$.
+They preserve angles and generalized circles, and preserve the local
+curvature balance at a regular triple junction
+\cite{MorganSpace,PaoliniTortorelli2020}.
+For a connected planar network with distinct simply connected faces, the
+local balances determine face pressures: the cycles of the dual graph are
+generated by the cycles around the triple junctions. This is the setting
+of the double, triple and sandwich normalizations used below.
+Pressures are normalized by $p_0=0$, and the inward curvature of an
+interface of chamber $i$ with chamber $j$ is $p_i-p_j$.
+If $M$ has a finite pole $z^*=M^{-1}(\infty)$, then
+$|M'(z)|^2=c|z-z^*|^{-4}$ for some $c>0$; for a similarity the
+Jacobian is constant. Areas transform by integration of this Jacobian
+whenever the image region avoids infinity.
+
+\begin{lemma}[Second common point]\label{lem:second-point}
+Let $v$ be a triple junction of a stationary planar cluster.  The three circles or lines containing the three incident arcs pass through a second common point $v'\in\Ch$.  One has $v'=\infty$ if and only if the three arcs are straight near $v$.
+\end{lemma}
+
+\begin{proof}
+Translate $v$ to $0$ and orient the three arcs cyclically, with unit normals $n_1,n_2,n_3$ at $0$ and signed curvatures $\kappa_1,\kappa_2,\kappa_3$.  The $120^\circ$ condition gives $n_1+n_2+n_3=0$, and the pressure cocycle gives $\kappa_1+\kappa_2+\kappa_3=0$.  The supporting generalized circle through $0$ with unit normal $n$ and signed curvature $\kappa$ has equation $\kappa|z|^2-2\operatorname{Re}(z\bar n)=0$, which also includes a straight line when $\kappa=0$.  Under $w=1/\bar z$ it becomes the line $\{\operatorname{Re}(w\bar n)=\kappa/2\}$, and a straight arc becomes the line through $0$ with normal $n$.  If $w$ lies on the first two lines, then
+\[
+\operatorname{Re}(w\bar n_3)=-\operatorname{Re}(w\bar n_1)-\operatorname{Re}(w\bar n_2)=-\tfrac{\kappa_1+\kappa_2}{2}=\tfrac{\kappa_3}{2}.
+\]
+The normals are pairwise independent, so the three lines meet in exactly one point $W$.  Put $v'=1/\bar W$.  Then $W=0$ if and only if all $\kappa_i=0$.
+\end{proof}
+
+For $\lambda>0$ let $R_\lambda$ be the Reuleaux triangle of width $\lambda$ centred at $0$.  Its vertices lie at distance $\lambda/\sqrt3$ from $0$, and each side is an arc of radius $\lambda$ centred at the opposite vertex.  Two elementary facts will be used repeatedly.  At each vertex, the outward radial ray is the exterior angle bisector and forms an angle $2\pi/3$ with each of the two inward side tangents.  And $R_\lambda$ is strictly star-shaped with respect to $0$: $z\cdot\nu>0$ on $\partial R_\lambda$.
+
+\begin{proposition}[Removal of a triangular component]\label{triangle-removal}
+Let $T$ be a bounded triangular component of a regular stationary
+cluster. The three incident edges that are not sides of $T$ can be
+prolonged inside $T$ to a regular triple junction. Replacing $T$ by this
+triod preserves all other interfaces and the pressures of the remaining
+labels. If $T$ is an entire label, that label disappears.
+\end{proposition}
+\begin{proof}
+The geometric removal assertion is
+\cite[Theorem~2.9]{PaoliniTamagnini2018}; see also
+\cite[Theorem~2.4]{PaoliniTortorelli2020}.
+The prolongations stay on the original supporting circles, and therefore
+retain the corresponding pressure differences. The existing pressure
+vector, with the deleted label omitted when appropriate, consequently
+still satisfies all interface equations. This proves the pressure claim.
+\end{proof}
+
+\begin{proposition}[Decoration normal form]\label{prop:decoration-normal-form}
+Let $v$ be a triple junction of a regular stationary cluster $\mathcal C$,
+with incident edges $\gamma_k$ and other endpoints $e_k$, $k=1,2,3$.
+Let $v'$ be the second common point from \cref{lem:second-point}.
+Assume that $v'$ belongs to none of the open edges $\gamma_k$;
+it may coincide with an endpoint $e_k$.
+Choose a M\"obius map $M$ with $M(v)=0$ and $M(v')=\infty$.
+Then the following statements hold.
+\begin{enumerate}[label=(\alph*)]
+\item The image of each incident edge is the segment on its initial
+ray from $0$ to $M(e_k)$, with an infinite ray allowed when $e_k=v'$.
+The three rays make angles $2\pi/3$.
+\item Let $D$ be a stationary triangular decoration containing $v$,
+with vertices on the open incident edges, and assume
+$v'\notin\overline D$. Then $M(D)$ is a Reuleaux triangle $R_\lambda$
+centred at $0$, with one vertex on each ray.
+\item Conversely, suppose
+\[
+0<\lambda<\sqrt3\min_k|M(e_k)|,
+\qquad M(\infty)\notin\overline{R_\lambda},
+\]
+and suppose $\overline{R_\lambda}$ meets no interface other than the
+three incident ray segments. Inserting $M^{-1}(R_\lambda)$ as a new
+chamber gives a bounded regular stationary decoration of $v$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The supporting circles map to lines. The exclusion of $v'$ from the
+open edges ensures that their images are the initial segments rather
+than arcs of a line passing through infinity; this proves (a).
+
+For (b), the exclusion of $v'$ makes $M(D)$ bounded. At each new vertex
+the exterior incident edge is straight. Local curvature balance hence
+gives equal curvatures on the three sides of $M(D)$.
+Gauss--Bonnet gives $kP(M(D))=\pi$, so their common inward curvature
+$k$ is positive. Thus $M(D)$ is a strictly convex circular triangle.
+The curvature--angle formula of \cref{sec:triangle-shape} makes its
+three turning angles equal, and hence it is a Reuleaux triangle.
+The three radial lines are its exterior angle bisectors and therefore
+meet at its centre; their common point is $0$.
+
+For (c), the intersection condition ensures that exactly the intended
+three interfaces are replaced. The Reuleaux sides meet the rays at
+$2\pi/3$ and satisfy local curvature balance. After pulling back,
+the new side curvatures determine a single new pressure: at each vertex
+the differences with the two old neighbouring pressures agree. Going
+around the three vertices gives the same value for all three sides.
+All old pressures remain unchanged. The pole exclusion guarantees
+boundedness of the new chamber.
+\end{proof}
+
+\begin{remark}[Scope of the normal form]
+The hypotheses excluding $v'$ are automatic in its uses below.
+For the standard triple construction they follow from the tetrahedral
+normalization and the nonintersection argument in
+\cref{lem:reachability}. For the sandwich, remove its two disjoint
+triangular chambers by \cref{triangle-removal}. The two recovered
+junctions lie inside the respective removed chambers, and are the two
+common points of the three supporting circles of the resulting double
+bubble. Each is therefore outside the closure of the other removed
+chamber and outside the open edges of that double bubble.
+\end{remark}
+
+\begin{corollary}[Monotonicity and first contact of decorations]
+\label{cor:decoration-monotone}
+In the setting of \cref{prop:decoration-normal-form}, let
+$\Gamma_{\rm other}$ be the union of the transformed interfaces other
+than the three incident edges, and put
+\[
+\begin{split}
+\lambda_{\rm edge}&=\sqrt3\min_k|M(e_k)|,\\
+\lambda_\infty&=\inf\{\lambda>0:M(\infty)\in\overline{R_\lambda}\},\\
+\lambda_{\rm other}&=\inf\{\lambda>0:
+\overline{R_\lambda}\cap\Gamma_{\rm other}\ne\varnothing\},\\
+\lambda_{\rm end}&=\min\{\lambda_{\rm edge},
+\lambda_\infty,\lambda_{\rm other}\},
+\end{split}
+\]
+with $\inf\varnothing=+\infty$.
+For $0<\lambda<\lambda_{\rm end}$ the chambers
+$D(\lambda)=M^{-1}(R_\lambda)$ are regular stationary decorations and
+are strictly nested. Their areas and the losses from each adjacent
+chamber are real analytic and strictly increasing. At a finite
+termination parameter at least one of the following occurs: a vertex
+reaches an old endpoint; the boundary reaches another interface; or
+the image reaches the pole $M(\infty)$ of $M^{-1}$.
+In the last case the decoration area tends to infinity.
+Decorations at distinct junctions do not interact while their closures
+are disjoint.
+\end{corollary}
+\begin{proof}
+The preceding proposition gives admissibility until the first contact.
+Writing $\mathcal J=|(M^{-1})'|^2$ and using $R_\lambda=\lambda R_1$, shape
+differentiation yields
+\[
+\frac{d}{d\lambda}|D(\lambda)|
+=\frac1\lambda\int_{\partial R_\lambda}
+ \mathcal J(z)(z\cdot\nu)\,ds>0.
+\]
+The radial shell meets each of the three sectors in positive area,
+so the three sector losses are strictly increasing as well.
+Analyticity follows by pulling the integrals back to fixed sectors
+of $R_1$, whose distance from the inverse pole is positive on every
+compact subinterval of admissible parameters.
+The finite-contact alternatives follow from the three definitions.
+If the inverse pole is reached, a fixed-angle cone in $R_\lambda$
+approaches it and integration of $c|z-M(\infty)|^{-4}$ over that
+cone diverges like the inverse square of its distance. Finally,
+each insertion modifies only the interfaces inside its own chamber.
+\end{proof}
+
+\subsubsection{Reachability for the standard triple bubble}
+
+Let $c_A,c_B,c_C,c_D\in\mathbb S^2$ be the vertices of a regular tetrahedron,
+so that $\sum c_X=0$ and $c_X\cdot c_Y=-1/3$ for $X\ne Y$.
+Let $A,B,C,D$ be their spherical Voronoi cells. The vertex common to the
+three cells other than $X$ is $-c_X$. Every standard planar triple bubble
+is, up to similarity, the stereographic projection $\pi_p$ from a point
+$p\in\operatorname{int}D$ of this partition; see also
+\cite{Montesinos2001,MorganSpace}. To see the normal form directly, remove
+one bounded triangular chamber. The remaining standard double bubble
+has two junctions, which can be sent to $0$ and $\infty$ by a M\"obius map.
+The removed chamber becomes a centred Reuleaux triangle by
+\cref{prop:decoration-normal-form}, since the other junction lies outside
+its closure. Applying the same normalization to the tetrahedral
+partition (removing $C$, with the recovered junction $c_C$ and the
+other junction $-c_C$) gives the same three rays and a centred Reuleaux
+triangle. A similarity in this chart identifies the two configurations.
+Thus the original configuration is a conformal image of the tetrahedral
+partition, with its pole in the exterior cell. Two such conformal maps
+with the same pole differ by a similarity. The planar area of $\pi_p(X)$
+equals $\kappa\int_X(1-x\cdot p)^{-2}\,d\sigma$, with a positive factor
+$\kappa$ independent of $X$.
+
+This also gives continuous dependence on the three positive areas,
+modulo isometries, using uniqueness of the standard triple bubble
+\cite{Montesinos2001}. Indeed, if a sequence of positive area triples
+converges to a positive triple, the corresponding poles cannot approach
+$\partial D$. If $p_n\to p_*\in\partial D$, at least one bounded cell
+$X$ does not contain $p_*$ in its closure, while another bounded cell
+$Y$ does. The unscaled integral on $X$ stays bounded, whereas that on
+$Y$ diverges: with $t_n=|p_n-p_*|$, the intersection of $Y$ with the
+spherical cap of Euclidean radius $t_n$ about $p_*$ has area bounded below
+by a positive multiple of $t_n^2$, and the integrand there is bounded below
+by a positive multiple of $t_n^{-4}$. This follows from
+$1-x\cdot p_n=|x-p_n|^2/2$ and the fixed nonzero angles of the spherical
+polygon. The resulting area ratio of $X$ to $Y$ tends to zero, a
+contradiction. The poles therefore stay in a compact subset of
+$\operatorname{int}D$; the overall scale is determined by the total area.
+Subsequential convergence and uniqueness give the claimed continuous
+dependence.
+
+\begin{lemma}[Position of the pole for the smallest chamber]\label{lem:smallest-chamber}
+If $|\pi_p(C)|\le\min\{|\pi_p(A)|,|\pi_p(B)|\}$, then $p\cdot c_C\le0$.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho$ be the reflection of $\mathbb R^3$ exchanging $c_C$ and $c_A$, and let $u=(c_C-c_A)/|c_C-c_A|$.  Then $\varrho(C)=A$, and
+\[
+|\pi_p(A)|=\kappa\int_C(1-x\cdot\varrho p)^{-2}d\sigma,
+\qquad x\cdot p-x\cdot\varrho p=2(p\cdot u)(x\cdot u).
+\]
+On $C$ one has $x\cdot u>0$.  If $p\cdot c_C>p\cdot c_A$, then $p\cdot u>0$, the integrand for $C$ is pointwise larger, and so $|\pi_p(C)|>|\pi_p(A)|$.  Hence the hypothesis gives $p\cdot c_C\le p\cdot c_A$, and likewise $p\cdot c_C\le p\cdot c_B$.  Since $p\in D$, also $p\cdot c_C\le p\cdot c_D$.  So $p\cdot c_C$ is the smallest of four numbers whose sum is $0$, and therefore $p\cdot c_C\le0$.
+\end{proof}
+
+\begin{lemma}[Reachability]\label{lem:reachability}
+Let $\cT$ be a standard planar triple bubble whose third chamber is the smallest: $|E_3|\le\min\{|E_1|,|E_2|\}$.  Let $v$ be its exterior junction between $E_1$, $E_2$ and $E_0$.  Then the decoration family of $v$ realizes every area $t\in(0,t_{\max})$ with $t_{\max}=+\infty$.  For each such $t$:
+\begin{itemize}
+\item the decoration is unique and its vertices lie in the open incident edges;
+\item the areas $\ell_1(t),\ell_2(t)$ removed from $E_1,E_2$ satisfy $\ell_i>0$ and $\ell_1+\ell_2<t$;
+\item everything depends continuously on $(\cT,t)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Write $\cT=\pi_p$ of the tetrahedral partition, with $E_1,E_2,E_3,E_0$ the images of $A,B,C,D$, so that $v=\pi_p(-c_C)$.
+
+The three incident edges lie on great circles through $-c_C$, so the second common point is $v'=c_C$.  Let $\pi_C$ be the stereographic projection from $c_C$ onto the plane $c_C^\perp$.  It sends $-c_C$ to $0$.  The vertices $-c_A,-c_B,-c_D$ of $C$ satisfy $x\cdot c_C=\frac13$ and are sent to points $\tilde w_k$ with $|\tilde w_k|=\frac{2\sqrt2/3}{2/3}=\sqrt2$.  By \cref{prop:decoration-normal-form}, the decorations of $v$ are $\pi_p\pi_C^{-1}(R_\lambda)$, and collapse occurs at $\lambda_c=\sqrt3\cdot\sqrt2=\sqrt6$, simultaneously on the three edges by symmetry.
+
+We verify the nonintersection condition of
+\cref{prop:decoration-normal-form}(c). The tetrahedral cell $C$ lies in
+the geodesically convex spherical cap $\{x\cdot c_C\ge1/3\}$,
+since its three vertices lie on the cap boundary and this cap has
+angular radius less than $\pi/2$. Under stereographic projection from
+$c_C$, this cap is contained in $\{|w|\ge\sqrt2\}$. All edges not
+incident to $-c_C$ belong to $\partial C$. On the other hand,
+$R_\lambda\subset\{|w|\le\lambda/\sqrt3\}$, and for
+$\lambda<\sqrt6$ this radius is strictly less than $\sqrt2$.
+Thus no such edge meets the decoration before collapse.
+
+The pole $\widetilde p=\pi_C(p)$ satisfies
+$|\widetilde p|\le1$, since \cref{lem:smallest-chamber} gives $p\cdot c_C\le0$.
+The inradius of $R_{\sqrt6}$ is $\sqrt6-\sqrt2>1$, so the pole lies strictly
+inside the collapse triangle. The increasing family therefore reaches the pole
+strictly before edge collapse. By \cref{cor:decoration-monotone}, its planar
+area tends to infinity. Thus $t_{\max}=+\infty$.
+
+Uniqueness follows from \cref{cor:decoration-monotone}.
+Since $R_\lambda$ contains a neighbourhood of $0$, it meets each of the
+three incident sectors in positive area. Thus $\ell_i>0$ for $i=0,1,2$,
+and $\ell_1+\ell_2=t-\ell_0<t$.  Continuity follows from the continuous dependence of $p$ on $\cT$ and the strict monotonicity of $t(\lambda)$.
+\end{proof}
+
+\subsection{A global stationary sandwich by decoration and Brouwer}\label{sec:global-sandwich}
+
+We now construct the ordered sandwich for every positive ordered area vector.  The construction uses only two classical ingredients.  First, the standard planar triple bubble exists uniquely for every positive triple of areas.  Second, the structure of decorations established in \cref{sec:mobius-decoration}, in particular the reachability \cref{lem:reachability}.
+
+Fix
+\begin{equation}\label{eq:ordered-vector}
+ a_1\ge a_2\ge a_3\ge a_4>0.
+\end{equation}
+We prescribe the sandwich roles $Q=\{1,2\}$: chambers $1,2$ are quadrangular and chambers $3,4$ triangular.
+
+\subsubsection{Reserve areas and the loss map}
+Define the compact triangle
+\begin{equation}\label{eq:reserve-simplex}
+ K_{a_4}:=\{x=(x_1,x_2)\in\R_+^2:x_1+x_2\le a_4\}.
+\end{equation}
+For $x\in K_{a_4}$ let $\cT_x$ be the unique standard triple bubble with areas
+\[
+ (a_1+x_1,\ a_2+x_2,\ a_3).
+\]
+It has a unique exterior triple junction incident to chambers $1,2$ and the exterior.  Decorate this junction by a new triangular chamber $E_4$ and increase the decoration until
+\[
+ |E_4|=a_4.
+\]
+This is possible by \cref{lem:reachability}: in $\cT_x$ the third chamber is the smallest, since $a_3\le a_2\le a_2+x_2$ and $a_3\le a_1+x_1$, and $a_4\le a_3<t_{\max}$.  The decoration with $|E_4|=a_4$ is unique and its vertices lie in the open incident edges.  Let $\ell_i(x)$, $i=1,2$, be the areas it removes from chambers $1$ and $2$.  By the lemma,
+\begin{equation}\label{eq:loss-bookkeeping}
+ \ell_1(x)>0,\qquad \ell_2(x)>0,\qquad
+ \ell_1(x)+\ell_2(x)<a_4.
+\end{equation}
+Hence, using \eqref{eq:ordered-vector},
+\[
+ a_i+x_i-\ell_i(x)>a_i-a_4\ge0,
+ \qquad i=1,2,
+\]
+and chamber $3$ is unchanged.  Let $\mathcal L_a(x)=(\ell_1(x),\ell_2(x))$.  By \cref{lem:reachability} and the continuous dependence just proved, $\mathcal L_a$ is continuous, and \eqref{eq:loss-bookkeeping} gives
+\begin{equation}\label{eq:loss-map-interior}
+ \mathcal L_a(K_{a_4})\subset\operatorname{int}K_{a_4}.
+\end{equation}
+
+\begin{theorem}[Global existence of the ordered stationary sandwich]\label{thm:global-sandwich-existence}
+For every ordered positive vector \eqref{eq:ordered-vector}, there exists a stationary sandwich with areas $(a_1,a_2,a_3,a_4)$, with chambers $1,2$ quadrangular and chambers $3,4$ triangular.
+\end{theorem}
+
+\begin{proof}
+By Brouwer's fixed-point theorem, $\mathcal L_a$ has a fixed point $x^*\in K_{a_4}$.  Starting from $\cT_{x^*}$ and performing the decoration, the final areas are
+\[
+ |E_1|=a_1+x_1^*-\ell_1(x^*)=a_1,
+ \qquad
+ |E_2|=a_2+x_2^*-\ell_2(x^*)=a_2,
+\]
+while $|E_3|=a_3$ is unchanged and $|E_4|=a_4$.  By \cref{prop:decoration-normal-form}(c) the result is stationary, and its topology is the sandwich.
+\end{proof}
+
+\begin{remark}[Every ordered sandwich arises from the construction]\label{rem:every-sandwich}
+Let $S$ be any stationary sandwich with areas $a$ in the roles $Q=\{1,2\}$.  Removing chamber $4$ by \cref{triangle-removal} produces a standard triple bubble with areas $(a_1+x_1,a_2+x_2,a_3)$, where $x_i$ is the area chamber $i$ recovers.  Then $x\in K_{a_4}$ and $x=\mathcal L_a(x)$.  Thus the ordered sandwiches with areas $a$ are in bijection with the fixed points of $\mathcal L_a$.
+\end{remark}
+
+
+\subsection{A M\"obius chart and area bookkeeping}\label{sec:chart}
+
+Let $\Sigma_0=\{|\arg z|<\pi/3\}$, $\Sigma_1=\{\pi/3<\arg z<\pi\}$ and $\Sigma_2=\{-\pi<\arg z<-\pi/3\}$.  They are bounded by the three rays of arguments $\pi/3$, $\pi$ and $-\pi/3$.  Let $\iota(z)=1/\bar z$; it preserves each ray and each sector.  Let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$ with vertices on these rays, and let $g$ be the radial function of $R_1$:
+\[
+g(\varphi)=-\frac{\cos\varphi}{\sqrt3}+\sqrt{\frac{\cos^2\varphi}{3}+\frac23}\quad(|\varphi|\le\pi/3),
+\qquad g(\varphi+2\pi/3)=g(\varphi).
+\]
+For $\lambda,\mu>0$, let $\mathcal S(\lambda,\mu)$ be the partition of $\Ch$ given by the three rays together with the chambers
+\[
+E_3=R_\lambda,\qquad E_4=\iota(R_\mu),\qquad E_k=\Sigma_k\setminus(E_3\cup E_4)\ (k=1,2),\qquad E_0=\Sigma_0\setminus(E_3\cup E_4).
+\]
+For $|\theta|<\pi/3$ put $\Psi_\theta(z)=1/(z-e^{i\theta})$, and
+\[
+U=\{(\theta,\lambda,\mu):|\theta|<\pi/3,\ \lambda,\mu>0,\ \lambda\mu<3,\ \lambda g(\theta)<1,\ \mu g(\theta)<1\}.
+\]
+
+\begin{proposition}[Sandwich chart]\label{prop:sandwich-chart}
+For $(\theta,\lambda,\mu)\in U$, $\Psi_\theta(\mathcal S(\lambda,\mu))$ is a stationary sandwich in which chambers $1,2$ are quadrangular and chambers $3,4$ triangular.  Conversely, every such sandwich is similar to $\Psi_\theta(\mathcal S(\lambda,\mu))$ for exactly one $(\theta,\lambda,\mu)\in U$.
+\end{proposition}
+
+\begin{proof}
+Removing chambers $3$ and $4$ by \cref{triangle-removal} leaves a standard double bubble with junctions $N,S$.  By \cref{lem:second-point}, the three circles through $N$ meet again at $S$.  A M\"obius map with $N\mapsto0$ and $S\mapsto\infty$ sends the double bubble to the three rays, with the labels fixed as above.  Choose the orientation of the plane so that the three labelled sectors
+are in the stated cyclic order. The only remaining freedom is
+$z\mapsto kz$, $k>0$.  The planar point $\infty$ goes to a point of $\Sigma_0$, and we normalize it to $e^{i\theta}$.
+
+By \cref{prop:decoration-normal-form}, the decoration of $N$ is some $R_\lambda$.  Applying the proposition in the chart $\iota$, which exchanges $0$ and $\infty$, the decoration of $S$ is some $\iota(R_\mu)$.  Along a ray of argument $\varphi$ the two decorations occupy the radial
+intervals $[0,\lambda g(\varphi)]$ and $[1/(\mu g(\varphi)),\infty]$.
+Since $\max g=1/\sqrt3$, their closures are disjoint if and only if
+$\lambda\mu<3$.  The chambers are bounded if and only if $e^{i\theta}\notin\overline{R_\lambda}\cup\iota(\overline{R_\mu})$, that is, $\lambda g(\theta)<1$ and $\mu g(\theta)<1$.  Uniqueness follows from the uniqueness of the normalization.
+\end{proof}
+
+\begin{proposition}[Chamber areas in the chart]\label{cor:areas}
+For $k=0,1,2$ and an admissible decoration size $s$, set
+\[
+ m_k(\theta,s)=\int_{R_s\cap\Sigma_k}|z-e^{i\theta}|^{-4}\,dA(z),
+ \qquad f_\theta(s)=\sum_{k=0}^2m_k(\theta,s),
+\]
+and write $f(\theta,s)=f_\theta(s)$. Let
+\[
+ B_1(\theta)=\int_{\Sigma_1}|z-e^{i\theta}|^{-4}\,dA(z),
+ \qquad B_2(\theta)=B_1(-\theta).
+\]
+The four chamber areas of $\Psi_\theta(\mathcal S(\lambda,\mu))$ are
+\begin{align*}
+ A_1&=B_1(\theta)-m_1(\theta,\lambda)-m_1(\theta,\mu),\\
+ A_2&=B_2(\theta)-m_2(\theta,\lambda)-m_2(\theta,\mu),\\
+ A_3&=f_\theta(\lambda),\qquad A_4=f_\theta(\mu).
+\end{align*}
+\end{proposition}
+\begin{proof}
+The map $\Psi_\theta\iota\Psi_\theta^{-1}$ is an anti-M\"obius map
+fixing infinity, because $\iota$ fixes $e^{i\theta}$. It is therefore
+an anti-similarity. It preserves the bounded standard double bubble,
+so its scale factor is one. Hence the two decoration sites have the
+same sector-area functions. Conjugation exchanges $\Sigma_1$ and
+$\Sigma_2$, fixes $R_s$, and replaces $\theta$ by $-\theta$.
+Area transformation now gives all the formulas.
+\end{proof}
+
+\begin{lemma}[Order relations in the chart]\label{lem:chart-order}
+On $U$:
+\begin{enumerate}[label=(\alph*)]
+\item $A_1>A_2$ if and only if $\theta>0$;
+\item $f$ and $m_k$ are strictly increasing in $s$, and $A_3\ge A_4$ if and only if $\lambda\ge\mu$;
+\item $\sum_iA_i=B_1(\theta)+B_1(-\theta)+m_0(\theta,\lambda)+m_0(\theta,\mu)\ge B_1(\theta)+B_1(-\theta)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Planar areas are $\int|z-e^{i\theta}|^{-4}dA$ over chart regions.  Conjugation maps the chart region of chamber $1$ onto that of chamber $2$, so
+\[
+A_2=\int_{E_1}|z-e^{-i\theta}|^{-4}dA .
+\]
+For $z\in\Sigma_1$ and $\theta>0$, $|z-e^{i\theta}|<|z-e^{-i\theta}|$.
+
+(b) follows from \cref{cor:decoration-monotone}.  (c) is \cref{cor:areas}.
+\end{proof}
+
+\subsection{Analytic pressure ordering for the ordered sandwich}\label{sec:pressure-order}
+We use the chart $(\theta,\lambda,\mu)\in U$ of \cref{sec:chart} and denote
+its independent length scale by $\kappa>0$, so physical areas are
+$a_i=\kappa^2A_i$. The chart order relations are given in
+\cref{lem:chart-order}. The following argument uses the inverse-decoration
+and chart-coverage statements with their stated scope.
+
+
+\begin{lemma}[Pressure formula]\label{lem:pressures}
+On $U$, the pressures of the scaled sandwich are
+\begin{align}
+ \kappa p_1&=\sqrt3\cos\theta-\sin\theta,&
+ \kappa p_2&=\sqrt3\cos\theta+\sin\theta,\label{eq:pressures12}\\
+ \kappa p_3&=r_\theta(\lambda),&
+ \kappa p_4&=r_\theta(\mu),\qquad
+ r_\theta(s)=\frac1s+\frac{2\cos\theta}{\sqrt3}-\frac{2s}{3}.
+ \label{eq:pressures34}
+\end{align}
+In particular $r_\theta'(s)=-s^{-2}-2/3<0$.
+\end{lemma}
+\begin{proof}
+The two exterior rays, after $\Psi_\theta$, have signed curvatures
+$\sqrt3\cos\theta\mp\sin\theta$. The side of $R_s$ facing $\Sigma_0$
+lies on the circle of centre $-s/\sqrt3$ and radius $s$. The signed curvature
+of its image is
+\[
+ \frac{|{-s/\sqrt3}-e^{i\theta}|^2-s^2}{s}
+ =\frac1s+\frac{2\cos\theta}{\sqrt3}-\frac{2s}{3}.
+\]
+The conjugate of $z\mapsto1/\bar z$ under $\Psi_\theta$ is a Euclidean
+reflection: it fixes infinity and preserves the bounded double bubble.
+It exchanges the two decoration sites, giving the same formula for $\mu$.
+Scaling lengths by $\kappa$ divides pressures by $\kappa$.
+\end{proof}
+
+\begin{lemma}[Inverse ordering in a standard triple]\label{lem:triple-order}
+In a standard planar triple bubble, $b_i>b_j$ if and only if $p_i<p_j$.
+Equal areas correspond to equal pressures.
+\end{lemma}
+\begin{proof}
+Represent the triple as stereographic projection from a pole $p$ in the
+exterior cell of the regular tetrahedral partition of $\mathbb S^2$.
+Let $c_i$ be the tetrahedral sites. A reflection $\rho$ exchanging $c_i,c_j$
+maps cell $C_i$ to cell $C_j$. On the interior of $C_i$,
+$x\cdot(c_i-c_j)>0$. Since planar area has density
+$c(1-x\cdot p)^{-2}$, comparison with $\rho p$ shows that
+\[
+ \operatorname{sgn}(b_i-b_j)
+ =\operatorname{sgn}\big(p\cdot(c_i-c_j)\big).
+\]
+To check the pressure sign, rotate $p$ to the north pole and use
+$x=(2y,|y|^2-1)/(1+|y|^2)$. The great circle
+$x\cdot(c_i-c_j)=0$ becomes
+\[
+ h(|y|^2-1)+2d\cdot y=0,
+ \qquad h=p\cdot(c_i-c_j).
+\]
+Its curvature relative to the side $C_i$ is $-h/|c_i-c_j|$.
+All tetrahedral site distances agree. Thus $p_i-p_j$ has sign $-h$,
+as claimed. This is also the interface-bowing property in
+Lawlor's Proposition 2.4 \cite{Lawlor2019}.
+\end{proof}
+
+\begin{theorem}[Ordered sandwich pressures]\label{thm:order}
+Every ordered sandwich in the decoration chart satisfies
+\[
+ \boxed{0<p_1\le p_2<p_3\le p_4.}
+\]
+Moreover $p_1=p_2$ exactly when $a_1=a_2$, and $p_3=p_4$ exactly when
+$a_3=a_4$. Both triangular chambers are strictly convex.
+\end{theorem}
+\begin{proof}
+Ordering gives $0\le\theta<\pi/3$ and $\lambda\ge\mu$.
+Equations \eqref{eq:pressures12}--\eqref{eq:pressures34} give
+$0<p_1\le p_2$ and $p_3\le p_4$, with the asserted equality cases.
+
+Erase chamber $4$ by inverse decoration. The resulting standard triple
+has areas $(b_1,b_2,b_3)=(a_1+\ell_1,a_2+\ell_2,a_3)$ and the same
+pressures $p_1,p_2,p_3$: its surviving arcs are unchanged.
+Here $\ell_1,\ell_2>0$, since a positive decoration occupies positive area
+in both adjacent sectors. Hence $b_2>a_2\ge a_3=b_3$.
+\cref{lem:triple-order} gives $p_2<p_3$.
+The triangular side curvatures are $(p_j-p_1,p_j-p_2,p_j)$,
+$j=3,4$, and are all positive.
+\end{proof}
+
+\begin{lemma}[Threshold decoration]\label{threshold-decoration}
+At chart scale one, for $0\le\theta<\pi/3$, define the threshold size by $r_\theta(L_\theta)=p_2$:
+\begin{equation}\label{L}
+ L_\theta=\frac{2}{b_\theta+\sqrt{b_\theta^2+8/3}},
+ \qquad b_\theta=\frac{\cos\theta}{\sqrt3}+\sin\theta.
+\end{equation}
+Then
+\[
+ \frac{3-\sqrt3}{2}\le L_\theta\le\frac{\sqrt3}{2}.
+\]
+Moreover,
+\begin{equation}\label{threshold-identity}
+ B_2(\theta)=f_\theta(L_\theta)+m_2(\theta,L_\theta).
+\end{equation}
+For every ordered sandwich,
+$0<\mu\le\lambda<L_\theta$.
+\end{lemma}
+\begin{proof}
+The explicit formula solves $r_\theta(L_\theta)=p_2$.
+The asserted monotonicity and endpoint values follow from differentiation
+of $b_\theta$. The pressure inequalities give
+$r_\theta(\mu)\ge r_\theta(\lambda)>p_2$, hence
+$\mu\le\lambda<L_\theta$. The single decoration $L_\theta$ is admissible: its Reuleaux triangle
+lies in the disk of radius $L_\theta/\sqrt3\le1/2$, the three rays are
+unbounded, and the inverse pole is at unit distance. It gives a standard
+triple; inverse area--pressure ordering makes its
+second and third areas equal, proving \eqref{threshold-identity}.
+The decoration parameters are unchanged by a physical dilation, so the
+conclusion $\mu\le\lambda<L_\theta$ holds at every scale.
+\end{proof}
+
+\subsection{Variational identities in pressure variables}
+
+Consider a smooth family of stationary $N$-clusters of fixed topology
+parametrized on an open set of pressure vectors
+\[
+ p=(p_1,\ldots,p_N),\qquad p_0=0.
+\]
+Let $a(p)=(a_1(p),\ldots,a_N(p))$ be the physical areas and let $P(p)$
+denote the perimeter.
+
+\begin{proposition}[Pressure--area reciprocity]\label{prop:reciprocity}
+Along every smooth stationary branch,
+\[
+ dP=\sum_{i=1}^Np_i\,da_i,
+ \qquad
+ P=2\sum_{i=1}^Np_ia_i,
+\]
+and consequently
+\[
+ \boxed{\nabla_pP=-2a},
+ \qquad
+ \boxed{D_pa=-\frac12D_p^2P}.
+\]
+In particular $D_pa$ is symmetric.  If $H=D_p^2P$, then
+\[
+ \boxed{Hp=4a}.
+\]
+\end{proposition}
+
+\begin{proof}
+The first identity is the constrained first-variation formula.  Under a dilation by $t$, perimeter scales by $t$ and areas by $t^2$; stationarity under this variation yields the Minkowski identity $P=2p\cdot a$.  Differentiating it and comparing with $dP=p\cdot da$ gives $dP=-2a\cdot dp$, hence the first boxed identity and its derivative.  Finally, comparing $dP=p\cdot da$ with $\nabla_pP=-2a$
+gives $(D_pa)^Tp=-2a$. Since $D_pa$ is symmetric, $Hp=4a$.
+\end{proof}
+
+Whenever $D_pa$ is invertible, the local stationary profile $J(a)$ is well defined and
+\[
+ \nabla_aJ=p,
+ \qquad
+ D_a^2J=(D_pa)^{-1}=-2(D_p^2P)^{-1}.
+\]
+
+\section{Pressure Hessian and the model profile}\label{sec:profile}
+\subsection{Signed circular triangles: an explicit nesting proof}
+\label{sec:signed-triangles}
+
+The comparison method follows the continuous and discrete unification
+approach of Lawlor \cite{Lawlor2019}. We require a coordinatewise
+area comparison for embedded circular triangles whose side curvatures
+may have either sign. The following normal form establishes the full
+admissible range, including straight-side limits.
+
+\begin{lemma}[Explicit two-side normalization]\label{two-side}
+Let $T$ be a bounded embedded circular-arc triangle with three distinct
+vertices and interior angles $2\pi/3$. Orient its boundary positively and
+use inward signed curvatures. Fix the vertex between sides 1 and 2,
+and move it to zero. Choose the outgoing tangent along side 1 to be
+$e^{-i\pi/3}$ and the reversed incoming tangent along side 2 to be
+$e^{i\pi/3}$. If their signed curvatures are $k_1,k_2$, put
+\[
+ a=\frac{k_1+k_2}{2\sqrt3},\qquad b=\frac{k_1-k_2}{2},\qquad
+ \eta=a+ib,\qquad M(z)=\frac{z}{1-\bar\eta z}.
+\]
+Then, for a unique $\rho>0$, $M(T)$ is the bounded convex set
+\[
+ D_\rho=\{w:|\arg w|\le\pi/3\}\cap
+ \overline B\left(\frac\rho2,\frac{\sqrt3\rho}{2}\right).
+\]
+In particular the second intersection of the supporting circles of sides
+1 and 2 is outside $\overline T$. If $k_1=k_2=0$, interpret that second
+intersection as infinity and $M$ as the identity.
+\end{lemma}
+\begin{proof}
+The inward normals at the fixed vertex are
+$n_1=(\sqrt3/2,1/2)$ and $n_2=(\sqrt3/2,-1/2)$.
+Their supporting generalized circles have equations
+\[
+k_i|z|^2-2n_i\cdot z=0.
+\]
+For $\eta\ne0$ their second common point is
+$z_*=1/\overline\eta$. Substitution shows that $M$ sends them to
+the two lines in directions $e^{-i\pi/3}$ and $e^{i\pi/3}$,
+and $M'(0)=1$. For $\eta=0$ both sides are straight and $M$ is
+the identity.
+
+We keep track of oriented tangents, also when a side could pass
+through $z_*$. An oriented circle is a real projective line; its
+image under $M$, oriented by its tangent at $0$, has the same tangent
+direction on both finite portions if it passes through infinity.
+Consequently, whenever the two other vertices have finite images,
+the third side has initial tangent $1$ and terminal tangent $-1$.
+It cannot be a generalized straight line, whether or not its arc
+passes through infinity. Thus $z_*$ cannot lie on its supporting
+circle unless it is one of its endpoints.
+
+Suppose first that $z_*$ is not one of the three vertices.
+Write the other image vertices as
+\[
+B=\rho_1e^{-i\pi/3},\qquad
+A=\rho_2e^{i\pi/3},\qquad \rho_1,\rho_2\in\mathbb R\setminus\{0\}.
+\]
+The opposite endpoint tangents on the third circle imply that
+$A,B$ are antipodal and have the same real part. Hence
+$\rho_1=\rho_2=\rho$. A negative value of $\rho$ would force both
+incident sides to pass through infinity, and therefore both original
+sides to contain $z_*$ in their interiors. This contradicts
+embeddedness. Thus $\rho>0$, both incident sides are finite segments,
+and $z_*$ lies on none of the three sides.
+
+Next suppose that $z_*$ is the vertex between sides 1 and 3.
+All three supporting circles then map to lines. Side 2 maps to a
+finite segment from $0$ to $A=\rho e^{i\pi/3}$, $\rho>0$;
+otherwise it too would pass through $z_*$. Side 1 is the ray from
+$0$ in direction $e^{-i\pi/3}$, and side 3 is the horizontal ray
+from positive infinity to $A$, with terminal tangent $-1$.
+In the local coordinate $\zeta=1/w$ at infinity their tangent rays
+have arguments $\pi/3$ and $0$. The two possible angles are
+$\pi/3$ and $5\pi/3$, neither equal to $2\pi/3$.
+Conformality contradicts the prescribed corner angle at $z_*$.
+The other endpoint case is identical after reflection.
+
+We have therefore reduced to finite vertices with $\rho>0$.
+The third circle has centre $\rho/2$ and radius $\sqrt3\rho/2$;
+its initial tangent $1$ at $B$ selects the right semicircle from
+$B$ to $A$. Together with the two radial segments, this is precisely
+$\partial D_\rho$. The bounded side of this Jordan curve has angle
+$2\pi/3$ at $0$, while the unbounded side has angle $4\pi/3$.
+Conformality selects $M(T)=D_\rho$. In particular $z_*$ is also
+excluded from the interior of $T$. Uniqueness of $\rho$ follows
+from either image vertex.
+\end{proof}
+
+\begin{theorem}[Signed coordinate monotonicity]\label{signed-monotonicity}
+Fix arbitrary real $k_1,k_2$. The signed curvatures $k_3$ admitting a bounded
+embedded circular-arc triangle with three $120^\circ$ angles form an upper
+interval $(k_{\min},+\infty)$, with $k_{\min}$ possibly $-\infty$.
+On this interval the area is continuous and strictly decreasing in $k_3$.
+In particular, if two admissible curvature triples satisfy $k_i\le\ell_i$
+for all $i$, then $|T(k)|\ge|T(\ell)|$, strictly if at least one coordinate
+inequality is strict.
+\end{theorem}
+\begin{proof}
+With $M$ fixed as in the lemma, all such triangles are
+\[
+ T_\rho=M^{-1}(D_\rho),\qquad 0<\rho<\rho_{\max},
+\]
+where $\rho_{\max}$ is the first parameter at which $D_\rho$ meets the pole
+$M(\infty)$ of the inverse map, or infinity if there is no contact.
+The convex sets $D_\rho=\rho D_1$ are nested and zero lies on their boundary.
+Thus $T_{\rho'}\subset T_\rho$ for $\rho'<\rho$, with positive area
+difference, and the area varies continuously.
+
+The third image circle has equation
+\[
+ |w|^2-\rho\Re w-\frac{\rho^2}{2}=0.
+\]
+Substitute $w=z/(1-\bar\eta z)$ and clear the squared denominator. The
+physical third circle has equation
+\[
+ \left(1+a\rho-\frac{|\eta|^2\rho^2}{2}\right)|z|^2
+ +(-\rho+a\rho^2)\Re z+b\rho^2\Im z-\frac{\rho^2}{2}=0.
+\]
+Its defining quadratic has gradient magnitude $\sqrt3\rho$ on the circle.
+The inward signed curvature is therefore
+\begin{equation}\label{explicit-k3}
+ k_3(\rho)=\frac{2}{\sqrt3\rho}+\frac{2a}{\sqrt3}
+                  -\frac{|\eta|^2\rho}{\sqrt3},
+ \qquad
+ k_3'(\rho)=-\frac{2}{\sqrt3\rho^2}-\frac{|\eta|^2}{\sqrt3}<0.
+\end{equation}
+The formula includes straight third sides by continuity. Since
+$k_3(\rho)\to+\infty$ as $\rho\downarrow0$, its image is exactly an upper
+interval. The area is increasing in $\rho$ and therefore decreasing in $k_3$.
+For the final assertion, increase coordinates successively; the upper-interval
+property guarantees admissibility at every intermediate step.
+\end{proof}
+
+
+\subsection{A global Stieltjes bound in each ordered role chart}
+\label{sec:stieltjes}
+
+We prove the sign of the only off-diagonal entry not determined by
+triangle monotonicity. To distinguish physical areas from the scale-one
+integrals in \cref{cor:areas}, write
+\[
+ \mathcal B_i(p_1,p_2)=\kappa^2 B_i(\theta),\qquad
+ \mathcal M_i(p_1,p_2,p_j)=\kappa^2 m_i(\theta,s_j),
+ \quad j=3,4,
+\]
+where $s_3=\lambda$, $s_4=\mu$ and $\theta,\kappa,s_j$ are determined
+by the pressure formulas. Derivatives below refer to these physical
+areas, even when evaluated at a point of chart scale one.
+
+\begin{lemma}[An exact single-decoration cross derivative]
+\label{lossderivative}
+Normalize the double-bubble chart to scale one, and let
+$0\le\theta<\pi/3$, $s>0$, $r=s/\sqrt3\le1/2$. Let $\mathcal M_1$ be the
+physical area removed from chamber $1$ by one decoration, and vary
+$p_2$ keeping $p_1$ and the triangular pressure fixed. Put
+\[
+ D=1+2r\cos\theta+r^2,
+ \qquad \beta=\arg(1+r e^{i\theta}),
+ \qquad G(t)=\frac{2t-\sin(2t)}{8\sin^3t},\quad G(0)=\frac16.
+\]
+Then
+\begin{align}
+ \partial_{p_2}\mathcal B_1&=G(\theta),\\
+ \partial_{p_2}\mathcal M_1
+ &=\frac{r^3}{D(1+2r^2)}
+   +\frac{2\beta-\sin(2\beta)}{8\sin^3\theta}.
+ \label{exactloss}
+\end{align}
+At $\theta=0$ the second summand is interpreted as
+$r^3/[6(1+r)^3]$.
+\end{lemma}
+\begin{proof}
+We give the geometric moment computation so that the identity does not
+rely on numerical differentiation of closed arc-area formulas.
+An infinitesimal orientation-preserving M\"obius field has complex
+velocity $V(u)=\alpha+\beta_0u+\gamma u^2$. Its conformal rate
+$F(u)=\Re V'(u)$ is affine, with divergence $2F$. Conversely every
+affine real rate occurs in this way. For an oriented circle of centre
+$C$ and nonzero curvature $k$, the conformal curvature variation is
+$\dot k=-kF(u)-\partial_nF$, where $n$ is the inward unit normal.
+This follows by differentiating the tangent angle. Since $C=u+n/k$
+and $F$ is affine, $\dot k=-kF(C)$. There is a unique affine rate
+for which the three outer-circle pressures of the single-decoration standard triple satisfy
+$\dot p_1=0$, $\dot p_2=1$, and $\dot p_3=0$. Its area derivative on
+any part of the geometry is $2\int F$.
+
+Set
+\[
+ A=\sqrt3\cos\theta-\sin\theta=p_1,
+ \quad B=\cos\theta+\sqrt3\sin\theta,
+ \quad d_r=\frac{B(1-2r^2)+2r}{1+2r^2}.
+\]
+In the normalized physical coordinate $u=(z+e^{i\theta})/
+[2(z-e^{i\theta})]$, the required rate is
+\[
+ F(x,y)=-\frac{B/2+d_rx+Ay}{\sqrt3}.
+\]
+This is checked by substitution in $F(O_1)=F(O_3)=0$ and
+$F(O_2)=-1/p_2$, where the outer-circle centres are
+\[
+ O_1=(0,-\tfrac12\cot(\pi/3-\theta)),\qquad
+ O_2=(0,\tfrac12\cot(\pi/3+\theta)),
+\]
+\[
+ O_3=\left(-\frac{1+2r^2}{2(1+2r\cos\theta-2r^2)},
+           -\frac{r\sin\theta}{1+2r\cos\theta-2r^2}\right).
+\]
+The first two centres are distinct on the vertical axis and the third
+has nonzero horizontal coordinate. The three values therefore determine
+$F$ uniquely. The local M\"obius flow generated by $V$ acts on the entire
+underlying double bubble and its decoration, preserving their topology
+and stationarity for sufficiently small times. The three-pressure
+parametrization is locally invertible by the explicit formulas in
+\cref{lem:pressures}, so the prescribed pressure rates compute the
+claimed partial derivatives. Infinitesimal Euclidean isometries, which
+do not change $F$, do not affect these area derivatives.
+
+For clarity, the elementary affine-moment formula used below is as
+follows. If an oriented circular segment has chord $d=z_1-z_0$ and
+circle centre $C$, then
+\[
+ \int_{\rm segment}F
+ =F(C)\,A_{\rm segment}
+   -\frac{|d|^2}{12}\nabla F\cdot\mathcal R d,
+\]
+where $\mathcal R$ is counterclockwise rotation by $\pi/2$ and the segment area
+is signed. Summing over the three sides of a circular triangle, the
+polynomial chord terms and the chord-triangle moment combine to give
+\[
+ \int_{\rm curved\ triangle}F
+ =A_\Delta F(O_\Delta)
+   +\sum_j F(C_j)A_{{\rm segment},j},
+\]
+with $A_\Delta$ the signed chord-triangle area and $O_\Delta$ its
+circumcentre. In the application below the chord triangle has positive
+orientation, so $A_\Delta=|\Delta|$.
+For the segment formula, translate its centre to the origin and rotate
+so that the chord is vertical, oriented upward. The signed first moment
+along the horizontal axis is $2R^3\sin^3\alpha/3=|d|^3/12$, where $R$
+is the circle radius and $\alpha$ the half-turning angle of a positively
+oriented arc. This follows by integrating $2x\sqrt{R^2-x^2}$ from
+$R\cos\alpha$ to $R$; reversing orientation gives the signed formula.
+For the triangle identity apply the segment formula to the three arcs
+of the circumcircle of $\Delta$. The circumdisk has affine moment
+$F(O_\Delta)$ times its area, and is the union, with signed areas, of
+$\Delta$ and these segments. Subtracting their moments gives the
+required cancellation of the chord terms.
+
+We compute for $\theta>0$; the case $\theta=0$ follows by smooth
+extension. The removed sector has vertices which are the images of
+$0,r e^{i\pi/3},-r$. Let
+\[
+ D_A=1-Br+r^2,
+ \qquad Q=1+r(\cos\theta-\sqrt3\sin\theta).
+\]
+In the $u$-coordinate the three vertices, in this order, are
+\[
+ \left(-\tfrac12,0\right),\quad
+ \left(\frac{r^2-1}{2D_A},-\frac{rA}{2D_A}\right),\quad
+ \left(\frac{r^2-1}{2D},-\frac{r\sin\theta}{D}\right).
+\]
+Taking their determinant and solving the two perpendicular-bisector
+equations gives
+\[
+ |\Delta|=\frac{\sqrt3r^2Q}{4D_AD},\qquad
+ O_\Delta=\left(-\frac1{2Q},-\frac{rp_2}{2Q}\right),
+ \qquad
+ F(O_\Delta)=\frac{2rD_A}{\sqrt3Q(1+2r^2)}.
+\]
+All denominators are positive in the stated domain. Two boundary
+circles of the removed sector have fixed curvatures, so their centres
+satisfy $F(C)=0$. The remaining circle is the interface between
+chambers $1,2$, with curvature $k=p_1-p_2=-2\sin\theta$; its centre
+satisfies $F(C)=1/k$, since $\dot k=-1$.
+The removed arc has turning $-2\beta$: the conformal derivative of
+$u(z)$ has argument equal to a constant minus twice the argument of
+$z-e^{i\theta}$, and the arc is the image of the straight ray segment
+from $-r$ to $0$. Therefore
+\[
+ 2\int_{\rm removed\ sector}F
+ =2|\Delta|F(O_\Delta)
+   +\frac{-2\beta+\sin(2\beta)}{(-2\sin\theta)^3},
+\]
+which is \eqref{exactloss}.
+For the entire double-bubble chamber the two polynomial chord terms
+cancel. Its interface arc has turning $-2\theta$, so the same moment
+formula gives $\partial_{p_2}\mathcal B_1=G(\theta)$.
+The zero-angle formulas follow by continuity.
+\end{proof}
+
+\begin{lemma}[A uniform cross-derivative bound]
+\label{lossbound}
+In the domain of Lemma~\ref{lossderivative},
+\[
+ 0<\frac{\partial_{p_2}\mathcal M_1}{\partial_{p_2}\mathcal B_1}
+ \le\frac{23}{56}<\frac12.
+\]
+\end{lemma}
+\begin{proof}
+The function $G$ is positive and increasing on $[0,\pi/3]$.
+Indeed, with $h(t)=2t-\sin(2t)$,
+\[
+ G'(t)=\frac{4\sin^3t-3h(t)\cos t}{8\sin^4t},
+\]
+and the numerator vanishes at zero and has derivative
+$3h(t)\sin t\ge0$. Thus $G(t)\ge1/6$.
+Since $\cos\theta\ge1/2$, the first summand in the ratio is at most
+\[
+ \frac{6r^3}{(1+r+r^2)(1+2r^2)}\le\frac27.
+\]
+The last rational function is increasing for $0\le r\le1/2$: its
+ derivative has numerator
+$6r^2(3+2r+3r^2-2r^4)>0$ and a positive denominator.
+
+Moreover, $0\le\beta\le\theta$ and
+$\sin\beta=r\sin\theta/\sqrt D$. The ratio contributed by the
+second summand is therefore
+\[
+ \frac{2\beta-\sin(2\beta)}{2\theta-\sin(2\theta)}
+ =\frac{r^3}{D^{3/2}}\frac{G(\beta)}{G(\theta)}
+ \le r^3\le\frac18,
+\]
+since $D\ge1$. Adding yields $2/7+1/8=23/56$.
+\end{proof}
+
+\begin{theorem}[Stieltjes pressure Hessian]
+\label{stieltjes}
+For every ordered stationary sandwich, the positive-definite pressure
+Hessian $H=-2D_pa$ has nonpositive off-diagonal entries. More precisely,
+\[
+ H_{34}=0,\qquad
+ H_{13},H_{23},H_{14},H_{24}<0,\qquad
+ H_{12}\le\frac5{28}(H_D)_{12}<0,
+\]
+where $H_D$ is the pressure Hessian of the underlying double bubble.
+Consequently $H^{-1}$ is entrywise strictly positive. On every fixed
+ordering sector,
+\[
+ \partial_{a_i}\partial_{a_j}J=-2(H^{-1})_{ij}<0
+ \qquad(i\ne j).
+\]
+\end{theorem}
+\begin{proof}
+The two ordered decorations satisfy $r=\lambda/\sqrt3\le1/2$ and
+$r=\mu/\sqrt3\le1/2$. At fixed $p_1,p_3,p_4$, area bookkeeping gives
+\[
+ \partial_{p_2}a_1
+ =\partial_{p_2}\mathcal B_1-
+   \partial_{p_2}\mathcal M_1(p_1,p_2,p_3)-\partial_{p_2}\mathcal M_1(p_1,p_2,p_4)
+ \ge\frac5{28}\,\partial_{p_2}\mathcal B_1>0.
+\]
+This proves the displayed $12$ bound after multiplying by $-2$.
+At scale $\kappa$ each area derivative is multiplied by $\kappa^3$, so the bound is scale invariant.
+The triangular area $a_3$ is independent of $p_4$, and conversely,
+so $H_{34}=0$. We justify the strict derivative signs using the normal
+form in \cref{signed-monotonicity}. On the free circular arc of
+$D_\rho$, write $w=\rho/2+(\sqrt3\rho/2)e^{it}$. Its outward normal
+is $e^{it}$ and its normal speed as $\rho$ varies is
+$(\sqrt3+\cos t)/2>0$. Keeping the first two curvatures fixed keeps
+the M\"obius map $M$ fixed, so shape differentiation gives
+\[
+ \frac{d}{d\rho}|M^{-1}(D_\rho)|
+ =\int_{\text{free arc}}|(M^{-1})'(w)|^2
+       \frac{\sqrt3+\cos t}{2}\,ds>0.
+\]
+Since $k_3'(\rho)<0$, the triangle area has a strictly negative
+derivative with respect to each individual curvature at every point.
+Increasing a neighbouring quadrangular pressure reduces exactly one
+triangular curvature and hence strictly increases its area. This gives
+the four strict cross signs.
+The signs give positive definiteness directly:
+$Hp=4a>0$ with $p>0$, so $\operatorname{diag}(p)H\operatorname{diag}(p)$
+is a symmetric matrix with nonpositive off-diagonal entries and strictly
+positive row sums. Its quadratic form is a sum of positive multiples of
+squares and nonnegative multiples of squared coordinate differences.
+Therefore $H$ is positive definite. Its irreducible Stieltjes structure implies that $H^{-1}$ is entrywise strictly positive; the area-Hessian identity then proves the last assertion.
+\end{proof}
+
+\begin{remark}[Sorting destroys global submodularity]
+The last theorem is a statement within the ordered role chart; it does
+not imply that the symmetric sorted profile is globally submodular.
+Indeed, take a wall point with $a_1>a_2=a_3>a_4$ and pressure gap
+$p_3-p_2>0$. For small $h>0$, the analytic one-sided expansions give
+\[
+ {J}(a+he_2+he_3)-{J}(a+he_2)
+ -{J}(a+he_3)+{J}(a)
+ =(p_3-p_2)h+O(h^2)>0.
+\]
+The positive mixed singular term at a role-switching wall violates the
+usual global submodularity inequality. Finite comparisons across these
+walls therefore require control of the wall contribution; this is supplied
+in \cref{convexity,finite}. Global concavity of ${J}$ and
+${J}^2$ is unaffected.
+\end{remark}
+
+\subsection{Uniqueness by convexity in pressure coordinates}\label{uniqueness}
+
+\begin{lemma}[A convex pressure domain]\label{pressure-domain}
+Set
+\[
+ \phi(p_1,p_2)=\frac13\left(p_1+p_2+
+ \sqrt{p_1^2-p_1p_2+p_2^2}\right)
+\]
+and
+\[
+ \Omega=\{p\in\mathbb R^4:p_1,p_2>0,\quad
+ p_3\ge\phi(p_1,p_2),\quad p_4\ge\phi(p_1,p_2)\}.
+\]
+Then $\Omega$ is convex. Every pressure vector in $\Omega$ uniquely
+parametrizes a regular stationary sandwich with the labelled roles
+$Q=\{1,2\}$, and corresponds to chart parameters
+$|\theta|<\pi/3$, $0<\lambda,\mu\le\sqrt3/2$ (and a positive
+independent scale). Conversely, this chart subfamily maps onto $\Omega$.
+\end{lemma}
+\begin{proof}
+The function $\sqrt{p_1^2-p_1p_2+p_2^2}$ is the Euclidean norm of
+an injective linear image of $(p_1,p_2)$. Consequently $\phi$ is
+convex and $\Omega$ is an intersection of two epigraphs with two
+open half-spaces.
+
+The pressure formula \eqref{eq:pressures12} gives
+\[
+ \tan\theta=\sqrt3\frac{p_2-p_1}{p_1+p_2},\qquad
+ \kappa=\frac{2\sqrt3\cos\theta}{p_1+p_2}.
+\]
+Thus $p_1,p_2>0$ determine $|\theta|<\pi/3$ and $\kappa>0$.
+The strictly decreasing function $r_\theta$ in
+\eqref{eq:pressures34} determines each decoration radius
+uniquely, and
+\[
+ r_\theta(\sqrt3/2)=\frac{1+2\cos\theta}{\sqrt3}.
+\]
+Since
+\[
+ \frac1\kappa=\frac{\sqrt{p_1^2-p_1p_2+p_2^2}}{\sqrt3},
+\]
+the condition $\lambda,\mu\le\sqrt3/2$ is exactly
+$p_3,p_4\ge\phi(p_1,p_2)$.
+In this range $\lambda\mu\le3/4<3$, and the Reuleaux triangles
+lie inside the disk of radius $1/2$ around the chart origin, away
+from the pole of modulus one. Hence all chart admissibility
+conditions in \cref{sec:chart} hold, and all four bounded chambers
+have positive area. Uniqueness of the pressure parametrization
+follows from the strict monotonicity of $r_\theta$.
+\end{proof}
+
+\begin{theorem}[Ordered stationary uniqueness]\label{ordered-unique}
+For every positive ordered area vector, the regular ordered stationary
+sandwich is unique up to Euclidean isometry. Its area differential is
+invertible. The perimeter profile $J$ is analytic in each strict
+area-order sector and satisfies
+$\nabla_a J=p$ and $D_a^2J=-2H^{-1}$.
+\end{theorem}
+\begin{proof}
+Existence is established by \cref{sec:global-sandwich}.
+The pressure-ordering theorem gives
+$0\le\theta<\pi/3$ and
+$\lambda,\mu<L_\theta\le\sqrt3/2$ for each ordered sandwich.
+Thus its pressure vector belongs to $\Omega$.
+
+The Stieltjes proof in \cref{stieltjes} is valid on all of
+$\Omega$: for $\theta<0$ exchange labels $1$ and $2$; the
+single-decoration bound needs only
+$|\theta|<\pi/3$, $s/\sqrt3\le1/2$; the strict triangular cross
+signs hold for all these regular decorations, and $H_{34}=0$.
+All pressures and areas are positive. Using $Hp=4a$, the weighted
+row-sum argument gives $H=D_p^2P>0$ at every point of $\Omega$.
+
+Suppose two pressure vectors $p\ne p'$ in $\Omega$ determined the
+same area vector. The segment between them lies in $\Omega$.
+By strict convexity, the function
+$g(t)=P((1-t)p+tp')$ has strictly increasing derivative. But
+pressure--area reciprocity gives
+\[
+ g'(0)=-2a(p)\cdot(p'-p)
+       =-2a(p')\cdot(p'-p)=g'(1),
+\]
+a contradiction. Hence the area map is injective on $\Omega$.
+Since $D_pa=-H/2$ is invertible, the stated smoothness and
+perimeter derivatives follow from the inverse function theorem and
+pressure--area reciprocity. This proves uniqueness and the asserted regularity.
+\end{proof}
+
+\subsection{Concavity of the globally sorted stationary profile}
+Let ${J}:(0,\infty)^4\to(0,\infty)$ be the symmetric profile
+obtained by sorting the areas and assigning the two largest to the
+quadrangular chambers. At each ordered area vector, including one with
+ties, the pressure vector lies in the open domain of the two-decoration
+chart. The inverse function theorem therefore extends its fixed-role
+profile analytically to a neighbourhood of that vector. By uniqueness,
+this extension agrees with the sorted profile on the corresponding
+ordering cone. The finitely many permuted branches agree in value at
+shared walls, proving continuity and local Lipschitz regularity. A role-crossing wall can be a genuine nondifferentiability
+wall, since the two equal-area chambers can have distinct pressures.
+
+\begin{theorem}[Concavity after sorting]
+\label{globalconcavity}
+The sorted profile ${J}$ is strictly concave on the positive
+orthant. Its square ${F}={J}^2$ is concave and homogeneous
+of degree one. On each smooth ordering sector,
+\[
+ D_a^2{F}=2pp^T-4{J} H^{-1}\le0,
+ \qquad
+ \ker D_a^2{F}=\operatorname{span}\{a\}.
+\]
+Consequently, ${F}$ is strictly concave on every affine
+normalization $\sum_i a_i=M>0$, and its concavity inequality is strict
+between any two positive area vectors that are not proportional.
+\end{theorem}
+\begin{proof}
+Within each ordering cone, strict concavity of ${J}$ follows
+from Theorem~\ref{stieltjes}. Consider a line in the positive
+orthant crossing an ordering wall, and write $v$ for its direction.
+At the crossing, labels with equal areas form disjoint blocks. In each
+block the right-hand ordering assigns smaller pressures to larger
+components of $v$, while the left-hand ordering assigns smaller
+pressures to smaller components of $v$. By the rearrangement inequality,
+\[
+ {J}'_+\le{J}'_-.
+\]
+This also handles simultaneous ties. A line contained in a wall is
+handled by any compatible fixed ordering, because its tangent direction
+has equal entries on the persistent tied labels. Every line meets only
+finitely many ordering walls unless it lies in them. Combining the
+negative second derivative within sectors with the downward derivative
+jumps proves global strict concavity.
+
+For the square, differentiate within a sector to obtain the displayed
+Hessian. The identities $Hp=4a$ and $p\cdot a={J}/2$ yield
+$p^THp=2{J}$. Cauchy--Schwarz in the $H^{-1}$ scalar product
+therefore gives, for every $w$,
+\[
+ (p\cdot w)^2\le 2{J}\,w^TH^{-1}w.
+\]
+Equality holds precisely when $w$ is proportional to $Hp=4a$. Thus the
+Hessian of the square is nonpositive with exactly the stated radial
+kernel. At every wall its derivative jump is $2{J}$ times the
+jump of ${J}$, so it is again downward. This proves global
+concavity. Homogeneity follows from scaling. Along a line between
+nonproportional area vectors, its tangent is never radial, so the
+within-sector second derivative is strictly negative; this proves the
+last assertions.
+\end{proof}
+
+
+\subsection{Quantitative model pressure bounds}\label{pressure-bounds}
+The following pointwise estimates will be used in the finite-transfer inequality.
+\begin{lemma}[A global disk pressure bound]\label{disk-pressure}
+For every positive area vector, on every smooth sorting sector,
+\[
+ 0<p_i(a)<\sqrt{\frac\pi{a_i}}.
+\]
+Consequently, if $0<c<a_i$, then
+\[
+ 0<J(a)-J(a-ce_i)
+ <2\sqrt\pi\bigl(\sqrt{a_i}-\sqrt{a_i-c}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+A quadrangular chamber is contained in the corresponding chamber of the
+underlying standard double bubble, whose exterior defining disk has radius
+$1/p_i$.  A triangular chamber is a chamber of the standard triple obtained
+by removing the other triangle; it too lies in its exterior defining disk of
+radius $1/p_i$.  The containment is strict in area because the neighboring
+chambers occupy a positive part of the defining disk.  Thus
+$a_i<\pi/(p_i)^2$.  The defining-disk description is explicit in the standard
+triple construction, for example Lawlor, Definition 2.1 and Proposition 2.4 \cite{Lawlor2019}.
+Integrate the bound as the $i$th coordinate decreases from $a_i$ to $a_i-c$.
+The segment crosses only finitely many sorting walls, so the sectorwise
+calculation gives the displayed strict inequality globally.
+\end{proof}
+
+\begin{lemma}[Pressure saturation by sorted rank]\label{saturation}
+On the ordered model $a_1\ge a_2\ge a_3\ge a_4$, put
+\[
+ C_2=\frac{2\pi}{3}+\frac{\sqrt3}{4},\qquad
+ C_3=\frac\pi2+\frac1{\sqrt3}.
+\]
+Then
+\[
+ p_1^2a_1<\pi,\qquad p_2^2a_2<C_2,\qquad
+ p_3^2a_3<C_3,\qquad p_4^2a_4<C_3.
+\]
+\end{lemma}
+\begin{proof}
+For chamber $2$, use the underlying standard double bubble with
+pressures $0<p_1\le p_2$. By \cref{prop:reciprocity}, applied to this
+smooth two-pressure family,
+\[
+ \partial_{p_1}\mathcal B_2=\partial_{p_2}\mathcal B_1>0,
+\]
+where the sign is the double-bubble part of \cref{lossderivative}
+(and the scaling factor is positive). Holding $p_2$ fixed and increasing
+$p_1$ to $p_2$ therefore bounds $\mathcal B_2$ by its equal-pressure
+value. In that case the internal interface is straight and the exterior
+arc has radius $1/p_2$ and turning angle $4\pi/3$. Its circular segment
+has area $(4\pi/3-\sin(4\pi/3))/(2p_2^2)=C_2/p_2^2$. The actual
+quadrangular chamber is strictly smaller because the two decorations
+remove positive area.
+
+For $i=3,4$, the triangular chamber has curvature triple
+$(p_i,p_i-p_1,p_i-p_2)$, with the last two entries strictly positive.
+By \cref{signed-monotonicity}, its area is strictly less than that
+of the triangle with curvatures $(p_i,0,0)$. The latter is the set
+$D_\rho$ in \cref{two-side}, with the two straight sides adjacent
+at the origin and $\rho=2/(\sqrt3p_i)$ by \eqref{explicit-k3}.
+It consists of a chord triangle and a semicircle, so its area is
+\[
+ \left(\frac{\sqrt3}{4}+\frac{3\pi}{8}\right)\rho^2
+ =\frac{C_3}{p_i^2}.
+\]
+The first-rank assertion follows from the disk bound. This proves all
+four inequalities without any radius-monotonicity assumption.
+\end{proof}
+
+\subsection{A uniform lower-dimensional boundary estimate}\label{boundary}
+\begin{lemma}[Uniform triple-bubble boundary estimate]\label{boundary-lemma}
+For an ordered positive area vector $a_1\ge a_2\ge a_3\ge a_4$, one has
+\[
+0\le J(a_1,a_2,a_3,a_4)-I_3(a_1,a_2,a_3)
+\le (6\pi+2\sqrt{2\pi})\sqrt{a_4}.
+\]
+In particular, on the normalized simplex the ratio $I_4/J$ tends
+uniformly to one as the smallest area tends to zero, including at
+corners where several areas vanish simultaneously.
+\end{lemma}
+\begin{proof}
+Erase the fourth, strictly convex triangular chamber of the ordered
+stationary sandwich by inverse decoration. The resulting cluster is a
+standard triple with areas $(a_1+\ell_1,a_2+\ell_2,a_3)$, where
+$\ell_i>0$ and $\ell_1+\ell_2<a_4$.
+The change in interface perimeter is at most the perimeter of the
+removed triangular chamber, because insertion replaces pieces of
+existing interfaces by its sides.
+
+We use the elementary bound $P(T)\le6\pi\sqrt{|T|}$ for a convex
+circular triangle with three $120^\circ$ corners. Indeed, in the angle
+notation of Section~\ref{sec:triangle-shape}, the three half-turning
+angles satisfy $\alpha_i>0$ and $\sum_i\alpha_i=\pi/2$, with
+$k_i=C\sin\alpha_i/\sin(\alpha_i+\pi/6)$. Consequently
+\[
+P(T)=\frac2C\sum_i
+\frac{\alpha_i\sin(\alpha_i+\pi/6)}{\sin\alpha_i}
+\le\frac{3\pi}{C},
+\]
+while the exact area formula gives
+$|T|\ge(4C^2)^{-1}$, because
+$2\prod_i\sin(\alpha_i+\pi/6)\ge1/4$ and all circular
+segment areas are nonnegative. This proves the bound.
+
+Adding two far-away disjoint disks of areas $\ell_1,\ell_2$ to a
+minimizing triple gives the comparison
+\[
+I_3(a_1+\ell_1,a_2+\ell_2,a_3)
+\le I_3(a_1,a_2,a_3)
++2\sqrt\pi(\sqrt{\ell_1}+\sqrt{\ell_2})
+\le I_3(a_1,a_2,a_3)+2\sqrt{2\pi a_4}.
+\]
+Hence the claimed upper bound follows. Relabeling the fourth chamber
+as exterior gives a three-cluster of the original three areas with
+no larger perimeter, proving the lower bound.
+Finally $I_3(a_1,a_2,a_3)\ge2\sqrt{\pi(a_1+a_2+a_3)}$, by the
+isoperimetric inequality applied to the union of the three chambers.
+Since $I_3\le I_4\le J$, on $\sum_i a_i=1$ we have
+\[
+0\le 1-\frac{I_4(a)}{J(a)}
+\le\frac{(6\pi+2\sqrt{2\pi})\sqrt{a_4}}
+{2\sqrt{\pi(1-a_4)}}\longrightarrow0.
+\]
+The estimate depends only on the smallest area and is therefore
+uniform at every boundary stratum.
+\end{proof}
+
+\section{Continuous comparison of competitors}\label{sec:comparison}
+\subsection{Attainment of the global unified quotient}
+\label{sec:quotient-attainment}
+
+Let $J(a)$ be the perimeter of the unique ordered stationary sandwich,
+with labels assigned by sorting the four positive areas. Because equal-area
+label permutations do not change perimeter, $J$ is well-defined and continuous
+across ordering walls. It is $1/2$-homogeneous, locally Lipschitz in the positive
+orthant, and smooth on each strict order chamber. Within each chamber its
+partial derivatives are the positive model pressures.
+
+\begin{proposition}[A worst counterexample is attained away from every face]
+\label{quotient-attainment}
+Suppose $I_4(a)<J(a)$ at some positive area vector. Then
+\[
+ \nu=\inf_{a_i>0}\frac{I_4(a)}{J(a)}<1
+\]
+is achieved at a positive normalized area vector $a^*$ with $\sum_i a_i^*=1$.
+Any perimeter-minimizing cluster $E$ at $a^*$ is a global minimizer of
+$P(E)/J(|E|)$ over all four-clusters with positive areas, and is also a weak
+minimizer for the targets $a^*$.
+\end{proposition}
+\begin{proof}
+The uniform boundary estimate in Lemma~\ref{boundary-lemma} is
+\[
+ 0\le J(a)-I_3(a_1,a_2,a_3)
+ \le C\sqrt{a_4},\qquad C=6\pi+2\sqrt{2\pi},
+\]
+for sorted areas. Since $I_3\le I_4\le J$ and, when $\sum_i a_i=1$,
+$I_3\ge2\sqrt{\pi(1-a_4)}$, it gives
+\[
+ 0\le1-\frac{I_4(a)}{J(a)}
+ \le\frac{C\sqrt{\min_i a_i}}{2\sqrt{\pi(1-\min_i a_i)}}.
+\]
+Thus every sequence approaching any boundary stratum has quotient tending
+to one, uniformly even at corners with several vanishing areas. A minimizing
+sequence for a value $\nu<1$ stays in a compact subset of the positive
+normalized simplex. For completeness, $I_N$ is continuous on the
+positive orthant. For positive vectors $a,b$, put
+$t=\min(1,\min_i\sqrt{a_i/b_i})$. Dilate a bounded minimizer of areas $b$
+by $t$ and add disjoint disks far from it, of areas $a_i-t^2b_i$, to the
+respective labels. This gives
+\[
+ I_N(a)\le t I_N(b)+2\sqrt\pi\sum_i\sqrt{a_i-t^2b_i}.
+\]
+The reversed comparison and $t\to1$ as $b\to a$ prove continuity.
+Together with continuity of $J$ this gives attainment; existence of an
+isoperimetric cluster at the resulting positive volumes gives $E$.
+
+For weak minimality, $J$ is strictly increasing in each area coordinate:
+on a compact positive coordinate segment it is absolutely continuous and
+has a positive derivative except at finitely many ordering crossings, with
+both one-sided derivatives positive at a crossing. If $F$ had volumes
+$b\ge a^*$ and $P(F)<P(E)$, then
+\[
+ \frac{P(F)}{J(b)}\le\frac{P(F)}{J(a^*)}<\nu,
+\]
+a contradiction. The same argument excludes $P(F)=P(E)$ whenever $b\ne a^*$.
+\end{proof}
+
+\subsection{Reference triangles and the strict-order comparison}\label{reference-triangles}
+\begin{lemma}[Reference triangles at a strict middle-area order]\label{reference-lemma}
+Let $S$ be an ordered stationary sandwich with $a_2>a_3$ and
+pressures $p_1\le p_2<p_3\le p_4$. For $i=1,2,3$, let $C_i$ be
+chamber $i$ of the standard triple obtained by erasing the fourth
+chamber. Let $C_4$ be chamber $4$ of the standard triple obtained by
+erasing chamber $3$. Then each $C_i$ is a $120^\circ$ circular triangle
+with pressure $p_i$ and with the three smallest available neighbour
+pressures among $\{0,p_1,p_2,p_3,p_4\}\setminus\{p_i\}$.
+Moreover their areas $b_i=|C_i|$ satisfy
+\[
+ b_1>a_1,\quad b_2>a_2,\quad b_3=a_3,\quad b_4=a_4.
+\]
+For any regular stationary cluster $E$ of areas $\nu^2a$ and pressures
+$p$ with a bounded triangular component carrying label $i$, the
+component has area at least $b_i$. In particular $\nu\ge1$.
+\end{lemma}
+\begin{proof}
+The inverse decoration removes a complete triangular chamber while
+retaining the other pressures and all unaffected interfaces. Erasing
+chamber $4$ adds strictly positive recovered areas to chambers $1,2$
+and does not alter chamber $3$; erasing chamber $3$ does not alter
+chamber $4$. In the standard triple the three neighbours of chamber
+$i$ have the indicated pressures, including the exterior pressure
+zero. The pressure ordering makes them the three smallest values among
+all other labels.
+A triangular component of $E_i$ has three distinct neighbouring
+labels at its three regular junctions. After sorting their pressures
+and comparing with the three reference neighbour pressures, each
+of its inward side curvatures is no greater than the corresponding
+reference curvature. The signed circular-triangle monotonicity theorem
+then gives component area at least $b_i$. Since the total labelled
+area is $\nu^2a_i$ and $b_i\ge a_i$, necessarily $\nu\ge1$.
+\end{proof}
+
+\subsection{Triangle comparison across an ordering wall}
+\label{sec:walls}
+
+For a sorted vector $a_1\ge a_2\ge a_3\ge a_4>0$, let
+$p_1\le p_2<p_3\le p_4$ be its pressures. The strict middle inequality
+holds even at $a_2=a_3$, since deleting the second decoration strictly
+increases the second quadrangular area. If $a_1=a_2$, then $p_1=p_2$;
+if $a_3=a_4$, then $p_3=p_4$.
+
+At an ordering wall, let
+\begin{equation}\label{pressure-hull}
+ \mathcal P(a)=\operatorname{co}\{\sigma p:
+ \sigma\text{ permutes labels within the equal-area blocks of }a\}.
+\end{equation}
+Every compatible role branch extends analytically through the wall, by
+the invertibility of its area differential. Its gradient there is the
+corresponding permutation of $p$. Since $J$ is concave, its
+superdifferential is therefore
+\[
+ \partial^+J(a)=\mathcal P(a),\qquad
+ J'(a;v)=\min_{q\in\mathcal P(a)}q\cdot v.
+\]
+Here $\partial^+J(a)$ is the set of vectors $q$ such that
+$J(b)\le J(a)+q\cdot(b-a)$ for all positive $b$.
+The formula also follows by restricting $J$ to a line: the ordering
+immediately to the right of $a$ assigns the smaller pressures to the
+larger components of $v$, and hence realizes the displayed minimum.
+
+\begin{proposition}[First variation of the unified quotient]
+\label{quotient-first-variation}
+Let $E$ be a regular stationary four-cluster with area vector $a>0$,
+pressures $p^E$ normalized by $p^E_0=0$, and
+$\nu=P(E)/J(a)$. If $E$ locally minimizes this quotient, then
+\[
+ p^E/\nu\in\mathcal P(a).
+\]
+The same conclusion holds when the local minimization is restricted by
+$\sum_i a_i=M$. The dilated cluster $\nu E$ then has areas $\nu^2a$
+and pressures $p^E/\nu$.
+\end{proposition}
+\begin{proof}
+We first justify independent area variations. The adjacency graph of
+the five labels, including the exterior, is connected: a generic path
+from an interior point of any chamber to a sufficiently distant point
+crosses regular interfaces and gives a path to the exterior in this
+graph. Choose a spanning tree and one point in the interior of a
+regular interface for each of its four edges. Compactly supported
+normal variations in four disjoint neighbourhoods of these points
+have area derivatives proportional to the corresponding incidence
+vectors $e_i-e_j$, with $e_0=0$. After omitting the exterior row,
+these four vectors form a basis of $\mathbb R^4$. Thus, for every
+$v\in\mathbb R^4$, there is a smooth deformation $E_t$ with
+\[
+ a(E_t)=a+tv+O(t^2),\qquad
+ P(E_t)=P(E)+t\,p^E\cdot v+O(t^2).
+\]
+All areas remain positive for sufficiently small $|t|$.
+
+Local minimality and the right directional derivative of $J$ give
+\[
+ p^E\cdot v\ge\nu J'(a;v)
+ =\nu\min_{q\in\mathcal P(a)}q\cdot v
+ \quad\text{for every }v\in\mathbb R^4.
+\]
+The separation theorem for compact convex sets implies
+$p^E/\nu\in\mathcal P(a)$: if this vector lay outside that hull,
+a separating direction would contradict the displayed inequality.
+
+For a normalized local minimum, rescale each $E_t$ by
+$\sqrt{M/\sum_i|E_{t,i}|}$. This preserves the quotient, so normalized
+minimality implies unrestricted local minimality as well. Finally,
+dilation by $\nu$ multiplies areas by $\nu^2$ and divides all
+curvatures, and hence the normalized pressures, by $\nu$.
+\end{proof}
+
+The following comparisons apply to these generalized model pressures,
+including every equal-area wall.
+
+\begin{lemma}[An auxiliary triangle on the middle equality wall]
+\label{auxiliary}
+Suppose $a_1>a_2=a_3\ge a_4>0$. There exists a standard-triple chamber
+$C_1^*$ of pressure $p_1$ with neighbouring pressures $(0,p_2,p_2)$ and
+\[
+ |C_1^*|>a_1.
+\]
+\end{lemma}
+\begin{proof}
+Work at chart scale one; a common rescaling does not affect the argument.
+Write $\lambda,\mu$ for the two decoration parameters and
+$\lambda_*=L_\theta$ for the unique value at which
+$r_\theta(\lambda_*)=p_2$. Ordered pressure inequalities give
+$0<\lambda<\lambda_*\le\sqrt3/2$.
+The standard triple with pressures $(p_1,p_2,p_2)$ is obtained by
+retaining the single decoration $\lambda_*$. Its second and third
+areas agree, by inverse area--pressure ordering for the standard triple:
+\[
+ B_2-m_2(\lambda_*)=f(\lambda_*).
+\]
+On the other hand, the sandwich equality $a_2=a_3$ says
+\[
+ B_2-m_2(\lambda)-f(\lambda)=m_2(\mu).
+\]
+For increments from $\lambda$ to $\lambda_*$, subtracting gives
+\[
+ \Delta m_2+\Delta f=m_2(\mu).
+\]
+Every sector area is strictly increasing in the decoration size, so
+$\Delta m_1<\Delta f$. Sector reflection gives
+$m_2(\mu)\le m_1(\mu)$. Consequently
+\[
+ \Delta m_1<\Delta f<m_2(\mu)\le m_1(\mu).
+\]
+The first chamber of this auxiliary triple therefore satisfies
+\[
+ |C_1^*|=B_1-m_1(\lambda_*)
+ =B_1-m_1(\lambda)-\Delta m_1
+ >B_1-m_1(\lambda)-m_1(\mu)=a_1.
+\]
+Its neighbour pressures are $(0,p_2,p_2)$, as required.
+\end{proof}
+
+\begin{theorem}[Triangular obstruction for every generalized model pressure]
+\label{alltriangles}
+Let $q\in\mathcal P(a)$. Suppose a regular stationary cluster $E$ has
+labelled areas $\nu^2a$ and pressures $q$, with $\nu>0$.
+If any component of a bounded chamber $E_i$ is a Jordan domain bounded
+by three arcs and three regular triple junctions, then $\nu\ge1$.
+Moreover, a component of this kind with no exterior edge is impossible
+when $\nu\le1$. In particular this rules out the flower topology
+(a central triangular chamber surrounded by the other three chambers).
+\end{theorem}
+\begin{proof}
+Three neighbours of a triangular component are distinct: every two
+sides are consecutive and their neighbour labels must differ at the
+intervening regular triple junction.
+
+If $a_2>a_3$, all equal-area permutations preserve $p$ because equal
+quadrangular areas and equal triangular areas have equal pressures.
+Hence $q=p$, and Lemma~\ref{reference-lemma} applies:
+triangular components of labels $1,2$ have area strictly greater than
+$a_i$, while those of labels $3,4$ have area at least $a_i$.
+
+Suppose now $a_2=a_3$, and let $K$ be the maximal equal-area block
+containing labels $2,3$. It is one of
+\[
+ \{2,3\},\quad\{1,2,3\},\quad\{2,3,4\},\quad\{1,2,3,4\}.
+\]
+Let $j=\max K$ and $t=p_j$. Then $j$ is triangular in the model,
+$a_j=a_i$ for every $i\in K$, and $q_i\le t$ for $i\in K$.
+For any label $i$, the three distinct neighbour pressures, placed in
+increasing order, dominate $(0,p_1,p_2)$. Indeed, all bounded pressures
+are at least $p_1$; if $p_1<p_2$, label $1$ is the only one whose
+pressure can be below $p_2$, while if $p_1=p_2$ the assertion is immediate.
+The model triangle of label $j$ has pressure $t$, neighbour pressures
+$(0,p_1,p_2)$, and area $a_j=a_i$. Thus every side curvature of an
+$i$-component, $i\in K$, is no greater than the corresponding model
+curvature. Signed comparison gives component area at least $a_i$.
+
+If label $4$ lies outside $K$, then $q_4=p_4$ and the same neighbour-row
+comparison with the original model triangle $4$ gives area at least
+$a_4$. If label $1$ lies outside $K$, then $a_1>a_2=a_3$, $q_1=p_1$,
+and all other bounded pressures are at least $p_2$. Its neighbour row
+therefore dominates $(0,p_2,p_2)$. Lemma~\ref{auxiliary} gives
+component area at least $|C_1^*|>a_1$.
+These cases exhaust all labels. Since a component area is no greater
+than its total labelled area $\nu^2a_i$, they imply $\nu\ge1$.
+
+If the component has no exterior edge, all three neighbours have
+strictly positive pressures. Each comparison above uses a reference
+triangle whose neighbour row starts with zero. Thus at least one of
+the coordinatewise curvature inequalities is strict, and the component
+has area strictly greater than $a_i$. This contradicts $\nu\le1$.
+\end{proof}
+
+\begin{corollary}[What this removes from a subcritical quotient minimum]
+At a local regular minimum of the quotient $P/J$ with value less
+than one, no bounded triangular component is possible, including at
+all ordering walls. In particular the minimizer cannot be a flower or
+any stationary sandwich, regardless of the assignment of chamber roles.
+\end{corollary}
+
+\begin{remark}[Scope of the implication]
+This is a pressure-comparison theorem at a quotient minimum.
+It is not a pointwise perimeter comparison of two arbitrary stationary
+branches. Quotient attainment is established in \cref{quotient-attainment}.
+Section~\ref{outcome} excludes disconnected quotient minimizers,
+and the topological argument in Section~\ref{endgame} supplies a
+triangular chamber in the remaining connected case.
+\end{remark}
+
+\begin{theorem}[Equality rigidity in the presence of a triangle]
+\label{equality}
+Under the hypotheses of Theorem~\ref{alltriangles}, suppose
+$\nu=1$ and at least one bounded triangular component exists. Then $E$
+is the ordered model, up to Euclidean isometry and permutations of equal-area
+labels.
+\end{theorem}
+\begin{proof}
+The area comparison is an equality, since the component area is at least
+$a_i$ and the entire labelled area equals $a_i$. Thus the component fills
+its label. The strict auxiliary bounds exclude label $1$ outside the
+crossing equal-area block, and exclude both quadrangular labels when
+there is no crossing block. In every remaining case, strict coordinatewise
+monotonicity forces the component's own pressure to equal the reference
+triangular pressure and its neighbour row to equal exactly
+$(0,p_1,p_2)$. In particular the exterior is one of its neighbours.
+
+We verify that these equalities force $q$ to be a permuted model pressure
+vector, rather than a proper convex mixture. Without a crossing block
+this is immediate. For $K=\{2,3\}$, either the triangular label in $K$
+has pressure $p_3$, or an outside label-$4$ triangle has a neighbour of
+pressure $p_2$; either equality fixes the two-coordinate mixture at an
+endpoint. For $K=\{1,2,3\}$, write
+\[
+ (q_i)_{i\in K}=\alpha(1,1,1)+(t-\alpha)w,
+ \quad w_i\ge0,\quad \sum w_i=1,
+\]
+where $\alpha=p_1=p_2<t=p_3$. A triangular centre of pressure $t$ gives
+one $w_i=1$. For a triangle of outside label $4$, its two bounded
+neighbours of pressure $\alpha$ give two zero entries of $w$. Either
+way $w$ is a simplex vertex.
+For $K=\{2,3,4\}$, write
+\[
+ (q_i)_{i\in K}=t(1,1,1)-(t-\alpha)w,
+ \quad w_i\ge0,\quad \sum w_i=1,
+\]
+with $\alpha=p_2<t=p_3=p_4$. The triangular centre has pressure $t$ and
+one of its neighbours has pressure $\alpha$, forcing a zero and a unit
+entry of $w$. Finally, if $K$ contains all four labels, then
+\[
+ q_i=\alpha+(t-\alpha)w_i,
+ \quad 0\le w_i\le1,\quad \sum_iw_i=2.
+\]
+A centre of pressure $t$ and two bounded neighbours of pressure $\alpha$
+force the four weights to be a permutation of $(1,1,0,0)$.
+This proves the claim in all cases. Relabel equal-area chambers so that
+$q=p$ and the component is one of the model's triangular chambers.
+
+Uniqueness of a signed circular triangle with its three curvatures makes
+the component congruent to the corresponding model triangle, with the
+three neighbouring labels identified. The outgoing edges at the vertices
+are uniquely determined as oriented circular germs by the $120^\circ$
+condition and the surviving pressure differences. In the model these
+three supporting circles meet at the two recovered double-bubble
+junctions, exactly one of which belongs to the interior of the triangle
+(see \cref{prop:sandwich-chart}). After the congruence, the same is true
+in $E$. Hence the prolongations of \cref{triangle-removal} recover
+the identical triod inside the triangle: each prolonged arc follows its
+oriented germ until the interior junction. The recovered sector areas
+and the perimeter changes are therefore identical in $E$ and in the
+model.
+
+Euler's stationary identity and equal-area permutation invariance give
+\[
+ P(E)=2q\cdot a=2p\cdot a=J(a).
+\]
+After deleting the complete triangular label, the remaining three-cluster
+has the same labelled areas and perimeter as the standard triple obtained
+by the same deletion from the model. The planar triple-bubble theorem,
+including its equality statement, makes the two remaining clusters
+congruent. The standard triple has a unique exterior junction with the
+three prescribed neighbouring labels. Reinserting the congruent triangle
+at that junction reconstructs the ordered model.
+\end{proof}
+
+\begin{corollary}[Sharp residual alternative at a unified minimum]
+Any regular global quotient minimizer with value at most one either
+coincides with the ordered sandwich (up to isometry and equal-area
+relabeling) or has no bounded triangular component. This conclusion
+includes the ordering walls.
+\end{corollary}
+
+
+
+\section{Exclusion of disconnected quotient minimizers}
+\label{outcome}
+
+Let $S(a)$ be the ordered stationary planar sandwich with prescribed positive
+areas $a=(a_1,a_2,a_3,a_4)$, and put $J(a)=P(S(a))$, with the areas sorted
+before assigning the two quadrangular roles. Thus $J$ is a symmetric function
+of the four labelled areas. The model results established above are recalled explicitly below. This section supplies the global comparison through an analytic
+pressure-gap bound and a uniform finite-transfer inequality.
+
+\begin{theorem}[Exclusion of all disconnected quotient minimizers]
+\label{exclusion}
+Let $E$ be a regular planar four-cluster with positive bounded-region areas
+which globally minimizes
+\[
+ \frac{P(E)}{J(a(E))}=\nu\le1
+\]
+among all admissible four-clusters with positive areas. Then every bounded
+labelled region of $E$ is connected. No a priori bound on the number of connected components is needed.
+\end{theorem}
+
+Global quotient minimality permits both perimeter and prescribed areas
+to change; fixed-area minimality alone would not justify the relabeling
+comparison.
+
+\subsection{Model inputs and an infinitesimal pressure bound}
+\label{inputs}
+
+We recall the model properties established in the preceding sections.
+\begin{enumerate}
+\item $J$ is continuous, positive, symmetric, $1/2$-homogeneous, coordinatewise
+increasing, globally strictly concave, and analytic in every fixed area-order
+sector. Its derivatives there are the physical pressures $p_i>0$.
+\item With $a_1\ge a_2\ge a_3\ge a_4$, the pressures satisfy
+$p_1\le p_2<p_3\le p_4$. Ties between the two quadrangular areas give
+$p_1=p_2$; ties between the triangular areas give $p_3=p_4$.
+At a sorting wall, the generalized gradients lie in the convex hull of
+pressure vectors obtained by permuting tied-area labels.
+\item The pressure Hessian $H=-2D_pa$ is a positive-definite Stieltjes matrix.
+In particular $M:=H^{-1}$ is entrywise positive, and
+\[
+ D_a^2J=-2M,\qquad Hp=4a,\qquad Ma=p/4.
+\]
+\item The pressure--area bounds are
+\[
+ p_i\sqrt{a_i}<\sqrt\pi,\qquad
+ p_2\sqrt{a_2}<\sqrt{C_2},\qquad
+ C_2:=\frac{2\pi}{3}+\frac{\sqrt3}{4}.
+\]
+For the two triangular chambers,
+$p_3\sqrt{a_3}<\sqrt{C_3}$ and $p_4\sqrt{a_4}<\sqrt{C_3}$, where
+$C_3:=\pi/2+1/\sqrt3$.
+\item Every convex circular triangle with $120^\circ$ corners and side
+curvatures $k_1,k_2,k_3$ satisfies the Reuleaux-mean inequality
+\[
+ |T|\left(\frac{k_1+k_2+k_3}{3}\right)^2
+ \le A_0,\qquad A_0:=\frac{\pi-\sqrt3}{2}.
+\]
+The coordinatewise signed-curvature comparison and the decoration normal
+form are also available, including their straight-side limits.
+\end{enumerate}
+
+In particular, symmetry and strict concavity make $J$ strictly Schur-concave:
+balancing an unequal pair of areas, without merely permuting the pair,
+strictly increases $J$.
+
+\begin{lemma}[Uniform infinitesimal transfer bound]
+\label{K}
+For every label $i$, define
+\[
+ K_i(p)=p_i+\sum_{j\ne i}(p_i-p_j)_+,
+\]
+where the sum is over the other three bounded labels. Then
+\[
+ K_i(p)\sqrt{a_i}\le4\sqrt{A_0}.
+\]
+The same estimate holds for every pressure vector in the generalized-gradient
+convex hull at an ordering wall. Consequently,
+\begin{equation}\label{linear-pressure-bound}
+ p_i-\frac14\sum_{j\ne i}p_j
+ \le\frac{\sqrt{A_0}}{\sqrt{a_i}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the ordered pressure vector. The first two ranks give
+\[
+ K_1\sqrt{a_1}<\sqrt\pi<4\sqrt{A_0},
+ \qquad
+ K_2\sqrt{a_2}=(2p_2-p_1)\sqrt{a_2}
+ <2\sqrt{C_2}<4\sqrt{A_0}.
+\]
+For the third rank, the three triangular curvatures are
+$p_3,p_3-p_1,p_3-p_2$, so
+\[
+ K_3\sqrt{a_3}=(3p_3-p_1-p_2)\sqrt{a_3}
+ \le3\sqrt{A_0}.
+\]
+Similarly,
+\[
+ K_4=4p_4-p_1-p_2-p_3
+ \le\frac43(3p_4-p_1-p_2),
+\]
+because $3p_3\ge p_1+p_2$. The Reuleaux-mean inequality gives the claimed
+fourth-rank estimate. At ties, $K_i$ is convex in $p$, and all compatible
+pressure permutations satisfy the same estimate with the same area $a_i$.
+Finally $4p_i-\sum_{j\ne i}p_j\le K_i(p)$, which proves
+\eqref{linear-pressure-bound}.
+\end{proof}
+
+\subsection{Keeping every relabeling cost}
+\label{relabel}
+
+Suppose a global quotient minimizer $E$ has a disconnected label $i$.
+Choose a connected component $C\subset E_i$ with $0<|C|\le a_i/2$,
+which is possible because the label is disconnected, and put
+\[
+ x=|C|,\qquad a=a(E),\qquad h=a_i/2.
+\]
+Then $0<x\le h$. For the other bounded labels and the exterior define
+\[
+ \Delta_j(a,t)=J(a)-J(a-te_i+te_j)\quad(j\ne i,\ j>0),
+ \qquad
+ \Delta_0(a,t)=J(a)-J(a-te_i).
+\]
+
+\begin{lemma}[Summed interface comparison]
+\label{interfaces}
+If $L_j$ is the total interface length between $C$ and label $j$, then
+\[
+ L_j\le\nu\Delta_j(a,x).
+\]
+This applies also to a nonadjacent target label, for which $L_j=0$.
+Consequently,
+\begin{equation}\label{summed}
+ 2\sqrt{\pi x}\le P(C)=\sum_{j\ne i}L_j
+ \le\nu\sum_{j\ne i}\Delta_j(a,x),
+\end{equation}
+where these sums include the exterior label zero.
+\end{lemma}
+\begin{proof}
+Relabel all of $C$ as $j$. No interface is added, and precisely the interface
+of length $L_j$ disappears. The resulting cluster has perimeter $P(E)-L_j$
+and the area vector in the definition of $\Delta_j$. All four bounded areas
+remain positive because $C$ is a proper component. Global quotient minimality
+gives
+\[
+ P(E)-L_j\ge\nu J(a-te_i+te_j)\big|_{t=x}
+\]
+with the evident exterior convention. Since $P(E)=\nu J(a)$, this is the
+claimed estimate. Sum over all four target labels and apply the planar
+isoperimetric inequality to $C$.
+\end{proof}
+
+All deficits in this argument are nonnegative. If $a_i>a_j$ and
+$0<x<a_i-a_j$, the transferred pair is a strict convex combination of
+$(a_i,a_j)$ and $(a_j,a_i)$, so symmetry and strict concavity of $J$
+give $\Delta_j(a,x)<0$. Thus
+\[
+ x\ge(a_i-a_j)_+,\qquad a_j\ge a_i-x\ge a_i/2=h\quad(j\ne i).
+\]
+
+\begin{proposition}[Necessary half-component inequality]
+\label{half}
+Set
+\[
+ D_i(a)=4J(a)-J(a-he_i)
+              -\sum_{j\ne i,\ j>0}J(a-he_i+he_j),
+ \qquad h=a_i/2.
+\]
+Every disconnected label of a global quotient minimizer must satisfy
+\begin{equation}\label{necessary-half}
+ D_i(a)\ge\frac{2\sqrt{\pi h}}\nu,
+ \qquad a_j\ge h\quad(j\ne i).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Global concavity of $J$ makes every function $t\mapsto\Delta_j(a,t)$ convex,
+and $\Delta_j(a,0)=0$. Hence
+\[
+ \Delta_j(a,x)\le\frac{x}{h}\Delta_j(a,h)
+ \qquad(0<x\le h).
+\]
+Substitute in \eqref{summed} to obtain
+\[
+ D_i(a)\ge\frac{2h\sqrt\pi}{\nu\sqrt x}
+ \ge\frac{2\sqrt{\pi h}}\nu.
+\]
+No differentiability at sorting walls is used here.
+\end{proof}
+
+\subsection{An analytic estimate at the middle sorting wall}
+\label{wall}
+
+The estimate in this subsection controls the jump of the gradient of $J$
+when a quadrangular and a triangular chamber exchange their roles.
+Work at scale one in the decoration chart. Write $0\le\theta<\pi/3$,
+$0<\mu\le\lambda$, and retain $f_\theta=\sum_{k=0}^2m_k$.
+The threshold size and identity from \cref{threshold-decoration}
+will be used throughout the argument below.
+
+\begin{lemma}[A dilation bound for the full decoration]
+\label{decoration-dilation}
+For each $|\theta|<\pi/3$, the function
+\[
+ s\longmapsto s^{-15/8}f_\theta(s)
+\]
+is strictly increasing on $0<s\le\sqrt3/2$.
+\end{lemma}
+\begin{proof}
+Put $\omega=e^{2\pi i/3}$.  The source Reuleaux triangle $R_1$ is
+invariant under multiplication by $\omega$ and is contained in the disk
+of radius $1/\sqrt3$.  For $0\le r\le1/2$ and $-1\le c\le1$, set
+\[
+ D=1+r^6-2cr^3,\qquad
+ A=1+4r^2+9r^4+4r^6+r^8+4cr^3+4cr^5,
+ \qquad H(r,c)=\frac{3A}{D^2}.
+\]
+For $d_k=|1-r e^{i(\varphi+2\pi k/3)}|^2$, the elementary
+symmetric polynomials are
+\[
+ e_1=3(1+r^2),\qquad e_2=3(1+r^2+r^4),\qquad e_3=D.
+\]
+Thus $\sum d_k^{-2}=(e_2^2-2e_1e_3)/e_3^2$, which gives
+\[
+ \sum_{k=0}^2|1-r e^{i(\varphi+2\pi k/3)}|^{-4}
+ =H(r,\cos3\varphi).
+\]
+We shall show
+\begin{equation}\label{orbit-dilation}
+ H+8r\partial_rH>0\qquad(0\le r\le1/2,\ -1\le c\le1).
+\end{equation}
+Write $N=D^3(H+8r\partial_rH)/3$.  Differentiation gives
+\[
+ \partial_cN=2r^3\bigl(
+ 97+206r^2+135r^4-146r^6-127r^8
+       +184cr^3+56cr^5\bigr).
+\]
+The expression in parentheses is at least
+\[
+ 97-\frac{184}{8}-\frac{56}{32}
+       -\frac{146}{64}-\frac{127}{256}
+ =\frac{17785}{256}>0.
+\]
+Thus $N(r,c)\ge N(r,-1)$, and direct factorization gives
+\begin{align*}
+ N(r,-1)&=(1+r)(1-r+r^2)^3Q(r),\\
+ Q(r)&=1+2r+69r^2-61r^3-29r^4-219r^5-62r^6-31r^7.
+\end{align*}
+Since $r\le1/2$,
+\[
+ Q(r)\ge1+2r-\frac{31}{32}r^2\ge\frac{97}{128}>0.
+\]
+Also $D\ge(1-r^3)^2>0$.  This proves
+\eqref{orbit-dilation}.
+
+Area transformation and the threefold symmetry yield
+\[
+ f_\theta(s)=\frac{s^2}{3}\int_{R_1}
+ H\bigl(s|z|,\cos(3(\arg z-\theta))\bigr)\,dA(z).
+\]
+For $s\le\sqrt3/2$ all radii in this integral are at most $1/2$.
+Differentiating under the integral sign therefore gives
+\[
+ s f_\theta'(s)-\frac{15}{8}f_\theta(s)
+ =\frac{s^2}{24}\int_{R_1}(H+8r\partial_rH)\,dA>0.
+\]
+This is the asserted strict monotonicity.
+\end{proof}
+
+\begin{proposition}[An analytic bound on the middle-wall pressure gap]
+\label{pressure-gap}
+On the middle sorting wall $a_1\ge a_2=a_3\ge a_4>0$,
+\[
+ (p_3-p_2)\sqrt{a_4}<\frac{4}{15}.
+\]
+\end{proposition}
+\begin{proof}
+Use the scale-one decoration chart, with $0\le\theta<\pi/3$,
+$0<\mu\le\lambda<L_\theta\le\sqrt3/2$, and write $L=L_\theta$.
+The threshold triple and the wall relation give
+\[
+ B_2=f_\theta(L)+m_2(\theta,L)
+     =f_\theta(\lambda)+m_2(\theta,\lambda)+m_2(\theta,\mu).
+\]
+Sector reflections imply
+\begin{equation}\label{least-sector}
+ m_2(\theta,s)\le\min\{m_0(\theta,s),m_1(\theta,s)\},
+ \qquad m_2(\theta,s)\le\frac13f_\theta(s).
+\end{equation}
+Indeed, conjugation maps the lower sector onto the upper one and brings
+its points closer to $e^{i\theta}$ when $\theta\ge0$. Reflection in the
+line of argument $-\pi/3$ maps the lower sector onto the exterior sector
+and has the same distance-decreasing property for
+$0\le\theta<\pi/3$.  These reflections preserve $R_s$, and the area
+density is $|z-e^{i\theta}|^{-4}$.
+Since $m_2$ is strictly increasing with $s$, the displayed wall relation
+and $\mu\le\lambda<L$ show
+\[
+ f_\theta(L)<f_\theta(\lambda)+m_2(\theta,\lambda)
+ \le\frac43 f_\theta(\lambda).
+\]
+The dilation bound gives
+\[
+ \left(\frac\lambda L\right)^{15/8}
+ >\frac{f_\theta(\lambda)}{f_\theta(L)}>\frac34,
+ \qquad
+ \frac\lambda L>\left(\frac34\right)^{8/15}>\frac67.
+\]
+The last strict inequality is the exact integer comparison
+$7^{15}>2^{31}3^7$.
+
+Put $q=6/7$. Since
+$r_\theta(s)=s^{-1}+2\cos\theta/\sqrt3-2s/3$ is decreasing,
+\[
+ \frac{p_3}{p_2}
+ <1+\frac{(1/q-1)+(2/3)(1-q)L^2}{p_2L}
+ \le1+\frac{5/21}{(3\sqrt3-3)/2}
+ =1+\frac{5(\sqrt3+1)}{63}=:\rho.
+\]
+Here $L^2\le3/4$, $p_2\ge\sqrt3$, and
+$L\ge(3-\sqrt3)/2$ were used.  The rank estimate in \cref{saturation} gives
+\[
+ a_4\le a_3<\frac{C_3}{p_3^2},\qquad
+ C_3=\frac\pi2+\frac1{\sqrt3}.
+\]
+Consequently
+\[
+ (p_3-p_2)\sqrt{a_4}
+ <\sqrt{C_3}\,\frac{5(\sqrt3+1)}{68+5\sqrt3}.
+\]
+For an explicit rational comparison, use
+$\pi<22/7$ and $19/11<\sqrt3<7/4$ to obtain
+\[
+ C_3<\frac{286}{133}<\frac{484}{225},\qquad
+ \frac{5(\sqrt3+1)}{68+5\sqrt3}<\frac{55}{307}.
+\]
+Thus the last bound is smaller than
+\[
+ \frac{22}{15}\frac{55}{307}=\frac{242}{921}<\frac4{15}.
+\]
+\end{proof}
+
+\subsection{A globally convex correction of the sorted profile}
+\label{convexity}
+
+Fix a donor area $c>0$ and regard
+\[
+ J_c(y)=J(c,y_1,y_2,y_3),\qquad y_j\ge c.
+\]
+The donor is a smallest triangular chamber. Although the sorted profile is
+not globally submodular, its middle-wall defect is now quantitatively bounded.
+
+\begin{lemma}[Weighted Hessian domination]
+\label{Hbound}
+In a smooth ordering sector, for every vector $v\in\mathbb R^4$,
+\[
+ v^TMv\le\sum_i\frac{p_i}{4a_i}v_i^2.
+\]
+Consequently
+\[
+ D^2J[v,v]\ge-\sum_i\frac{\sqrt\pi}{2a_i^{3/2}}v_i^2.
+\]
+\end{lemma}
+\begin{proof}
+Write $v_i=a_ix_i$. The matrix $\operatorname{diag}(a)M\operatorname{diag}(a)$
+has nonnegative entries and row sums $a_ip_i/4$. Apply
+$2x_ix_j\le x_i^2+x_j^2$ to each off-diagonal term. Then use
+$D^2J=-2M$ and $p_i\sqrt{a_i}<\sqrt\pi$.
+\end{proof}
+
+\begin{theorem}[Convexity across all recipient role walls]
+\label{convex-barrier}
+With $\delta=4/15$, the function
+\begin{equation}\label{barrier}
+ F_c(y)=J_c(y)-2\sqrt\pi\sum_{j=1}^3\sqrt{y_j}
+                 -\frac{\delta}{\sqrt c}\min_j y_j
+\end{equation}
+is convex on $[c,\infty)^3$.
+\end{theorem}
+\begin{proof}
+First work on $(c,\infty)^3$. Lemma~\ref{Hbound}, applied to vectors
+whose donor coordinate is zero, shows that
+$J_c-2\sqrt\pi\sum_j\sqrt{y_j}$ is convex inside every ordering sector.
+The minimum term is affine within each such sector.
+
+At a wall exchanging a quadrangular recipient and the triangular recipient,
+the derivative of $J_c$ along a crossing line jumps downward by
+$(p_3-p_2)|v_j-v_k|$. The derivative of $\min_j y_j$ jumps downward by
+$|v_j-v_k|$. Proposition~\ref{pressure-gap}, with $a_4=c$, shows that
+the derivative jump of $F_c$ is nonnegative. A wall exchanging only the two
+quadrangular roles has no pressure jump.
+
+At a triple recipient tie, $p_1=p_2$, and the jump of $J_c$ is
+\[
+ -(p_3-p_2)(\max_jv_j-\min_jv_j).
+\]
+The minimum function has the same jump with coefficient one, so the same
+bound applies. Lines persistently contained in a wall are treated by
+restriction to any compatible ordering sector. Every remaining line meets
+only finitely many sorting walls. Convexity within sectors and nonnegative
+derivative jumps therefore prove global convexity. Continuity extends it
+to the closed domain $[c,\infty)^3$.
+\end{proof}
+
+\subsection{The uniform finite-transfer inequality}
+\label{finite}
+
+Put
+\[
+ h(u)=4\sqrt{u+\tfrac14}-3\sqrt u-\sqrt{u+1},\qquad u\ge1,
+\]
+and define
+\begin{align}
+ C_{\rm near}&=4\sqrt{C_2}(\sqrt2-1)+6\sqrt\pi\,h(1)+\tfrac4{15},
+ \label{Cnear}\\
+ C_{\rm far}&=8\sqrt{A_0}(\sqrt2-1)+6\sqrt\pi\,h(2)+\tfrac4{15}.
+ \label{Cfar}
+\end{align}
+Both constants are strictly less than $2\sqrt\pi$. An elementary rational
+verification is given below.
+
+\begin{lemma}[A sharper drift bound when a recipient is comparable]
+\label{comparabledrift}
+Let $a_i=d>0$, and suppose that $\min_{j\ne i}a_j\le9d/4$.
+Then every compatible model pressure vector satisfies
+\begin{equation}\label{improveddrift}
+ p_i-\frac14\sum_{j\ne i}p_j\le\frac{\sqrt{C_2}}{2\sqrt d}.
+\end{equation}
+The estimate also holds for every convex combination of compatible
+pressures at an ordering wall.
+\end{lemma}
+\begin{proof}
+For a pressure vector written in sorted rank order, put
+$s_i=p_i-\tfrac14\sum_{j\ne i}p_j$. The pressure ordering, the disk and
+second-rank bounds, and the Reuleaux-mean inequality give
+\[
+ s_1\sqrt{a_1}\le\frac{\sqrt\pi}{4},\qquad
+ s_2\sqrt{a_2}\le\frac{\sqrt{C_2}}2,\qquad
+ s_3\sqrt{a_3}\le\frac{3\sqrt{A_0}}4.
+\]
+For the fourth rank, retain the term discarded in the uniform estimate:
+\begin{align*}
+ 4s_4
+ &=\frac43(3p_4-p_1-p_2)
+       -\left(p_3-\frac{p_1+p_2}{3}\right)\\
+ &\le\frac{4\sqrt{A_0}}{\sqrt{a_4}}-\frac{p_3}{3}.
+\end{align*}
+The third triangular chamber has side curvatures
+$(p_3,p_3-p_1,p_3-p_2)\le(p_3,p_3,p_3)$, so signed coordinate
+monotonicity gives $a_3\ge A_0/p_3^2$. If the donor has fourth rank,
+the hypothesis is $a_3\le9a_4/4$, and therefore
+\[
+ s_4\le\frac{\sqrt{A_0}}{\sqrt{a_4}}
+            -\frac{\sqrt{A_0}}{12\sqrt{a_3}}
+ \le\frac{17\sqrt{A_0}}{18\sqrt{a_4}}.
+\]
+The three constants $\sqrt\pi/4$, $3\sqrt{A_0}/4$ and
+$17\sqrt{A_0}/18$ are all strictly smaller than $\sqrt{C_2}/2$.
+For the last and closest comparison, squaring reduces it to
+\[
+ 659\sqrt3>362\pi.
+\]
+This follows from $\sqrt3>19/11$ and $\pi<22/7$, since
+$659\cdot19\cdot7=87647>87604=362\cdot22\cdot11$.
+The other two comparisons follow directly from the definitions.
+The estimate is linear in the pressure vector and hence extends to
+the generalized-gradient convex hull.
+\end{proof}
+
+\begin{theorem}[Uniform half-component inequality]
+\label{finite-transfer}
+For $a_i=2c$ and $a_j\ge c$ for every $j\ne i$,
+\begin{equation}\label{finite-bound}
+ 4J(a)-J(a-ce_i)-\sum_{j\ne i}J(a-ce_i+ce_j)
+ <\frac{53}{15}\sqrt c<2\sqrt{\pi c}.
+\end{equation}
+The sum is over the other three bounded labels.
+\end{theorem}
+\begin{proof}
+Relabel so that $a=(2c,b_1,b_2,b_3)$, put $m=\min_jb_j$, and let
+\[
+ \bar a=(c,b+c\mathbf1/4).
+\]
+The four vectors in the subtracted terms are $(c,b)$ and
+$(c,b+ce_j)$, $j=1,2,3$, whose mean is $\bar a$.
+
+Suppose first that $m\le2c$. Along the path
+\[
+ a(t)=(2c-t,b+t\mathbf1/4),\qquad0\le t\le c,
+\]
+the donor area is $d(t)=2c-t\ge c$ and the smallest recipient area is
+$m+t/4\le9c/4\le9d(t)/4$. Lemma~\ref{comparabledrift} therefore gives
+\[
+ 4J(a)-4J(\bar a)
+ \le4\sqrt{C_2}(\sqrt2-1)\sqrt c.
+\]
+If $m>2c$, the original uniform drift estimate instead gives
+\[
+ 4J(a)-4J(\bar a)
+ \le8\sqrt{A_0}(\sqrt2-1)\sqrt c.
+\]
+Both integrations are valid across ordering walls by absolute continuity.
+
+Apply the convex-barrier theorem with $\delta=4/15$ to the four recipient
+vectors $b,b+ce_1,b+ce_2,b+ce_3$. Its Jensen deficit gives
+\[
+ 4J(\bar a)-J(c,b)-\sum_{j=1}^3J(c,b+ce_j)
+ \le2\sqrt{\pi c}\sum_{j=1}^3h(b_j/c)+\frac4{15}\sqrt c.
+\]
+Indeed, $\min(b+c\mathbf1/4)=m+c/4$, while
+$\min(b+ce_j)\ge m$ for each $j$. Hence the deficit of the minimum
+function is at most $4(m+c/4)-4m=c$.
+The function $h$ is decreasing, since convexity of $x\mapsto x^{-1/2}$
+implies
+\[
+ 4(u+1/4)^{-1/2}\le3u^{-1/2}+(u+1)^{-1/2}.
+\]
+Thus the total is at most $C_{\rm near}\sqrt c$ when $m\le2c$,
+and at most $C_{\rm far}\sqrt c$ when $m>2c$.
+
+For a completely rational final comparison, the elementary inequalities
+\[
+ \frac{157}{50}<\pi<\frac{22}{7},\quad
+ \frac{19}{11}<\sqrt3<\frac{26}{15},\quad
+ \frac{140}{99}<\sqrt2<\frac{99}{70},\quad
+ \sqrt5<\frac{161}{72}
+\]
+give
+\[
+ \sqrt{C_2}<\frac{35}{22},\quad \sqrt{A_0}<\frac67,\quad
+ \sqrt\pi<\frac{16}{9},\quad h(1)<\frac{23}{396},\quad h(2)<\frac1{32}.
+\]
+Consequently
+\[
+ C_{\rm near}<\frac{29}{11}+\frac{184}{297}+\frac4{15}
+ =\frac{5231}{1485}<\frac{53}{15},\qquad
+ C_{\rm far}<\frac{20}{7}+\frac13+\frac4{15}
+ =\frac{121}{35}<\frac{53}{15}.
+\]
+Finally $\sqrt\pi>177/100$, so
+\[
+ \frac{53}{15}<\frac{177}{50}<2\sqrt\pi.
+\]
+In particular,
+\[
+ 2\sqrt\pi-\frac{53}{15}>\frac1{150}.
+\]
+This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{exclusion}]
+If a label were disconnected, Proposition~\ref{half} would give
+$D_i(a)\ge2\sqrt{\pi h}/\nu\ge2\sqrt{\pi h}$, with all other areas
+at least $h=a_i/2$. Theorem~\ref{finite-transfer} gives the strict
+opposite inequality. This contradiction excludes every disconnected label.
+\end{proof}
+
+\section{Completion of the proof}\label{sec:completion}
+
+\subsection{The topological endgame}\label{endgame}
+
+We invoke a precise weak-cluster structural result, rather than
+assuming a connected interface graph or simply connected faces.
+\begin{lemma}[A connected weak four-minimizer has a triangle]
+\label{triangle-topology}
+Let $E$ be a planar weak perimeter minimizer with four positive
+bounded-area constraints, in the sense that it minimizes perimeter
+among clusters whose four bounded areas are at least the given ones.
+If each of the four bounded labelled regions is connected, then
+one of them has exactly three sides.
+\end{lemma}
+\begin{proof}
+We use Paolini--Tamagnini \cite[Propositions~2.5 and~2.8, pp.~1306--1308]{PaoliniTamagnini2018}.
+The precise assertions needed, valid for every positive area vector,
+are: the exterior region is connected; every bounded connected
+component is simply connected; when $N>2$ every connected face,
+including the exterior, has at least three edges; a component in a
+label with $k$ components has at most $M+1-k$ edges; and the total
+number of edges is $3(M-1)$, where $M$ counts bounded connected
+components. These properties hold for weak minimizers, not only for
+fixed-area minimizers with equal areas.
+
+Here $M=4$ and every bounded label has $k=1$, so each bounded face
+is a simply connected Jordan region with between three and four sides.
+Indeed, the regular triple-junction structure gives a single boundary
+arc of the component through each incident vertex, and simple
+connectivity excludes additional boundary cycles. The exterior has at least three
+sides. The cited edge formula gives nine edges and hence eighteen total
+face--edge incidences, since each edge separates two distinct labels.
+If all four bounded faces had at least four sides, the incidence
+count would be at least $4\cdot4+3=19$, a contradiction. Hence some
+bounded face has at most three sides, and the same structural
+proposition excludes one- or two-sided faces. It is therefore a
+triangle. No separate assumption of interface-graph connectedness is
+being made: the cited structural theorem supplies the edge count.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Let $J$ denote the symmetric perimeter profile of the ordered
+stationary sandwich. Suppose first that $I_4(a)<J(a)$ for some
+positive $a$. By the quotient-attainment result
+\cref{quotient-attainment} and the uniform boundary estimate
+\cref{boundary-lemma}, there is a positive-area global
+quotient minimizer $E$ of value $\nu<1$.
+
+Because $J$ is strictly increasing in each area, $E$ is also a
+weak perimeter minimizer for its actual area vector: any competitor with coordinatewise greater or equal areas and smaller
+perimeter would have a smaller quotient; the same holds at equal
+perimeter if at least one area increases strictly. The disconnectedness
+exclusion theorem \cref{exclusion} shows that all four bounded
+labels are connected. Thus \cref{triangle-topology} gives a
+bounded triangular component. By \cref{quotient-first-variation}, dilating $E$ by $\nu$
+gives areas $\nu^2a(E)$ and a pressure vector in $\mathcal P(a(E))$.
+The pressure-comparison theorem \cref{alltriangles},
+including its sorting-wall cases, then excludes this triangular
+component when $\nu<1$.
+This contradiction establishes $I_4(a)=J(a)$ for all positive $a$.
+
+For the equality case, every minimizing cluster of a fixed positive
+area vector has quotient one, because $I_4=J$ globally. It is thus
+a global quotient minimizer, and the same disconnectedness exclusion
+and topological lemma produce a bounded triangular chamber. The first-variation proposition gives $p^E\in\mathcal P(a(E))$,
+and the equality-rigidity result \cref{equality} reconstructs the
+ordered sandwich, up to Euclidean isometries and permutations of
+equal-area labels.
+\end{proof}
+
+\medskip
+\begin{thebibliography}{99}
+
+\bibitem{FoisyEtAl1993}
+J.~Foisy, M.~Alfaro, J.~Brock, N.~Hodges and J.~Zimba,
+\newblock \emph{The standard double soap bubble in $\mathbb R^2$ uniquely minimizes perimeter},
+\newblock Pacific J. Math. \textbf{159} (1993), no.~1, 47--59.
+\newblock DOI: \href{https://doi.org/10.2140/pjm.1993.159.47}{10.2140/pjm.1993.159.47}.
+
+\bibitem{KaewkhaoWichiramala2007}
+A.~Kaewkhao and W.~Wichiramala,
+\newblock \emph{Shortest enclosures for four regions of given areas},
+\newblock Thai J. Math., Special Issue (Annual Meeting in Mathematics, 2007) (2007), 127--146.
+
+\bibitem{Lawlor2019}
+G.~R.~Lawlor,
+\newblock \emph{Perimeter-minimizing triple bubbles in the plane and the $2$-sphere},
+\newblock Anal. Geom. Metr. Spaces \textbf{7} (2019), 45--61.
+\newblock DOI: \href{https://doi.org/10.1515/agms-2019-0004}{10.1515/agms-2019-0004}.
+
+\bibitem{Milman2026}
+E.~Milman,
+\newblock \emph{Multi-bubble isoperimetric problems},
+\newblock Proceedings of the International Congress of Mathematicians 2026,
+Vol.~4 (2026), 678--697.
+\newblock DOI: \href{https://doi.org/10.1137/25M1804224}{10.1137/25M1804224}.
+
+\bibitem{Montesinos2001}
+A.~Montesinos Amilibia,
+\newblock \emph{Existence and uniqueness of standard bubble clusters of given volumes in $\mathbb R^N$},
+\newblock Asian J. Math. \textbf{5} (2001), no.~1, 25--32.
+\newblock DOI: \href{https://doi.org/10.4310/AJM.2001.v5.n1.a3}{10.4310/AJM.2001.v5.n1.a3}.
+
+\bibitem{MorganSpace}
+F.~Morgan,
+\newblock \emph{The space of planar soap bubble clusters},
+\newblock In M.~Emmer and M.~Abate (eds.), \emph{Imagine Math 6},
+Springer, Cham, 2018, pp.~135--144; arXiv:1605.07423.
+
+\bibitem{PaoliniTamagnini2018}
+E.~Paolini and A.~Tamagnini,
+\newblock \emph{Minimal clusters of four planar regions with the same area},
+\newblock ESAIM Control Optim. Calc. Var. \textbf{24} (2018), no.~3, 1303--1331.
+\newblock DOI: \href{https://doi.org/10.1051/cocv/2017066}{10.1051/cocv/2017066}.
+
+\bibitem{PaoliniTamagniniComputation2018}
+E.~Paolini and A.~Tamagnini,
+\newblock \emph{Minimal cluster computation for four planar regions with the same area},
+\newblock Geom. Flows \textbf{3} (2018), no.~1, 90--96.
+\newblock DOI: \href{https://doi.org/10.1515/geofl-2018-0007}{10.1515/geofl-2018-0007}.
+
+\bibitem{PaoliniTortorelli2020}
+E.~Paolini and V.~M.~Tortorelli,
+\newblock \emph{The quadruple planar bubble enclosing equal areas is symmetric},
+\newblock Calc. Var. Partial Differential Equations \textbf{59} (2020), article 20.
+\newblock DOI: \href{https://doi.org/10.1007/s00526-019-1687-9}{10.1007/s00526-019-1687-9}.
+
+\bibitem{Wichiramala2004}
+W.~Wichiramala,
+\newblock \emph{Proof of the planar triple bubble conjecture},
+\newblock J. Reine Angew. Math. \textbf{567} (2004), 1--49.
+\newblock DOI: \href{https://doi.org/10.1515/crll.2004.011}{10.1515/crll.2004.011}.
+
+\end{thebibliography}
+\end{document}
