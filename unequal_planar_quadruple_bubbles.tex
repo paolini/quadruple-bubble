@@ -171,12 +171,76 @@ a proper component and proving a uniform finite-transfer inequality.
 Finally, \cref{sec:completion} uses a structural theorem for weak
 minimizers to obtain a triangular chamber and complete the proof.
 
-Two quantitative estimates control changes of role. The full decoration
-area satisfies $sf_\theta'(s)>(15/8)f_\theta(s)$ in the range needed
-for ordered sandwiches. This bounds the middle-wall pressure jump by
-$(4/15)/\sqrt{a_4}$. A sharper drift estimate when a recipient has
-comparable area compensates for that jump, giving the explicit transfer
-constant $53/15<2\sqrt\pi$. Every estimate is proved analytically.
+The heart of the argument is the exclusion of disconnected chambers in
+\cref{outcome}. Let $E$ minimize the quotient $P/J$, with minimum value
+$\nu\le1$, and suppose that a bounded chamber $E_i$ has a proper connected
+component $C$ of area $x\le a_i/2$. By the planar isoperimetric inequality,
+the boundary of $C$ has length at least $2\sqrt{\pi x}$. On the other hand,
+relabeling $C$ as one of the other chambers, or as the exterior, removes
+the interface between $C$ and that chamber without creating new ones, and
+minimality of the quotient bounds the length removed by $\nu$ times the
+corresponding decrease of $J$. Summing over the four possible targets, and
+using the concavity of $J$ to replace $x$ by $a_i/2$, we find that a
+disconnected chamber can exist only if
+\[
+ D_i(a)=\sum_{j\ne i}\Bigl[J(a)-J\Bigl(a-\frac{a_i}{2}(e_i-e_j)\Bigr)\Bigr]\ge\sqrt{2\pi a_i},
+\]
+where $e_1,\dots,e_4$ is the standard basis of $\mathbb R^4$, $j$ ranges
+over the other three chambers and the exterior, and $e_0=0$
+(\cref{half}). Thus $D_i(a)$ is the total decrease of the profile
+under the four relabelings. The finite-transfer inequality
+(\cref{finite-transfer}) shows instead that $D_i(a)<\frac{53}{15}\sqrt{a_i/2}$,
+and $53/15<2\sqrt\pi\approx3.545$ gives the contradiction.
+
+The difficulty in proving the finite-transfer inequality is that $J$ is
+not smooth where two areas cross. The roles of the chambers in the
+sandwich are fixed by the order of their areas: when a quadrangular and a
+triangular chamber exchange their roles, the pressures, which are the
+partial derivatives of $J$, jump, and the sorted profile is not
+submodular.\footnote{A function $J$ on $\mathbb R^n$ is submodular if
+$J(x\vee y)+J(x\wedge y)\le J(x)+J(y)$, where $\vee$ and $\wedge$ denote
+the componentwise maximum and minimum. For smooth $J$ this means
+$\partial_{a_i}\partial_{a_j}J\le0$ for $i\ne j$: increasing one area never
+increases the pressure of another chamber. This holds inside each
+area-order sector, but fails across a wall where a quadrangular and a
+triangular chamber exchange roles.} Let $\bar a$ be the mean of the four relabeled area vectors,
+in which chamber $i$ has lost $a_i/2$ and each of the other three chambers
+has gained $a_i/8$. We split
+\[
+ D_i(a)=4\bigl[J(a)-J(\bar a)\bigr]
+ +\Bigl[4J(\bar a)-\sum_{j\ne i}J\Bigl(a-\frac{a_i}{2}(e_i-e_j)\Bigr)\Bigr].
+\]
+The first part is a first-order term: it measures how $J$ changes along
+the straight path from $a$ to $\bar a$. The second part is a Jensen
+deficit, which vanishes to first order and would be nonpositive if $J$
+were convex in the recipient areas. We need one quantitative estimate for
+each.
+
+The first estimate controls the size of the pressure jump. In the
+normalized chart of \cref{sec:geometry}, a sandwich is described by an
+angle $\theta$ and by the sizes of the decorations of its two triangular
+chambers; let $f_\theta(s)$ be the area of the triangular chamber whose
+decoration has size $s$ (\cref{cor:areas}). This full decoration area
+satisfies $sf_\theta'(s)>(15/8)f_\theta(s)$ in the range needed for
+ordered sandwiches, and this bounds the jump between the quadrangular and
+triangular pressures by $(4/15)/\sqrt{a_4}$ (\cref{pressure-gap}). Hence
+$J$, corrected by $\frac{4}{15}(a_i/2)^{-1/2}$ times the smallest recipient area
+and by explicit square-root terms, becomes convex in the recipient areas
+(\cref{convex-barrier}), and Jensen's inequality bounds the second part
+of $D_i(a)$. The price of the correction is an extra term
+$\frac{4}{15}\sqrt{a_i/2}$.
+
+The second estimate pays this price. It concerns the transfer drift, the
+rate at which perimeter decreases when one chamber loses area and each of
+the other three gains a quarter of it. Along the path from $a$ to $\bar a$ this
+is exactly the rate of decrease of $J$, so integrating it bounds the
+first part of $D_i(a)$. A uniform bound on the
+drift (\cref{K}) is not enough to absorb the extra $\frac{4}{15}\sqrt{a_i/2}$.
+When a recipient has area comparable to the donor, a sharper bound holds
+(\cref{comparabledrift}), and when no recipient is comparable the
+square-root terms are small. In both cases the total is less than
+$\frac{53}{15}\sqrt{a_i/2}$. The margin is small, since
+$2\sqrt\pi-53/15>1/150$. Every estimate is proved analytically.
 
 
 \section{Geometric preliminaries and the stationary model}\label{sec:geometry}
@@ -1418,7 +1482,8 @@ For every positive area vector, on every smooth sorting sector,
 \[
  0<p_i(a)<\sqrt{\frac\pi{a_i}}.
 \]
-Consequently, if $0<c<a_i$, then
+Consequently, if $0<c<a_i$ and $e_1,\dots,e_4$ denotes the standard
+basis of $\mathbb R^4$, then
 \[
  0<J(a)-J(a-ce_i)
  <2\sqrt\pi\bigl(\sqrt{a_i}-\sqrt{a_i-c}\bigr).
@@ -1935,6 +2000,18 @@ In particular, symmetry and strict concavity make $J$ strictly Schur-concave:
 balancing an unequal pair of areas, without merely permuting the pair,
 strictly increases $J$.
 
+If label $i$ loses area at unit rate while each of the other three
+bounded labels gains a quarter of it, $\dot a=-e_i+\frac14\sum_{j\ne i}e_j$, then
+$\dot J=-\bigl(p_i-\frac14\sum_{j\ne i}p_j\bigr)$, since the
+derivatives of $J$ are the pressures. We call
+\[
+ p_i-\frac14\sum_{j\ne i}p_j
+\]
+the \emph{transfer drift} of label $i$: it is the rate at which the
+perimeter decreases under this transfer. The next lemma bounds it
+uniformly, and \cref{comparabledrift} improves the bound when some
+recipient has area comparable to that of the donor.
+
 \begin{lemma}[Uniform infinitesimal transfer bound]
 \label{K}
 For every label $i$, define
@@ -2366,7 +2443,7 @@ $m+t/4\le9c/4\le9d(t)/4$. Lemma~\ref{comparabledrift} therefore gives
  4J(a)-4J(\bar a)
  \le4\sqrt{C_2}(\sqrt2-1)\sqrt c.
 \]
-If $m>2c$, the original uniform drift estimate instead gives
+If $m>2c$, the uniform drift bound \eqref{linear-pressure-bound} instead gives
 \[
  4J(a)-4J(\bar a)
  \le8\sqrt{A_0}(\sqrt2-1)\sqrt c.
