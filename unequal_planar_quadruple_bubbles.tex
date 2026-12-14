@@ -53,6 +53,8 @@ pdfkeywords={planar clusters, quadruple bubble, perimeter minimization}}
 \newcommand{\cT}{\mathcal{T}}
 \newcommand{\CA}{A_0}
 \newcommand{\Ch}{\widehat{\mathbb C}}
+% Vectors (of areas, pressures, ...) and clusters are set in bold.
+\renewcommand{\vec}[1]{\mathbf{#1}}
 
 
 \title{The planar four-bubble problem for arbitrary areas}
@@ -74,17 +76,17 @@ at transitions between chamber roles. The argument is entirely analytic.
 stationary sandwich, pressure comparison.
 
 \section{Introduction and main theorem}
-A planar $N$-cluster is a family $E=(E_1,\ldots,E_N)$ of pairwise
+A planar $N$-cluster is a family $\vec E=(E_1,\ldots,E_N)$ of pairwise
 disjoint measurable sets of finite area and finite perimeter, with
 disjointness understood up to null sets. Its exterior is
 $E_0=\R^2\setminus\bigcup_{i=1}^N E_i$, its area vector is
-$a(E)=(|E_1|,\ldots,|E_N|)$, and its perimeter is
+$\vec a(\vec E)=(|E_1|,\ldots,|E_N|)$, and its perimeter is
 \[
- P(E)=\frac12\sum_{i=0}^N P(E_i).
+ P(\vec E)=\frac12\sum_{i=0}^N P(E_i).
 \]
 Thus each interface is counted once. We write
 \[
- I_N(a)=\inf\{P(E):a(E)=a\},\qquad a\in(0,\infty)^N.
+ I_N(\vec a)=\inf\{P(\vec E):\vec a(\vec E)=\vec a\},\qquad \vec a\in(0,\infty)^N.
 \]
 The competitors may be disconnected, and no a priori boundedness or
 topological restriction is imposed. Existence and planar regularity
@@ -94,7 +96,7 @@ or straight segments meeting in triples at $120^\circ$; see
 representatives, the first variation gives one pressure $p_i$ per label,
 normalized by $p_0=0$, with inward interface curvature $p_i-p_j$.
 We use ``stationary'' with this global pressure compatibility included.
-A weak minimizer for targets $a$ minimizes perimeter under the
+A weak minimizer for targets $\vec a$ minimizes perimeter under the
 inequalities $|E_i|\ge a_i$.
 
 A standard double bubble is a stationary cluster with three interfaces
@@ -109,7 +111,7 @@ the triangular areas. We always use regular representatives when
 referring to connected components or counting edges. Our result
 identifies the unrestricted perimeter minimum for every four-area vector.
 \begin{theorem}[Planar four-bubble theorem]\label{main}
-For every vector $a=(a_1,a_2,a_3,a_4)\in(0,\infty)^4$, the perimeter-minimizing planar four-cluster is the ordered stationary sandwich, up to Euclidean isometry, modification on null sets, and relabeling chambers of equal area. In particular, writing $J(a)$ for its perimeter, the unrestricted isoperimetric profile satisfies $I_4(a)=J(a)$.
+For every vector $\vec a=(a_1,a_2,a_3,a_4)\in(0,\infty)^4$, the perimeter-minimizing planar four-cluster is the ordered stationary sandwich, up to Euclidean isometry, modification on null sets, and relabeling chambers of equal area. In particular, writing $J(\vec a)$ for its perimeter, the unrestricted isoperimetric profile satisfies $I_4(\vec a)=J(\vec a)$.
 \end{theorem}
 The ordered assignment places the two largest areas in the quadrangular
 chambers. A schematic of the nine interfaces appears in
@@ -172,7 +174,7 @@ Finally, \cref{sec:completion} uses a structural theorem for weak
 minimizers to obtain a triangular chamber and complete the proof.
 
 The heart of the argument is the exclusion of disconnected chambers in
-\cref{outcome}. Let $E$ minimize the quotient $P/J$, with minimum value
+\cref{outcome}. Let $\vec E$ minimize the quotient $P/J$, with minimum value
 $\nu\le1$, and suppose that a bounded chamber $E_i$ has a proper connected
 component $C$ of area $x\le a_i/2$. By the planar isoperimetric inequality,
 the boundary of $C$ has length at least $2\sqrt{\pi x}$. On the other hand,
@@ -183,13 +185,13 @@ corresponding decrease of $J$. Summing over the four possible targets, and
 using the concavity of $J$ to replace $x$ by $a_i/2$, we find that a
 disconnected chamber can exist only if
 \[
- D_i(a)=\sum_{j\ne i}\Bigl[J(a)-J\Bigl(a-\frac{a_i}{2}(e_i-e_j)\Bigr)\Bigr]\ge\sqrt{2\pi a_i},
+ D_i(\vec a)=\sum_{j\ne i}\Bigl[J(\vec a)-J\Bigl(\vec a-\frac{a_i}{2}(\vec e_i-\vec e_j)\Bigr)\Bigr]\ge\sqrt{2\pi a_i},
 \]
-where $e_1,\dots,e_4$ is the standard basis of $\mathbb R^4$, $j$ ranges
-over the other three chambers and the exterior, and $e_0=0$
-(\cref{half}). Thus $D_i(a)$ is the total decrease of the profile
+where $\vec e_1,\dots,\vec e_4$ is the standard basis of $\mathbb R^4$, $j$ ranges
+over the other three chambers and the exterior, and $\vec e_0=\mathbf 0$
+(\cref{half}). Thus $D_i(\vec a)$ is the total decrease of the profile
 under the four relabelings. The finite-transfer inequality
-(\cref{finite-transfer}) shows instead that $D_i(a)<\frac{53}{15}\sqrt{a_i/2}$,
+(\cref{finite-transfer}) shows instead that $D_i(\vec a)<\frac{53}{15}\sqrt{a_i/2}$,
 and $53/15<2\sqrt\pi\approx3.545$ gives the contradiction.
 
 The difficulty in proving the finite-transfer inequality is that $J$ is
@@ -198,20 +200,20 @@ sandwich are fixed by the order of their areas: when a quadrangular and a
 triangular chamber exchange their roles, the pressures, which are the
 partial derivatives of $J$, jump, and the sorted profile is not
 submodular.\footnote{A function $J$ on $\mathbb R^n$ is submodular if
-$J(x\vee y)+J(x\wedge y)\le J(x)+J(y)$, where $\vee$ and $\wedge$ denote
+$J(\vec x\vee\vec y)+J(\vec x\wedge\vec y)\le J(\vec x)+J(\vec y)$, where $\vee$ and $\wedge$ denote
 the componentwise maximum and minimum. For smooth $J$ this means
 $\partial_{a_i}\partial_{a_j}J\le0$ for $i\ne j$: increasing one area never
 increases the pressure of another chamber. This holds inside each
 area-order sector, but fails across a wall where a quadrangular and a
-triangular chamber exchange roles.} Let $\bar a$ be the mean of the four relabeled area vectors,
+triangular chamber exchange roles.} Let $\bar{\vec a}$ be the mean of the four relabeled area vectors,
 in which chamber $i$ has lost $a_i/2$ and each of the other three chambers
 has gained $a_i/8$. We split
 \[
- D_i(a)=4\bigl[J(a)-J(\bar a)\bigr]
- +\Bigl[4J(\bar a)-\sum_{j\ne i}J\Bigl(a-\frac{a_i}{2}(e_i-e_j)\Bigr)\Bigr].
+ D_i(\vec a)=4\bigl[J(\vec a)-J(\bar{\vec a})\bigr]
+ +\Bigl[4J(\bar{\vec a})-\sum_{j\ne i}J\Bigl(\vec a-\frac{a_i}{2}(\vec e_i-\vec e_j)\Bigr)\Bigr].
 \]
 The first part is a first-order term: it measures how $J$ changes along
-the straight path from $a$ to $\bar a$. The second part is a Jensen
+the straight path from $\vec a$ to $\bar{\vec a}$. The second part is a Jensen
 deficit, which vanishes to first order and would be nonpositive if $J$
 were convex in the recipient areas. We need one quantitative estimate for
 each.
@@ -227,14 +229,14 @@ triangular pressures by $(4/15)/\sqrt{a_4}$ (\cref{pressure-gap}). Hence
 $J$, corrected by $\frac{4}{15}(a_i/2)^{-1/2}$ times the smallest recipient area
 and by explicit square-root terms, becomes convex in the recipient areas
 (\cref{convex-barrier}), and Jensen's inequality bounds the second part
-of $D_i(a)$. The price of the correction is an extra term
+of $D_i(\vec a)$. The price of the correction is an extra term
 $\frac{4}{15}\sqrt{a_i/2}$.
 
 The second estimate pays this price. It concerns the transfer drift, the
 rate at which perimeter decreases when one chamber loses area and each of
-the other three gains a quarter of it. Along the path from $a$ to $\bar a$ this
+the other three gains a quarter of it. Along the path from $\vec a$ to $\bar{\vec a}$ this
 is exactly the rate of decrease of $J$, so integrating it bounds the
-first part of $D_i(a)$. A uniform bound on the
+first part of $D_i(\vec a)$. A uniform bound on the
 drift (\cref{K}) is not enough to absorb the extra $\frac{4}{15}\sqrt{a_i/2}$.
 When a recipient has area comparable to the donor, a sharper bound holds
 (\cref{comparabledrift}), and when no recipient is comparable the
@@ -1938,21 +1940,21 @@ at that junction reconstructs the ordered model.
 \section{Exclusion of disconnected quotient minimizers}
 \label{outcome}
 
-Let $S(a)$ be the ordered stationary planar sandwich with prescribed positive
-areas $a=(a_1,a_2,a_3,a_4)$, and put $J(a)=P(S(a))$, with the areas sorted
+Let $S(\vec a)$ be the ordered stationary planar sandwich with prescribed positive
+areas $\vec a=(a_1,a_2,a_3,a_4)$, and put $J(\vec a)=P(S(\vec a))$, with the areas sorted
 before assigning the two quadrangular roles. Thus $J$ is a symmetric function
 of the four labelled areas. The model results established above are recalled explicitly below. This section supplies the global comparison through an analytic
 pressure-gap bound and a uniform finite-transfer inequality.
 
 \begin{theorem}[Exclusion of all disconnected quotient minimizers]
 \label{exclusion}
-Let $E$ be a regular planar four-cluster with positive bounded-region areas
+Let $\vec E$ be a regular planar four-cluster with positive bounded-region areas
 which globally minimizes
 \[
- \frac{P(E)}{J(a(E))}=\nu\le1
+ \frac{P(\vec E)}{J(\vec a(\vec E))}=\nu\le1
 \]
 among all admissible four-clusters with positive areas. Then every bounded
-labelled region of $E$ is connected. No a priori bound on the number of connected components is needed.
+labelled region of $\vec E$ is connected. No a priori bound on the number of connected components is needed.
 \end{theorem}
 
 Global quotient minimality permits both perimeter and prescribed areas
@@ -1972,10 +1974,10 @@ $p_1\le p_2<p_3\le p_4$. Ties between the two quadrangular areas give
 $p_1=p_2$; ties between the triangular areas give $p_3=p_4$.
 At a sorting wall, the generalized gradients lie in the convex hull of
 pressure vectors obtained by permuting tied-area labels.
-\item The pressure Hessian $H=-2D_pa$ is a positive-definite Stieltjes matrix.
+\item The pressure Hessian $H=-2D_{\vec p}\vec a$ is a positive-definite Stieltjes matrix.
 In particular $M:=H^{-1}$ is entrywise positive, and
 \[
- D_a^2J=-2M,\qquad Hp=4a,\qquad Ma=p/4.
+ D_{\vec a}^2J=-2M,\qquad H\vec p=4\vec a,\qquad M\vec a=\vec p/4.
 \]
 \item The pressure--area bounds are
 \[
@@ -2001,7 +2003,7 @@ balancing an unequal pair of areas, without merely permuting the pair,
 strictly increases $J$.
 
 If label $i$ loses area at unit rate while each of the other three
-bounded labels gains a quarter of it, $\dot a=-e_i+\frac14\sum_{j\ne i}e_j$, then
+bounded labels gains a quarter of it, $\dot{\vec a}=-\vec e_i+\frac14\sum_{j\ne i}\vec e_j$, then
 $\dot J=-\bigl(p_i-\frac14\sum_{j\ne i}p_j\bigr)$, since the
 derivatives of $J$ are the pressures. We call
 \[
@@ -2016,11 +2018,11 @@ recipient has area comparable to that of the donor.
 \label{K}
 For every label $i$, define
 \[
- K_i(p)=p_i+\sum_{j\ne i}(p_i-p_j)_+,
+ K_i(\vec p)=p_i+\sum_{j\ne i}(p_i-p_j)_+,
 \]
 where the sum is over the other three bounded labels. Then
 \[
- K_i(p)\sqrt{a_i}\le4\sqrt{A_0}.
+ K_i(\vec p)\sqrt{a_i}\le4\sqrt{A_0}.
 \]
 The same estimate holds for every pressure vector in the generalized-gradient
 convex hull at an ordering wall. Consequently,
@@ -2049,52 +2051,52 @@ Similarly,
  \le\frac43(3p_4-p_1-p_2),
 \]
 because $3p_3\ge p_1+p_2$. The Reuleaux-mean inequality gives the claimed
-fourth-rank estimate. At ties, $K_i$ is convex in $p$, and all compatible
+fourth-rank estimate. At ties, $K_i$ is convex in $\vec p$, and all compatible
 pressure permutations satisfy the same estimate with the same area $a_i$.
-Finally $4p_i-\sum_{j\ne i}p_j\le K_i(p)$, which proves
+Finally $4p_i-\sum_{j\ne i}p_j\le K_i(\vec p)$, which proves
 \eqref{linear-pressure-bound}.
 \end{proof}
 
 \subsection{Keeping every relabeling cost}
 \label{relabel}
 
-Suppose a global quotient minimizer $E$ has a disconnected label $i$.
+Suppose a global quotient minimizer $\vec E$ has a disconnected label $i$.
 Choose a connected component $C\subset E_i$ with $0<|C|\le a_i/2$,
 which is possible because the label is disconnected, and put
 \[
- x=|C|,\qquad a=a(E),\qquad h=a_i/2.
+ x=|C|,\qquad \vec a=\vec a(\vec E),\qquad h=a_i/2.
 \]
 Then $0<x\le h$. For the other bounded labels and the exterior define
 \[
- \Delta_j(a,t)=J(a)-J(a-te_i+te_j)\quad(j\ne i,\ j>0),
+ \Delta_j(\vec a,t)=J(\vec a)-J(\vec a-t\vec e_i+t\vec e_j)\quad(j\ne i,\ j>0),
  \qquad
- \Delta_0(a,t)=J(a)-J(a-te_i).
+ \Delta_0(\vec a,t)=J(\vec a)-J(\vec a-t\vec e_i).
 \]
 
 \begin{lemma}[Summed interface comparison]
 \label{interfaces}
 If $L_j$ is the total interface length between $C$ and label $j$, then
 \[
- L_j\le\nu\Delta_j(a,x).
+ L_j\le\nu\Delta_j(\vec a,x).
 \]
 This applies also to a nonadjacent target label, for which $L_j=0$.
 Consequently,
 \begin{equation}\label{summed}
  2\sqrt{\pi x}\le P(C)=\sum_{j\ne i}L_j
- \le\nu\sum_{j\ne i}\Delta_j(a,x),
+ \le\nu\sum_{j\ne i}\Delta_j(\vec a,x),
 \end{equation}
 where these sums include the exterior label zero.
 \end{lemma}
 \begin{proof}
 Relabel all of $C$ as $j$. No interface is added, and precisely the interface
-of length $L_j$ disappears. The resulting cluster has perimeter $P(E)-L_j$
+of length $L_j$ disappears. The resulting cluster has perimeter $P(\vec E)-L_j$
 and the area vector in the definition of $\Delta_j$. All four bounded areas
 remain positive because $C$ is a proper component. Global quotient minimality
 gives
 \[
- P(E)-L_j\ge\nu J(a-te_i+te_j)\big|_{t=x}
+ P(\vec E)-L_j\ge\nu J(\vec a-t\vec e_i+t\vec e_j)\big|_{t=x}
 \]
-with the evident exterior convention. Since $P(E)=\nu J(a)$, this is the
+with the evident exterior convention. Since $P(\vec E)=\nu J(\vec a)$, this is the
 claimed estimate. Sum over all four target labels and apply the planar
 isoperimetric inequality to $C$.
 \end{proof}
@@ -2102,7 +2104,7 @@ isoperimetric inequality to $C$.
 All deficits in this argument are nonnegative. If $a_i>a_j$ and
 $0<x<a_i-a_j$, the transferred pair is a strict convex combination of
 $(a_i,a_j)$ and $(a_j,a_i)$, so symmetry and strict concavity of $J$
-give $\Delta_j(a,x)<0$. Thus
+give $\Delta_j(\vec a,x)<0$. Thus
 \[
  x\ge(a_i-a_j)_+,\qquad a_j\ge a_i-x\ge a_i/2=h\quad(j\ne i).
 \]
@@ -2111,26 +2113,26 @@ give $\Delta_j(a,x)<0$. Thus
 \label{half}
 Set
 \[
- D_i(a)=4J(a)-J(a-he_i)
-              -\sum_{j\ne i,\ j>0}J(a-he_i+he_j),
+ D_i(\vec a)=4J(\vec a)-J(\vec a-h\vec e_i)
+              -\sum_{j\ne i,\ j>0}J(\vec a-h\vec e_i+h\vec e_j),
  \qquad h=a_i/2.
 \]
 Every disconnected label of a global quotient minimizer must satisfy
 \begin{equation}\label{necessary-half}
- D_i(a)\ge\frac{2\sqrt{\pi h}}\nu,
+ D_i(\vec a)\ge\frac{2\sqrt{\pi h}}\nu,
  \qquad a_j\ge h\quad(j\ne i).
 \end{equation}
 \end{proposition}
 \begin{proof}
-Global concavity of $J$ makes every function $t\mapsto\Delta_j(a,t)$ convex,
-and $\Delta_j(a,0)=0$. Hence
+Global concavity of $J$ makes every function $t\mapsto\Delta_j(\vec a,t)$ convex,
+and $\Delta_j(\vec a,0)=0$. Hence
 \[
- \Delta_j(a,x)\le\frac{x}{h}\Delta_j(a,h)
+ \Delta_j(\vec a,x)\le\frac{x}{h}\Delta_j(\vec a,h)
  \qquad(0<x\le h).
 \]
 Substitute in \eqref{summed} to obtain
 \[
- D_i(a)\ge\frac{2h\sqrt\pi}{\nu\sqrt x}
+ D_i(\vec a)\ge\frac{2h\sqrt\pi}{\nu\sqrt x}
  \ge\frac{2\sqrt{\pi h}}\nu.
 \]
 No differentiability at sorting walls is used here.
@@ -2294,24 +2296,24 @@ Thus the last bound is smaller than
 
 Fix a donor area $c>0$ and regard
 \[
- J_c(y)=J(c,y_1,y_2,y_3),\qquad y_j\ge c.
+ J_c(\vec y)=J(c,y_1,y_2,y_3),\qquad y_j\ge c.
 \]
 The donor is a smallest triangular chamber. Although the sorted profile is
 not globally submodular, its middle-wall defect is now quantitatively bounded.
 
 \begin{lemma}[Weighted Hessian domination]
 \label{Hbound}
-In a smooth ordering sector, for every vector $v\in\mathbb R^4$,
+In a smooth ordering sector, for every vector $\vec v\in\mathbb R^4$,
 \[
- v^TMv\le\sum_i\frac{p_i}{4a_i}v_i^2.
+ \vec v^TM\vec v\le\sum_i\frac{p_i}{4a_i}v_i^2.
 \]
 Consequently
 \[
- D^2J[v,v]\ge-\sum_i\frac{\sqrt\pi}{2a_i^{3/2}}v_i^2.
+ D^2J[\vec v,\vec v]\ge-\sum_i\frac{\sqrt\pi}{2a_i^{3/2}}v_i^2.
 \]
 \end{lemma}
 \begin{proof}
-Write $v_i=a_ix_i$. The matrix $\operatorname{diag}(a)M\operatorname{diag}(a)$
+Write $v_i=a_ix_i$. The matrix $\operatorname{diag}(\vec a)M\operatorname{diag}(\vec a)$
 has nonnegative entries and row sums $a_ip_i/4$. Apply
 $2x_ix_j\le x_i^2+x_j^2$ to each off-diagonal term. Then use
 $D^2J=-2M$ and $p_i\sqrt{a_i}<\sqrt\pi$.
@@ -2321,7 +2323,7 @@ $D^2J=-2M$ and $p_i\sqrt{a_i}<\sqrt\pi$.
 \label{convex-barrier}
 With $\delta=4/15$, the function
 \begin{equation}\label{barrier}
- F_c(y)=J_c(y)-2\sqrt\pi\sum_{j=1}^3\sqrt{y_j}
+ F_c(\vec y)=J_c(\vec y)-2\sqrt\pi\sum_{j=1}^3\sqrt{y_j}
                  -\frac{\delta}{\sqrt c}\min_j y_j
 \end{equation}
 is convex on $[c,\infty)^3$.
@@ -2420,44 +2422,44 @@ the generalized-gradient convex hull.
 \label{finite-transfer}
 For $a_i=2c$ and $a_j\ge c$ for every $j\ne i$,
 \begin{equation}\label{finite-bound}
- 4J(a)-J(a-ce_i)-\sum_{j\ne i}J(a-ce_i+ce_j)
+ 4J(\vec a)-J(\vec a-c\vec e_i)-\sum_{j\ne i}J(\vec a-c\vec e_i+c\vec e_j)
  <\frac{53}{15}\sqrt c<2\sqrt{\pi c}.
 \end{equation}
 The sum is over the other three bounded labels.
 \end{theorem}
 \begin{proof}
-Relabel so that $a=(2c,b_1,b_2,b_3)$, put $m=\min_jb_j$, and let
+Relabel so that $\vec a=(2c,b_1,b_2,b_3)$, put $m=\min_jb_j$, and let
 \[
- \bar a=(c,b+c\mathbf1/4).
+ \bar{\vec a}=(c,\vec b+c\mathbf 1/4).
 \]
-The four vectors in the subtracted terms are $(c,b)$ and
-$(c,b+ce_j)$, $j=1,2,3$, whose mean is $\bar a$.
+The four vectors in the subtracted terms are $(c,\vec b)$ and
+$(c,\vec b+c\vec e_j)$, $j=1,2,3$, whose mean is $\bar{\vec a}$.
 
 Suppose first that $m\le2c$. Along the path
 \[
- a(t)=(2c-t,b+t\mathbf1/4),\qquad0\le t\le c,
+ \vec a(t)=(2c-t,\vec b+t\mathbf 1/4),\qquad0\le t\le c,
 \]
 the donor area is $d(t)=2c-t\ge c$ and the smallest recipient area is
 $m+t/4\le9c/4\le9d(t)/4$. Lemma~\ref{comparabledrift} therefore gives
 \[
- 4J(a)-4J(\bar a)
+ 4J(\vec a)-4J(\bar{\vec a})
  \le4\sqrt{C_2}(\sqrt2-1)\sqrt c.
 \]
 If $m>2c$, the uniform drift bound \eqref{linear-pressure-bound} instead gives
 \[
- 4J(a)-4J(\bar a)
+ 4J(\vec a)-4J(\bar{\vec a})
  \le8\sqrt{A_0}(\sqrt2-1)\sqrt c.
 \]
 Both integrations are valid across ordering walls by absolute continuity.
 
 Apply the convex-barrier theorem with $\delta=4/15$ to the four recipient
-vectors $b,b+ce_1,b+ce_2,b+ce_3$. Its Jensen deficit gives
+vectors $\vec b,\vec b+c\vec e_1,\vec b+c\vec e_2,\vec b+c\vec e_3$. Its Jensen deficit gives
 \[
- 4J(\bar a)-J(c,b)-\sum_{j=1}^3J(c,b+ce_j)
+ 4J(\bar{\vec a})-J(c,\vec b)-\sum_{j=1}^3J(c,\vec b+c\vec e_j)
  \le2\sqrt{\pi c}\sum_{j=1}^3h(b_j/c)+\frac4{15}\sqrt c.
 \]
-Indeed, $\min(b+c\mathbf1/4)=m+c/4$, while
-$\min(b+ce_j)\ge m$ for each $j$. Hence the deficit of the minimum
+Indeed, $\min(\vec b+c\mathbf 1/4)=m+c/4$, while
+$\min(\vec b+c\vec e_j)\ge m$ for each $j$. Hence the deficit of the minimum
 function is at most $4(m+c/4)-4m=c$.
 The function $h$ is decreasing, since convexity of $x\mapsto x^{-1/2}$
 implies
@@ -2499,7 +2501,7 @@ This proves the claim.
 
 \begin{proof}[Proof of Theorem~\ref{exclusion}]
 If a label were disconnected, Proposition~\ref{half} would give
-$D_i(a)\ge2\sqrt{\pi h}/\nu\ge2\sqrt{\pi h}$, with all other areas
+$D_i(\vec a)\ge2\sqrt{\pi h}/\nu\ge2\sqrt{\pi h}$, with all other areas
 at least $h=a_i/2$. Theorem~\ref{finite-transfer} gives the strict
 opposite inequality. This contradiction excludes every disconnected label.
 \end{proof}
