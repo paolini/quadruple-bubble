@@ -1,7 +1,7 @@
 # Verifiche al calcolatore
 
 Script che controllano identità algebriche, costanti numeriche e formule
-integrali di `unequal_planar_quadruple_bubbles_v16.tex`.
+integrali di `unequal_planar_quadruple_bubbles.tex`.
 
 ```
 uv venv venv && uv pip install --python venv/bin/python -r verifiche/requirements.txt

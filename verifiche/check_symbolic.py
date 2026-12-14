@@ -1,4 +1,4 @@
-"""Symbolic / exact-arithmetic checks of identities in unequal_planar_quadruple_bubbles_v16.tex."""
+"""Symbolic / exact-arithmetic checks of identities in unequal_planar_quadruple_bubbles.tex."""
 import sympy as sp
 from fractions import Fraction as Fr
 
