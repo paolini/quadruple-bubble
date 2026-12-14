@@ -51,7 +51,6 @@ pdfkeywords={planar clusters, quadruple bubble, perimeter minimization}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\cT}{\mathcal{T}}
-\newcommand{\CA}{A_0}
 \newcommand{\Ch}{\widehat{\mathbb C}}
 % Vectors (of areas, pressures, ...) and clusters are set in bold.
 \renewcommand{\vec}[1]{\mathbf{#1}}
@@ -263,32 +262,38 @@ Define
 \begin{equation}\label{eq:f-angle}
  f(t):=\frac{\sin t}{\sin(t+\pi/6)}.
 \end{equation}
-The chord of the $i$-th arc has length $2\sin(\theta_i/2)/k_i$, while the corresponding chord-triangle angle is $\theta_i/2+\pi/6$.  The Euclidean sine law therefore yields a common constant $C>0$ such that
+The chord of the $i$-th arc has length $2\sin(\theta_i/2)/k_i$, while the corresponding chord-triangle angle is $\theta_i/2+\pi/6$.  The Euclidean sine law in the chord triangle therefore gives
 \begin{equation}\label{eq:k-angle}
- \boxed{k_i=Cf(\theta_i/2),\qquad i=1,2,3.}
+ \boxed{k_i=k_T f(\theta_i/2),\qquad i=1,2,3,}
 \end{equation}
-Conversely, the positive triple $(\theta_1,\theta_2,\theta_3)$ with sum $\pi$, together with $C$, reconstructs the convex circular triangle up to a rigid motion.
+where $k_T=1/R>0$ is the curvature of the circle through the three
+vertices of $T$, and $R$ is its radius.
+Conversely, the positive triple $(\theta_1,\theta_2,\theta_3)$ with sum $\pi$, together with $k_T$, reconstructs the convex circular triangle up to a rigid motion.
 
-Let
-\[
- F(\theta_1,\theta_2,\theta_3)=\sum_{i=1}^3f(\theta_i/2).
-\]
 The area is the area of the chord triangle plus the three circular segments, hence
 \begin{equation}\label{eq:triangle-area-angle}
- |T|=\frac1{C^2}\left[
+ |T|=\frac1{k_T^2}\left[
  2\prod_{i=1}^3\sin\left(\frac{\theta_i}2+\frac\pi6\right)
  +\sum_{i=1}^3
  \frac{\theta_i-\sin\theta_i}{2f(\theta_i/2)^2}
  \right].
 \end{equation}
-Since the mean curvature is
+Let
 \[
- m=\frac C3F,
+ \bar k=\frac{k_1+k_2+k_3}{3}=\frac{k_T}3F,
+ \qquad
+ F(\theta_1,\theta_2,\theta_3)=\sum_{i=1}^3f(\theta_i/2)=\frac{k_1+k_2+k_3}{k_T},
 \]
-we obtain the scale-free shape functional
+be the average of the side curvatures of $T$; by \eqref{eq:k-angle},
+$F$ is the sum of the side curvatures measured in units of
+$k_T$. Under a dilation of $T$
+the area scales as the square of lengths and $\bar k$ as their inverse, so
+$|T|\bar k^2$ depends only on the shape of $T$, that is, on its angles
+$\theta_i$. Multiplying \eqref{eq:triangle-area-angle} by $\bar k^2$, the
+constant $k_T$ cancels and we obtain
 \begin{equation}\label{eq:Phi-shape}
  \boxed{
- \Phi(\theta_1,\theta_2,\theta_3):=|T|m^2
+ \Phi(\theta_1,\theta_2,\theta_3):=|T|\bar k^2
  =\frac{F^2}{9}\left[
  2\prod_{i=1}^3\sin\left(\frac{\theta_i}2+\frac\pi6\right)
  +\sum_{i=1}^3
@@ -301,15 +306,23 @@ At the symmetric point
 \]
 one has
 \[
- \Phi=\CA.
+ \Phi=A_0:=\frac{\pi-\sqrt3}{2},
 \]
-The inequality below is the essential shape input for the
-uniform transfer estimate.
+the area of the Reuleaux triangle of width one, whose three side
+curvatures all equal one.
+Thus $\Phi$ measures how large the area of $T$ is compared with
+its average curvature. The next theorem shows that, among all such
+triangles, $\Phi$ is maximal for the Reuleaux triangle. In other words,
+a triangle with average side curvature $\bar k$ has area at most $A_0/\bar k^2$.
+This is how the inequality is used later: for a triangular chamber
+the side curvatures are pressure differences, and the bound controls
+its area in terms of the pressures (\cref{K}). It is the essential
+shape input for the uniform transfer estimate.
 
 \begin{theorem}[Mean-curvature Reuleaux inequality]\label{thm:reuleaux-mean}
 Every strictly convex circular triangle with $120^\circ$ corners satisfies
 \begin{equation}\label{eq:global-reuleaux}
- \boxed{|T|m(T)^2\le\CA,\qquad \CA=\frac{\pi-\sqrt3}{2}.}
+ \boxed{|T|\bar k^2\le A_0,\qquad A_0=\frac{\pi-\sqrt3}{2}.}
 \end{equation}
 Equality holds if and only if the three side curvatures are equal, equivalently if and only if $T$ is a Reuleaux triangle.
 \end{theorem}
@@ -394,11 +407,11 @@ on this interval, while $H(\pi)=\sqrt3\pi-4>0$.  Thus $H>0$ and $N'<0$ also on $
 
 Jensen's inequality and \eqref{eq:BsumK} now give
 \begin{equation}\label{eq:Bbound}
- B\le3K(\pi/6)=3\CA,
+ B\le3K(\pi/6)=3A_0,
 \end{equation}
 with equality only at the symmetric point.  Combining \eqref{eq:Fbound}, \eqref{eq:Bbound}, and $\Phi=F^2B/9$ yields
 \[
- \Phi\le\frac{(\sqrt3)^2(3\CA)}9=\CA.
+ \Phi\le\frac{(\sqrt3)^2(3A_0)}9=A_0.
 \]
 The equality statement follows from either strict step above.
 \end{proof}
@@ -1568,14 +1581,14 @@ We use the elementary bound $P(T)\le6\pi\sqrt{|T|}$ for a convex
 circular triangle with three $120^\circ$ corners. Indeed, in the angle
 notation of Section~\ref{sec:triangle-shape}, the three turning
 angles satisfy $\theta_i>0$ and $\sum_i\theta_i=\pi$, with
-$k_i=Cf(\theta_i/2)$. Consequently
+$k_i=k_T f(\theta_i/2)$. Consequently
 \[
-P(T)=\sum_i\frac{\theta_i}{k_i}=\frac1C\sum_i
+P(T)=\sum_i\frac{\theta_i}{k_i}=\frac1{k_T}\sum_i
 \frac{\theta_i\sin(\theta_i/2+\pi/6)}{\sin(\theta_i/2)}
-\le\frac{3\pi}{C},
+\le\frac{3\pi}{k_T},
 \]
 while the exact area formula gives
-$|T|\ge(4C^2)^{-1}$, because
+$|T|\ge(4k_T^2)^{-1}$, because
 $2\prod_i\sin(\theta_i/2+\pi/6)\ge1/4$ and all circular
 segment areas are nonnegative. This proves the bound.
 
