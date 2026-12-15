@@ -278,22 +278,20 @@ The area is the area of the chord triangle plus the three circular segments, hen
  \frac{\theta_i-\sin\theta_i}{2f(\theta_i/2)^2}
  \right].
 \end{equation}
-Let
+Let $\bar k=(k_1+k_2+k_3)/3$ be the average of the side curvatures
+of $T$. By \eqref{eq:k-angle},
 \[
- \bar k=\frac{k_1+k_2+k_3}{3}=\frac{k_T}3F,
- \qquad
- F(\theta_1,\theta_2,\theta_3)=\sum_{i=1}^3f(\theta_i/2)=\frac{k_1+k_2+k_3}{k_T},
+ \bar k=k_T\bar f,\qquad
+ \bar f(\theta_1,\theta_2,\theta_3)=\frac13\sum_{i=1}^3f(\theta_i/2),
 \]
-be the average of the side curvatures of $T$; by \eqref{eq:k-angle},
-$F$ is the sum of the side curvatures measured in units of
-$k_T$. Under a dilation of $T$
+so $\bar f$ is the average side curvature measured in units of $k_T$. Under a dilation of $T$
 the area scales as the square of lengths and $\bar k$ as their inverse, so
 $|T|\bar k^2$ depends only on the shape of $T$, that is, on its angles
 $\theta_i$. Multiplying \eqref{eq:triangle-area-angle} by $\bar k^2$, the
 constant $k_T$ cancels and we obtain
 \begin{equation}\label{eq:Phi-shape}
  \Phi(\theta_1,\theta_2,\theta_3):=|T|\bar k^2
- =\frac{F^2}{9}\left[
+ =\bar f^2\left[
  2\prod_{i=1}^3\sin\left(\frac{\theta_i}2+\frac\pi6\right)
  +\sum_{i=1}^3
  \frac{\theta_i-\sin\theta_i}{2f(\theta_i/2)^2}
@@ -314,24 +312,31 @@ the side curvatures are pressure differences, and the bound controls
 its area in terms of the pressures (\cref{K}). It is the essential
 shape input for the uniform transfer estimate.
 
-\begin{theorem}[Mean-curvature Reuleaux inequality]\label{thm:reuleaux-mean}
-Every strictly convex circular triangle $T$ with $120^\circ$ corners satisfies
+\begin{theorem}[Average-curvature Reuleaux inequality]\label{thm:reuleaux-mean}
+Let $T$ be a strictly convex circular triangle with $120^\circ$ corners
+and side curvatures $k_1,k_2,k_3$, and let $\bar k=(k_1+k_2+k_3)/3$.
+Then
 \begin{equation}\label{eq:global-reuleaux}
- |T|\bar k^2\le A_0 :=\frac{\pi-\sqrt3}{2}.
+ |T|\bar k^2\le A_0=\frac{\pi-\sqrt3}{2}.
 \end{equation}
 Equality holds if and only if the three side curvatures are equal, equivalently if and only if $T$ is a Reuleaux triangle.
 \end{theorem}
 
 \begin{proof}
-Retain the turning angles $\theta_i>0$, $\theta_1+\theta_2+\theta_3=\pi$, and set
+Let $\theta_i=k_iL_i>0$ be the turning angles of the three sides of
+$T$, where $k_i$ and $L_i$ are the curvature and the length of the
+$i$-th side, so that $\theta_1+\theta_2+\theta_3=\pi$ by Gauss--Bonnet.
+Set
 \[
- f_i=f(\theta_i/2)=\frac{\sin(\theta_i/2)}{\sin(\theta_i/2+\pi/6)},\qquad F=f_1+f_2+f_3.
+ f_i=f(\theta_i/2)=\frac{\sin(\theta_i/2)}{\sin(\theta_i/2+\pi/6)},\qquad \bar f=\frac{f_1+f_2+f_3}3.
 \]
 We first prove
 \begin{equation}\label{eq:Fbound}
- F\le\sqrt3,
+ \bar f\le\frac1{\sqrt3},
 \end{equation}
-with equality only at $\theta_1=\theta_2=\theta_3=\pi/3$.  Put $t_i=\tan(\theta_i/2)$.  Since $\theta_1+\theta_2+\theta_3=\pi$,
+with equality only at $\theta_1=\theta_2=\theta_3=\pi/3$.  Put $t_i=\tan(\theta_i/2)$.  Since $\theta_1+\theta_2+\theta_3=\pi$,\footnote{Indeed,
+$\tan\bigl((\theta_1+\theta_2)/2\bigr)=\cot(\theta_3/2)$, that is,
+$(t_1+t_2)/(1-t_1t_2)=1/t_3$ by the addition formula for the tangent.}
 \[
  t_1t_2+t_2t_3+t_3t_1=1,
 \]
@@ -341,13 +346,14 @@ and
 \]
 A direct elimination gives the exact identity
 \begin{equation}\label{eq:f-e2}
- f_1f_2+f_2f_3+f_3f_1=\sqrt3F-2.
+ f_1f_2+f_2f_3+f_3f_1=3\sqrt3\,\bar f-2.
 \end{equation}
-Since $F^2\ge3(f_1f_2+f_2f_3+f_3f_1)$,
+Since $3\bar f^2\ge f_1f_2+f_2f_3+f_3f_1$,\footnote{Indeed,
+$3\bar f^2-(f_1f_2+f_2f_3+f_3f_1)=\frac16\sum_{i<j}(f_i-f_j)^2$.}
 \[
- (F-\sqrt3)(F-2\sqrt3)\ge0.
+ \Bigl(\bar f-\frac1{\sqrt3}\Bigr)\Bigl(\bar f-\frac2{\sqrt3}\Bigr)\ge0.
 \]
-On the other hand $0<f_i<2/\sqrt3$, and hence $F<2\sqrt3$.  This proves \eqref{eq:Fbound}; equality in the quadratic inequality forces $f_1=f_2=f_3$, hence $\theta_1=\theta_2=\theta_3$.
+On the other hand $0<f_i<2/\sqrt3$, and hence $\bar f<2/\sqrt3$.  This proves \eqref{eq:Fbound}; equality in the quadratic inequality forces $f_1=f_2=f_3$, hence $\theta_1=\theta_2=\theta_3$.
 
 It remains to control the normalized area factor in \eqref{eq:Phi-shape}.  Put
 \[
@@ -378,7 +384,7 @@ We prove $N(s)<0$.  One has $N(0)=N'(0)=N''(0)=0$ and
 \begin{align}
  N'(s)&=2s\cos(s+\pi/6)-\sqrt3\sin s-2\cos s+2,\label{eq:Nprime}\\
  N''(s)&=\sin s-2s\sin(s+\pi/6),\label{eq:Nsecond}\\
- N^{(3)}(s)&=-2s\cos(s+\pi/6)-\sqrt3\sin s.\label{eq:Nthird}
+ N'''(s)&=-2s\cos(s+\pi/6)-\sqrt3\sin s.\label{eq:Nthird}
 \end{align}
 For $0<s\le\pi/3$, \eqref{eq:Nthird} is strictly negative, so $N''<0$ and then $N'<0$.  For $\pi/3\le s\le2\pi/3$, one has $\sin(s+\pi/6)\ge1/2$ and therefore
 \[
@@ -404,9 +410,9 @@ Jensen's inequality and \eqref{eq:BsumK} now give
 \begin{equation}\label{eq:Bbound}
  B\le3K(\pi/6)=3A_0,
 \end{equation}
-with equality only at the symmetric point.  Combining \eqref{eq:Fbound}, \eqref{eq:Bbound}, and $\Phi=F^2B/9$ yields
+with equality only at the symmetric point.  Combining \eqref{eq:Fbound}, \eqref{eq:Bbound}, and $\Phi=\bar f^2B$ yields
 \[
- \Phi\le\frac{(\sqrt3)^2(3A_0)}9=A_0.
+ \Phi\le\frac13\cdot3A_0=A_0.
 \]
 The equality statement follows from either strict step above.
 \end{proof}

@@ -5,13 +5,13 @@ from fractions import Fraction as Fr
 ok = lambda name, cond: print(("OK  " if cond else "FAIL"), name)
 s3 = sp.sqrt(3)
 
-# --- Thm 2.1 (Reuleaux): f_i = 2x/(1+sqrt3 x), x1x2+x2x3+x3x1=1  =>  e2(f) = sqrt3 F - 2
-x1, x2 = sp.symbols('x1 x2', positive=True)
-x3 = (1 - x1*x2)/(x1 + x2)
-f = [2*x/(1 + s3*x) for x in (x1, x2, x3)]
-F = sum(f)
+# --- Thm 2.1 (Reuleaux): f_i = 2t/(1+sqrt3 t), t1t2+t2t3+t3t1=1  =>  e2(f) = 3 sqrt3 fbar - 2
+t1, t2 = sp.symbols('t1 t2', positive=True)
+t3 = (1 - t1*t2)/(t1 + t2)
+f = [2*t/(1 + s3*t) for t in (t1, t2, t3)]
+fbar = sum(f)/3
 e2 = f[0]*f[1] + f[1]*f[2] + f[2]*f[0]
-ok("eq:f-e2  f1f2+f2f3+f3f1 = sqrt3 F - 2", sp.simplify(e2 - (s3*F - 2)) == 0)
+ok("eq:f-e2  f1f2+f2f3+f3f1 = 3 sqrt3 fbar - 2", sp.simplify(e2 - (3*s3*fbar - 2)) == 0)
 
 # --- f(a) = sin a / sin(a+pi/6) equals 2 tan a/(1+sqrt3 tan a)
 a = sp.symbols('a', positive=True)

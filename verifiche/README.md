@@ -11,7 +11,7 @@ venv/bin/python verifiche/check_numeric.py
 
 ## `check_symbolic.py` (sympy, aritmetica esatta)
 
-- Thm Reuleaux: identità `f1f2+f2f3+f3f1 = √3F-2`, formula di `K''` tramite `N(2a)`,
+- Thm Reuleaux: identità `f1f2+f2f3+f3f1 = 3√3 f̄-2`, formula di `K''` tramite `N(2a)`,
   derivate di `N`, `K(π/6)=A0`, identità `2∏sin A_i = ½∑sin 2A_i`.
 - Lemma decoration-dilation: somma sull'orbita `= H(r, cos 3φ)`, formula di `∂_c N`,
   fattorizzazione di `N(r,-1)`.
