@@ -328,7 +328,9 @@ $T$, where $k_i$ and $L_i$ are the curvature and the length of the
 $i$-th side, so that $\theta_1+\theta_2+\theta_3=\pi$ by Gauss--Bonnet.
 Set
 \[
- f_i=f(\theta_i/2)=\frac{\sin(\theta_i/2)}{\sin(\theta_i/2+\pi/6)},\qquad \bar f=\frac{f_1+f_2+f_3}3.
+  f(t)=\frac{\sin(t)}{\sin(t+\pi/6)}, \qquad
+  f_i=f(\theta_i/2), \qquad 
+  \bar f=\frac{f_1+f_2+f_3}3.
 \]
 We first prove
 \begin{equation}\label{eq:Fbound}
@@ -1998,11 +2000,12 @@ In particular $M:=H^{-1}$ is entrywise positive, and
 For the two triangular chambers,
 $p_3\sqrt{a_3}<\sqrt{C_3}$ and $p_4\sqrt{a_4}<\sqrt{C_3}$, where
 $C_3:=\pi/2+1/\sqrt3$.
-\item Every convex circular triangle with $120^\circ$ corners and side
-curvatures $k_1,k_2,k_3$ satisfies the Reuleaux-mean inequality
+\item Every convex circular triangle $T$ with $120^\circ$ corners and side
+curvatures $k_1,k_2,k_3$ satisfies the average-curvature Reuleaux
+inequality (\cref{thm:reuleaux-mean})
 \[
  |T|\left(\frac{k_1+k_2+k_3}{3}\right)^2
- \le A_0,\qquad A_0:=\frac{\pi-\sqrt3}{2}.
+ \le A_0,\qquad A_0=\frac{\pi-\sqrt3}{2}.
 \]
 The coordinatewise signed-curvature comparison and the decoration normal
 form are also available, including their straight-side limits.
@@ -2060,7 +2063,7 @@ Similarly,
  K_4=4p_4-p_1-p_2-p_3
  \le\frac43(3p_4-p_1-p_2),
 \]
-because $3p_3\ge p_1+p_2$. The Reuleaux-mean inequality gives the claimed
+because $3p_3\ge p_1+p_2$. The average-curvature Reuleaux inequality gives the claimed
 fourth-rank estimate. At ties, $K_i$ is convex in $\vec p$, and all compatible
 pressure permutations satisfy the same estimate with the same area $a_i$.
 Finally $4p_i-\sum_{j\ne i}p_j\le K_i(\vec p)$, which proves
@@ -2393,7 +2396,7 @@ pressures at an ordering wall.
 \begin{proof}
 For a pressure vector written in sorted rank order, put
 $s_i=p_i-\tfrac14\sum_{j\ne i}p_j$. The pressure ordering, the disk and
-second-rank bounds, and the Reuleaux-mean inequality give
+second-rank bounds, and the average-curvature Reuleaux inequality give
 \[
  s_1\sqrt{a_1}\le\frac{\sqrt\pi}{4},\qquad
  s_2\sqrt{a_2}\le\frac{\sqrt{C_2}}2,\qquad
