@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandwich four-bubble</title>
+<meta name="claude:search" content="Interactive drawing of the stationary planar sandwich four-bubble cluster from its four chamber areas or its four pressures. Type or slide the areas or pressures of the two quadrangular and two triangular chambers; the page solves for the cluster, draws it with circular arcs, checks that it has no self-intersections and reports the perimeter, pressures and chart parameters. A calculator and plot for planar soap-bubble clusters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#0b1a22,#e7f0f3);--mute:light-dark(#5a6a72,#93a5ad);--line:light-dark(#d5dee2,#2a3a42);--panel:light-dark(#eef5f7,#14202a);--acc:#ff2e7e;--ok:light-dark(#0a7a4a,#4fd69a);
+--c1:light-dark(#9fd3f0,#2c6f94);--c2:light-dark(#b9e8c9,#2f7a52);--c3:light-dark(#ffd59a,#9a6a22);--c4:light-dark(#e3c4f5,#7a4a99)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,4vw,44px)}
+h2{font-size:22px;margin-bottom:12px}
+header,main,section{padding-inline:max(4vw,16px)}
+header{padding-block:24px 8px;max-width:1240px;margin:auto}
+header p{margin:8px 0 0;color:var(--mute);max-width:70ch}
+main{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;max-width:1240px;margin:auto;padding-block:16px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.ctl{background:var(--panel);border-radius:14px;padding:16px;display:grid;gap:14px;align-content:start}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) 92px;gap:10px;align-items:center}
+.row b{font-family:"Space Grotesk",sans-serif;font-size:18px;display:flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid var(--ink)}
+.row small{grid-column:1/-1;color:var(--mute);font-size:13px;margin-top:-8px}
+input[type=number]{font:16px Inter,sans-serif;width:100%;padding:9px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grp{display:grid;gap:14px}.grp[hidden]{display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg label{display:block}.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:11px;font-weight:600;cursor:pointer;min-height:44px}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:-3px}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+button{font:14px Inter,sans-serif;padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+.fig{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+svg{display:block;width:100%;height:min(62vh,560px)}
+.badge{position:absolute;top:12px;left:12px;font:600 15px Inter,sans-serif;padding:6px 12px;border-radius:999px;color:#fff}
+.badge.ok{background:var(--ok)}.badge.no{background:var(--acc)}
+.big{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;margin-top:16px}
+.big .n{font:700 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif}
+.big .l{color:var(--mute);font-size:14px}
+section{max-width:1240px;margin:auto;padding-block:8px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:13px}
+ul.chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+ul.chk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px}
+.y{color:var(--ok);font-weight:700}.x{color:var(--acc);font-weight:700}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Sandwich a quattro bolle</h1>
+<p>Camere 1 e 2 quadrangolari (sopra e sotto), 3 e 4 triangolari (sinistra e destra). Date le quattro aree oppure le quattro pressioni, la pagina costruisce il cluster stazionario nella carta di Möbius (θ, λ, μ), lo disegna, controlla le autointersezioni e calcola il perimetro.</p>
+</header>
+<main>
+<div class="ctl" id="ctl"></div>
+<div>
+<div class="fig"><svg id="svg" role="img" aria-label="Disegno del cluster"></svg><span class="badge" id="badge"></span></div>
+<div class="big" id="big"></div>
+</div>
+</main>
+<section>
+<div><h2>Validità</h2><ul class="chk" id="chk"></ul><p class="note" id="vnote"></p></div>
+<div><h2>Camere</h2><div class="scroll"><table id="tch"></table></div>
+<p class="note">Controllo: per un cluster stazionario P = 2 Σ p<sub>i</sub> a<sub>i</sub> (omogeneità di grado ½ del profilo).</p></div>
+<div><h2>Interfacce</h2><div class="scroll"><table id="ted"></table></div></div>
+</section>
+<script src="sandwich-core.js"></script>
+<script>
+{
+const NAMES = { 1: "quadrangolare superiore", 2: "quadrangolare inferiore", 3: "triangolare sinistra", 4: "triangolare destra" };
+const PRESETS = [["Uguali", [1, 1, 1, 1]], ["Ordinato 4,3,2,1", [4, 3, 2, 1]], ["Invertito 1,2,3,4", [1, 2, 3, 4]], ["Triangoli 30×", [1, 1, 30, 30]], ["Triangoli 100×", [1, 1, 100, 100]], ["Asimmetrico", [5, 0.2, 1, 1]]];
+const $ = (i) => document.getElementById(i);
+const fmt = (x, d = 5) => (isFinite(x) ? (Math.abs(x) >= 1e4 || (Math.abs(x) < 1e-3 && x !== 0) ? x.toExponential(3) : x.toFixed(d)) : "—");
+let guess = null;
+
+const rows = (x, sym, lo, hi) => [1, 2, 3, 4].map((i) => `
+ <label class="row" for="${x}${i}"><b><span class="sw" style="background:var(--c${i})"></span>${sym}<sub>${i}</sub></b>
+ <input type="range" id="r${x}${i}" min="${lo}" max="${hi}" step="0.005" aria-label="log10 ${sym}${i}">
+ <input type="number" id="${x}${i}" step="any" value="1">
+ <small>${NAMES[i]}</small></label>`).join("");
+$("ctl").innerHTML = `
+ <div class="seg" role="radiogroup" aria-label="Parametri">
+  <label><input type="radio" name="mode" id="mode-a" value="a" checked><span>Aree</span></label>
+  <label><input type="radio" name="mode" id="mode-p" value="p"><span>Pressioni</span></label>
+ </div>
+ <div id="ga" class="grp">${rows("a", "a", -3, 3)}
+ <div class="pre">${PRESETS.map((p, k) => `<button type="button" data-p="${k}">${p[0]}</button>`).join("")}</div></div>
+ <div id="gp" class="grp" hidden>${rows("p", "p", -1.5, 1.5)}
+ <p class="note">Pressioni relative all'esterno (p<sub>0</sub> = 0). Costruzione esplicita, senza risolvere equazioni: valida se e solo se tutte le p<sub>i</sub> &gt; 0 e λμ &lt; 3.</p></div>`;
+
+const mode = () => ($("mode-p").checked ? "p" : "a");
+for (const x of ["a", "p"]) for (const i of [1, 2, 3, 4]) {
+  $(x + i).addEventListener("input", () => { syncRange(x, i); run(); });
+  $("r" + x + i).addEventListener("input", () => { $(x + i).value = +Math.pow(10, +$("r" + x + i).value).toPrecision(4); run(); });
+}
+for (const id of ["mode-a", "mode-p"]) $(id).addEventListener("change", () => {
+  // carry the current cluster over to the other set of parameters
+  if (last) for (const i of [1, 2, 3, 4]) {
+    if (mode() === "p") $("p" + i).value = +last.pressures[i].toPrecision(6);
+    else $("a" + i).value = +last.areas[i].toPrecision(6);
+    syncRange(mode(), i);
+  }
+  $("ga").hidden = mode() !== "a"; $("gp").hidden = mode() !== "p";
+  run();
+});
+document.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => {
+  PRESETS[+b.dataset.p][1].forEach((v, k) => { $("a" + (k + 1)).value = v; syncRange("a", k + 1); });
+  run();
+}));
+function syncRange(x, i) { const v = +$(x + i).value; if (v > 0) $("r" + x + i).value = Math.log10(v); }
+
+const vals = (x) => [1, 2, 3, 4].map((i) => +$(x + i).value);
+function areas() { return vals("a"); }
+
+const NS = "http://www.w3.org/2000/svg";
+function draw(res) {
+  const svg = $("svg");
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 400;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  if (!res || !res.ok) { svg.innerHTML = ""; return; }
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const e of Object.values(res.edges)) for (const p of e.pts) { x0 = Math.min(x0, p.re); x1 = Math.max(x1, p.re); y0 = Math.min(y0, p.im); y1 = Math.max(y1, p.im); }
+  const pad = 36, s = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const X = (p) => W / 2 + s * (p.re - cx), Y = (p) => H / 2 - s * (p.im - cy);
+  const path = (pts) => pts.map((p, k) => (k ? "L" : "M") + X(p).toFixed(2) + " " + Y(p).toFixed(2)).join("");
+  let out = "";
+  for (const k of [1, 2, 3, 4]) {
+    const pts = [];
+    for (const [e, d] of res.cycles[k]) { const q = res.edges[e].pts; pts.push(...(d > 0 ? q : q.slice().reverse())); }
+    out += `<path d="${path(pts)}Z" fill="var(--c${k})" fill-opacity="${res.validity.valid ? 1 : 0.55}" stroke="none"/>`;
+    // label at area centroid of the sampled polygon
+    let A = 0, gx = 0, gy = 0;
+    for (let j = 0; j < pts.length; j++) { const p = pts[j], q = pts[(j + 1) % pts.length], c = p.re * q.im - q.re * p.im; A += c; gx += (p.re + q.re) * c; gy += (p.im + q.im) * c; }
+    const g = { re: gx / (3 * A), im: gy / (3 * A) };
+    out += `<text x="${X(g)}" y="${Y(g)}" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="var(--ink)">${k}</text>`;
+  }
+  const bad = new Set(res.validity.crossings.flat());
+  for (const e of Object.values(res.edges)) {
+    out += `<path d="${path(e.pts)}" fill="none" stroke="${bad.has(e.name) ? "var(--acc)" : "var(--ink)"}" stroke-width="${bad.has(e.name) ? 3 : 2}" stroke-linejoin="round"/>`;
+  }
+  const verts = new Map();
+  for (const e of Object.values(res.edges)) for (const p of [e.P, e.Q]) verts.set(p.re.toFixed(9) + "," + p.im.toFixed(9), p);
+  for (const p of verts.values()) out += `<circle cx="${X(p)}" cy="${Y(p)}" r="3.5" fill="var(--ink)"/>`;
+  svg.innerHTML = out;
+}
+
+let last = null;
+function run() {
+  if (mode() === "p") {
+    const p = vals("p");
+    if (!p.every(isFinite)) { show(null, "Inserisci quattro numeri."); return; }
+    const bad = [1, 2, 3, 4].filter((i) => !(p[i - 1] > 0));
+    if (bad.length) {
+      show(null, bad.map((i) => i <= 2
+        ? `p<sub>${i}</sub> ≤ 0: nella carta |θ| ≥ π/3, il polo di Ψ<sub>θ</sub> esce dalla camera esterna e la camera quadrangolare ${i} diventa illimitata.`
+        : `p<sub>${i}</sub> ≤ 0: ${i === 3 ? "λ" : "μ"} g(θ) ≥ 1, la camera triangolare ${i} contiene il punto all'infinito (illimitata).`).join("<br>"));
+      return;
+    }
+    const res = Sandwich.computeFromPressures(p);
+    if (res.ok) guess = res.p;
+    show(res, "");
+    return;
+  }
+  const a = areas();
+  if (!a.every((v) => v > 0 && isFinite(v))) { show(null, "Tutte le aree devono essere positive."); return; }
+  const res = Sandwich.compute(a, guess);
+  if (res.ok) guess = res.p;
+  show(res.ok ? res : null, res.ok ? "" : "Il solutore non ha trovato una configurazione stazionaria (neanche formale) con queste aree.");
+}
+
+function show(res, msg) {
+  last = res;
+  draw(res);
+  const b = $("badge");
+  if (!res) {
+    b.className = "badge no"; b.textContent = "Nessuna soluzione";
+    $("big").innerHTML = `<p class="note">${msg}</p>`;
+    $("chk").innerHTML = ""; $("tch").innerHTML = ""; $("ted").innerHTML = ""; $("vnote").textContent = "";
+    return;
+  }
+  const v = res.validity;
+  b.className = "badge " + (v.valid ? "ok" : "no");
+  b.textContent = v.valid ? "Configurazione valida" : "Non valida: autointersezioni";
+  // ordered comparison: the two largest areas in the quadrangular chambers
+  const a = [1, 2, 3, 4].map((i) => res.areas[i]), srt = a.slice().sort((x, y) => y - x);
+  const ordered = Math.min(a[0], a[1]) >= Math.max(a[2], a[3]);
+  const ord = ordered ? { ok: false } : Sandwich.compute(srt);
+  $("big").innerHTML = `
+   <div><div class="n">${v.valid ? fmt(res.perimeter) : "—"}</div><div class="l">perimetro${v.valid ? "" : ` (valore formale ${fmt(res.perimeter)})`}</div></div>
+   ${ord.ok && !ordered ? `<div><div class="n" style="font-size:26px">${fmt(ord.perimeter)}</div><div class="l">perimetro del sandwich ordinato (aree maggiori nelle quadrangolari)</div></div>` : ""}
+   <div><div class="n" style="font-size:22px">θ ${fmt(res.theta, 4)} · λ ${fmt(res.lam, 4)} · μ ${fmt(res.mu, 4)}</div><div class="l">parametri della carta, scala κ = ${fmt(res.kappa, 4)}${mode() === "a" ? ` · risolto con ${res.solver}` : ""}</div></div>`;
+  const chk = v.chart.map((c) => [c.ok, c.text]);
+  chk.push([!v.unbounded, "Nessun arco passa per l'infinito"]);
+  chk.push([v.areasPos, "Aree formali delle camere tutte positive"]);
+  chk.push([v.crossings.length === 0, v.crossings.length ? "Archi che si intersecano: " + v.crossings.map(([p, q]) => lab(p) + " con " + lab(q)).join("; ") : "Nessuna intersezione tra archi (test sui campioni dei nove archi)"]);
+  $("chk").innerHTML = chk.map(([ok, t]) => `<li><span class="${ok ? "y" : "x"}">${ok ? "✓" : "✗"}</span><span>${t}</span></li>`).join("");
+  $("vnote").textContent = v.valid
+    ? "Nella carta (Prop. sandwich chart) le condizioni su (θ, λ, μ) equivalgono a un sandwich stazionario regolare."
+    : "Le pressioni sono positive ma λμ ≥ 3: le due decorazioni triangolari si sovrappongono nella carta, l'interfaccia 1–2 ha lunghezza «negativa» e il disegno mostra la configurazione formale. Nel caso simmetrico (θ = 0, λ = μ) questo accade esattamente quando p₃ < p₁/3.";
+  $("tch").innerHTML = "<tr><th>Camera</th><th>area</th><th>pressione</th><th>p·a</th></tr>" +
+    [1, 2, 3, 4].map((i) => `<tr><td>${i} · ${NAMES[i]}</td><td>${fmt(res.areas[i])}</td><td>${fmt(res.pressures[i])}</td><td>${fmt(res.pressures[i] * res.areas[i])}</td></tr>`).join("") +
+    `<tr><td>2 Σ p·a</td><td></td><td></td><td>${fmt(res.virial)}</td></tr>`;
+  const order = ["12", "01", "20", "31", "32", "41", "42", "30", "40"];
+  $("ted").innerHTML = "<tr><th>Interfaccia</th><th>lunghezza</th><th>curvatura</th></tr>" +
+    order.map((e) => { const d = res.edges[e], [i, j] = d.labels, k = res.pressures[i] - (j ? res.pressures[j] : 0);
+      return `<tr><td>${lab(e)}</td><td>${fmt(d.length)}</td><td>${fmt(k)}</td></tr>`; }).join("") +
+    `<tr><td>totale</td><td>${fmt(res.perimeter)}</td><td></td></tr>`;
+}
+function lab(e) { const [i, j] = e.split("").map(Number); return `${i}–${j === 0 ? "esterno" : j}`; }
+
+const ro = new ResizeObserver(() => draw(last));
+ro.observe($("svg"));
+[4, 3, 2, 1].forEach((v, k) => { $("a" + (k + 1)).value = v; $("p" + (k + 1)).value = 1; });
+for (const x of ["a", "p"]) for (const i of [1, 2, 3, 4]) syncRange(x, i);
+run();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
