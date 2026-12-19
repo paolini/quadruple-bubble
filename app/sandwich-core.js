@@ -426,7 +426,7 @@
     const edges = {};
     for (const e in cl.edges) {
       const d = cl.edges[e];
-      edges[e] = { name: e, labels: d.labels, length: k * d.length, radius: k * d.radius, pts: d.pts.map(Tf), P: Tf(d.P), Q: Tf(d.Q) };
+      edges[e] = { name: e, labels: d.labels, length: k * d.length, radius: k * d.radius, pts: d.pts.map(Tf), P: Tf(d.P), Q: Tf(d.Q), M: Tf(d.M) };
     }
     const areas = {}, pressures = {};
     for (const i of [1, 2, 3, 4]) { areas[i] = k * k * cl.areas[i]; pressures[i] = cl.pressures[i] / k; }
@@ -456,7 +456,7 @@
     return r;
   }
 
-  const api = { inDomain, build, checkValidity, solveAreas, solvePressures, chartFromPressures, computeFromPressures, compute, g, CYCLES };
+  const api = { arcData, inDomain, build, checkValidity, solveAreas, solvePressures, chartFromPressures, computeFromPressures, compute, g, CYCLES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Sandwich = api;
 })(this);
