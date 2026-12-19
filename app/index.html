@@ -193,7 +193,12 @@ function show(res, msg) {
   }
   const v = res.validity;
   b.className = "badge " + (v.valid ? "ok" : "no");
-  b.textContent = v.valid ? "Configurazione valida" : "Non valida: autointersezioni";
+  // reasons, chart conditions first (same order as validity.chart), then the geometric tests
+  const why = ["|θ| ≥ π/3", "λμ ≥ 3", "λ g(θ) ≥ 1", "μ g(θ) ≥ 1", "λ, μ ≤ 0"].filter((_, i) => !v.chart[i].ok);
+  if (v.unbounded) why.push("arco per l'infinito");
+  if (!v.areasPos) why.push("aree non positive");
+  if (v.crossings.length) why.push("autointersezioni");
+  b.textContent = v.valid ? "Configurazione valida" : "Non valida: " + why.join(", ");
   // ordered comparison: the two largest areas in the quadrangular chambers
   const a = [1, 2, 3, 4].map((i) => res.areas[i]), srt = a.slice().sort((x, y) => y - x);
   const ordered = Math.min(a[0], a[1]) >= Math.max(a[2], a[3]);
