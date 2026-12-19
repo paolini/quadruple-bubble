@@ -738,14 +738,14 @@ Let $\vec S$ be any stationary sandwich with areas $\vec a$ in the roles $Q=\{1,
 
 \subsection{A M\"obius chart and area bookkeeping}\label{sec:chart}
 
-Let $\Sigma_0=\{|\arg z|<\pi/3\}$, $\Sigma_1=\{\pi/3<\arg z<\pi\}$ and $\Sigma_2=\{-\pi<\arg z<-\pi/3\}$.  They are bounded by the three rays of arguments $\pi/3$, $\pi$ and $-\pi/3$.  Let $\iota(z)=1/\bar z$; it preserves each ray and each sector.  Let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$ with vertices on these rays, and let $g$ be the radial function of $R_1$:
+Let $\vec G=(G_0,G_1,G_2)$ be the standard double bubble of $\Ch$ given by the sectors $G_0=\{|\arg z|<\pi/3\}$, $G_1=\{\pi/3<\arg z<\pi\}$ and $G_2=\{-\pi<\arg z<-\pi/3\}$.  They are bounded by the three rays of arguments $\pi/3$, $\pi$ and $-\pi/3$.  Let $\iota(z)=1/\bar z$; it preserves each ray and each sector.  Let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$ with vertices on these rays, and let $g$ be the radial function of $R_1$:
 \[
 g(\varphi)=-\frac{\cos\varphi}{\sqrt3}+\sqrt{\frac{\cos^2\varphi}{3}+\frac23}\quad(|\varphi|\le\pi/3),
 \qquad g(\varphi+2\pi/3)=g(\varphi).
 \]
-For $\lambda,\mu>0$, let $\mathcal S(\lambda,\mu)$ be the partition of $\Ch$ given by the three rays together with the chambers
+For $\lambda,\mu>0$, let $\vec F(\lambda,\mu)=(F_0,\dots,F_4)$ be the standard sandwich of $\Ch$ obtained by decorating both junctions of $\vec G$:
 \[
-E_3=R_\lambda,\qquad E_4=\iota(R_\mu),\qquad E_k=\Sigma_k\setminus(E_3\cup E_4)\ (k=1,2),\qquad E_0=\Sigma_0\setminus(E_3\cup E_4).
+F_3=R_\lambda,\qquad F_4=\iota(R_\mu),\qquad F_k=G_k\setminus(F_3\cup F_4)\ (k=0,1,2).
 \]
 For $|\theta|<\pi/3$ put $\Psi_\theta(z)=1/(z-e^{i\theta})$, and
 \[
@@ -753,13 +753,13 @@ U=\{(\theta,\lambda,\mu):|\theta|<\pi/3,\ \lambda,\mu>0,\ \lambda\mu<3,\ \lambda
 \]
 
 \begin{proposition}[Sandwich chart]\label{prop:sandwich-chart}
-For $(\theta,\lambda,\mu)\in U$, $\Psi_\theta(\mathcal S(\lambda,\mu))$ is a stationary sandwich in which chambers $1,2$ are quadrangular and chambers $3,4$ triangular.  Conversely, every such sandwich is similar to $\Psi_\theta(\mathcal S(\lambda,\mu))$ for exactly one $(\theta,\lambda,\mu)\in U$.
+For $(\theta,\lambda,\mu)\in U$, $\Psi_\theta(\vec F(\lambda,\mu))$ is a stationary sandwich in which chambers $1,2$ are quadrangular and chambers $3,4$ triangular.  Conversely, every such sandwich is similar to $\Psi_\theta(\vec F(\lambda,\mu))$ for exactly one $(\theta,\lambda,\mu)\in U$.
 \end{proposition}
 
 \begin{proof}
 Removing chambers $3$ and $4$ by \cref{triangle-removal} leaves a standard double bubble with junctions $N,S$.  By \cref{lem:second-point}, the three circles through $N$ meet again at $S$.  A M\"obius map with $N\mapsto0$ and $S\mapsto\infty$ sends the double bubble to the three rays, with the labels fixed as above.  Choose the orientation of the plane so that the three labelled sectors
 are in the stated cyclic order. The only remaining freedom is
-$z\mapsto kz$, $k>0$.  The planar point $\infty$ goes to a point of $\Sigma_0$, and we normalize it to $e^{i\theta}$.
+$z\mapsto kz$, $k>0$.  The planar point $\infty$ goes to a point of $G_0$, and we normalize it to $e^{i\theta}$.
 
 By \cref{prop:decoration-normal-form}, the decoration of $N$ is some $R_\lambda$.  Applying the proposition in the chart $\iota$, which exchanges $0$ and $\infty$, the decoration of $S$ is some $\iota(R_\mu)$.  Along a ray of argument $\varphi$ the two decorations occupy the radial
 intervals $[0,\lambda g(\varphi)]$ and $[1/(\mu g(\varphi)),\infty]$.
@@ -775,10 +775,10 @@ For $k=0,1,2$ and an admissible decoration size $s$, set
 \]
 and write $f(\theta,s)=f_\theta(s)$. Let
 \[
- B_1(\theta)=\iint_{\Sigma_1}|z-e^{i\theta}|^{-4}\,dx\,dy,
+ B_1(\theta)=\iint_{G_1}|z-e^{i\theta}|^{-4}\,dx\,dy,
  \qquad B_2(\theta)=B_1(-\theta).
 \]
-The four chamber areas of $\Psi_\theta(\mathcal S(\lambda,\mu))$ are
+The four chamber areas of $\Psi_\theta(\vec F(\lambda,\mu))$ are
 \begin{align*}
  A_1&=B_1(\theta)-m_1(\theta,\lambda)-m_1(\theta,\mu),\\
  A_2&=B_2(\theta)-m_2(\theta,\lambda)-m_2(\theta,\mu),\\
@@ -790,8 +790,8 @@ The map $\Psi_\theta\iota\Psi_\theta^{-1}$ is an anti-M\"obius map
 fixing infinity, because $\iota$ fixes $e^{i\theta}$. It is therefore
 an anti-similarity. It preserves the bounded standard double bubble,
 so its scale factor is one. Hence the two decoration sites have the
-same sector-area functions. Conjugation exchanges $\Sigma_1$ and
-$\Sigma_2$, fixes $R_s$, and replaces $\theta$ by $-\theta$.
+same sector-area functions. Conjugation exchanges $G_1$ and
+$G_2$, fixes $R_s$, and replaces $\theta$ by $-\theta$.
 Area transformation now gives all the formulas.
 \end{proof}
 
@@ -806,9 +806,9 @@ On $U$:
 \begin{proof}
 (a) Planar areas are $\iint|z-e^{i\theta}|^{-4}\,dx\,dy$ over chart regions.  Conjugation maps the chart region of chamber $1$ onto that of chamber $2$, so
 \[
-A_2=\iint_{E_1}|z-e^{-i\theta}|^{-4}\,dx\,dy.
+A_2=\iint_{F_1}|z-e^{-i\theta}|^{-4}\,dx\,dy.
 \]
-For $z\in\Sigma_1$ and $\theta>0$, $|z-e^{i\theta}|<|z-e^{-i\theta}|$.
+For $z\in G_1$ and $\theta>0$, $|z-e^{i\theta}|<|z-e^{-i\theta}|$.
 
 (b) follows from \cref{cor:decoration-monotone}.
 \end{proof}
@@ -835,7 +835,7 @@ In particular $r_\theta'(s)=-s^{-2}-2/3<0$.
 \end{lemma}
 \begin{proof}
 The two exterior rays, after $\Psi_\theta$, have signed curvatures
-$\sqrt3\cos\theta\mp\sin\theta$. The side of $R_s$ facing $\Sigma_0$
+$\sqrt3\cos\theta\mp\sin\theta$. The side of $R_s$ facing $G_0$
 lies on the circle of centre $-s/\sqrt3$ and radius $s$. The signed curvature
 of its image is
 \[
@@ -1669,12 +1669,12 @@ isoperimetric cluster at the resulting positive volumes gives $\vec E$.
 For weak minimality, $J$ is strictly increasing in each area coordinate:
 on a compact positive coordinate segment it is absolutely continuous and
 has a positive derivative except at finitely many ordering crossings, with
-both one-sided derivatives positive at a crossing. If $\vec F$ had volumes
-$\vec b\ge\vec a^*$ and $P(\vec F)<P(\vec E)$, then
+both one-sided derivatives positive at a crossing. If $\vec E'$ had volumes
+$\vec b\ge\vec a^*$ and $P(\vec E')<P(\vec E)$, then
 \[
- \frac{P(\vec F)}{J(\vec b)}\le\frac{P(\vec F)}{J(\vec a^*)}<\nu,
+ \frac{P(\vec E')}{J(\vec b)}\le\frac{P(\vec E')}{J(\vec a^*)}<\nu,
 \]
-a contradiction. The same argument excludes $P(\vec F)=P(\vec E)$ whenever $\vec b\ne\vec a^*$.
+a contradiction. The same argument excludes $P(\vec E')=P(\vec E)$ whenever $\vec b\ne\vec a^*$.
 \end{proof}
 
 \subsection{Reference triangles and the strict-order comparison}\label{reference-triangles}
