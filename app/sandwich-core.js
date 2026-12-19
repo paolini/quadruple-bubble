@@ -108,6 +108,27 @@
     return { straight: false, length: r * alpha, seg: side < 0 ? segA : -segA, alpha, radius: r, center: O, ccw, curv: (ccw ? 1 : -1) / r };
   }
 
+  // Points of the circular arc P -> M -> Q, uniformly spaced in arc length (nSamples per half
+  // turn, at least nSamples in all). No center is computed, so nearly straight arcs are safe:
+  // w = (z - P)/(z - Q) maps the arc to the ray through w(M); the point at fraction t of the
+  // arc, of angle alpha, has |w| = sin(t alpha/2) / sin((1-t) alpha/2).
+  function sampleArc(P, M, Q, nSamples) {
+    const wM = mul(sub(M, P), inv(sub(M, Q)));
+    const u = scl(wM, 1 / abs(wM));
+    const beta = Math.abs(Math.atan2(wM.im, wM.re)); // angle P-M-Q
+    const alpha = 2 * (Math.PI - beta);
+    const n = Math.max(nSamples, Math.ceil(nSamples * alpha / Math.PI));
+    const pts = [P];
+    for (let i = 1; i < n; i++) {
+      const t = i / n;
+      const s = alpha < 1e-9 ? t / (1 - t) : Math.sin(t * alpha / 2) / Math.sin((1 - t) * alpha / 2);
+      const w = scl(u, s);
+      pts.push(mul(sub(P, mul(Q, w)), inv(sub(C(1, 0), w))));
+    }
+    pts.push(Q);
+    return pts;
+  }
+
   // Build the formal physical cluster for chart parameters (unit scale kappa=1).
   function build(theta, lam, mu, nSamples) {
     nSamples = nSamples || 0;
@@ -122,15 +143,16 @@
       d.P = P; d.Q = Q; d.M = M; d.name = name; d.labels = EDGE_LABELS[name];
       // minimal distance of the chart edge from the pole (to detect arcs through infinity)
       let dmin = Infinity;
-      const pts = [];
       const n = Math.max(nSamples, 48);
-      for (let i = 0; i <= n; i++) {
-        const z = f(i / n);
-        dmin = Math.min(dmin, abs(sub(z, pole)));
-        if (nSamples) pts.push(Psi(z));
-      }
+      for (let i = 0; i <= n; i++) dmin = Math.min(dmin, abs(sub(f(i / n), pole)));
       d.poleDist = dmin;
-      if (nSamples) d.pts = pts;
+      if (nSamples) {
+        if (dmin < 1e-9) {
+          // arc through infinity (invalid configuration): keep chart-uniform samples
+          d.pts = [];
+          for (let i = 0; i <= n; i++) d.pts.push(Psi(f(i / n)));
+        } else d.pts = sampleArc(P, M, Q, nSamples);
+      }
       edges[name] = d;
     }
     const areas = {};
