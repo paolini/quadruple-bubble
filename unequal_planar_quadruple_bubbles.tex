@@ -51,7 +51,7 @@ pdfkeywords={planar clusters, quadruple bubble, perimeter minimization}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\cT}{\mathcal{T}}
-\newcommand{\Ch}{\widehat{\mathbb C}}
+\newcommand{\hCC}{\widehat{\mathbb C}}
 % Vectors (of areas, pressures, ...) and clusters are set in bold.
 \renewcommand{\vec}[1]{\mathbf{#1}}
 
@@ -77,7 +77,13 @@ stationary sandwich, pressure comparison.
 \section{Introduction and main theorem}
 A planar $N$-cluster is a family $\vec E=(E_1,\ldots,E_N)$ of pairwise
 disjoint measurable sets of finite area and finite perimeter, with
-disjointness understood up to null sets. Its exterior is
+disjointness understood up to null sets. We allow empty chambers
+and call the cluster \emph{degenerate} if $|E_i|=0$ for some
+$i\in\{1,\ldots,N\}$, and \emph{nondegenerate} otherwise.
+Empty chambers retain their labels and may be omitted when describing
+the geometry of the cluster. In particular, we may view a triple
+bubble as a degenerate four-cluster with one empty chamber.
+The exterior of $\vec E$ is
 $E_0=\R^2\setminus\bigcup_{i=1}^N E_i$, its area vector is
 $\vec a(\vec E)=(|E_1|,\ldots,|E_N|)$, and its perimeter is
 \[
@@ -92,7 +98,7 @@ topological restriction is imposed. Existence and planar regularity
 give minimizers with bounded chambers and finitely many circular arcs
 or straight segments meeting in triples at $120^\circ$; see
 \cite[Theorems~2.1--2.2]{PaoliniTortorelli2020}. For these regular
-representatives, the first variation gives one pressure $p_i$ per label,
+representatives, the first variation gives one pressure $p_i$ per nonempty label,
 normalized by $p_0=0$, with inward interface curvature $p_i-p_j$.
 We use ``stationary'' with this global pressure compatibility included.
 A weak minimizer for targets $\vec a$ minimizes perimeter under the
@@ -423,7 +429,7 @@ The equality statement follows from either strict step above.
 
 \subsection{M\"obius normal form of decorations}\label{sec:mobius-decoration}
 
-Throughout, M\"obius maps act on $\Ch=\mathbb C\cup\{\infty\}$.
+Throughout, M\"obius maps act on $\hCC=\mathbb C\cup\{\infty\}$.
 They preserve angles and generalized circles.
 At a regular triple junction three circular arcs meet at angles
 $2\pi/3$. Orient them cyclically around the junction and let
@@ -462,7 +468,7 @@ anti-M\"obius maps such as $z\mapsto1/\bar z$, since conjugation does
 not change $|M'|$.
 
 \begin{lemma}[Second common point]\label{lem:second-point}
-Let $v$ be a triple junction of a stationary planar cluster.  The three circles or lines containing the three incident arcs pass through a second common point $v'\in\Ch$.  One has $v'=\infty$ if and only if the three arcs are straight.
+Let $v$ be a triple junction of a stationary planar cluster.  The three circles or lines containing the three incident arcs pass through a second common point $v'\in\hCC$.  One has $v'=\infty$ if and only if the three arcs are straight.
 \end{lemma}
 This can be found in \cite{WichiramalaThesis2002}; see also
 \cite[Lemma~2.10]{TamagniniThesis}, where it is shown that, for three
@@ -471,22 +477,22 @@ equivalent to the three supporting circles meeting again at a single
 point of the extended plane.
 
 M\"obius maps do not preserve a privileged unbounded region, so in
-$\Ch$ we work with partitions rather than clusters. A \emph{partition}
-of $\Ch$ is a finite family of disjoint open regions whose closures
-cover $\Ch$ and whose boundaries consist of finitely many arcs of
+$\hCC$ we work with partitions rather than clusters. A \emph{partition}
+$\vec F=(F_0,\dots,F_n)$ of $\hCC$ is a finite family of disjoint open regions whose closures
+cover $\hCC$ and whose boundaries consist of finitely many arcs of
 generalized circles. It is \emph{stationary} if these arcs meet in
 threes at angles $2\pi/3$ and, at every triple junction, the three
 supporting generalized circles meet again at a second common point.
 M\"obius and anti-M\"obius maps send stationary partitions to stationary
 partitions. By \cref{lem:second-point}, a stationary planar cluster is a
-stationary partition of $\Ch$, whose exterior chamber is the region
+stationary partition of $\hCC$, whose exterior chamber is the region
 containing $\infty$. Conversely, by the equivalence quoted above, a
 stationary partition in which $\infty$ is an interior point of a region
 satisfies the local curvature balance at every junction, and in the
 setting described at the beginning of this subsection it is a stationary
 planar cluster.
 
-For $\lambda>0$ let $R_\lambda$ be the Reuleaux triangle of width $\lambda$ centred at $0$.  Its vertices lie at distance $\lambda/\sqrt3$ from $0$, and each side is an arc of radius $\lambda$ centred at the opposite vertex.  Two elementary facts will be used repeatedly.  At each vertex, the outward radial ray is the exterior angle bisector and forms an angle $2\pi/3$ with each of the two inward side tangents.  And $R_\lambda$ is strictly star-shaped with respect to $0$: $z\cdot\nu>0$ on $\partial R_\lambda$.
+For $s>0$ let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$.  Its vertices lie at distance $s/\sqrt3$ from $0$, and each side is an arc of radius $s$ centred at the opposite vertex.  Two elementary facts will be used repeatedly.  At each vertex, the outward radial ray is the exterior angle bisector and forms an angle $2\pi/3$ with each of the two inward side tangents.  And $R_s$ is strictly star-shaped with respect to $0$: $z\cdot\nu>0$ on $\partial R_s$.
 
 \begin{lemma}[Exterior circles of a triangular component]\label{lem:exterior-circles}
 Let $T$ be a bounded triangular component of a regular stationary planar
@@ -495,6 +501,8 @@ circle containing the edge that leaves $V_k$ outside $T$. Then
 $C_1,C_2,C_3$ have exactly two common points $v$ and $v'$, with $v\in T$
 and $v'\notin\overline T$. The arcs of the $C_k$ from $V_k$ to $v$ lie in
 $T$, are disjoint except at $v$, and meet there at angles $2\pi/3$.
+Moreover, every M\"obius map sending $v$ to $0$ and $v'$ to $\infty$
+maps $T$ onto a Reuleaux triangle centred at $0$.
 \end{lemma}
 
 See \cite{WichiramalaThesis2002},
@@ -502,83 +510,40 @@ See \cite{WichiramalaThesis2002},
 \cite[Lemma~2.22]{TamagniniThesis}.
 
 \begin{proof}
-Let $F$ be a M\"obius map sending $V_1,V_2,V_3$ to the vertices
-$A_1,A_2,A_3$ of an equilateral triangle $\Delta_0$ with centre $c$.
-After a similarity, and possibly a reflection, which do not affect the
-argument, $A_1=0$, $A_2=1$ and $A_3=e^{i\pi/3}$. Let $\sigma_{ij}$ be the
-side of $T$ joining $V_i$ and $V_j$, put $T^*=F(T)$, and let
-$p=F^{-1}(\infty)$ be the pole; it is not a vertex. M\"obius maps
-preserve angles and generalized circles. Hence $T^*$ is a region of
-$\Ch$ bounded by the three arcs $F(\sigma_{ij})$, with interior angles
-$2\pi/3$. By \cref{lem:second-point}, at each $A_k$ the circles of the two
-sides and $F(C_k)$ have a second common point.
+Number the vertices in the positive boundary orientation of $T$ and let
+$F$ be the M\"obius map taking them to the counterclockwise vertices
+$A_1,A_2,A_3$ of an equilateral triangle with centre $c$. We claim that
+$F(T)$ is the Reuleaux triangle on these vertices.
 
-\emph{The pole is not on $\partial T$.} Suppose that $p$ lies on a side,
-say $\sigma_{12}$. Then $F(\sigma_{12})$ is the complement of the open
-segment $(A_1,A_2)$ in the real line, and $T^*$ lies on one side of the
-real line along both half-lines. At $A_1$ the side $F(\sigma_{13})$
-leaves in direction $e^{\pm i\pi/3}$, at angle $2\pi/3$ from the negative
-real axis. If $T^*$ lies above the real line, this direction is
-$e^{i\pi/3}$. The side is then tangent to its chord at $A_1$, so it is the
-segment $[A_1,A_3]$. In the same way $F(\sigma_{23})=[A_2,A_3]$, and the
-angle of $T^*$ at $A_3$ is $5\pi/3$, a contradiction. If $T^*$ lies below
-the real line, the direction is $e^{-i\pi/3}$. The only circle through
-$A_1$ and $A_3$ with this tangent at $A_1$ is the circumcircle of
-$\Delta_0$. Running from $A_1$ in this direction, it reaches $A_2$ before
-$A_3$, so $F(\sigma_{13})$ would contain the vertex $A_2$, again a
-contradiction.
-
-\emph{Shape of $T^*$.} Let $R=T^*$ if $p\notin\overline T$, and
-$R=\Ch\setminus\overline{T^*}$ if $p\in T$. In both cases $R$ is a
-bounded Jordan domain with vertices $A_k$ and interior angles
-$\alpha=2\pi/3$, respectively $\alpha=4\pi/3$. For each side, let
-$\varphi_{ij}\in(-\pi,\pi)$ be the angle between the side and its chord at
-either endpoint, positive when the side is convex as seen from $R$. Its
-total curvature is then $2\varphi_{ij}$. Put $\beta=\pi/3$ if $\partial R$,
-positively oriented, visits $A_1,A_2,A_3$ counterclockwise, and
-$\beta=5\pi/3$ otherwise. Comparing the tangent of $\partial R$ with the
-chords at the vertex $A_k$, and using Hopf's theorem of turning
-tangents, we obtain
+Take indices modulo three and measure directed angles modulo $2\pi$.
+Let $\theta_k$ be the angle from the initial tangent of the oriented
+side $A_kA_{k+1}$ of $F(T)$ to its chord. By reflection in the
+perpendicular bisector, the angle from the chord to the final tangent
+is also $\theta_k$, even for a straight side passing through $\infty$.
+At $A_k$ the chords turn by $2\pi/3$ and the tangents by $\pi/3$, so
 \[
-s_k:=\varphi_{ki}+\varphi_{kj}\equiv\alpha-\beta\pmod{2\pi},
-\qquad
-s_1+s_2+s_3=2\sum\varphi_{ij}=3\alpha-\pi,
+  \theta_{k-1}+\theta_k\equiv\pi/3\pmod{2\pi}.
 \]
-where $\{i,j,k\}=\{1,2,3\}$. Moreover $|s_k|<2\pi$, and $|s_k-s_l|<2\pi$,
-since $s_k-s_l$ is a difference of two of the $\varphi_{ij}$.
-\begin{itemize}
-\item If $\alpha=2\pi/3$ and $\beta=\pi/3$, then
-$s_k\in\{\pi/3,-5\pi/3\}$ and $\sum s_k=\pi$. Hence all $s_k=\pi/3$, and
-all $\varphi_{ij}=\pi/6$.
-\item If $\alpha=4\pi/3$ and $\beta=\pi/3$, then $s_k\in\{\pi,-\pi\}$ and
-$\sum s_k=3\pi$. Hence all $s_k=\pi$, and all $\varphi_{ij}=\pi/2$.
-\item If $\beta=5\pi/3$, the admissible values of $s_k$ differ by $2\pi$,
-and the prescribed sum forces two different values. This contradicts
-$|s_k-s_l|<2\pi$.
-\end{itemize}
-Thus, if $p\notin\overline T$, then $T^*$ is the Reuleaux triangle on
-$\Delta_0$, whose sides are arcs of radius $1$ centred at the opposite
-vertices. If $p\in T$, then $R$ is the union of $\Delta_0$ with the three
-closed half-discs having its sides as diameters.
+Subtracting these three equations in pairs shows that all $\theta_k$
+are equal, hence all are $\pi/6$ or all are $\pi/6+\pi$.
 
-\emph{The exterior circles.} At $A_k$ the circles of the two sides meet
-again at a point $X_k$ of the line $A_kc$. In the first case $X_k$ is the
-reflection of $A_k$ in the opposite side; in the second case it is the
-midpoint of the opposite side. The configuration of the two sides at $A_k$
-is symmetric in the line $A_kc$. The circle $F(C_k)$ makes angles
-$2\pi/3$ with both sides, so it is tangent to this line at $A_k$. It also
-passes through $X_k\ne A_k$, so it is the line $A_kc$. Thus the three
-circles $F(C_k)$ are the three symmetry axes of $\Delta_0$. They meet
-exactly at $c$ and at $\infty$, at angles $2\pi/3$.
+In either case the tangent lines are those of the Reuleaux triangle,
+so the supporting circles coincide with its side circles. The second
+choice would select all three major arcs. But the two major arcs
+incident at $A_k$ also meet at its reflection $X_k$ across the opposite
+side, contradicting simplicity of the boundary. Thus the sides are the
+minor arcs, and their orientation proves the claim.
 
-If $p\notin\overline T$, the segments $[A_k,c]$ lie in the convex set
-$T^*$, and $\infty\notin\overline{T^*}$. If $p\in T$, the half-lines from
-$A_k$ pointing away from $c$ avoid $\Delta_0$. They also avoid the
-half-discs, which lie in the strips over their diameters. Hence these
-half-lines lie in $T^*$ and meet at $\infty\in T^*$, while
-$c\in\Delta_0\subset R$ lies outside $\overline{T^*}$. Applying $F^{-1}$
-gives the statement, with $v=F^{-1}(c)$ and $v'=p$ in the first case, and
-$v=p$ and $v'=F^{-1}(c)$ in the second.
+By symmetry the exterior edge at $A_k$ is tangent to the line $A_kc$.
+By \cref{lem:second-point}, $F(C_k)$ also passes through $X_k$, which
+lies on that line. Hence $F(C_k)$ is the line $A_kc$. The three lines
+meet at $c$ and $\infty$, and the segments from the vertices to $c$
+lie inside the Reuleaux triangle except at their initial points and
+meet at angles $2\pi/3$. Applying $F^{-1}$ gives the result with
+$v=F^{-1}(c)$ and $v'=F^{-1}(\infty)$.
+If $M(v)=0$ and $M(v')=\infty$, then $M\circ F^{-1}$ fixes $\infty$
+and sends $c$ to $0$, so it has the form $z\mapsto a(z-c)$ with
+$a\ne0$. This similarity sends $F(T)$ to a Reuleaux triangle centred at $0$.
 \end{proof}
 
 \begin{proposition}[Removal of a triangular component]\label{triangle-removal}
@@ -586,7 +551,8 @@ Let $T$ be a bounded triangular component of a regular stationary
 cluster. The three incident edges that are not sides of $T$ can be
 prolonged inside $T$ to a regular triple junction. Replacing $T$ by this
 triod preserves all other interfaces and the pressures of the remaining
-labels. If $T$ is an entire label, that label disappears.
+labels. If $T$ is an entire chamber, its label is retained
+and the chamber becomes empty.
 \end{proposition}
 \begin{proof}
 By \cref{lem:exterior-circles}, the three incident edges are prolonged
@@ -597,7 +563,7 @@ junction is stationary by \cref{lem:second-point}. See also
 \cite[Theorem~2.4]{PaoliniTortorelli2020}.
 The prolongations stay on the original supporting circles, and therefore
 retain the corresponding pressure differences. The existing pressure
-vector, with the deleted label omitted when appropriate, consequently
+vector, restricted to the nonempty chambers, consequently
 still satisfies all interface equations. This proves the pressure claim.
 \end{proof}
 
@@ -607,171 +573,148 @@ arcs are straight, and then transfer it to a general junction by a
 M\"obius map.
 
 \begin{lemma}[Reuleaux decorations in normal form]\label{lem:reuleaux-normal}
-Let $\mathcal P$ be a stationary partition of $\Ch$.
-\begin{enumerate}[label=(\alph*)]
-\item Suppose that $0$ is a triple junction of $\mathcal P$ whose three
+Let $\vec F$ be a stationary partition of $\hCC$. Suppose that
+$0$ is a triple junction of $\vec F$ whose three
 incident edges are straight segments $[0,e_k]$, $k=1,2,3$, with an
-infinite ray allowed when $e_k=\infty$. Let $R_\lambda$ have its
-vertices on these rays, let $\Gamma_{\rm other}$ be the union of the
-other edges of $\mathcal P$, and put
+infinite ray allowed when $e_k=\infty$. Let $R_s$ be the Reuleaux
+triangle of width $s$ centred at $0$ with vertices on these rays.
+Let $S$ be the union of all other edges of $\vec F$, including their
+endpoints, and put
 \[
-\begin{split}
-\lambda_{\rm edge}&=\sqrt3\min_k|e_k|,\\
-\lambda_{\rm other}&=\inf\{\lambda>0:
-\overline{R_\lambda}\cap\Gamma_{\rm other}\ne\varnothing\},\\
-\lambda_{\rm end}&=\min\{\lambda_{\rm edge},\lambda_{\rm other}\},
-\end{split}
+s^*=\inf\{s>0:
+\overline{R_s}\cap S\ne\varnothing\},
 \]
-with $\inf\varnothing=+\infty$. For $0<\lambda<\lambda_{\rm end}$,
-making $R_\lambda$ a new region, removing it from the three regions
+with $\inf\varnothing=+\infty$. For $0<s<s^*$,
+making $R_s$ a new region, removing it from the three regions
 incident to $0$, and erasing the parts of the three segments inside it,
-gives a stationary partition, which coincides with $\mathcal P$ outside
-$R_\lambda$. The triangles $R_\lambda$ are strictly nested, depend
-continuously on $\lambda$, and shrink to $0$ as $\lambda\to0$.
-\item Suppose that $T\subset\mathbb C$ is a bounded triangular region of
-$\mathcal P$ whose three exterior edges are straight.
-Then $T$ is a Reuleaux triangle, and the lines of the exterior
-edges meet at its centre $c$. Replacing $T$ by the three segments from
-$c$ to its vertices gives a stationary partition in which, after the
-translation $z\mapsto z-c$, the junction $0$ is as in (a) and $T-c$ is
-one of the triangles $R_\lambda$ with $\lambda<\lambda_{\rm end}$.
-\end{enumerate}
+gives a stationary partition, which coincides with $\vec F$ outside
+$R_s$. The triangles $R_s$ are strictly nested, depend
+continuously on $s$, and shrink to $0$ as $s\to0$.
 \end{lemma}
 
 \begin{proof}
-For (a), recall that $R_\lambda=\lambda R_1$ is strictly star-shaped
+Recall that $R_s=s R_1$ is strictly star-shaped
 with respect to $0$; hence the triangles are strictly nested, depend
-continuously on $\lambda$, and shrink to $0$. For
-$\lambda<\lambda_{\rm edge}$ the vertices, at distance $\lambda/\sqrt3$
-from $0$, lie on the open segments. For $\lambda<\lambda_{\rm other}$
-the closure of $R_\lambda$ meets no other edge. Thus the insertion
+continuously on $s$, and shrink to $0$. Every finite
+$e_k$ belongs to $S$, so $s^*\le\sqrt3\min_k|e_k|$.
+For $s<s^*$ the vertices, at distance $s/\sqrt3$
+from $0$, therefore lie on the open segments, and $\overline{R_s}$
+meets no other edge. Thus the insertion
 replaces exactly the inner parts of the three segments, and the old
 junctions are unchanged. At a new vertex $V$ the outer radial segment
 meets the two sides at angles $2\pi/3$. The two sides lie on the circles
-of radius $\lambda$ centred at the other two vertices $A,B$. These
+of radius $s$ centred at the other two vertices $A,B$. These
 circles meet again at the reflection of $V$ in the line $AB$, which lies
-on the line $0V$, the symmetry axis of $R_\lambda$ through $V$. Hence
+on the line $0V$, the symmetry axis of $R_s$ through $V$. Hence
 the three supporting circles at $V$ have a second common point, and the
 new partition is stationary.
-
-For (b), at each vertex of $T$ the exterior edge is straight. Local
-curvature balance hence gives equal curvatures on the three sides of
-$T$. Hopf's theorem of turning tangents gives $kP(T)=\pi$, so their common inward curvature
-$k$ is positive. Thus $T$ is a strictly convex circular triangle. The
-curvature--angle formula of \cref{sec:triangle-shape} makes its three
-turning angles equal, and hence it is a Reuleaux triangle. The lines of
-the exterior edges are its exterior angle bisectors and therefore meet at
-its centre $c$. The three segments from $c$ to the vertices prolong the
-exterior edges and meet at $c$ at angles $2\pi/3$; being straight, their
-supporting lines meet again at $\infty$, so the new junction is
-stationary. The vertices of $T$ lie on the open segments, and the
-compact set $\overline T$ meets no other edge, so $\lambda<\lambda_{\rm
-end}$.
 \end{proof}
 
 \begin{lemma}[Decorations of a planar cluster]\label{lem:decoration}
-Let $v$ be a triple junction of a regular stationary planar cluster
-$\mathcal C$, with incident edges $\gamma_k$ and other endpoints $e_k$,
-$k=1,2,3$. Let $v'$ be the second common point from
-\cref{lem:second-point}, and assume that $v'$ belongs to none of the open
-edges $\gamma_k$; it may coincide with an endpoint $e_k$. Let $M$ be a
-M\"obius map with $M(v)=0$ and $M(v')=\infty$; it is unique up to
-$z\mapsto kz$, $k\in\mathbb C\setminus\{0\}$.
-\begin{enumerate}[label=(\alph*)]
-\item The partition $M(\mathcal C)$ of $\Ch$ is stationary, and its
-junction $0$ is as in \cref{lem:reuleaux-normal}(a), with edges
-$M(\gamma_k)=[0,M(e_k)]$. With $\lambda_{\rm end}$ as there, put
+Let $\vec E$ be a regular stationary planar $N$-cluster and fix a
+label $i\in\{1,\ldots,N\}$. If $E_i$ is a bounded triangular chamber
+$T$, remove it as in \cref{triangle-removal} to obtain the $N$-cluster
+$\vec E_0$ with empty $i$-th chamber, and denote the resulting triple
+junction by $v$. Alternatively, if $E_i=\varnothing$, choose a triple
+junction $v$ of $\vec E$, regard $T=\{v\}$ as a degenerate triangle
+of area zero, and set $\vec E_0=\vec E$.
+
+Denote the incident edges in $\vec E_0$ by $\gamma_k$ and
+their other endpoints by $e_k$, $k=1,2,3$. Assume that the second
+common point $v'$ from \cref{lem:second-point} lies in none of the
+open edges $\gamma_k$, although it may coincide with an endpoint $e_k$.
+
+Choose a M\"obius map $M$ with $M(v)=0$ and $M(v')=\infty$.
+Then $\vec F=M(\vec E_0)$ is a stationary partition of $\hCC$ with
+edges $M(\gamma_k)=[0,M(e_k)]$ at $0$, as in \cref{lem:reuleaux-normal}.
+For $s>0$, let $R_s$ be the Reuleaux triangle of width $s$ centred at
+$0$ with vertices on the rays determined by these edges. Let $S$ be
+the union of the other edges of $\vec F$, including their endpoints, and set
 \[
-\lambda_\infty=\inf\{\lambda>0:M(\infty)\in\overline{R_\lambda}\},
-\qquad
-\lambda_{\rm pl}=\min\{\lambda_{\rm end},\lambda_\infty\}.
+s^*=\sup\{s>0:
+\overline{R_s}\cap S=\varnothing
+\ \text{and}\ M(\infty)\notin\overline{R_s}\}.
 \]
-For $0<\lambda<\lambda_{\rm pl}$ the region
-$D(\lambda)=M^{-1}(R_\lambda)$ is bounded, and inserting it as a new
-chamber gives a regular stationary planar cluster in which the pressures
-of the old chambers are unchanged.
-\item The area $t(\lambda)=|D(\lambda)|$ is real analytic, with
-$t'(\lambda)>0$, and $t(\lambda)\to0$ as $\lambda\to0$. Hence $t$ is an
-analytic diffeomorphism of $(0,\lambda_{\rm pl})$ onto an interval
-$(0,t_{\rm end})$. The losses $|D(\lambda)\cap X|$ of the three chambers
-$X$ incident to $v$ are positive, real analytic and strictly increasing.
-\item If $\lambda_{\rm pl}<\infty$, at $\lambda_{\rm pl}$ at least one of
-the following occurs: a vertex reaches an old endpoint; the boundary
-reaches another interface; or $\overline{R_\lambda}$ reaches the pole
-$M(\infty)$ of $M^{-1}$. In the last case $t_{\rm end}=+\infty$.
-\item Conversely, let $T$ be a bounded triangular chamber of
-$\mathcal C$, let $\mathcal C'$ be the cluster obtained by removing it as
-in \cref{triangle-removal}, with new junction $w\in T$, and let $w'$ be
-the second common point at $w$. Then $T=D(\lambda)$ for the junction $w$
-of $\mathcal C'$ and some $\lambda<\lambda_{\rm pl}$.
-\item Decorations at distinct junctions do not interact while their
-closures are disjoint.
+The threshold $s^*$ is finite. For $0<s<s^*$ define the
+\emph{decoration} of $v$ of \emph{width} $s$ by $D_s=M^{-1}(R_s)$.
+Set $D_0=\varnothing$ and write
+\[
+t(s)=|D_s|,\qquad t^*=\sup_{0\le s<s^*}t(s).
+\]
+For $0\le s<s^*$, let $\vec E_{t(s)}$ be the $N$-cluster obtained
+from $\vec E_0$ by setting its $i$-th chamber equal to $D_s$ and
+removing $D_s$ from the other regions, including the exterior.
+Then the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item Each $D_s$ is bounded and $\vec E_{t(s)}$ is a regular stationary
+planar cluster preserving the pressures of all nonempty chambers
+of $\vec E_0$.
+Moreover,
+\[
+|T|<t^*,\qquad \vec E_{|T|}=\vec E.
+\]
+\item The area function $t$ is continuous and strictly increasing from
+$[0,s^*)$ onto $[0,t^*)$. For each chamber $C$ of $\vec E_0$ incident
+to $v$, the area loss $|D_s\cap C|$ is continuous and strictly
+increasing from zero.
+\item At $s=s^*$ at least one of the following occurs: a vertex of
+$R_s$ reaches an endpoint $M(e_k)$, its boundary meets another
+interface of $\vec F$, or its boundary reaches the pole $M(\infty)$
+of $M^{-1}$. In the last case $t^*=+\infty$.
+\item Decorations at distinct junctions of $\vec E_0$ using distinct empty labels
+can be performed
+in either order with the same result whenever their closures are disjoint.
 \end{enumerate}
 \end{lemma}
 
-We call the regions $D(\lambda)$ the \emph{decorations} of $v$, and
-$\lambda$ their \emph{width}. Replacing $M$ by $kM$ replaces $R_\lambda$
-by $R_{|k|\lambda}$, up to a rotation, while
-$(kM)^{-1}(R_{|k|\lambda})=M^{-1}(R_\lambda)$. Thus the family of
-decorations of $v$ is intrinsic, and the width is determined up to a
-common positive factor. By (b) the decorations can instead be
-parametrized by their area: we write $D_t$ for the decoration with
-$|D_t|=t\in(0,t_{\rm end})$, and $\ell_X(t)=|D_t\cap X|$ for the losses;
-these do not depend on the choice of $M$. Removing a triangular chamber
-as in \cref{triangle-removal} is called \emph{inverse decoration}.
-
 \begin{proof}
-M\"obius maps preserve stationary partitions, and the supporting
-circles at $v$ pass through $v$ and $v'$, so they are mapped to lines
-through $0$. The exclusion of $v'$ from the open edges ensures that the
-images of the edges are the initial segments rather than arcs of a line
-passing through infinity. This proves the first assertion of (a). For
-$\lambda<\lambda_{\rm end}$, \cref{lem:reuleaux-normal}(a) gives a
-stationary partition, and $M^{-1}$ maps it to a stationary partition.
-Since $M(\infty)\notin\overline{R_\lambda}$, the region $D(\lambda)$ is
-bounded and $\infty$ stays in the exterior chamber; hence the result is
-a stationary planar cluster. Its pressures are computed as follows. The
-new side curvatures determine a single new pressure: at each vertex the
-differences with the two old neighbouring pressures agree. Going around
-the three vertices gives the same value for all three sides. All old
-interfaces outside $D(\lambda)$ are unchanged, so all old pressures
-remain unchanged.
+The supporting circles at $v$ pass through $v$ and $v'$, so $M$ sends
+them to lines through $0$ and preserves stationarity. Since $v'$ is
+not interior to any $\gamma_k$, each image is the segment $[0,M(e_k)]$,
+a ray if $e_k=v'$. Small closed triangles avoid both $S$ and $M(\infty)$.
+If $M(\infty)$ is finite, $R_s=sR_1$ contains it for all sufficiently
+large $s$. Otherwise $M$ is a similarity and the finite endpoints
+$M(e_k)$ belong to $S$. Thus $0<s^*<\infty$.
 
-For (b), write $\mathcal J=|(M^{-1})'|^2$. Using $R_\lambda=\lambda R_1$,
-shape differentiation yields
-\[
-t'(\lambda)
-=\frac1\lambda\int_{\partial R_\lambda}
- \mathcal J(z)(z\cdot\nu)\,ds>0.
-\]
-Since $D(\lambda)$ shrinks to $v$, $t(\lambda)\to0$. Since $R_\lambda$
-contains a neighbourhood of $0$, it meets each of the three sectors in
-positive area. The radial shell meets each sector in positive area as
-well, so the three losses are strictly increasing. Analyticity follows
-by pulling the integrals back to fixed sectors of $R_1$, whose distance
-from the inverse pole is positive on every compact subinterval of
-$(0,\lambda_{\rm pl})$.
+For (a), let $0<s<s^*$. By \cref{lem:reuleaux-normal}, inserting $R_s$
+into $\vec F$ gives a stationary partition. Since $\overline{R_s}$
+avoids $M(\infty)$, pulling back by $M^{-1}$ gives a bounded chamber
+$D_s$ and leaves $\infty$ in the exterior chamber. Keeping the old
+pressures, each side of $D_s$ determines a pressure for the new chamber.
+At each vertex the curvature balance makes the values determined by
+the two incident sides agree. Thus a single new pressure suffices.
 
-The alternatives in (c) follow from the definitions of
-$\lambda_{\rm edge}$, $\lambda_{\rm other}$ and $\lambda_\infty$. If the
-inverse pole is reached, a fixed-angle cone in $R_\lambda$ approaches it
-and integration of $c|z-M(\infty)|^{-4}$ over that cone diverges like
-the inverse square of its distance.
+If $T$ is nondegenerate, \cref{lem:exterior-circles} gives
+$M(T)=R_r$ for some $r>0$, since its vertices lie on the three rays
+of the triod replacing $M(T)$. Its closure misses $S$ and, by boundedness
+of $T$, also $M(\infty)$. Both conditions persist for slightly larger
+widths, so $r<s^*$. Putting $D_r=T$ back in chamber $i$ restores $\vec E$.
+For a degenerate $T$ this holds by definition with $r=0$.
+In both cases $t(r)=|T|$, and (b) gives $|T|<t^*$.
 
-For (d), the exterior edges of $T$ lie on the supporting circles at $w$
-of $\mathcal C'$, which pass through $w$ and $w'$. Let $M$ send $w$ to
-$0$ and $w'$ to $\infty$. Then the exterior edges of $M(T)$ are
-straight, and $M(T)$ is bounded because $w'\notin\overline T$ by
-\cref{lem:exterior-circles}. By
-\cref{lem:reuleaux-normal}(b), $M(T)$ is a Reuleaux triangle centred at
-the common point $0$ of these lines, so $M(T)=R_\lambda$ with
-$\lambda<\lambda_{\rm end}$. Since $T$ is bounded,
-$M(\infty)\notin\overline{R_\lambda}$, and by monotonicity
-$\lambda<\lambda_\infty$.
+For (b), if $0<r<s<s^*$, both $R_r$ and
+$R_s\setminus\overline{R_r}$ meet each of the three sectors in an
+open set of positive area. Applying $M^{-1}$ gives strict monotonicity
+of the areas. Continuity follows from the continuous dependence of the
+circular arcs bounding $D_s$ on $s$. At $s=0$ it follows because
+$D_s$ shrinks to $v$ as $s\to0$.
 
-Finally, (e) holds because each insertion modifies only the interfaces
-inside its own chamber.
+For (c), continuity and strict nesting imply that $\partial R_{s^*}$
+meets $S\cup\{M(\infty)\}$. If it contains $q=M(\infty)$, then
+$R_{s^*}$ contains an open cone of positive angle near $q$ with vertex
+at $q$. Since $|(M^{-1})'(z)|^2=c|z-q|^{-4}$ for some $c>0$, its
+integral over this cone diverges. As $R_s$ increases to $R_{s^*}$,
+we obtain $t^*=+\infty$.
+
+Finally, (d) follows because each insertion changes the cluster only
+in the closure of its own decoration.
 \end{proof}
+
+Replacing $M$ by $kM$, $k\in\mathbb C\setminus\{0\}$, scales the
+width by $|k|$ and rotates the rays accordingly. Thus the cluster
+$\vec E_t$ and the losses $\ell_C(t)=|D_{s(t)}\cap C|$, where $s(t)$
+is the inverse of $t(s)$, are independent of the normalization.
+The passage from $\vec E$ to $\vec E_0$ is called \emph{inverse decoration}.
 
 \begin{remark}[Scope of the normal form]
 The hypothesis on $v'$ in \cref{lem:decoration} is automatic
@@ -787,56 +730,79 @@ chamber and outside the open edges of that double bubble.
 
 \subsubsection{Reachability for the standard triple bubble}
 
-Let $c_A,c_B,c_C,c_D\in\mathbb S^2$ be the vertices of a regular tetrahedron,
-so that $\sum c_X=0$ and $c_X\cdot c_Y=-1/3$ for $X\ne Y$.
-Let $A,B,C,D$ be their spherical Voronoi cells. The vertex common to the
-three cells other than $X$ is $-c_X$. Every standard planar triple bubble
-is, up to similarity, the stereographic projection $\pi_p$ from a point
-$p\in\operatorname{int}D$ of this partition; see also
+Let $\mathbb S^2=\{x\in\mathbb R^3:|x|=1\}$ be the unit sphere centred
+at the origin, and let $c_0,c_1,c_2,c_3$ be the vertices of a regular
+tetrahedron inscribed in $\mathbb S^2$. Then $\sum_{i=0}^3 c_i=0$ and $c_i\cdot c_j=-1/3$
+for $i\ne j$. Let $\vec F=(F_0,F_1,F_2,F_3)$ be the spherical Voronoi
+partition with $F_i$ the cell of $c_i$. The vertex common to the three
+cells other than $F_i$ is $-c_i$.
+
+For a pole $p\in\mathbb S^2$, we take the equatorial plane to be
+$p^\perp=\{y\in\mathbb R^3:y\cdot p=0\}$. This plane passes through
+the origin and is perpendicular to the polar axis, so its distance
+from $p$ is one. For $x\in\mathbb S^2\setminus\{p\}$, the line
+through $p$ and $x$ meets $p^\perp$ at
+\[
+\pi_p(x)=\frac{x-(x\cdot p)p}{1-x\cdot p}.
+\]
+In particular, $\pi_p(-p)=0$. We identify $p^\perp$ isometrically
+with $\mathbb R^2$, taking the origin to the origin.
+
+Up to similarity, every standard planar triple bubble is the
+stereographic projection $\pi_p(\vec F)$ for some
+$p\in\operatorname{int}F_0$; see also
 \cite{Montesinos2001,MorganSpace}. To see the normal form directly, remove
 one bounded triangular chamber. The remaining standard double bubble
 has two junctions, which can be sent to $0$ and $\infty$ by a M\"obius map.
 The removed chamber becomes a centred Reuleaux triangle by
-\cref{lem:decoration}(d), since the other junction lies outside
+\cref{lem:decoration}(a), since the other junction lies outside
 its closure. Applying the same normalization to the tetrahedral
-partition (removing $C$, with the recovered junction $c_C$ and the
-other junction $-c_C$) gives the same three rays and a centred Reuleaux
+partition (removing $F_3$, with the recovered junction $c_3$ and the
+other junction $-c_3$) gives the same three rays and a centred Reuleaux
 triangle. A similarity in this chart identifies the two configurations.
 Thus the original configuration is a conformal image of the tetrahedral
 partition, with its pole in the exterior cell. Two such conformal maps
-with the same pole differ by a similarity. The planar area of $\pi_p(X)$
-equals $\kappa\int_X(1-x\cdot p)^{-2}\,d\sigma$, with a positive factor
-$\kappa$ independent of $X$.
+with the same pole differ by a similarity.
+
+Let $r>0$ be the scale factor of the
+similarity $L$ taking $\pi_p(\vec F)$ to the given planar triple bubble.
+For each cell $F$ we have
+\[
+|L(\pi_p(F))|=r^2|\pi_p(F)|
+=r^2\int_F(1-x\cdot p)^{-2}\,d\sigma.
+\]
+Here $d\sigma$ is the standard area element on $\mathbb S^2$ and
+$(1-x\cdot p)^{-2}$ is the area Jacobian of $\pi_p$.
 
 This also gives continuous dependence on the three positive areas,
 modulo isometries, using uniqueness of the standard triple bubble
 \cite{Montesinos2001}. Indeed, if a sequence of positive area triples
 converges to a positive triple, the corresponding poles cannot approach
-$\partial D$. If $p_n\to p_*\in\partial D$, at least one bounded cell
-$X$ does not contain $p_*$ in its closure, while another bounded cell
-$Y$ does. The unscaled integral on $X$ stays bounded, whereas that on
-$Y$ diverges: with $t_n=|p_n-p_*|$, the intersection of $Y$ with the
+$\partial F_0$. If $p_n\to p_*\in\partial F_0$, at least one bounded cell
+$F_i$ does not contain $p_*$ in its closure, while another bounded cell
+$F_j$ does. The unscaled integral on $F_i$ stays bounded, whereas that on
+$F_j$ diverges: with $t_n=|p_n-p_*|$, the intersection of $F_j$ with the
 spherical cap of Euclidean radius $t_n$ about $p_*$ has area bounded below
 by a positive multiple of $t_n^2$, and the integrand there is bounded below
 by a positive multiple of $t_n^{-4}$. This follows from
 $1-x\cdot p_n=|x-p_n|^2/2$ and the fixed nonzero angles of the spherical
-polygon. The resulting area ratio of $X$ to $Y$ tends to zero, a
+polygon. The resulting area ratio of $F_i$ to $F_j$ tends to zero, a
 contradiction. The poles therefore stay in a compact subset of
-$\operatorname{int}D$; the overall scale is determined by the total area.
+$\operatorname{int}F_0$; the overall scale is determined by the total area.
 Subsequential convergence and uniqueness give the claimed continuous
 dependence.
 
 \begin{lemma}[Position of the pole for the smallest chamber]\label{lem:smallest-chamber}
-If $|\pi_p(C)|\le\min\{|\pi_p(A)|,|\pi_p(B)|\}$, then $p\cdot c_C\le0$.
+If $|\pi_p(F_3)|\le\min\{|\pi_p(F_1)|,|\pi_p(F_2)|\}$, then $p\cdot c_3\le0$.
 \end{lemma}
 
 \begin{proof}
-Let $\varrho$ be the reflection of $\mathbb R^3$ exchanging $c_C$ and $c_A$, and let $u=(c_C-c_A)/|c_C-c_A|$.  Then $\varrho(C)=A$, and
+Let $\varrho$ be the reflection of $\mathbb R^3$ exchanging $c_3$ and $c_1$, and let $u=(c_3-c_1)/|c_3-c_1|$.  Then $\varrho(F_3)=F_1$, and
 \[
-|\pi_p(A)|=\kappa\int_C(1-x\cdot\varrho p)^{-2}d\sigma,
+|\pi_p(F_1)|=\int_{F_3}(1-x\cdot\varrho p)^{-2}d\sigma,
 \qquad x\cdot p-x\cdot\varrho p=2(p\cdot u)(x\cdot u).
 \]
-On $C$ one has $x\cdot u>0$.  If $p\cdot c_C>p\cdot c_A$, then $p\cdot u>0$, the integrand for $C$ is pointwise larger, and so $|\pi_p(C)|>|\pi_p(A)|$.  Hence the hypothesis gives $p\cdot c_C\le p\cdot c_A$, and likewise $p\cdot c_C\le p\cdot c_B$.  Since $p\in D$, also $p\cdot c_C\le p\cdot c_D$.  So $p\cdot c_C$ is the smallest of four numbers whose sum is $0$, and therefore $p\cdot c_C\le0$.
+On $F_3$ one has $x\cdot u>0$.  If $p\cdot c_3>p\cdot c_1$, then $p\cdot u>0$, the integrand for $F_3$ is pointwise larger, and so $|\pi_p(F_3)|>|\pi_p(F_1)|$.  Hence the hypothesis gives $p\cdot c_3\le p\cdot c_1$, and likewise $p\cdot c_3\le p\cdot c_2$.  Since $p\in F_0$, also $p\cdot c_3\le p\cdot c_0$.  So $p\cdot c_3$ is the smallest of four numbers whose sum is $0$, and therefore $p\cdot c_3\le0$.
 \end{proof}
 
 \begin{lemma}[Reachability]\label{lem:reachability}
@@ -849,32 +815,33 @@ Let $\cT$ be a standard planar triple bubble whose third chamber is the smallest
 \end{lemma}
 
 \begin{proof}
-Write $\cT=\pi_p$ of the tetrahedral partition, with $E_1,E_2,E_3,E_0$ the images of $A,B,C,D$, so that $v=\pi_p(-c_C)$.
+Up to similarity, write $\cT=\pi_p(\vec F)$, so that
+$E_i=\pi_p(F_i)$ for $i=0,1,2,3$ and $v=\pi_p(-c_3)$.
 
-The three incident edges lie on great circles through $-c_C$, so the second common point is $v'=c_C$.  Let $\pi_C$ be the stereographic projection from $c_C$ onto the plane $c_C^\perp$.  It sends $-c_C$ to $0$.  The vertices $-c_A,-c_B,-c_D$ of $C$ satisfy $x\cdot c_C=\frac13$ and are sent to points $\tilde w_k$ with $|\tilde w_k|=\frac{2\sqrt2/3}{2/3}=\sqrt2$.  By \cref{lem:decoration}(a), the decorations of $v$ are $\pi_p\pi_C^{-1}(R_\lambda)$, and collapse occurs at $\lambda_c=\sqrt3\cdot\sqrt2=\sqrt6$, simultaneously on the three edges by symmetry.
+The three incident spherical edges lie on great circles through $-c_3$, so the second common point is $v'=\pi_p(c_3)$.  Let $\pi_{c_3}$ be the stereographic projection from $c_3$ onto the plane $c_3^\perp$.  It sends $-c_3$ to $0$.  The vertices $-c_1,-c_2,-c_0$ of $F_3$ satisfy $x\cdot c_3=\frac13$ and are sent to points $\tilde w_k$ with $|\tilde w_k|=\frac{2\sqrt2/3}{2/3}=\sqrt2$.  By \cref{lem:decoration}(a), the decorations of $v$ are $\pi_p\pi_{c_3}^{-1}(R_s)$, and collapse occurs at $s_c=\sqrt3\cdot\sqrt2=\sqrt6$, simultaneously on the three edges by symmetry.
 
 We verify the nonintersection condition of
-\cref{lem:reuleaux-normal}(a). The tetrahedral cell $C$ lies in
-the geodesically convex spherical cap $\{x\cdot c_C\ge1/3\}$,
+\cref{lem:reuleaux-normal}. The tetrahedral cell $F_3$ lies in
+the geodesically convex spherical cap $\{x\cdot c_3\ge1/3\}$,
 since its three vertices lie on the cap boundary and this cap has
 angular radius less than $\pi/2$. Under stereographic projection from
-$c_C$, this cap is contained in $\{|w|\ge\sqrt2\}$. All edges not
-incident to $-c_C$ belong to $\partial C$. On the other hand,
-$R_\lambda\subset\{|w|\le\lambda/\sqrt3\}$, and for
-$\lambda<\sqrt6$ this radius is strictly less than $\sqrt2$.
+$c_3$, this cap is contained in $\{|w|\ge\sqrt2\}$. All edges not
+incident to $-c_3$ belong to $\partial F_3$. On the other hand,
+$R_s\subset\{|w|\le s/\sqrt3\}$, and for
+$s<\sqrt6$ this radius is strictly less than $\sqrt2$.
 Thus no such edge meets the decoration before collapse.
 
-The pole $\widetilde p=\pi_C(p)$ satisfies
-$|\widetilde p|\le1$, since \cref{lem:smallest-chamber} gives $p\cdot c_C\le0$.
+The pole $\widetilde p=\pi_{c_3}(p)$ satisfies
+$|\widetilde p|\le1$, since \cref{lem:smallest-chamber} gives $p\cdot c_3\le0$.
 The inradius of $R_{\sqrt6}$ is $\sqrt6-\sqrt2>1$, so the pole lies strictly
 inside the collapse triangle. The increasing family therefore reaches the pole
 strictly before edge collapse. By \cref{lem:decoration}(c), its planar
 area tends to infinity. Thus $t_{\max}=+\infty$.
 
 Uniqueness follows from \cref{lem:decoration}(b).
-Since $R_\lambda$ contains a neighbourhood of $0$, it meets each of the
+Since $R_s$ contains a neighbourhood of $0$, it meets each of the
 three incident sectors in positive area. Thus $\ell_i>0$ for $i=0,1,2$,
-and $\ell_1+\ell_2=t-\ell_0<t$.  Continuity follows from the continuous dependence of $p$ on $\cT$ and the strict monotonicity of $t(\lambda)$.
+and $\ell_1+\ell_2=t-\ell_0<t$.  Continuity follows from the continuous dependence of $p$ on $\cT$ and the strict monotonicity of $t(s)$.
 \end{proof}
 
 \subsection{A global stationary sandwich by decoration and Brouwer}\label{sec:global-sandwich}
@@ -936,7 +903,7 @@ Let $\vec S$ be any stationary sandwich with areas $\vec a$ in the roles $Q=\{1,
 
 \subsection{A M\"obius chart and area bookkeeping}\label{sec:chart}
 
-Let $\vec G=(G_0,G_1,G_2)$ be the standard triple partition of $\Ch$ given by the sectors 
+Let $\vec G=(G_0,G_1,G_2)$ be the standard triple partition of $\hCC$ given by the sectors
 $G_0=\{|\arg z|<\pi/3\}$, $G_1=\{\pi/3<\arg z<\pi\}$ and $G_2=\{-\pi<\arg z<-\pi/3\}$.  
 They are bounded by the three rays of arguments $\pi/3$, $\pi$ and $-\pi/3$.  
 Let $\iota(z)=1/\bar z$ be the \emph{inversion map}; 
@@ -947,7 +914,7 @@ and let $g$ be the radial function of $R_1$:
 g(\varphi)=-\frac{\cos\varphi}{\sqrt3}+\sqrt{\frac{\cos^2\varphi}{3}+\frac23}\quad(|\varphi|\le\pi/3),
 \qquad g(\varphi+2\pi/3)=g(\varphi).
 \]
-For $\lambda,\mu>0$, let $\vec F(\lambda,\mu)=(F_0,\dots,F_4)$ be the sandwich partition of $\Ch$ obtained by decorating both junctions of $\vec G$:
+For $\lambda,\mu>0$, let $\vec F(\lambda,\mu)=(F_0,\dots,F_4)$ be the sandwich partition of $\hCC$ obtained by decorating both junctions of $\vec G$:
 \[
 F_3=R_\lambda,\qquad F_4=\iota(R_\mu),\qquad F_k=G_k\setminus(F_3\cup F_4)\ (k=0,1,2).
 \]
@@ -968,7 +935,7 @@ Removing chambers $3$ and $4$ by \cref{triangle-removal} leaves a standard doubl
 are in the stated cyclic order. The only remaining freedom is
 $z\mapsto kz$, $k>0$.  The planar point $\infty$ goes to a point of $G_0$, and we normalize it to $e^{i\theta}$.
 
-By \cref{lem:decoration}(d), the decoration of $N$ is some $R_\lambda$.  Applying the lemma in the chart $\iota$, which exchanges $0$ and $\infty$, the decoration of $S$ is some $\iota(R_\mu)$.  Along a ray of argument $\varphi$ the two decorations occupy the radial
+By \cref{lem:decoration}(a), the decoration of $N$ is some $R_\lambda$.  Applying the lemma in the chart $\iota$, which exchanges $0$ and $\infty$, the decoration of $S$ is some $\iota(R_\mu)$.  Along a ray of argument $\varphi$ the two decorations occupy the radial
 intervals $[0,\lambda g(\varphi)]$ and $[1/(\mu g(\varphi)),\infty]$.
 Since $\max g=1/\sqrt3$, their closures are disjoint if and only if
 $\lambda\mu<3$.  The chambers are bounded if and only if $e^{i\theta}\notin\overline{R_\lambda}\cup\iota(\overline{R_\mu})$, that is, $\lambda g(\theta)<1$ and $\mu g(\theta)<1$.  Uniqueness follows from the uniqueness of the normalization.
