@@ -111,7 +111,7 @@ A \emph{sandwich} is a planar four-cluster of one of the following types.
 \begin{itemize}
 \item In a \emph{nondegenerate} sandwich the four bounded chambers are
 simply connected and have the adjacency pattern of
-\cref{fig:sandwich-schematic}. The two quadrangular chambers are adjacent.
+\cref{fig:sandwich-4321}. The two quadrangular chambers are adjacent.
 The two triangular chambers are nonadjacent and each shares an edge
 with both quadrangular chambers. Each chamber has one exterior edge.
 \item In a \emph{degenerate} sandwich one or more chambers are empty.
@@ -132,9 +132,9 @@ identifies the unrestricted perimeter minimum for every four-area vector.
 For every vector $\vec a=(a_1,a_2,a_3,a_4)\in(0,\infty)^4$, the perimeter-minimizing planar four-cluster is the ordered stationary sandwich, up to Euclidean isometry, modification on null sets, and relabeling chambers of equal area. In particular, writing $J(\vec a)$ for its perimeter, the unrestricted isoperimetric profile satisfies $I_4(\vec a)=J(\vec a)$.
 \end{theorem}
 The ordered assignment places the two largest areas in the quadrangular
-chambers. A schematic of the nine interfaces appears in
-\cref{fig:sandwich-schematic}, and \cref{fig:sandwich-4321} shows the
-ordered stationary sandwich with areas $(4,3,2,1)$. The planar double-bubble minimization theorem
+chambers. The nine interfaces and six triple junctions are shown in
+\cref{fig:sandwich-4321} for the ordered stationary sandwich with areas
+$(4,3,2,1)$. The planar double-bubble minimization theorem
 was established by Foisy et al. \cite{FoisyEtAl1993}. For three chambers,
 Wichiramala proved the minimization theorem, and Montesinos Amilibia
 established existence and uniqueness of standard clusters of prescribed
@@ -153,35 +153,7 @@ combinatorial role of a prescribed label can change when its area
 crosses another. We use Lawlor's continuous and discrete unification
 method \cite{Lawlor2019}, but require new quantitative estimates to
 handle these role changes and exclude disconnected competitors.
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=0.9,line width=0.8pt]
-  \coordinate (A) at (0,1.12); \coordinate (D) at (0,-1.12);
-  \coordinate (L) at (-1.25,0.65); \coordinate (R) at (1.25,0.65);
-  \coordinate (B) at (-1.25,-0.65); \coordinate (C) at (1.25,-0.65);
-  \draw (L) .. controls (-0.75,1.85) and (0.75,1.85) .. (R);
-  \draw (L) .. controls (-0.78,1.05) .. (A);
-  \draw (A) .. controls (0.78,1.05) .. (R);
-  \draw (B) .. controls (-0.75,-1.85) and (0.75,-1.85) .. (C);
-  \draw (B) .. controls (-0.78,-1.05) .. (D);
-  \draw (D) .. controls (0.78,-1.05) .. (C);
-  \draw (L) .. controls (-1.92,0.25) and (-1.92,-0.25) .. (B);
-  \draw (R) .. controls (1.92,0.25) and (1.92,-0.25) .. (C);
-  \draw (A) -- (D);
-  \node at (-0.89,0.00) {$E_1$};
-  \node at (0.89,0.00) {$E_2$};
-  \node at (0,1.34) {$E_3$};
-  \node at (0,-1.34) {$E_4$};
-  \node at (2.25,0.00) {$E_0$};
-  \foreach \q in {A,B,C,D,L,R} \fill (\q) circle (1.3pt);
-\end{tikzpicture}
-\caption{Combinatorial schematic of the ordered sandwich: two quadrangular
-chambers, two triangular chambers, six triple junctions and nine interfaces.
-The drawing does not encode the metric curvature or angle conditions.}
-\label{fig:sandwich-schematic}
-\end{figure}
-
-\begin{figure}[ht]
+\begin{figure}
 \centering
 \input{figures/sandwich-4321.tikz}
 \caption{The ordered stationary sandwich with areas
@@ -195,7 +167,9 @@ $\lambda\approx0.6922$ and $\mu\approx0.5114$.}
 \end{figure}
 
 In \cref{sec:geometry} we construct the ordered stationary sandwich
-using triangular decoration and Brouwer's theorem. In \cref{sec:profile}
+using triangular decoration and Brouwer's theorem. We also show how
+to compare circular triangles by nesting them when their signed
+curvatures are ordered coordinatewise. In \cref{sec:profile}
 we prove uniqueness through a convex pressure potential, whose Stieltjes
 Hessian yields a globally concave symmetric perimeter profile $J$.
 In \cref{sec:comparison} we minimize the quotient $P/J$ over all positive
@@ -280,10 +254,18 @@ $2\sqrt\pi-53/15>1/150$. Every estimate is proved analytically.
 \section{Geometric preliminaries and the stationary model}\label{sec:geometry}
 \subsection{A sharp Reuleaux inequality for circular triangles}\label{sec:triangle-shape}
 
+\begin{definition}[Circular triangle]\label{def:circular-triangle}
+A \emph{circular triangle} is a bounded Jordan domain whose boundary
+consists of three circular arcs, possibly straight segments, meeting
+at three distinct vertices with interior angles of $120^\circ$.
+We allow signed curvatures of either sign and assume convexity only
+when explicitly stated.
+\end{definition}
+
 We recall the curvature--angle coordinates of a strictly convex circular
 triangle and prove the only shape estimate needed in the global argument.
 
-Let $T$ be a strictly convex circular-arc triangle with interior angles $2\pi/3$, positive boundary curvatures $k_1,k_2,k_3$, and arc turning angles
+Let $T$ be a strictly convex circular triangle with positive boundary curvatures $k_1,k_2,k_3$, and arc turning angles
 \[
  \theta_i=k_iL_i>0.
 \]
@@ -348,8 +330,7 @@ its area in terms of the pressures (\cref{K}). It is the essential
 shape input for the uniform transfer estimate.
 
 \begin{theorem}[Average-curvature Reuleaux inequality]\label{thm:reuleaux-mean}
-Let $T$ be a strictly convex circular triangle with $120^\circ$ corners
-and side curvatures $k_1,k_2,k_3$, and let $\bar k=(k_1+k_2+k_3)/3$.
+Let $T$ be a strictly convex circular triangle with side curvatures $k_1,k_2,k_3$, and let $\bar k=(k_1+k_2+k_3)/3$.
 Then
 \begin{equation}\label{eq:global-reuleaux}
  |T|\bar k^2\le A_0=\frac{\pi-\sqrt3}{2}.
@@ -494,6 +475,40 @@ for every region $\Omega\subset\mathbb C$ not containing $z^*$. The same holds f
 anti-M\"obius maps such as $z\mapsto1/\bar z$, since conjugation does
 not change $|M'|$.
 
+\begin{lemma}[Curvature of the image of a circle]\label{lem:circle-image}
+Let $M(z)=1/(z-q)$ and let $D=\{z\in\mathbb C:|z-c|<s\}$, where
+$c,q\in\mathbb C$ and $s>0$. The signed curvature of $M(\partial D)$
+with respect to the inward normal of $M(D)$ is
+\begin{equation}\label{eq:circle-image-curvature}
+ \kappa=\frac{|q-c|^2-s^2}{s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Substituting $z=q+1/w$ into $|z-c|<s$ and multiplying the squared
+inequality by $|w|^2$ gives
+\[
+ A|w|^2+2\operatorname{Re}((q-c)w)+1<0,
+ \qquad A=|q-c|^2-s^2.
+\]
+If $A=0$, the image is a half-plane and its boundary has zero curvature.
+Otherwise, completing the square gives
+\[
+ A\left(\left|w+\frac{\overline{q-c}}{A}\right|^2
+       -\frac{s^2}{A^2}\right)<0.
+\]
+Thus $M(D)$ lies inside the circle of radius $s/|A|$ when $A>0$
+and outside it when $A<0$. Its inward curvature is therefore $A/s$
+in both cases.
+\end{proof}
+
+More generally, if $\overline{B_1}\subset B_2$ for two open disks,
+their images under any M\"obius map are strictly nested on $\hCC$.
+The first image has strictly greater inward curvature. Indeed, if
+both images are disks, the first has smaller radius. If both are
+exteriors of disks, the first complementary disk has larger radius
+and the curvatures are negative. In the remaining cases the signs
+give the comparison directly, with zero curvature for a half-plane.
+
 \begin{lemma}[Second common point]\label{lem:second-point}
 Let $v$ be a triple junction of a stationary planar cluster.  The three circles or lines containing the three incident arcs pass through a second common point $v'\in\hCC$.  One has $v'=\infty$ if and only if the three arcs are straight.
 \end{lemma}
@@ -521,27 +536,18 @@ planar cluster.
 
 For $s>0$ let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$.  Its vertices lie at distance $s/\sqrt3$ from $0$, and each side is an arc of radius $s$ centred at the opposite vertex.  Two elementary facts will be used repeatedly.  At each vertex, the outward radial ray is the exterior angle bisector and forms an angle $2\pi/3$ with each of the two inward side tangents.  And $R_s$ is strictly star-shaped with respect to $0$: $z\cdot\nu>0$ on $\partial R_s$.
 
-\begin{lemma}[Exterior circles of a triangular component]\label{lem:exterior-circles}
-Let $T$ be a bounded triangular component of a regular stationary planar
-cluster, with vertices $V_1,V_2,V_3$, and let $C_k$ be the generalized
-circle containing the edge that leaves $V_k$ outside $T$. Then
-$C_1,C_2,C_3$ have exactly two common points $v$ and $v'$, with $v\in T$
-and $v'\notin\overline T$. The arcs of the $C_k$ from $V_k$ to $v$ lie in
-$T$, are disjoint except at $v$, and meet there at angles $2\pi/3$.
-Moreover, every M\"obius map sending $v$ to $0$ and $v'$ to $\infty$
-maps $T$ onto a Reuleaux triangle centred at $0$.
+\begin{lemma}[Reuleaux normalization of a circular triangle]\label{lem:reuleaux-normalization}
+Let $T$ be a circular triangle.
+List its vertices $V_1,V_2,V_3$ in positive boundary order.
+Let $F$ be the M\"obius map sending them to the counterclockwise
+vertices $A_1,A_2,A_3$ of an equilateral triangle. Then $F(T)$ is the
+Reuleaux triangle on these vertices.
+
+At each $V_k$ the two supporting generalized circles meet again at
+a point outside $\overline T$. Its image under $F$ is the reflection
+of $A_k$ across the line through the other two vertices.
 \end{lemma}
-
-See \cite{WichiramalaThesis2002},
-\cite[Theorem~2.9]{PaoliniTamagnini2018} and
-\cite[Lemma~2.22]{TamagniniThesis}.
-
 \begin{proof}
-Number the vertices in the positive boundary orientation of $T$ and let
-$F$ be the M\"obius map taking them to the counterclockwise vertices
-$A_1,A_2,A_3$ of an equilateral triangle with centre $c$. We claim that
-$F(T)$ is the Reuleaux triangle on these vertices.
-
 Take indices modulo three and measure directed angles modulo $2\pi$.
 Let $\theta_k$ be the angle from the initial tangent of the oriented
 side $A_kA_{k+1}$ of $F(T)$ to its chord. By reflection in the
@@ -559,8 +565,30 @@ so the supporting circles coincide with its side circles. The second
 choice would select all three major arcs. But the two major arcs
 incident at $A_k$ also meet at its reflection $X_k$ across the opposite
 side, contradicting simplicity of the boundary. Thus the sides are the
-minor arcs, and their orientation proves the claim.
+minor arcs, and their orientation selects the interior of the Reuleaux
+triangle. Finally, $X_k$ lies outside its closure since $|X_k-A_k|$
+is $\sqrt3$ times its width. Pulling back by $F$ proves the last assertion.
+\end{proof}
 
+\begin{lemma}[Exterior circles of a triangular component]\label{lem:exterior-circles}
+Let $T$ be a bounded triangular component of a regular stationary planar
+cluster, with vertices $V_1,V_2,V_3$, and let $C_k$ be the generalized
+circle containing the edge that leaves $V_k$ outside $T$. Then
+$C_1,C_2,C_3$ have exactly two common points $v$ and $v'$, with $v\in T$
+and $v'\notin\overline T$. The arcs of the $C_k$ from $V_k$ to $v$ lie in
+$T$, are disjoint except at $v$, and meet there at angles $2\pi/3$.
+Moreover, every M\"obius map sending $v$ to $0$ and $v'$ to $\infty$
+maps $T$ onto a Reuleaux triangle centred at $0$.
+\end{lemma}
+
+See \cite{WichiramalaThesis2002},
+\cite[Theorem~2.9]{PaoliniTamagnini2018} and
+\cite[Lemma~2.22]{TamagniniThesis}.
+
+\begin{proof}
+Apply \cref{lem:reuleaux-normalization} to $T$, numbering the vertices
+in positive boundary order. Write $c$ for the centre of $F(T)$ and
+$X_k$ for the second intersection of the two side circles at $A_k$.
 By symmetry the exterior edge at $A_k$ is tangent to the line $A_kc$.
 By \cref{lem:second-point}, $F(C_k)$ also passes through $X_k$, which
 lies on that line. Hence $F(C_k)$ is the line $A_kc$. The three lines
@@ -824,17 +852,51 @@ same scale $k$. This proves injectivity. Brouwer's invariance of domain
 now gives continuity of the inverse. In particular, the labelled triple
 bubble depends continuously on its three areas up to isometry.
 
-\begin{lemma}[Position of the pole for the smallest chamber]\label{lem:smallest-chamber}
-If $|\pi_p(F_3)|\le\min\{|\pi_p(F_1)|,|\pi_p(F_2)|\}$, then $p\cdot c_3\le0$.
+The four spherical cells are congruent, but stereographic projection
+magnifies areas more strongly near the pole $p$. Recall that on the
+unit sphere
+\[
+ p\cdot c_i=\cos d_{\mathbb S^2}(p,c_i).
+\]
+Thus a larger scalar product means that the centre of the cell is
+closer to the pole. Of two bounded chambers, the one whose spherical
+centre is closer to the pole has larger area and lower pressure.
+
+\begin{lemma}[Area and pressure ordering in a standard triple]\label{lem:triple-order}
+Let $\vec E(q)=k\pi_p(\vec F)$ be a standard planar triple bubble with
+areas $a_i$ and pressures $p_i$. For distinct $i,j\in\{1,2,3\}$,
+\[
+ a_i>a_j\quad\Longleftrightarrow\quad p\cdot c_i>p\cdot c_j
+ \quad\Longleftrightarrow\quad p_i<p_j.
+\]
+Equal areas correspond to equal pressures. In particular, if
+$a_3\le\min\{a_1,a_2\}$, then $p\cdot c_3\le0$.
 \end{lemma}
 
 \begin{proof}
-Let $\varrho$ be the reflection of $\mathbb R^3$ exchanging $c_3$ and $c_1$, and let $u=(c_3-c_1)/|c_3-c_1|$.  Then $\varrho(F_3)=F_1$, and
-\[
-|\pi_p(F_1)|=\int_{F_3}(1-x\cdot\varrho p)^{-2}d\sigma,
-\qquad x\cdot p-x\cdot\varrho p=2(p\cdot u)(x\cdot u).
-\]
-On $F_3$ one has $x\cdot u>0$.  If $p\cdot c_3>p\cdot c_1$, then $p\cdot u>0$, the integrand for $F_3$ is pointwise larger, and so $|\pi_p(F_3)|>|\pi_p(F_1)|$.  Hence the hypothesis gives $p\cdot c_3\le p\cdot c_1$, and likewise $p\cdot c_3\le p\cdot c_2$.  Since $p\in F_0$, also $p\cdot c_3\le p\cdot c_0$.  So $p\cdot c_3$ is the smallest of four numbers whose sum is $0$, and therefore $p\cdot c_3\le0$.
+The great circle $H=\{x\in\mathbb S^2:x\cdot c_i=x\cdot c_j\}$
+consists of the points equidistant from $c_i$ and $c_j$. Reflection across $H$ exchanges
+$F_i$ and $F_j$. In the plane this symmetry exchanges $E_i$ and $E_j$
+and fixes their common interface pointwise.
+
+Suppose $p\cdot c_i>p\cdot c_j$. Then $p$ lies in the same hemisphere
+as $F_i$. Since the pole maps to infinity, this hemisphere maps to
+the exterior of the circle $k\pi_p(H)$, while $F_j$ maps inside it.
+Thus the interface bends towards $E_j$, so $p_j-p_i>0$.
+The planar symmetry is inversion in this same circle, since it is
+anti-M\"obius and fixes the circle pointwise. It maps $E_i$ onto $E_j$
+and strictly decreases area outside the circle: at distance $r$ from
+its centre the area factor is $(R/r)^4<1$, where $R$ is its radius.
+Hence $a_i>a_j$.
+
+If $p\in H$, the interface is straight and the symmetry is reflection
+in its supporting line, so both pressures and both areas agree.
+Interchanging $i$ and $j$ covers the remaining case. See also
+\cite[Proposition~2.4]{Lawlor2019}.
+
+Finally, if $a_3$ is smallest, then $p\cdot c_3$ is minimal among
+$p\cdot c_i$ for $i=1,2,3$. Since $p\in F_0$, it is also at most
+$p\cdot c_0$. The four numbers sum to zero, so $p\cdot c_3\le0$.
 \end{proof}
 
 \begin{lemma}[Reachability]\label{lem:reachability}
@@ -869,7 +931,7 @@ $s<\sqrt6$ this radius is strictly less than $\sqrt2$.
 Thus no such edge meets the decoration before collapse.
 
 The pole $\widetilde p=\pi_{c_3}(p)$ satisfies
-$|\widetilde p|\le1$, since \cref{lem:smallest-chamber} gives $p\cdot c_3\le0$.
+$|\widetilde p|\le1$, since \cref{lem:triple-order} gives $p\cdot c_3\le0$.
 The inradius of $R_{\sqrt6}$ is $\sqrt6-\sqrt2>1$, so the pole lies strictly
 inside the collapse triangle. The increasing family therefore reaches the pole
 strictly before edge collapse. By \cref{lem:decoration}(c), its planar
@@ -1060,30 +1122,41 @@ For $z\in G_1$ and $\theta>0$, $|z-e^{i\theta}|<|z-e^{-i\theta}|$.
 \end{proof}
 
 \subsection{Analytic pressure ordering for the ordered sandwich}\label{sec:pressure-order}
-We use the chart $(\theta,\lambda,\mu)\in U$ of \cref{sec:chart} and denote
-its independent length scale by $\kappa>0$, so physical areas are
-$a_i=\kappa^2A_i$. The chart order relations are given in
-\cref{lem:chart-order}. The following argument uses the inverse-decoration
-and chart-coverage statements with their stated scope.
-
+We use the pressures as coordinates for the stationary sandwiches of
+\cref{prop:sandwich-chart}, with chambers $1,2$ quadrangular and
+chambers $3,4$ triangular. Write $p(\theta,s)$ for the pressure of
+a triangular chamber of width $s$ at unit scale.
 
 \begin{lemma}[Pressure formula]\label{lem:pressures}
-On $U$, the pressures of the scaled sandwich are
+For $(\theta,\lambda,\mu)\in U$ and $k>0$, the pressures of the
+sandwich $k\Psi_\theta(\vec F(\lambda,\mu))$ satisfy
 \begin{align}
- \kappa p_1&=\sqrt3\cos\theta-\sin\theta,&
- \kappa p_2&=\sqrt3\cos\theta+\sin\theta,\label{eq:pressures12}\\
- \kappa p_3&=r_\theta(\lambda),&
- \kappa p_4&=r_\theta(\mu),\qquad
- r_\theta(s)=\frac1s+\frac{2\cos\theta}{\sqrt3}-\frac{2s}{3}.
- \label{eq:pressures34}
+ k p_1&=\sqrt3\cos\theta-\sin\theta,&
+ k p_2&=\sqrt3\cos\theta+\sin\theta,\label{eq:pressures12}\\
+ k p_3&=p(\theta,\lambda),&
+ k p_4&=p(\theta,\mu),\label{eq:pressures34}
 \end{align}
-In particular $r_\theta'(s)=-s^{-2}-2/3<0$.
+where
+\[
+ p(\theta,s)=\frac1s+\frac{2\cos\theta}{\sqrt3}-\frac{2s}{3},
+ \qquad \partial_s p(\theta,s)=-\frac1{s^2}-\frac23<0.
+\]
+The pressure vector $\vec p$ determines the chart parameters uniquely.
+With $s_3=\lambda$ and $s_4=\mu$, the inverse formulas are
+\begin{align}
+ \theta&=\arctan\!\left(\sqrt3\frac{p_2-p_1}{p_1+p_2}\right),&
+ k&=\frac{\sqrt3}{\sqrt{p_1^2-p_1p_2+p_2^2}},\label{eq:inverse-base}\\
+ b_j&=kp_j-\frac{2\cos\theta}{\sqrt3},&
+ s_j&=\frac{2}{b_j+\sqrt{b_j^2+8/3}},\qquad j=3,4.
+ \label{eq:inverse-widths}
+\end{align}
 \end{lemma}
 \begin{proof}
 The two exterior rays, after $\Psi_\theta$, have signed curvatures
 $\sqrt3\cos\theta\mp\sin\theta$. The side of $R_s$ facing $G_0$
-lies on the circle of centre $-s/\sqrt3$ and radius $s$. The signed curvature
-of its image is
+lies on the circle of centre $-s/\sqrt3$ and radius $s$, with $R_s$
+on the interior side. Applying \eqref{eq:circle-image-curvature} with
+$q=e^{i\theta}$ and $c=-s/\sqrt3$ gives the inward curvature of its image
 \[
  \frac{|{-s/\sqrt3}-e^{i\theta}|^2-s^2}{s}
  =\frac1s+\frac{2\cos\theta}{\sqrt3}-\frac{2s}{3}.
@@ -1091,44 +1164,38 @@ of its image is
 The conjugate of $z\mapsto1/\bar z$ under $\Psi_\theta$ is a Euclidean
 reflection: it fixes infinity and preserves the bounded double bubble.
 It exchanges the two decoration sites, giving the same formula for $\mu$.
-Scaling lengths by $\kappa$ divides pressures by $\kappa$.
+Scaling lengths by $k$ divides pressures by $k$.
+
+Taking the sum and difference in \eqref{eq:pressures12} gives
+$k(p_1+p_2)=2\sqrt3\cos\theta$ and $k(p_2-p_1)=2\sin\theta$.
+Since $|\theta|<\pi/3$, these identities yield \eqref{eq:inverse-base}.
+By \eqref{eq:pressures34}, $s_j$ is the unique positive root of
+$2s_j^2/3+b_js_j-1=0$, giving \eqref{eq:inverse-widths}.
 \end{proof}
 
-\begin{lemma}[Inverse ordering in a standard triple]\label{lem:triple-order}
-In a standard planar triple bubble, $b_i>b_j$ if and only if $p_i<p_j$.
-Equal areas correspond to equal pressures.
-\end{lemma}
-\begin{proof}
-Represent the triple as stereographic projection from a pole $p$ in the
-exterior cell of the regular tetrahedral partition of $\mathbb S^2$.
-Let $c_i$ be the tetrahedral sites. A reflection $\rho$ exchanging $c_i,c_j$
-maps cell $C_i$ to cell $C_j$. On the interior of $C_i$,
-$x\cdot(c_i-c_j)>0$. Since planar area has density
-$c(1-x\cdot p)^{-2}$, comparison with $\rho p$ shows that
+For $p_1,p_2>0$, the inverse formulas give $|\theta|<\pi/3$, $k>0$
+and positive widths $\lambda,\mu$. Whenever $(\theta,\lambda,\mu)\in U$,
+we denote the corresponding sandwich, unique up to isometry, by
 \[
- \operatorname{sgn}(b_i-b_j)
- =\operatorname{sgn}\big(p\cdot(c_i-c_j)\big).
+ \vec E(\vec p)=k\Psi_\theta(\vec F(\lambda,\mu)).
 \]
-To check the pressure sign, rotate $p$ to the north pole and use
-$x=(2y,|y|^2-1)/(1+|y|^2)$. The great circle
-$x\cdot(c_i-c_j)=0$ becomes
-\[
- h(|y|^2-1)+2d\cdot y=0,
- \qquad h=p\cdot(c_i-c_j).
-\]
-Its curvature relative to the side $C_i$ is $-h/|c_i-c_j|$.
-All tetrahedral site distances agree. Thus $p_i-p_j$ has sign $-h$,
-as claimed. This is also the interface-bowing property in
-Lawlor's Proposition 2.4 \cite{Lawlor2019}.
-\end{proof}
+We write $\vec a(\vec p)$ for its area vector and $P(\vec p)$ for its
+perimeter. By \cref{cor:areas}, $a_i(\vec p)=k^2 A_i(\theta,\lambda,\mu)$
+for $i=1,\ldots,4$.
+
 
 \begin{theorem}[Ordered sandwich pressures]\label{thm:order}
-Every ordered sandwich in the decoration chart satisfies
+Let $\vec p=(p_1,p_2,p_3,p_4)$ be the pressure vector of a stationary
+sandwich $\vec E=\vec E(\vec p)$ and let $\vec a=\vec a(\vec E)$ be its area vector. If
+\[
+ a_1\ge a_2\ge a_3\ge a_4>0,
+\]
+then
 \[
  0<p_1\le p_2<p_3\le p_4.
 \]
-Moreover $p_1=p_2$ exactly when $a_1=a_2$, and $p_3=p_4$ exactly when
-$a_3=a_4$. Both triangular chambers are strictly convex.
+Moreover, $p_1=p_2$ if and only if $a_1=a_2$, and $p_3=p_4$ if and
+only if $a_3=a_4$. Both triangular chambers are strictly convex.
 \end{theorem}
 \begin{proof}
 Ordering gives $0\le\theta<\pi/3$ and $\lambda\ge\mu$.
@@ -1146,48 +1213,323 @@ $j=3,4$, and are all positive.
 \end{proof}
 
 \begin{lemma}[Threshold decoration]\label{threshold-decoration}
-At chart scale one, for $0\le\theta<\pi/3$, define the threshold size by $r_\theta(L_\theta)=p_2$:
+Let $\vec E=\Psi_\theta(\vec F(\lambda,\mu))$ be a stationary sandwich
+with $(\theta,\lambda,\mu)\in U$ and $0\le\theta<\pi/3$.
+Let $\vec p=(p_1,p_2,p_3,p_4)$ be its pressure vector.
+By \cref{lem:pressures}, the pressure of chamber $2$ is
+$p_2=\sqrt3\cos\theta+\sin\theta$, independently of $\lambda$ and $\mu$.
+Recall that $F_3=R_\lambda$ and $p_3=p(\theta,\lambda)$.
+Let $s_\theta$ be the unique value of $\lambda$ for which $p_3=p_2$.
+At $\lambda=s_\theta$ the interface between $E_2$ and $E_3$ is straight.
+Explicitly,
 \begin{equation}\label{L}
- L_\theta=\frac{2}{b_\theta+\sqrt{b_\theta^2+8/3}},
+ s_\theta=\frac{2}{b_\theta+\sqrt{b_\theta^2+8/3}},
  \qquad b_\theta=\frac{\cos\theta}{\sqrt3}+\sin\theta.
 \end{equation}
 Then
 \[
- \frac{3-\sqrt3}{2}\le L_\theta\le\frac{\sqrt3}{2}.
+ \frac{3-\sqrt3}{2}\le s_\theta\le\frac{\sqrt3}{2}.
 \]
 Moreover,
 \begin{equation}\label{threshold-identity}
- A_2^0(\theta)=t(\theta,L_\theta)+\Delta a_2(\theta,L_\theta).
+ A_2^0(\theta)=t(\theta,s_\theta)+\Delta a_2(\theta,s_\theta).
 \end{equation}
-For every nondegenerate ordered sandwich,
-$0<\mu\le\lambda<L_\theta$.
+If the chamber areas satisfy $a_1\ge a_2\ge a_3\ge a_4>0$, then
+$0<\mu\le\lambda<s_\theta$ at every scale $k>0$.
 \end{lemma}
 \begin{proof}
-The explicit formula solves $r_\theta(L_\theta)=p_2$.
-The asserted monotonicity and endpoint values follow from differentiation
-of $b_\theta$. The pressure inequalities give
-$r_\theta(\mu)\ge r_\theta(\lambda)>p_2$, hence
-$\mu\le\lambda<L_\theta$. The single decoration $L_\theta$ is admissible: its Reuleaux triangle
-lies in the disk of radius $L_\theta/\sqrt3\le1/2$, the three rays are
-unbounded, and the inverse pole is at unit distance. It gives a standard
-triple; inverse area--pressure ordering makes its
-second and third areas equal, proving \eqref{threshold-identity}.
-The decoration parameters are unchanged by a physical dilation, so the
-conclusion $\mu\le\lambda<L_\theta$ holds at every scale.
+The disk bounded by the supporting circle of the side of $R_s$
+facing $G_2$ is
+\[
+ B_s=B\left(\frac{s}{\sqrt3}e^{i\pi/3},s\right).
+\]
+It contains $R_s$. Since $B_s=sB_1$ and $0\in B_1$, these disks
+are strictly nested and their boundaries pass through the pole
+$q=e^{i\theta}$ at exactly one width $s_\theta$. As $s$ increases,
+$\Psi_\theta(B_s)$ is first a disk, then a half-plane at $s=s_\theta$,
+and finally the exterior of a disk. Its inward curvature
+$p(\theta,s)-p_2$ therefore decreases through zero at $s_\theta$.
+
+The contact condition is
+\[
+ \left|e^{i\theta}-\frac{s_\theta}{\sqrt3}e^{i\pi/3}\right|=s_\theta.
+\]
+The left side is at least $1-s_\theta/\sqrt3$, giving the lower bound.
+For the upper bound, the disk of radius $\sqrt3/2$ centred at
+$e^{i\pi/3}/2$ has $1$ on its boundary and contains the unit arc
+from $1$ to $e^{i\pi/3}$ in its closure. Hence $s_\theta\le\sqrt3/2$.
+Squaring the contact condition gives
+$1-b_\theta s_\theta-2s_\theta^2/3=0$, which yields \eqref{L}.
+
+The threshold is admissible even with $\mu$ fixed. Indeed,
+$R_{s_\theta}$ lies within distance $s_\theta/\sqrt3\le1/2$ of $0$.
+Moreover, $g(\theta)\ge 1-1/\sqrt3>1/3$ by the inradius of $R_1$,
+so $\mu g(\theta)<1$ implies $\mu<3$. Thus $s_\theta\mu<3$ and
+$(\theta,s_\theta,\mu)\in U$.
+
+Decorating only at $0$ with width $s_\theta$ gives a standard triple
+whose chambers $2$ and $3$ have equal pressures. By
+\cref{lem:triple-order} their areas $A_2^0(\theta)-\Delta a_2(\theta,s_\theta)$
+and $t(\theta,s_\theta)$ coincide, proving \eqref{threshold-identity}.
+Finally, for ordered areas, \cref{thm:order} gives $p_3>p_2$,
+so the pole is outside $B_\lambda$ and $\lambda<s_\theta$.
+By \cref{lem:chart-order}, $\mu\le\lambda$. Both comparisons are
+unchanged by dilation.
 \end{proof}
+
+\subsection{Area comparison for circular triangles by nesting}
+\label{sec:signed-triangles}
+
+The comparison method follows the continuous and discrete unification
+approach of Lawlor \cite{Lawlor2019}. We require a coordinatewise
+area comparison for circular triangles. The following normal form establishes the full
+admissible range, including straight-side limits.
+
+\begin{definition}[Circular digon]\label{def:circular-digon}
+A \emph{circular digon} is a Jordan domain $B$ in $\hCC$ bounded by two
+arcs of generalized circles joining distinct vertices $v,v'$ and
+meeting at interior angles of $120^\circ$. A \emph{triangular cut} of
+$B$ at $v$ is a circular triangle obtained by joining an interior point
+of each side by a circular arc or a straight segment inside $B$ and
+keeping the part adjacent to $v$.
+\end{definition}
+
+\begin{lemma}[Triangular cuts of a circular digon]\label{two-side}
+Let $B$ be a circular digon with vertices $v,v'$, where $v$ is finite.
+Choose a M\"obius map $M$ sending $v$ to $0$, $v'$ to $\infty$ and
+$B$ onto the sector
+\[
+ W=\{re^{i\varphi}:r>0,\ |\varphi|<\pi/3\}.
+\]
+Let $D_1$ be the closed triangle obtained by cutting $W$ along the
+right semicircle with endpoints $e^{\pm i\pi/3}$. Thus
+\[
+ D_1=\overline W\cap\overline B\left(\frac12,\frac{\sqrt3}{2}\right),
+ \qquad D_\rho=\rho D_1.
+\]
+Every circular triangle whose two sides at $v$ initially follow the
+sides of $B$ is a triangular cut of $B$ at $v$. All such cuts are
+given by
+\[
+ \overline{T_\rho}=M^{-1}(D_\rho),\qquad
+ 0<\rho<\rho_{\max},\qquad
+ \rho_{\max}=\inf\{\rho>0:M(\infty)\in D_\rho\},
+\]
+with $\inf\varnothing=+\infty$. In particular, they are strictly
+nested by inclusion. The parameter $\rho$ is the common length of
+the two straight sides of $M(T_\rho)$.
+\end{lemma}
+
+\begin{proof}
+Sending $v,v'$ to $0,\infty$ turns the two sides into rays forming
+an angle of $120^\circ$. A rotation then gives $W$.
+
+Let $T$ be a circular triangle whose sides at $v$ initially follow
+those of $B$. The second intersection of their supporting circles
+is $v'$, so $v'\notin\overline T$ by \cref{lem:reuleaux-normalization}.
+Hence $M(T)$ is bounded. Its two straight sides run from $0$ to points
+$w_-$ and $w_+$ on the rays of arguments $-\pi/3$ and $\pi/3$.
+Traversing the boundary positively, we turn by $\pi/3$ at each vertex.
+Thus the third side, from $w_-$ to $w_+$, has initial tangent $1$ and
+final tangent $-1$. It is the right semicircle with vertical diameter
+$w_-w_+$. The endpoints have the same real part, so
+$w_\pm=\rho e^{\pm i\pi/3}$ for a unique $\rho>0$.
+Hence $M(\overline T)=D_\rho$. In particular the third side lies
+inside $W$ except at its endpoints, so $T$ is a cut of $B$ at $v$.
+
+Conversely, each $D_\rho$ has three angles of $120^\circ$ and cuts
+off the vertex of $W$. Its inverse image is the closure of a bounded
+circular triangle exactly when $M(\infty)\notin D_\rho$. Since
+$D_1$ is convex and contains $0$, its dilates are nested, and any
+finite first contact with the pole is attained. This gives the stated
+interval and strict inclusion for distinct values of $\rho$.
+\end{proof}
+
+\begin{figure}
+\centering
+\begin{minipage}[b]{0.48\textwidth}
+\centering
+\input{figures/digon-bounded.tikz}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}
+\centering
+\input{figures/digon-unbounded.tikz}
+\end{minipage}
+\caption{Triangular cuts of a circular digon $B$ at its vertex $v$
+(\cref{two-side}); one cut $T_\rho$ is shaded. Left: $B$ is bounded,
+so $\rho_{\max}=+\infty$ and the cuts exhaust $B$; the third side of
+the largest cut drawn is concave. Right: $B$ is unbounded (the
+complement of the union of two disks); the third sides stay convex,
+and as $\rho\to\rho_{\max}<+\infty$ they flatten to the two dashed
+half-lines, where the third side passes through $\infty$.}
+\label{fig:digon-cuts}
+\end{figure}
+
+\begin{theorem}[Signed coordinate monotonicity]\label{signed-monotonicity}
+Fix two inward signed curvatures $k_1,k_2\in\mathbb R$ and let $B$
+be the circular digon determined by the corresponding sides meeting
+at an angle of $120^\circ$. A circular triangle with curvatures
+$k_1,k_2,k_3$ exists if and only if
+\[
+ k_3\in
+ \begin{cases}
+ \mathbb R & \text{if $B$ is bounded},\\
+ (0,+\infty) & \text{if $B$ is unbounded}.
+ \end{cases}
+\]
+For each admissible $k_3$ the triangle is unique up to isometry,
+and its area is a continuous, strictly decreasing function of $k_3$.
+
+More generally, let $T$ and $T'$ be circular triangles with respective
+inward curvatures $k_i$ and $k'_i$, $i=1,2,3$. If $k_i\le k'_i$ for
+every $i$, there exists a Euclidean isometry $I$ such that
+\[
+ I(T')\subseteq T.
+\]
+Consequently $|T'|\le |T|$. If at least one $k_i<k'_i$, the inclusion
+is proper and $|T'|<|T|$.
+\end{theorem}
+\begin{proof}
+To apply \cref{two-side} with prescribed inward curvatures $k_1,k_2$,
+place $v$ at $0$ and take the outgoing tangents to be $e^{\mp i\pi/3}$,
+respectively. The normalizing map with $M'(0)=1$ is
+\[
+ a=\frac{k_1+k_2}{2\sqrt3},\qquad b=\frac{k_1-k_2}{2},\qquad
+ \eta=a+ib,\qquad M(z)=\frac{z}{1-\bar\eta z}.
+\]
+Indeed, the inward normals are $n_1=(\sqrt3/2,1/2)$ and
+$n_2=(\sqrt3/2,-1/2)$. The supporting circles have equations
+$k_i|z|^2=2n_i\cdot z$. Since $2n_i\cdot\eta=k_i$, their second
+intersection is $v'=1/\bar\eta$, the pole of $M$. If $\eta=0$,
+both sides are straight, $v'=\infty$ and $M$ is the identity.
+Thus $B=M^{-1}(W)$ depends only on $k_1,k_2$.
+
+Up to isometry, the
+two curvatures and the angle at $0$ determine the two initial arcs.
+By \cref{two-side}, the circular triangles with these curvatures
+are therefore precisely the cuts $T_\rho$ of $B$ at $0$, for
+$0<\rho<\rho_{\max}$. Their areas increase strictly and continuously
+with $\rho$, since the sets $D_\rho$ grow by dilation and avoid
+the pole of $M^{-1}$.
+
+The disk $B_\rho=B(\rho/2,\sqrt3\rho/2)$ supporting the third side
+contains $0$ and scales with $\rho$. Its images under $M^{-1}$ are
+therefore strictly nested, so their inward curvature $k_3(\rho)$
+strictly decreases, even as the supporting circle passes through the
+pole. We also need its derivative below. For $\eta\ne0$, write
+\[
+ M^{-1}(w)=\frac1{\bar\eta}
+ -\frac1{\bar\eta^2}\frac1{w+1/\bar\eta}.
+\]
+Applying \eqref{eq:circle-image-curvature} and accounting for the
+scale factor $1/|\eta|^2$ gives
+\[
+ k_3(\rho)=|\eta|^2
+ \frac{|1/\bar\eta+\rho/2|^2-3\rho^2/4}{\sqrt3\rho/2}.
+\]
+Expanding yields the following formulas, which also hold for
+$\eta=0$ since then $M$ is the identity:
+\begin{equation}\label{explicit-k3}
+ k_3(\rho)=\frac{2}{\sqrt3\rho}+\frac{2a}{\sqrt3}
+                  -\frac{|\eta|^2\rho}{\sqrt3},
+ \qquad
+ k_3'(\rho)=-\frac{2}{\sqrt3\rho^2}-\frac{|\eta|^2}{\sqrt3}<0.
+\end{equation}
+Thus $k_3(\rho)$ decreases continuously from $+\infty$ as $\rho$
+increases from zero. To determine its other limit, recall that
+$M(B)=W$ and write $q=M(\infty)$ for the pole of $M^{-1}$. Then
+\[
+ B\text{ is unbounded}\quad\Longleftrightarrow\quad
+ \infty\in\overline B\quad\Longleftrightarrow\quad q\in\overline W,
+\]
+where closures are taken in $\hCC$. We distinguish three cases,
+according to whether $B$ is bounded and, if not, whether its second
+vertex is finite.
+
+\emph{(a)} If $B$ is bounded, then $q\notin\overline W$, so no
+$D_\rho$ meets $q$. As $\rho\to+\infty$, the cuts exhaust $B$
+and their third sides shrink to $v'=M^{-1}(\infty)$.
+Since $\eta\ne0$, \eqref{explicit-k3} gives $k_3(\rho)\to-\infty$.
+
+\emph{(b)} If $B$ is unbounded and $v'$ is finite, then $q$ is a
+finite nonzero point of $\overline W$. Along the ray from $0$ through
+$q$, the endpoint of $D_\rho$ moves from $0$ to infinity as $\rho$
+increases. It reaches $q$ at a finite $\rho_{\max}$. This endpoint
+lies on the semicircle $\partial B_\rho\cap\overline W$, even if
+the ray is a boundary ray of $W$. At contact the supporting circle
+therefore maps to a line under $M^{-1}$, so $k_3(\rho)\to0$ as
+$\rho\uparrow\rho_{\max}$. The limiting cut is unbounded and hence
+excluded.
+
+\emph{(c)} If $v'=\infty$, both sides are straight, $\eta=0$ and
+$M$ is the identity. All $\rho>0$ are admissible and the third side
+is a semicircle of radius $\sqrt3\rho/2$. Thus
+$k_3(\rho)=2/(\sqrt3\rho)\to0$ as $\rho\to+\infty$.
+
+In all three cases the area increases continuously and strictly with
+$\rho$ while $k_3$ decreases continuously and strictly. Each admissible
+$k_3$ therefore determines a unique $\rho$ and hence a unique triangle
+up to isometry.
+
+For the inclusion, start with $T$ and increase the curvatures one at
+a time to $k'_1,k'_2,k'_3$. At each step the admissible interval is
+unbounded above. Keep the two unchanged sides on their current
+supporting circles and use their common vertex as the vertex of the
+digon. Increasing the remaining curvature decreases $\rho$, so
+\cref{two-side} places the new triangle inside the current one.
+A strict increase removes a set of positive area. We thus obtain
+\[
+ T=T^{(0)}\supseteq T^{(1)}\supseteq T^{(2)}\supseteq T^{(3)}.
+\]
+By uniqueness, $T^{(3)}=I(T')$ for some Euclidean isometry $I$,
+which proves both assertions.
+\end{proof}
+
+All triangle comparisons below are made through the following form, in
+which the cyclic order of the sides plays no role.
+\begin{corollary}[Sorted pressure comparison]\label{sorted-comparison}
+Let $T$ and $T'$ be triangular components of two possibly distinct
+regular stationary planar clusters. Denote their respective pressures
+by $p$ and $p'$ and list their neighbour pressures in increasing order,
+\[
+ p_1\le p_2\le p_3,\qquad p'_1\le p'_2\le p'_3.
+\]
+If $p\le p'$ and $p_i\ge p'_i$ for $i=1,2,3$, then $|T|\ge|T'|$,
+with strict inequality if any of the four pressure inequalities is strict.
+\end{corollary}
+\begin{proof}
+Pair the sides of $T$ and $T'$ by the rank of the neighbour pressure.
+Any pairing of three sides preserves or reverses their cyclic order,
+so after reflecting $T'$ if necessary we may assume that the orders
+agree. The corresponding inward curvatures satisfy
+$k_i=p-p_i\le p'-p'_i=k'_i$. Starting from $T$, change one curvature
+at a time:
+\[
+ (k_1,k_2,k_3)\longrightarrow(k'_1,k_2,k_3)
+ \longrightarrow(k'_1,k'_2,k_3)\longrightarrow(k'_1,k'_2,k'_3).
+\]
+By \cref{signed-monotonicity}, each step is admissible since the
+allowed interval for each curvature is unbounded above. The intermediate
+triangles need not belong to stationary clusters. The area decreases
+strictly whenever a curvature increases, and the final triangle is
+congruent to $T'$ by uniqueness. Thus $|T|\ge|T'|$, strictly if any
+pressure inequality is strict, since then at least one $k_i<k'_i$.
+\end{proof}
+
+
+\section{Pressure Hessian and the model profile}\label{sec:profile}
 
 \subsection{Variational identities in pressure variables}
 
-Consider a smooth family of stationary $N$-clusters of fixed topology
-parametrized on an open set of pressure vectors
-\[
- \vec p=(p_1,\ldots,p_N),\qquad p_0=0.
-\]
-Let $\vec a(\vec p)=(a_1(\vec p),\ldots,a_N(\vec p))$ be the physical areas and let $P(\vec p)$
-denote the perimeter.
+Let $V\subset\mathbb R^N$ be an open neighbourhood of $\vec{\bar p}$.
+Let $(\vec E(\vec p))_{\vec p\in V}$ be a smooth family of regular
+stationary planar $N$-clusters of fixed topology, with pressure vector
+$\vec p=(p_1,\ldots,p_N)$ and exterior pressure $p_0=0$.
+Denote the area vector and perimeter of $\vec E(\vec p)$ by
+$\vec a(\vec p)$ and $P(\vec p)$, respectively.
 
 \begin{proposition}[Pressure--area reciprocity]\label{prop:reciprocity}
-Along every smooth stationary branch,
+For every such family,
 \[
  dP=\sum_{i=1}^Np_i\,da_i,
  \qquad
@@ -1206,196 +1548,162 @@ In particular $D_{\vec p}\vec a$ is symmetric.  If $H=D_{\vec p}^2P$, then
 \end{proposition}
 
 \begin{proof}
-The first identity is the constrained first-variation formula.  Under a dilation by $t$, perimeter scales by $t$ and areas by $t^2$; stationarity under this variation yields the Minkowski identity $P=2\vec p\cdot\vec a$.  Differentiating it and comparing with $dP=\vec p\cdot d\vec a$ gives $dP=-2\vec a\cdot d\vec p$, hence the first boxed identity and its derivative.  Finally, comparing $dP=\vec p\cdot d\vec a$ with $\nabla_{\vec p}P=-2\vec a$
-gives $(D_{\vec p}\vec a)^T\vec p=-2\vec a$. Since $D_{\vec p}\vec a$ is symmetric, $H\vec p=4\vec a$.
+Fix $\vec p\in V$ and consider any smooth variation $\vec E(t)$ of
+$\vec E(0)=\vec E(\vec p)$. Stationarity at $t=0$ gives the first
+variation formula
+\[
+ \left.\frac{d}{dt}P(\vec E(t))\right|_{t=0}
+ =\vec p\cdot\left.\frac{d}{dt}\vec a(\vec E(t))\right|_{t=0}.
+\]
+In particular, for the dilation $\vec E(t)=(1+t)\vec E(0)$ the
+perimeter is $(1+t)P$ and the area vector is $(1+t)^2\vec a$.
+Taking derivatives at zero gives the Minkowski identity
+$P=2\vec p\cdot\vec a$.
+
+We now vary $\vec p$ in $V$. Since every cluster in the family is
+stationary, the Minkowski identity holds throughout $V$, and the
+first variation along any curve in $V$ gives $dP=\vec p\cdot d\vec a$.
+Differentiating the Minkowski identity therefore yields
+\[
+ dP=2\vec a\cdot d\vec p+2\vec p\cdot d\vec a
+    =2\vec a\cdot d\vec p+2dP.
+\]
+Thus $dP=-2\vec a\cdot d\vec p$. Since $V$ is open, $d\vec p$ is
+arbitrary, so $\nabla_{\vec p}P=-2\vec a$. Differentiating once more
+gives $H=D_{\vec p}^2P=-2D_{\vec p}\vec a$. In particular, the
+symmetry of the Hessian gives the reciprocity relations
+\[
+ \frac{\partial a_i}{\partial p_j}
+ =\frac{\partial a_j}{\partial p_i}
+ \qquad (1\le i,j\le N).
+\]
+
+Finally, using this symmetry in the first variation formula, we obtain
+\[
+ (D_{\vec p}\vec a\,\vec p)\cdot d\vec p
+ =\vec p\cdot(D_{\vec p}\vec a\,d\vec p)
+ =dP=-2\vec a\cdot d\vec p.
+\]
+Hence $D_{\vec p}\vec a\,\vec p=-2\vec a$, or equivalently
+$H\vec p=4\vec a$.
 \end{proof}
 
-Whenever $D_{\vec p}\vec a$ is invertible, the local stationary profile $J(\vec a)$ is well defined and
+If $D_{\vec p}\vec a$ is invertible at $\vec{\bar p}$, the inverse
+function theorem gives a smooth local inverse $\vec p(\vec a)$ near
+$\vec a(\vec{\bar p})$. Define the local stationary profile by
+$J(\vec a)=P(\vec p(\vec a))$. Since the areas are now independent
+coordinates, $dJ=\vec p\cdot d\vec a$ gives $\nabla_{\vec a}J=\vec p$.
+Differentiating this identity and using the derivative of the inverse
+map yields
 \[
- \nabla_{\vec a}J=\vec p,
- \qquad
- D_{\vec a}^2J=(D_{\vec p}\vec a)^{-1}=-2(D_{\vec p}^2P)^{-1}.
+ D_{\vec a}^2J=D_{\vec a}\vec p
+ =(D_{\vec p}\vec a)^{-1}=-2H^{-1}.
 \]
 
-\section{Pressure Hessian and the model profile}\label{sec:profile}
-\subsection{Signed circular triangles: an explicit nesting proof}
-\label{sec:signed-triangles}
-
-The comparison method follows the continuous and discrete unification
-approach of Lawlor \cite{Lawlor2019}. We require a coordinatewise
-area comparison for embedded circular triangles whose side curvatures
-may have either sign. The following normal form establishes the full
-admissible range, including straight-side limits.
-
-\begin{lemma}[Explicit two-side normalization]\label{two-side}
-Let $T$ be a bounded embedded circular-arc triangle with three distinct
-vertices and interior angles $2\pi/3$. Orient its boundary positively and
-use inward signed curvatures. Fix the vertex between sides 1 and 2,
-and move it to zero. Choose the outgoing tangent along side 1 to be
-$e^{-i\pi/3}$ and the reversed incoming tangent along side 2 to be
-$e^{i\pi/3}$. If their signed curvatures are $k_1,k_2$, put
-\[
- a=\frac{k_1+k_2}{2\sqrt3},\qquad b=\frac{k_1-k_2}{2},\qquad
- \eta=a+ib,\qquad M(z)=\frac{z}{1-\bar\eta z}.
-\]
-Then, for a unique $\rho>0$, $M(T)$ is the bounded convex set
-\[
- D_\rho=\{w:|\arg w|\le\pi/3\}\cap
- \overline B\left(\frac\rho2,\frac{\sqrt3\rho}{2}\right).
-\]
-In particular the second intersection of the supporting circles of sides
-1 and 2 is outside $\overline T$. If $k_1=k_2=0$, interpret that second
-intersection as infinity and $M$ as the identity.
-\end{lemma}
-\begin{proof}
-The inward normals at the fixed vertex are
-$n_1=(\sqrt3/2,1/2)$ and $n_2=(\sqrt3/2,-1/2)$.
-Their supporting generalized circles have equations
-\[
-k_i|z|^2-2n_i\cdot z=0.
-\]
-For $\eta\ne0$ their second common point is
-$z_*=1/\overline\eta$. Substitution shows that $M$ sends them to
-the two lines in directions $e^{-i\pi/3}$ and $e^{i\pi/3}$,
-and $M'(0)=1$. For $\eta=0$ both sides are straight and $M$ is
-the identity.
-
-We keep track of oriented tangents, also when a side could pass
-through $z_*$. An oriented circle is a real projective line; its
-image under $M$, oriented by its tangent at $0$, has the same tangent
-direction on both finite portions if it passes through infinity.
-Consequently, whenever the two other vertices have finite images,
-the third side has initial tangent $1$ and terminal tangent $-1$.
-It cannot be a generalized straight line, whether or not its arc
-passes through infinity. Thus $z_*$ cannot lie on its supporting
-circle unless it is one of its endpoints.
-
-Suppose first that $z_*$ is not one of the three vertices.
-Write the other image vertices as
-\[
-B=\rho_1e^{-i\pi/3},\qquad
-A=\rho_2e^{i\pi/3},\qquad \rho_1,\rho_2\in\mathbb R\setminus\{0\}.
-\]
-The opposite endpoint tangents on the third circle imply that
-$A,B$ are antipodal and have the same real part. Hence
-$\rho_1=\rho_2=\rho$. A negative value of $\rho$ would force both
-incident sides to pass through infinity, and therefore both original
-sides to contain $z_*$ in their interiors. This contradicts
-embeddedness. Thus $\rho>0$, both incident sides are finite segments,
-and $z_*$ lies on none of the three sides.
-
-Next suppose that $z_*$ is the vertex between sides 1 and 3.
-All three supporting circles then map to lines. Side 2 maps to a
-finite segment from $0$ to $A=\rho e^{i\pi/3}$, $\rho>0$;
-otherwise it too would pass through $z_*$. Side 1 is the ray from
-$0$ in direction $e^{-i\pi/3}$, and side 3 is the horizontal ray
-from positive infinity to $A$, with terminal tangent $-1$.
-In the local coordinate $\zeta=1/w$ at infinity their tangent rays
-have arguments $\pi/3$ and $0$. The two possible angles are
-$\pi/3$ and $5\pi/3$, neither equal to $2\pi/3$.
-Conformality contradicts the prescribed corner angle at $z_*$.
-The other endpoint case is identical after reflection.
-
-We have therefore reduced to finite vertices with $\rho>0$.
-The third circle has centre $\rho/2$ and radius $\sqrt3\rho/2$;
-its initial tangent $1$ at $B$ selects the right semicircle from
-$B$ to $A$. Together with the two radial segments, this is precisely
-$\partial D_\rho$. The bounded side of this Jordan curve has angle
-$2\pi/3$ at $0$, while the unbounded side has angle $4\pi/3$.
-Conformality selects $M(T)=D_\rho$. In particular $z_*$ is also
-excluded from the interior of $T$. Uniqueness of $\rho$ follows
-from either image vertex.
-\end{proof}
-
-\begin{theorem}[Signed coordinate monotonicity]\label{signed-monotonicity}
-Fix arbitrary real $k_1,k_2$. The signed curvatures $k_3$ admitting a bounded
-embedded circular-arc triangle with three $120^\circ$ angles form an upper
-interval $(k_{\min},+\infty)$, with $k_{\min}$ possibly $-\infty$.
-On this interval the area is continuous and strictly decreasing in $k_3$.
-In particular, if two admissible curvature triples satisfy $k_i\le\ell_i$
-for all $i$, then $|T(k)|\ge|T(\ell)|$, strictly if at least one coordinate
-inequality is strict.
-\end{theorem}
-\begin{proof}
-With $M$ fixed as in the lemma, all such triangles are
-\[
- T_\rho=M^{-1}(D_\rho),\qquad 0<\rho<\rho_{\max},
-\]
-where $\rho_{\max}$ is the first parameter at which $D_\rho$ meets the pole
-$M(\infty)$ of the inverse map, or infinity if there is no contact.
-The convex sets $D_\rho=\rho D_1$ are nested and zero lies on their boundary.
-Thus $T_{\rho'}\subset T_\rho$ for $\rho'<\rho$, with positive area
-difference, and the area varies continuously.
-
-The third image circle has equation
-\[
- |w|^2-\rho\Re w-\frac{\rho^2}{2}=0.
-\]
-Substitute $w=z/(1-\bar\eta z)$ and clear the squared denominator. The
-physical third circle has equation
-\[
- \left(1+a\rho-\frac{|\eta|^2\rho^2}{2}\right)|z|^2
- +(-\rho+a\rho^2)\Re z+b\rho^2\Im z-\frac{\rho^2}{2}=0.
-\]
-Its defining quadratic has gradient magnitude $\sqrt3\rho$ on the circle.
-The inward signed curvature is therefore
-\begin{equation}\label{explicit-k3}
- k_3(\rho)=\frac{2}{\sqrt3\rho}+\frac{2a}{\sqrt3}
-                  -\frac{|\eta|^2\rho}{\sqrt3},
- \qquad
- k_3'(\rho)=-\frac{2}{\sqrt3\rho^2}-\frac{|\eta|^2}{\sqrt3}<0.
-\end{equation}
-The formula includes straight third sides by continuity. Since
-$k_3(\rho)\to+\infty$ as $\rho\downarrow0$, its image is exactly an upper
-interval. The area is increasing in $\rho$ and therefore decreasing in $k_3$.
-For the final assertion, increase coordinates successively; the upper-interval
-property guarantees admissibility at every intermediate step.
-\end{proof}
-
-All triangle comparisons below are made through the following form, in
-which the cyclic order of the sides plays no role.
-\begin{corollary}[Sorted pressure comparison]\label{sorted-comparison}
-Let $T$ and $T'$ be bounded embedded circular-arc triangles with three
-$120^\circ$ angles. Suppose $T$ has own pressure $q$ and neighbour
-pressures $n_1\le n_2\le n_3$, and $T'$ has own pressure $t$ and
-neighbour pressures $n'_1\le n'_2\le n'_3$, so that the side curvatures
-are $q-n_k$ and $t-n'_k$. If $q\le t$ and $n_k\ge n'_k$ for $k=1,2,3$,
-then $|T|\ge|T'|$, strictly if one of these four inequalities is strict.
-\end{corollary}
-\begin{proof}
-Any bijection between the sides of $T$ and those of $T'$ is a rotation
-of the cyclic order, possibly composed with a reversal. A reflection of
-the plane reverses the cyclic order and preserves area and the
-$120^\circ$ angles. After a reflection of $T'$ if needed, the side of
-$T$ with neighbour pressure $n_k$ therefore corresponds to the side of
-$T'$ with neighbour pressure $n'_k$, and the curvature triples satisfy
-$q-n_k\le t-n'_k$ coordinatewise. \Cref{signed-monotonicity} concludes.
-If one of the four inequalities is strict, at least one coordinate
-inequality is strict.
-\end{proof}
-
-
-\subsection{A global Stieltjes bound in each ordered role chart}
+\subsection{The pressure Hessian of an ordered sandwich}
 \label{sec:stieltjes}
 
-We prove the sign of the only off-diagonal entry not determined by
-triangle monotonicity. To distinguish physical areas from the scale-one
-integrals in \cref{cor:areas}, write
+Let $\vec E(\vec p)$ be a nondegenerate ordered stationary sandwich
+with quadrangular chambers $1,2$ and triangular chambers $3,4$.
+We label the chambers so that $a_1\ge a_2\ge a_3\ge a_4$.
+How does the area of one chamber change when we increase the pressure
+in another while keeping all other pressures fixed?
+
+By \cref{prop:reciprocity}, these derivatives determine the
+off-diagonal entries of the symmetric pressure Hessian
 \[
- \mathcal B_i(p_1,p_2)=\kappa^2 A_i^0(\theta),\qquad
- \mathcal M_i(p_1,p_2,p_j)=\kappa^2 \Delta a_i(\theta,s_j),
+ H=D_{\vec p}^2P=-2D_{\vec p}\vec a,\qquad
+ H_{ij}=-2\frac{\partial a_i}{\partial p_j}.
+\]
+Our aim is to prove that $H$ is a Stieltjes matrix, that is, a
+symmetric positive definite matrix with nonpositive off-diagonal
+entries. The following criterion reduces positive definiteness to a
+sign check.
+
+\begin{lemma}[Positive definiteness by diagonal scaling]\label{lem:diagonal-scaling}
+Let $H$ be a real symmetric $N\times N$ matrix with $H_{ij}\le 0$
+for $i\ne j$. If there exists a vector $\vec p$ such that
+$\vec p>0$ and $H\vec p>0$ componentwise, then $H$ is positive definite.
+\end{lemma}
+\begin{proof}
+Set $D=\operatorname{diag}(p_1,\ldots,p_N)$ and $B=DHD$.
+Since every $p_i$ is positive, $B_{ij}=p_ip_jH_{ij}\le0$ for $i\ne j$,
+and the row sums satisfy
+\[
+ r_i=\sum_{j=1}^N B_{ij}=p_i(H\vec p)_i>0.
+\]
+Substituting $B_{ii}=r_i-\sum_{j\ne i}B_{ij}$ gives
+\begin{align*}
+ \vec x^T B\vec x
+ &=\sum_i B_{ii}x_i^2+\sum_{i\ne j}B_{ij}x_ix_j\\
+ &=\sum_i r_ix_i^2-\sum_{i\ne j}B_{ij}(x_i^2-x_ix_j)\\
+ &=\sum_i r_ix_i^2-\frac12\sum_{i\ne j}B_{ij}(x_i^2+x_j^2-2x_ix_j)\\
+ &=\sum_i r_ix_i^2-\frac12\sum_{i\ne j}B_{ij}(x_i-x_j)^2.
+\end{align*}
+In the third line we used $B_{ij}=B_{ji}$ to average the second
+line with the expression obtained by interchanging $i$ and $j$.
+For $\vec x\ne0$ the first sum in the last line is strictly positive,
+and the second is nonpositive since $B_{ij}\le0$ for $i\ne j$.
+Hence $B$ is positive definite, and so is $H=D^{-1}BD^{-1}$.
+\end{proof}
+
+For the ordered sandwich, \cref{thm:order} gives $\vec p>0$ and
+\cref{prop:reciprocity} gives $H\vec p=4\vec a>0$.
+It therefore suffices to prove that $H_{ij}\le0$ for $i\ne j$, or
+equivalently that
+\[
+ \frac{\partial a_i}{\partial p_j}\ge0\qquad(i\ne j).
+\]
+Geometrically, we have to prove that increasing the pressure in one chamber while keeping
+all other pressures fixed cannot decrease the area of any other chamber.
+We will use positive definiteness in the next subsection to prove
+uniqueness by convexity in pressure coordinates.
+
+For a triangular chamber, increasing a neighbour's pressure decreases
+the curvature of their common side while leaving the other two
+curvatures fixed. By \cref{signed-monotonicity} its area increases.
+The two triangular chambers are not adjacent, and varying the pressure
+of one leaves the area of the other unchanged. By symmetry of $H$,
+only the pair of quadrangular chambers remains to be considered.
+
+To estimate $H_{12}$, we compare the sandwich with the double bubble
+obtained by removing both triangular chambers. For $i=1,2$, let
+$\mathcal B_i$ be the area of chamber $i$ in this double bubble and
+$\mathcal M_i(p_1,p_2,p_j)$ the area it loses when chamber $j$, with $j=3,4$, is
+inserted. By \cref{cor:areas},
+\[
+ \mathcal B_i(p_1,p_2)=k^2 A_i^0(\theta),\qquad
+ \mathcal M_i(p_1,p_2,p_j)=k^2 \Delta a_i(\theta,s_j),
  \quad j=3,4,
 \]
-where $s_3=\lambda$, $s_4=\mu$ and $\theta,\kappa,s_j$ are determined
-by the pressure formulas. Derivatives below refer to these physical
-areas, even when evaluated at a point of chart scale one.
+where $s_3=\lambda$, $s_4=\mu$ and $\theta,k,s_j$ are determined
+by \eqref{eq:inverse-base}--\eqref{eq:inverse-widths}. In particular,
+\[
+ a_1=\mathcal B_1(p_1,p_2)
+ -\mathcal M_1(p_1,p_2,p_3)-\mathcal M_1(p_1,p_2,p_4).
+\]
+With $p_1,p_3,p_4$ fixed, we will show that each loss increases
+at most $23/56$ as fast as $\mathcal B_1$ when $p_2$ increases.
+Subtracting the two contributions will then give
+\[
+ \partial_{p_2}a_1\ge
+ \left(1-2\cdot\frac{23}{56}\right)\partial_{p_2}\mathcal B_1
+ =\frac5{28}\partial_{p_2}\mathcal B_1>0.
+\]
+All derivatives below are taken with respect to the physical pressures.
+Even when we evaluate them at $k=1$, the scale $k$ varies with $p_2$.
 
 \begin{lemma}[An exact single-decoration cross derivative]
 \label{lossderivative}
-Normalize the double-bubble chart to scale one, and let
-$0\le\theta<\pi/3$, $s>0$, $r=s/\sqrt3\le1/2$. Let $\mathcal M_1$ be the
-physical area removed from chamber $1$ by one decoration, and vary
-$p_2$ keeping $p_1$ and the triangular pressure fixed. Put
+Let $R_s$ be the Reuleaux triangle of width $s>0$ centred at $0$
+with vertices on the three boundary rays of $\vec G$.
+Consider the standard triple bubble obtained from the double bubble
+$k\Psi_\theta(\vec G)$ with pressures $p_1,p_2$ by inserting the
+triangular chamber $E_3=k\Psi_\theta(R_s)$ at the junction
+$k\Psi_\theta(0)$. Denote the pressure of $E_3$ by $p_3$.
+Vary $p_2$ with $p_1$ and $p_3$ fixed, allowing $k$, $\theta$ and
+$s$ to vary accordingly. Evaluate the derivatives at a configuration
+with $k=1$, $0\le\theta<\pi/3$ and $0<r=s/\sqrt3\le1/2$. Put
 \[
  D=1+2r\cos\theta+r^2,
  \qquad \beta=\arg(1+r e^{i\theta}),
@@ -1404,7 +1712,7 @@ $p_2$ keeping $p_1$ and the triangular pressure fixed. Put
 Then
 \begin{align}
  \partial_{p_2}\mathcal B_1&=G(\theta),\\
- \partial_{p_2}\mathcal M_1
+ \partial_{p_2}\mathcal M_1(p_1,p_2,p_3)
  &=\frac{r^3}{D(1+2r^2)}
    +\frac{2\beta-\sin(2\beta)}{8\sin^3\theta}.
  \label{exactloss}
@@ -1531,6 +1839,11 @@ formula gives $\partial_{p_2}\mathcal B_1=G(\theta)$.
 The zero-angle formulas follow by continuity.
 \end{proof}
 
+The same formula holds for chamber $4$ with $s=\mu$ and $p_4$ in
+place of $p_3$. Indeed, the reflection exchanging the two junctions
+of the double bubble preserves each chamber, so the two decorations
+give the same area loss for the same pressures.
+
 \begin{lemma}[A uniform cross-derivative bound]
 \label{lossbound}
 In the domain of Lemma~\ref{lossderivative},
@@ -1593,7 +1906,7 @@ $r=\mu/\sqrt3\le1/2$. At fixed $p_1,p_3,p_4$, area bookkeeping gives
  \ge\frac5{28}\,\partial_{p_2}\mathcal B_1>0.
 \]
 This proves the displayed $12$ bound after multiplying by $-2$.
-At scale $\kappa$ each area derivative is multiplied by $\kappa^3$, so the bound is scale invariant.
+At scale $k$ each area derivative is multiplied by $k^3$, so the bound is scale invariant.
 The triangular area $a_3$ is independent of $p_4$, and conversely,
 so $H_{34}=0$. We justify the strict derivative signs using the normal
 form in \cref{signed-monotonicity}. On the free circular arc of
@@ -1611,12 +1924,13 @@ derivative with respect to each individual curvature at every point.
 Increasing a neighbouring quadrangular pressure reduces exactly one
 triangular curvature and hence strictly increases its area. This gives
 the four strict cross signs.
-The signs give positive definiteness directly:
-$H\vec p=4\vec a>0$ with $\vec p>0$, so $\operatorname{diag}(\vec p)H\operatorname{diag}(\vec p)$
-is a symmetric matrix with nonpositive off-diagonal entries and strictly
-positive row sums. Its quadratic form is a sum of positive multiples of
-squares and nonnegative multiples of squared coordinate differences.
-Therefore $H$ is positive definite. Its irreducible Stieltjes structure implies that $H^{-1}$ is entrywise strictly positive; the area-Hessian identity then proves the last assertion.
+
+We have proved that all off-diagonal entries of $H$ are nonpositive.
+Since $\vec p>0$ and $H\vec p=4\vec a>0$, \cref{lem:diagonal-scaling}
+gives positive definiteness. The four strict cross signs make $H$
+irreducible, so its inverse is entrywise strictly positive by the
+theory of Stieltjes matrices. The area-Hessian identity then proves
+the last assertion.
 \end{proof}
 
 \subsection{Uniqueness by convexity in pressure coordinates}\label{uniqueness}
@@ -1644,30 +1958,18 @@ an injective linear image of $(p_1,p_2)$. Consequently $\phi$ is
 convex and $\Omega$ is an intersection of two epigraphs with two
 open half-spaces.
 
-The pressure formula \eqref{eq:pressures12} gives
+For $p_1,p_2>0$, \cref{lem:pressures} gives
 \[
- \tan\theta=\sqrt3\frac{p_2-p_1}{p_1+p_2},\qquad
- \kappa=\frac{2\sqrt3\cos\theta}{p_1+p_2}.
+ \frac{p(\theta,\sqrt3/2)}{k}
+ =\frac{1+2\cos\theta}{k\sqrt3}
+ =\phi(p_1,p_2).
 \]
-Thus $p_1,p_2>0$ determine $|\theta|<\pi/3$ and $\kappa>0$.
-The strictly decreasing function $r_\theta$ in
-\eqref{eq:pressures34} determines each decoration radius
-uniquely, and
-\[
- r_\theta(\sqrt3/2)=\frac{1+2\cos\theta}{\sqrt3}.
-\]
-Since
-\[
- \frac1\kappa=\frac{\sqrt{p_1^2-p_1p_2+p_2^2}}{\sqrt3},
-\]
-the condition $\lambda,\mu\le\sqrt3/2$ is exactly
-$p_3,p_4\ge\phi(p_1,p_2)$.
-In this range $\lambda\mu\le3/4<3$, and the Reuleaux triangles
-lie inside the disk of radius $1/2$ around the chart origin, away
-from the pole of modulus one. Hence all chart admissibility
-conditions in \cref{sec:chart} hold, and all four bounded chambers
-have positive area. Uniqueness of the pressure parametrization
-follows from the strict monotonicity of $r_\theta$.
+Since $p(\theta,s)$ is strictly decreasing in $s$, $p_j\ge\phi(p_1,p_2)$ is
+equivalent to $s_j\le\sqrt3/2$ for $j=3,4$. In this range
+$\lambda\mu\le3/4<3$ and both $R_\lambda$ and $R_\mu$ lie in the
+closed disk of radius $1/2$ centred at $0$. Thus the pole $e^{i\theta}$
+lies outside both triangles and all the conditions defining $U$ hold.
+Hence $\vec E(\vec p)$ is defined throughout $\Omega$.
 \end{proof}
 
 \begin{theorem}[Ordered stationary uniqueness]\label{ordered-unique}
@@ -1681,7 +1983,7 @@ $\nabla_{\vec a} J=\vec p$ and $D_{\vec a}^2J=-2H^{-1}$.
 Existence is established by \cref{sec:global-sandwich}.
 The pressure-ordering theorem gives
 $0\le\theta<\pi/3$ and
-$\lambda,\mu<L_\theta\le\sqrt3/2$ for each ordered sandwich.
+$\lambda,\mu<s_\theta\le\sqrt3/2$ for each ordered sandwich.
 Thus its pressure vector belongs to $\Omega$.
 
 The Stieltjes proof in \cref{stieltjes} is valid on all of
@@ -1689,8 +1991,9 @@ $\Omega$: for $\theta<0$ exchange labels $1$ and $2$; the
 single-decoration bound needs only
 $|\theta|<\pi/3$, $s/\sqrt3\le1/2$; the strict triangular cross
 signs hold for all these regular decorations, and $H_{34}=0$.
-All pressures and areas are positive. Using $H\vec p=4\vec a$, the weighted
-row-sum argument gives $H=D_{\vec p}^2P>0$ at every point of $\Omega$.
+Throughout $\Omega$ we have $\vec p>0$ and $H\vec p=4\vec a>0$.
+Thus \cref{lem:diagonal-scaling} gives positive definiteness of
+$H=D_{\vec p}^2P$ throughout $\Omega$.
 
 Suppose two pressure vectors $\vec p\ne\vec p'$ in $\Omega$ determined the
 same area vector. The segment between them lies in $\Omega$.
@@ -1803,7 +2106,7 @@ remove positive area.
 For $i=3,4$, the triangular chamber has curvature triple
 $(p_i,p_i-p_1,p_i-p_2)$, with the last two entries strictly positive.
 By \cref{signed-monotonicity}, its area is strictly less than that
-of the triangle with curvatures $(p_i,0,0)$. The latter is the set
+of the triangle with curvatures $(p_i,0,0)$. The closure of the latter is
 $D_\rho$ in \cref{two-side}, with the two straight sides adjacent
 at the origin and $\rho=2/(\sqrt3p_i)$ by \eqref{explicit-k3}.
 It consists of a chord triangle and a semicircle, so its area is
@@ -1836,7 +2139,7 @@ removed triangular chamber, because insertion replaces pieces of
 existing interfaces by its sides.
 
 We use the elementary bound $P(T)\le6\pi\sqrt{|T|}$ for a convex
-circular triangle with three $120^\circ$ corners. Indeed, in the angle
+circular triangle. Indeed, in the angle
 notation of Section~\ref{sec:triangle-shape}, the three turning
 angles satisfy $\theta_i>0$ and $\sum_i\theta_i=\pi$, with
 $k_i=k_T f(\theta_i/2)$. Consequently
@@ -1933,7 +2236,7 @@ Let $\vec S$ be an ordered stationary sandwich with $a_2>a_3$ and
 pressures $p_1\le p_2<p_3\le p_4$. For $i=1,2,3$, let $C_i$ be
 chamber $i$ of the standard triple obtained by erasing the fourth
 chamber. Let $C_4$ be chamber $4$ of the standard triple obtained by
-erasing chamber $3$. Then each $C_i$ is a $120^\circ$ circular triangle
+erasing chamber $3$. Then each $C_i$ is a circular triangle
 with pressure $p_i$ and with the three smallest available neighbour
 pressures among $\{0,p_1,p_2,p_3,p_4\}\setminus\{p_i\}$.
 Moreover their areas $b_i=|C_i|$ satisfy
@@ -2041,8 +2344,8 @@ $C_1^*$ of pressure $p_1$ with neighbouring pressures $(0,p_2,p_2)$ and
 \begin{proof}
 Work at chart scale one; a common rescaling does not affect the argument.
 Write $\lambda,\mu$ for the two decoration parameters and
-$\lambda_*=L_\theta$ for the unique value at which
-$r_\theta(\lambda_*)=p_2$. Ordered pressure inequalities give
+$\lambda_*=s_\theta$ for the unique value at which
+$p(\theta,\lambda_*)=p_2$. Ordered pressure inequalities give
 $0<\lambda<\lambda_*\le\sqrt3/2$.
 The standard triple with pressures $(p_1,p_2,p_2)$ is obtained by
 retaining the single decoration $\lambda_*$. Its second and third
@@ -2078,8 +2381,7 @@ Its neighbour pressures are $(0,p_2,p_2)$, as required.
 \label{alltriangles}
 Let $\vec q\in\mathcal P(\vec a)$. Suppose a regular stationary cluster $\vec E$ has
 labelled areas $\nu^2\vec a$ and pressures $\vec q$, with $\nu>0$.
-If any component of a bounded chamber $E_i$ is a Jordan domain bounded
-by three arcs and three regular triple junctions, then $\nu\ge1$.
+If any component of a bounded chamber $E_i$ is a circular triangle, then $\nu\ge1$.
 Moreover, a component of this kind with no exterior edge is impossible
 when $\nu\le1$. In particular this rules out the flower topology
 (a central triangular chamber surrounded by the other three chambers).
@@ -2179,7 +2481,7 @@ force the four weights to be a permutation of $(1,1,0,0)$.
 This proves the claim in all cases. Relabel equal-area chambers so that
 $\vec q=\vec p$ and the component is one of the model's triangular chambers.
 
-Uniqueness of a signed circular triangle with its three curvatures makes
+Uniqueness of a circular triangle with its three curvatures makes
 the component congruent to the corresponding model triangle, with the
 three neighbouring labels identified. The outgoing edges at the vertices
 are uniquely determined as oriented circular germs by the $120^\circ$
@@ -2260,7 +2562,7 @@ In particular $M:=H^{-1}$ is entrywise positive, and
 For the two triangular chambers,
 $p_3\sqrt{a_3}<\sqrt{C_3}$ and $p_4\sqrt{a_4}<\sqrt{C_3}$, where
 $C_3:=\pi/2+1/\sqrt3$.
-\item Every convex circular triangle $T$ with $120^\circ$ corners and side
+\item Every convex circular triangle $T$ with side
 curvatures $k_1,k_2,k_3$ satisfies the average-curvature Reuleaux
 inequality (\cref{thm:reuleaux-mean})
 \[
@@ -2500,7 +2802,7 @@ On the middle sorting wall $a_1\ge a_2=a_3\ge a_4>0$,
 \end{proposition}
 \begin{proof}
 Use the scale-one decoration chart, with $0\le\theta<\pi/3$,
-$0<\mu\le\lambda<L_\theta\le\sqrt3/2$, and write $L=L_\theta$.
+$0<\mu\le\lambda<s_\theta\le\sqrt3/2$, and write $L=s_\theta$.
 The threshold triple and the wall relation give
 \[
  A_2^0=t(\theta,L)+\Delta a_2(\theta,L)
@@ -2534,7 +2836,7 @@ The last strict inequality is the exact integer comparison
 $7^{15}>2^{31}3^7$.
 
 Put $q=6/7$. Since
-$r_\theta(s)=s^{-1}+2\cos\theta/\sqrt3-2s/3$ is decreasing,
+$p(\theta,s)=s^{-1}+2\cos\theta/\sqrt3-2s/3$ is decreasing,
 \[
  \frac{p_3}{p_2}
  <1+\frac{(1/q-1)+(2/3)(1-q)L^2}{p_2L}

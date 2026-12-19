@@ -25,3 +25,17 @@ Una configurazione con autointersezioni dà errore, a meno di `--allow-invalid`.
 
 Il TikZ usa lo stile della figura schematica del paper (`line width=0.8pt`, punti tripli
 `circle (1.3pt)`, etichette `$E_i$`) e si include con `\input{figura.tikz}`.
+
+## Digoni circolari
+
+`digon-cli.js` disegna (TikZ, archi esatti) un digono circolare con una famiglia di tagli
+triangolari al vertice $v$ (lemma *Triangular cuts of a circular digon*), come immagine del
+settore $W$ e dei tagli $D_\rho$ tramite $Z(w)=w/(w-q)$; il polo `--pole q` decide se il
+digono è limitato ($q\notin\overline W$) o illimitato ($q\in W$). Le figure dell'articolo:
+
+```
+node app/digon-cli.js --pole -1,0.6 --width 4.6 --label-T 0.19,0.2 -o figures/digon-bounded.tikz
+node app/digon-cli.js --pole 1.6,0.35 --cuts 0.3,0.6,0.8,0.92 --shade 2 --limit \
+  --clip -2.4,-1.45,1.4,1.05 --label-B -2.0,0.75 --label-T -0.85,0.05 --width 2.6 \
+  -o figures/digon-unbounded.tikz
+```
