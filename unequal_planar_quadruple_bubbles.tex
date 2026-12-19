@@ -133,7 +133,8 @@ For every vector $\vec a=(a_1,a_2,a_3,a_4)\in(0,\infty)^4$, the perimeter-minimi
 \end{theorem}
 The ordered assignment places the two largest areas in the quadrangular
 chambers. A schematic of the nine interfaces appears in
-\cref{fig:sandwich-schematic}. The planar double-bubble minimization theorem
+\cref{fig:sandwich-schematic}, and \cref{fig:sandwich-4321} shows the
+ordered stationary sandwich with areas $(4,3,2,1)$. The planar double-bubble minimization theorem
 was established by Foisy et al. \cite{FoisyEtAl1993}. For three chambers,
 Wichiramala proved the minimization theorem, and Montesinos Amilibia
 established existence and uniqueness of standard clusters of prescribed
@@ -178,6 +179,19 @@ handle these role changes and exclude disconnected competitors.
 chambers, two triangular chambers, six triple junctions and nine interfaces.
 The drawing does not encode the metric curvature or angle conditions.}
 \label{fig:sandwich-schematic}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{figures/sandwich-4321.tikz}
+\caption{The ordered stationary sandwich with areas
+$\vec a=(4,3,2,1)$: the quadrangular chambers $E_1,E_2$ have the two
+largest areas. Its pressures are
+$\vec p\approx(0.7454,\,0.8205,\,0.9679,\,1.2543)$ and its perimeter is
+$J(\vec a)=2\sum_i p_ia_i\approx17.2659$. In the chart of
+\cref{sec:chart} it corresponds to $\theta\approx0.0829$,
+$\lambda\approx0.6922$ and $\mu\approx0.5114$.}
+\label{fig:sandwich-4321}
 \end{figure}
 
 In \cref{sec:geometry} we construct the ordered stationary sandwich
@@ -239,9 +253,9 @@ each.
 The first estimate controls the size of the pressure jump. In the
 normalized chart of \cref{sec:geometry}, a sandwich is described by an
 angle $\theta$ and by the sizes of the decorations of its two triangular
-chambers; let $f_\theta(s)$ be the area of the triangular chamber whose
+chambers; let $t(\theta,s)$ be the area of the triangular chamber whose
 decoration has size $s$ (\cref{cor:areas}). This full decoration area
-satisfies $sf_\theta'(s)>(15/8)f_\theta(s)$ in the range needed for
+satisfies $s\partial_s t(\theta,s)>(15/8)t(\theta,s)$ in the range needed for
 ordered sandwiches, and this bounds the jump between the quadrangular and
 triangular pressures by $(4/15)/\sqrt{a_4}$ (\cref{pressure-gap}). Hence
 $J$, corrected by $\frac{4}{15}(a_i/2)^{-1/2}$ times the smallest recipient area
@@ -885,7 +899,7 @@ For $a>0$, define the compact triangle
 \begin{equation}\label{eq:reserve-simplex}
  K_a:=\{(x,y)\in\R_+^2:x+y\le a\}.
 \end{equation}
-For $(x,y)\in K_{a_4}$ let $\vec E^{x,y}$ be the unique standard triple bubble with areas
+For $(x,y)\in K_{a_4}$ let $\vec E(x,y)$ be the unique standard triple bubble with areas
 \[
  (a_1+x,\ a_2+y,\ a_3).
 \]
@@ -893,7 +907,7 @@ It has a unique exterior triple junction incident to chambers $1,2$ and the exte
 \[
  |E_4|=a_4.
 \]
-This is possible by \cref{lem:reachability}: in $\vec E^{x,y}$ the third chamber is the smallest, since $a_3\le a_2\le a_2+y$ and $a_3\le a_1+x$, and $a_4\le a_3<t_{\max}$.  The decoration with $|E_4|=a_4$ is unique and its vertices lie in the open incident edges.  Let $\Delta a_i(x,y)$, $i=1,2$, be the areas it removes from chambers $1$ and $2$.  By the lemma,
+This is possible by \cref{lem:reachability}: in $\vec E(x,y)$ the third chamber is the smallest, since $a_3\le a_2\le a_2+y$ and $a_3\le a_1+x$, and $a_4\le a_3<t_{\max}$.  The decoration with $|E_4|=a_4$ is unique and its vertices lie in the open incident edges.  Let $\Delta a_i(x,y)$, $i=1,2$, be the areas it removes from chambers $1$ and $2$.  By the lemma,
 \begin{equation}\label{eq:loss-bookkeeping}
  \Delta a_1(x,y)>0,\qquad \Delta a_2(x,y)>0,\qquad
  \Delta a_1(x,y)+\Delta a_2(x,y)<a_4.
@@ -924,7 +938,7 @@ a disk of area $a_1$. In each case leave all remaining chambers empty.
 This also gives the empty cluster when $a_1=0$.
 
 Now suppose that $a_4>0$.
-By Brouwer's fixed-point theorem, $f_{\vec a}$ has a fixed point $(x^*,y^*)\in K_{a_4}$.  Starting from $\vec E^{x^*,y^*}$ and performing the decoration, the final areas are
+By Brouwer's fixed-point theorem, $f_{\vec a}$ has a fixed point $(x^*,y^*)\in K_{a_4}$.  Starting from $\vec E(x^*,y^*)$ and performing the decoration, the final areas are
 \[
  |E_1|=a_1+x^*-\Delta a_1(x^*,y^*)=a_1,
  \qquad
@@ -940,21 +954,29 @@ Let $\vec S$ be any stationary sandwich with areas $\vec a$ in which chambers $1
 
 \subsection{A M\"obius chart and area bookkeeping}\label{sec:chart}
 
-Let $\vec G=(G_0,G_1,G_2)$ be the standard triple partition of $\hCC$ given by the sectors
-$G_0=\{|\arg z|<\pi/3\}$, $G_1=\{\pi/3<\arg z<\pi\}$ and $G_2=\{-\pi<\arg z<-\pi/3\}$.  
-They are bounded by the three rays of arguments $\pi/3$, $\pi$ and $-\pi/3$.  
+Let $\vec G=(G_0,G_1,G_2)$ be the partition of $\hCC$ into three
+sectors of angle $2\pi/3$, numbered counterclockwise starting with
+the sector bisected by the positive real axis. Explicitly,
+\begin{equation}\label{eq:chart-sectors}
+G_k=\left\{re^{i(\theta+2k\pi/3)}:
+r>0,\ |\theta|<\frac{\pi}{3}\right\},\qquad k=0,1,2.
+\end{equation}
+The three boundary rays have arguments $\pi/3$, $\pi$ and $-\pi/3$.
 Let $\iota(z)=1/\bar z$ be the \emph{inversion map}; 
 it preserves each ray and each sector.  
-Let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$ with vertices on these rays, 
-and let $g$ be the radial function of $R_1$:
+Let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$ with
+vertices on these rays. For each angle $\varphi$, let $g(\varphi)$
+be the distance from $0$ to $\partial R_1$ along the ray of argument
+$\varphi$. Since $R_s=sR_1$, the polar equation of $\partial R_s$ is
+$r=s\,g(\varphi)$. Explicitly,
 \[
 g(\varphi)=-\frac{\cos\varphi}{\sqrt3}+\sqrt{\frac{\cos^2\varphi}{3}+\frac23}\quad(|\varphi|\le\pi/3),
 \qquad g(\varphi+2\pi/3)=g(\varphi).
 \]
 For $\lambda,\mu>0$, let $\vec F(\lambda,\mu)=(F_0,\dots,F_4)$ be the sandwich partition of $\hCC$ obtained by decorating both junctions of $\vec G$:
-\[
+\begin{equation}\label{eq:chart-partition}
 F_3=R_\lambda,\qquad F_4=\iota(R_\mu),\qquad F_k=G_k\setminus(F_3\cup F_4)\ (k=0,1,2).
-\]
+\end{equation}
 For $|\theta|<\pi/3$ put $\Psi_\theta(z)=1/(z-e^{i\theta})$, and
 \[
 U=\{(\theta,\lambda,\mu):|\theta|<\pi/3,\ \lambda,\mu>0,\ \lambda\mu<3,\ \lambda g(\theta)<1,\ \mu g(\theta)<1\}.
@@ -979,25 +1001,34 @@ $\lambda\mu<3$.  The chambers are bounded if and only if $e^{i\theta}\notin\over
 \end{proof}
 
 \begin{proposition}[Chamber areas in the chart]\label{cor:areas}
-For $k=0,1,2$ and an admissible decoration size $s$, set
-\[
- m_k(\theta,s)=\iint_{R_s\cap\Sigma_k}|z-e^{i\theta}|^{-4}\,dx\,dy,
- \qquad f_\theta(s)=\sum_{k=0}^2m_k(\theta,s),
-\]
-and write $f(\theta,s)=f_\theta(s)$. Let
-\[
- B_1(\theta)=\iint_{G_1}|z-e^{i\theta}|^{-4}\,dx\,dy,
- \qquad B_2(\theta)=B_1(-\theta).
-\]
+Let $(\theta,\lambda,\mu)\in U$, and let $\vec G$ and
+$\vec F(\lambda,\mu)$ be the partitions defined in
+\eqref{eq:chart-sectors} and \eqref{eq:chart-partition}, respectively.
+For an admissible width $s$, let $\Delta a_k(\theta,s)$ be the area
+removed from $\Psi_\theta(G_k)$ by the decoration at $0$, and let
+$t(\theta,s)$ be the area of the resulting triangular chamber. Thus
+\begin{align*}
+ \Delta a_k(\theta,s)&=|\Psi_\theta(R_s\cap G_k)|
+ =\iint_{R_s\cap G_k}|z-e^{i\theta}|^{-4}\,dx\,dy,
+ \qquad k=0,1,2,\\
+ t(\theta,s)&=|\Psi_\theta(R_s)|
+ =\sum_{k=0}^2\Delta a_k(\theta,s).
+\end{align*}
+For the two bounded chambers of the undecorated double bubble, set
+\begin{align*}
+ A_1^0(\theta)&=|\Psi_\theta(G_1)|
+ =\iint_{G_1}|z-e^{i\theta}|^{-4}\,dx\,dy,\\
+ A_2^0(\theta)&=|\Psi_\theta(G_2)|=A_1^0(-\theta).
+\end{align*}
 The four chamber areas of $\Psi_\theta(\vec F(\lambda,\mu))$ are
 \begin{align*}
- A_1&=B_1(\theta)-m_1(\theta,\lambda)-m_1(\theta,\mu),\\
- A_2&=B_2(\theta)-m_2(\theta,\lambda)-m_2(\theta,\mu),\\
- A_3&=f_\theta(\lambda),\qquad A_4=f_\theta(\mu).
+ A_1&=A_1^0(\theta)-\Delta a_1(\theta,\lambda)-\Delta a_1(\theta,\mu),\\
+ A_2&=A_2^0(\theta)-\Delta a_2(\theta,\lambda)-\Delta a_2(\theta,\mu),\\
+ A_3&=t(\theta,\lambda),\qquad A_4=t(\theta,\mu).
 \end{align*}
 \end{proposition}
 \begin{proof}
-The map $\Psi_\theta\iota\Psi_\theta^{-1}$ is an anti-M\"obius map
+The map $\Psi_\theta\circ\iota\circ\Psi_\theta^{-1}$ is an anti-M\"obius map
 fixing infinity, because $\iota$ fixes $e^{i\theta}$. It is therefore
 an anti-similarity. It preserves the bounded standard double bubble,
 so its scale factor is one. Hence the two decoration sites have the
@@ -1006,11 +1037,15 @@ $G_2$, fixes $R_s$, and replaces $\theta$ by $-\theta$.
 Area transformation now gives all the formulas.
 \end{proof}
 
+The following lemma reformulates in our chart the monotonicity and
+symmetry arguments of \cite[Lemmas~3.3 and~3.7, Corollary~3.4 and
+Remark~3.5]{PaoliniTortorelli2020}.
+
 \begin{lemma}[Order relations in the chart]\label{lem:chart-order}
 On $U$:
 \begin{enumerate}[label=(\alph*)]
 \item $A_1>A_2$ if and only if $\theta>0$;
-\item $f$ and $m_k$ are strictly increasing in $s$, and $A_3\ge A_4$ if and only if $\lambda\ge\mu$.
+\item For fixed $\theta$, the functions $t(\theta,s)$ and $\Delta a_k(\theta,s)$, $k=0,1,2$, are strictly increasing in $s$. Hence $A_3\ge A_4$ if and only if $\lambda\ge\mu$.
 \end{enumerate}
 \end{lemma}
 
@@ -1122,7 +1157,7 @@ Then
 \]
 Moreover,
 \begin{equation}\label{threshold-identity}
- B_2(\theta)=f_\theta(L_\theta)+m_2(\theta,L_\theta).
+ A_2^0(\theta)=t(\theta,L_\theta)+\Delta a_2(\theta,L_\theta).
 \end{equation}
 For every nondegenerate ordered sandwich,
 $0<\mu\le\lambda<L_\theta$.
@@ -1347,8 +1382,8 @@ We prove the sign of the only off-diagonal entry not determined by
 triangle monotonicity. To distinguish physical areas from the scale-one
 integrals in \cref{cor:areas}, write
 \[
- \mathcal B_i(p_1,p_2)=\kappa^2 B_i(\theta),\qquad
- \mathcal M_i(p_1,p_2,p_j)=\kappa^2 m_i(\theta,s_j),
+ \mathcal B_i(p_1,p_2)=\kappa^2 A_i^0(\theta),\qquad
+ \mathcal M_i(p_1,p_2,p_j)=\kappa^2 \Delta a_i(\theta,s_j),
  \quad j=3,4,
 \]
 where $s_3=\lambda$, $s_4=\mu$ and $\theta,\kappa,s_j$ are determined
@@ -2013,27 +2048,28 @@ The standard triple with pressures $(p_1,p_2,p_2)$ is obtained by
 retaining the single decoration $\lambda_*$. Its second and third
 areas agree, by inverse area--pressure ordering for the standard triple:
 \[
- B_2-m_2(\lambda_*)=f(\lambda_*).
+ A_2^0-\Delta a_2(\theta,\lambda_*)=t(\theta,\lambda_*).
 \]
 On the other hand, the sandwich equality $a_2=a_3$ says
 \[
- B_2-m_2(\lambda)-f(\lambda)=m_2(\mu).
+ A_2^0-\Delta a_2(\theta,\lambda)-t(\theta,\lambda)=\Delta a_2(\theta,\mu).
 \]
-For increments from $\lambda$ to $\lambda_*$, subtracting gives
+Write $d_i=\Delta a_i(\theta,\lambda_*)-\Delta a_i(\theta,\lambda)$
+and $d=t(\theta,\lambda_*)-t(\theta,\lambda)$. Subtracting gives
 \[
- \Delta m_2+\Delta f=m_2(\mu).
+ d_2+d=\Delta a_2(\theta,\mu).
 \]
 Every sector area is strictly increasing in the decoration size, so
-$\Delta m_1<\Delta f$. Sector reflection gives
-$m_2(\mu)\le m_1(\mu)$. Consequently
+$d_1<d$. Sector reflection gives
+$\Delta a_2(\theta,\mu)\le \Delta a_1(\theta,\mu)$. Consequently
 \[
- \Delta m_1<\Delta f<m_2(\mu)\le m_1(\mu).
+ d_1<d<\Delta a_2(\theta,\mu)\le \Delta a_1(\theta,\mu).
 \]
 The first chamber of this auxiliary triple therefore satisfies
 \[
- |C_1^*|=B_1-m_1(\lambda_*)
- =B_1-m_1(\lambda)-\Delta m_1
- >B_1-m_1(\lambda)-m_1(\mu)=a_1.
+ |C_1^*|=A_1^0-\Delta a_1(\theta,\lambda_*)
+ =A_1^0-\Delta a_1(\theta,\lambda)-d_1
+ >A_1^0-\Delta a_1(\theta,\lambda)-\Delta a_1(\theta,\mu)=a_1.
 \]
 Its neighbour pressures are $(0,p_2,p_2)$, as required.
 \end{proof}
@@ -2381,7 +2417,7 @@ No differentiability at sorting walls is used here.
 The estimate in this subsection controls the jump of the gradient of $J$
 when a quadrangular and a triangular chamber exchange their roles.
 Work at scale one in the decoration chart. Write $0\le\theta<\pi/3$,
-$0<\mu\le\lambda$, and retain $f_\theta=\sum_{k=0}^2m_k$.
+$0<\mu\le\lambda$, and recall that $t(\theta,s)=\sum_{k=0}^2\Delta a_k(\theta,s)$.
 The threshold size and identity from \cref{threshold-decoration}
 will be used throughout the argument below.
 
@@ -2389,7 +2425,7 @@ will be used throughout the argument below.
 \label{decoration-dilation}
 For each $|\theta|<\pi/3$, the function
 \[
- s\longmapsto s^{-15/8}f_\theta(s)
+ s\longmapsto s^{-15/8}t(\theta,s)
 \]
 is strictly increasing on $0<s\le\sqrt3/2$.
 \end{lemma}
@@ -2443,13 +2479,13 @@ the middle quadratic being increasing on $[0,1/2]$. Also $D\ge(1-r^3)^2>0$.  Thi
 
 Area transformation and the threefold symmetry yield
 \[
- f_\theta(s)=\frac{s^2}{3}\iint_{R_1}
+ t(\theta,s)=\frac{s^2}{3}\iint_{R_1}
  H\bigl(s|z|,\cos(3(\arg z-\theta))\bigr)\,dx\,dy.
 \]
 For $s\le\sqrt3/2$ all radii in this integral are at most $1/2$.
 Differentiating under the integral sign therefore gives
 \[
- s f_\theta'(s)-\frac{15}{8}f_\theta(s)
+ s \partial_s t(\theta,s)-\frac{15}{8}t(\theta,s)
  =\frac{s^2}{24}\iint_{R_1}(H+8r\partial_rH)\,dx\,dy>0.
 \]
 This is the asserted strict monotonicity.
@@ -2467,13 +2503,13 @@ Use the scale-one decoration chart, with $0\le\theta<\pi/3$,
 $0<\mu\le\lambda<L_\theta\le\sqrt3/2$, and write $L=L_\theta$.
 The threshold triple and the wall relation give
 \[
- B_2=f_\theta(L)+m_2(\theta,L)
-     =f_\theta(\lambda)+m_2(\theta,\lambda)+m_2(\theta,\mu).
+ A_2^0=t(\theta,L)+\Delta a_2(\theta,L)
+     =t(\theta,\lambda)+\Delta a_2(\theta,\lambda)+\Delta a_2(\theta,\mu).
 \]
 Sector reflections imply
 \begin{equation}\label{least-sector}
- m_2(\theta,s)\le\min\{m_0(\theta,s),m_1(\theta,s)\},
- \qquad m_2(\theta,s)\le\frac13f_\theta(s).
+ \Delta a_2(\theta,s)\le\min\{\Delta a_0(\theta,s),\Delta a_1(\theta,s)\},
+ \qquad \Delta a_2(\theta,s)\le\frac13t(\theta,s).
 \end{equation}
 Indeed, conjugation maps the lower sector onto the upper one and brings
 its points closer to $e^{i\theta}$ when $\theta\ge0$. Reflection in the
@@ -2481,16 +2517,16 @@ line of argument $-\pi/3$ maps the lower sector onto the exterior sector
 and has the same distance-decreasing property for
 $0\le\theta<\pi/3$.  These reflections preserve $R_s$, and the area
 density is $|z-e^{i\theta}|^{-4}$.
-Since $m_2$ is strictly increasing with $s$, the displayed wall relation
+Since $\Delta a_2$ is strictly increasing with $s$, the displayed wall relation
 and $\mu\le\lambda<L$ show
 \[
- f_\theta(L)<f_\theta(\lambda)+m_2(\theta,\lambda)
- \le\frac43 f_\theta(\lambda).
+ t(\theta,L)<t(\theta,\lambda)+\Delta a_2(\theta,\lambda)
+ \le\frac43 t(\theta,\lambda).
 \]
 The dilation bound gives
 \[
  \left(\frac\lambda L\right)^{15/8}
- >\frac{f_\theta(\lambda)}{f_\theta(L)}>\frac34,
+ >\frac{t(\theta,\lambda)}{t(\theta,L)}>\frac34,
  \qquad
  \frac\lambda L>\left(\frac34\right)^{8/15}>\frac67.
 \]

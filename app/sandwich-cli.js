@@ -18,6 +18,7 @@ const HELP = `Uso: node sandwich-cli.js (--areas a1,a2,a3,a4 | --pressures p1,p2
   --format tikz|svg|json   formato di uscita (default tikz)
   --width W                larghezza della figura: cm per tikz (default 6), px per svg (default 600)
   --labels L1,L2,L3,L4     etichette delle camere (default $E_1$,...,$E_4$ in tikz, 1..4 in svg); "none" per nessuna
+  --exterior L             (tikz, svg) etichetta della camera esterna, a destra del cluster (es. '$E_0$')
   --fill                   colora le camere
   --no-vertices            non disegnare i punti tripli
   --standalone             (tikz) documento LaTeX completo, compilabile da solo
@@ -38,6 +39,7 @@ function parseArgs(argv) {
     else if (a === "--width") o.width = +next();
     else if (a === "--labels") { const s = next(); o.labels = s === "none" ? null : s.split(","); }
     else if (a === "--fill") o.fill = true;
+    else if (a === "--exterior") o.exterior = next();
     else if (a === "--no-vertices") o.vertices = false;
     else if (a === "--standalone") o.standalone = true;
     else if (a === "--digits") o.digits = +next();
@@ -144,6 +146,7 @@ if (o.format === "json") {
   if (o.vertices) for (const p of vertices()) L.push(`  \\fill ${pt(p)} circle (1.3pt);`);
   const labels = o.labels === undefined ? [1, 2, 3, 4].map((i) => `$E_${i}$`) : o.labels;
   if (labels) for (const k of [1, 2, 3, 4]) L.push(`  \\node at ${pt(centroid(k))} {${labels[k - 1]}};`);
+  if (o.exterior) L.push(`  \\node[anchor=west] at (${n(sc * (x1 - cx) + 0.15)},0) {${o.exterior}};`);
   L.push(`\\end{tikzpicture}`);
   if (o.fill) L.splice(L.findIndex((s) => s.startsWith("\\begin{tikzpicture}")), 0, ...[1, 2, 3, 4].map((k) => `\\definecolor{chamber${k}}{HTML}{${COLORS[k].slice(1).toUpperCase()}}`));
   if (o.standalone) L.push("\\end{document}");
@@ -166,6 +169,7 @@ if (o.format === "json") {
   for (const e of ORDER) { const { P } = arc(e, 1); L.push(`<path d="M ${X(P)} ${Y(P)}${seg(e, 1)}" fill="none" stroke="#000" stroke-width="1.6"/>`); }
   if (o.vertices) for (const p of vertices()) L.push(`<circle cx="${X(p)}" cy="${Y(p)}" r="2.6"/>`);
   const labels = o.labels === undefined ? ["1", "2", "3", "4"] : o.labels;
+  if (o.exterior) L.push(`<text x="${(W - pad + 4).toFixed(2)}" y="${(H / 2).toFixed(2)}" dominant-baseline="central" font-family="serif" font-size="16">${o.exterior}</text>`);
   if (labels) for (const k of [1, 2, 3, 4]) { const c = centroid(k); L.push(`<text x="${X(c)}" y="${Y(c)}" text-anchor="middle" dominant-baseline="central" font-family="serif" font-size="16">${labels[k - 1]}</text>`); }
   L.push("</svg>");
   out = L.join("\n") + "\n";
