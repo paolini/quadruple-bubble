@@ -50,7 +50,6 @@ pdfkeywords={planar clusters, quadruple bubble, perimeter minimization}}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\cE}{\mathcal{E}}
-\newcommand{\cT}{\mathcal{T}}
 \newcommand{\hCC}{\widehat{\mathbb C}}
 % Vectors (of areas, pressures, ...) and clusters are set in bold.
 \renewcommand{\vec}[1]{\mathbf{#1}}
@@ -107,12 +106,26 @@ inequalities $|E_i|\ge a_i$.
 A standard double bubble is a stationary cluster with three interfaces
 joining two triple junctions. A standard triple bubble has the tetrahedral
 adjacency pattern, with three bounded triangular chambers and a connected
-exterior. A sandwich is a cluster of four simply connected bounded chambers with
-the adjacency pattern of \cref{fig:sandwich-schematic}: two adjacent
-quadrangular chambers, two nonadjacent triangular chambers, each sharing
-an edge with both quadrangular chambers, and one exterior edge per
-chamber. It is called ordered if the quadrangular areas are at least
-the triangular areas. We always use regular representatives when
+exterior.
+A \emph{sandwich} is a planar four-cluster of one of the following types.
+\begin{itemize}
+\item In a \emph{nondegenerate} sandwich the four bounded chambers are
+simply connected and have the adjacency pattern of
+\cref{fig:sandwich-schematic}. The two quadrangular chambers are adjacent.
+The two triangular chambers are nonadjacent and each shares an edge
+with both quadrangular chambers. Each chamber has one exterior edge.
+\item In a \emph{degenerate} sandwich one or more chambers are empty.
+For three, two or one nonempty chambers, these form a standard triple
+bubble, a standard double bubble or a disk, respectively.
+The empty four-cluster is also a degenerate sandwich.
+\end{itemize}
+A sandwich is \emph{ordered} if the area of each quadrangular chamber
+is at least that of each triangular chamber. By convention every
+degenerate sandwich is ordered.
+Unless otherwise specified, statements about the geometry and pressures
+of sandwiches concern the nondegenerate case.
+
+We always use regular representatives when
 referring to connected components or counting edges. Our result
 identifies the unrestricted perimeter minimum for every four-area vector.
 \begin{theorem}[Planar four-bubble theorem]\label{main}
@@ -712,7 +725,7 @@ in the closure of its own decoration.
 
 Replacing $M$ by $kM$, $k\in\mathbb C\setminus\{0\}$, scales the
 width by $|k|$ and rotates the rays accordingly. Thus the cluster
-$\vec E_t$ and the losses $\ell_C(t)=|D_{s(t)}\cap C|$, where $s(t)$
+$\vec E_t$ and the losses $\Delta a_C(t)=|D_{s(t)}\cap C|$, where $s(t)$
 is the inverse of $t(s)$, are independent of the normalization.
 The passage from $\vec E$ to $\vec E_0$ is called \emph{inverse decoration}.
 
@@ -764,33 +777,38 @@ Thus the original configuration is a conformal image of the tetrahedral
 partition, with its pole in the exterior cell. Two such conformal maps
 with the same pole differ by a similarity.
 
-Let $r>0$ be the scale factor of the
-similarity $L$ taking $\pi_p(\vec F)$ to the given planar triple bubble.
-For each cell $F$ we have
+We encode the pole $p$ and the scale factor $k>0$ of the similarity
+by a single vector
 \[
-|L(\pi_p(F))|=r^2|\pi_p(F)|
-=r^2\int_F(1-x\cdot p)^{-2}\,d\sigma.
+q=kp\in\mathcal K:=\{kp:k>0,\ p\in\operatorname{int}F_0\}
+\subset\mathbb R^3.
 \]
-Here $d\sigma$ is the standard area element on $\mathbb S^2$ and
+Thus $k=|q|$ and $p=q/|q|$. Up to isometry the corresponding labelled
+triple bubble is $\vec E(q)=k\pi_p(\vec F)$. Its bounded chambers have areas
+\[
+a_i(q)=k^2\int_{F_i}(1-x\cdot p)^{-2}\,d\sigma
+=|q|^4\int_{F_i}\frac{d\sigma}{(|q|-x\cdot q)^2},
+\qquad i=1,2,3,
+\]
+where $d\sigma$ is the standard area element on $\mathbb S^2$ and
 $(1-x\cdot p)^{-2}$ is the area Jacobian of $\pi_p$.
 
-This also gives continuous dependence on the three positive areas,
-modulo isometries, using uniqueness of the standard triple bubble
-\cite{Montesinos2001}. Indeed, if a sequence of positive area triples
-converges to a positive triple, the corresponding poles cannot approach
-$\partial F_0$. If $p_n\to p_*\in\partial F_0$, at least one bounded cell
-$F_i$ does not contain $p_*$ in its closure, while another bounded cell
-$F_j$ does. The unscaled integral on $F_i$ stays bounded, whereas that on
-$F_j$ diverges: with $t_n=|p_n-p_*|$, the intersection of $F_j$ with the
-spherical cap of Euclidean radius $t_n$ about $p_*$ has area bounded below
-by a positive multiple of $t_n^2$, and the integrand there is bounded below
-by a positive multiple of $t_n^{-4}$. This follows from
-$1-x\cdot p_n=|x-p_n|^2/2$ and the fixed nonzero angles of the spherical
-polygon. The resulting area ratio of $F_i$ to $F_j$ tends to zero, a
-contradiction. The poles therefore stay in a compact subset of
-$\operatorname{int}F_0$; the overall scale is determined by the total area.
-Subsequential convergence and uniqueness give the claimed continuous
-dependence.
+We claim that $\vec a=(a_1,a_2,a_3)$ maps the open cone $\mathcal K$
+homeomorphically onto $(0,\infty)^3$. The integral formula gives
+continuity, since the pole stays locally away from the closed cells
+$\overline{F_i}$, $i=1,2,3$. Existence and uniqueness of the standard
+triple bubble for prescribed positive areas \cite{Montesinos2001}
+give surjectivity and show that equal area vectors yield a
+label-preserving isometry between the two planar configurations.
+Pulling this isometry back to the sphere gives a M\"obius or
+anti-M\"obius map preserving each $F_i$. It therefore fixes all four
+vertices $-c_i$. A M\"obius map fixing three points is the identity,
+and an anti-M\"obius map fixing three points is reflection in their
+circle, which cannot contain the fourth vertex. Thus the poles agree,
+since they correspond to infinity, and the areas then determine the
+same scale $k$. This proves injectivity. Brouwer's invariance of domain
+now gives continuity of the inverse. In particular, the labelled triple
+bubble depends continuously on its three areas up to isometry.
 
 \begin{lemma}[Position of the pole for the smallest chamber]\label{lem:smallest-chamber}
 If $|\pi_p(F_3)|\le\min\{|\pi_p(F_1)|,|\pi_p(F_2)|\}$, then $p\cdot c_3\le0$.
@@ -806,19 +824,24 @@ On $F_3$ one has $x\cdot u>0$.  If $p\cdot c_3>p\cdot c_1$, then $p\cdot u>0$, t
 \end{proof}
 
 \begin{lemma}[Reachability]\label{lem:reachability}
-Let $\cT$ be a standard planar triple bubble whose third chamber is the smallest: $|E_3|\le\min\{|E_1|,|E_2|\}$.  Let $v$ be its exterior junction between $E_1$, $E_2$ and $E_0$.  Then the decoration family of $v$ realizes every area $t\in(0,t_{\max})$ with $t_{\max}=+\infty$.  For each such $t$:
+Let $\vec E$ be a standard planar triple bubble whose third chamber is the smallest: $|E_3|\le\min\{|E_1|,|E_2|\}$.  Let $v$ be its exterior junction between $E_1$, $E_2$ and $E_0$.  Then the decoration family of $v$ realizes every area $t\in(0,t_{\max})$ with $t_{\max}=+\infty$.  For each such $t$:
 \begin{itemize}
 \item the decoration is unique and its vertices lie in the open incident edges;
-\item the areas $\ell_1(t),\ell_2(t)$ removed from $E_1,E_2$ satisfy $\ell_i>0$ and $\ell_1+\ell_2<t$;
-\item everything depends continuously on $(\cT,t)$.
+\item the areas $\Delta a_1(t),\Delta a_2(t)$ removed from $E_1,E_2$ satisfy $\Delta a_i>0$ and $\Delta a_1+\Delta a_2<t$;
+\item everything depends continuously on $(\vec E,t)$.
 \end{itemize}
 \end{lemma}
 
 \begin{proof}
-Up to similarity, write $\cT=\pi_p(\vec F)$, so that
-$E_i=\pi_p(F_i)$ for $i=0,1,2,3$ and $v=\pi_p(-c_3)$.
-
-The three incident spherical edges lie on great circles through $-c_3$, so the second common point is $v'=\pi_p(c_3)$.  Let $\pi_{c_3}$ be the stereographic projection from $c_3$ onto the plane $c_3^\perp$.  It sends $-c_3$ to $0$.  The vertices $-c_1,-c_2,-c_0$ of $F_3$ satisfy $x\cdot c_3=\frac13$ and are sent to points $\tilde w_k$ with $|\tilde w_k|=\frac{2\sqrt2/3}{2/3}=\sqrt2$.  By \cref{lem:decoration}(a), the decorations of $v$ are $\pi_p\pi_{c_3}^{-1}(R_s)$, and collapse occurs at $s_c=\sqrt3\cdot\sqrt2=\sqrt6$, simultaneously on the three edges by symmetry.
+Up to isometry, write $\vec E=\vec E(q)$ with $q=kp$. Then
+$E_i=k\pi_p(F_i)$ for $i=0,1,2,3$ and $v=k\pi_p(-c_3)$.
+The three incident spherical edges lie on great circles through $-c_3$,
+so the second common point is $v'=k\pi_p(c_3)$. The projection
+$\pi_{c_3}$ sends $-c_3$ to $0$. The vertices $-c_1,-c_2,-c_0$ of
+$F_3$ satisfy $x\cdot c_3=1/3$, so their images have norm
+$(2\sqrt2/3)/(2/3)=\sqrt2$. By \cref{lem:decoration}(a), the
+decorations of $v$ are $D_s=k\pi_p\pi_{c_3}^{-1}(R_s)$, and collapse
+occurs simultaneously on the three edges at $s_c=\sqrt3\cdot\sqrt2=\sqrt6$.
 
 We verify the nonintersection condition of
 \cref{lem:reuleaux-normal}. The tetrahedral cell $F_3$ lies in
@@ -840,64 +863,78 @@ area tends to infinity. Thus $t_{\max}=+\infty$.
 
 Uniqueness follows from \cref{lem:decoration}(b).
 Since $R_s$ contains a neighbourhood of $0$, it meets each of the
-three incident sectors in positive area. Thus $\ell_i>0$ for $i=0,1,2$,
-and $\ell_1+\ell_2=t-\ell_0<t$.  Continuity follows from the continuous dependence of $p$ on $\cT$ and the strict monotonicity of $t(s)$.
+three incident sectors in positive area. Thus $\Delta a_i>0$ for $i=0,1,2$,
+and $\Delta a_1+\Delta a_2=t-\Delta a_0<t$.
+For admissible widths $\pi_{c_3}^{-1}(\overline{R_s})$ stays locally away from the pole $p$, so its planar area and the three losses depend continuously
+on $(q,s)$. Strict monotonicity in $s$ then gives continuous dependence
+of the width on $(q,t)$, as required.
 \end{proof}
 
 \subsection{A global stationary sandwich by decoration and Brouwer}\label{sec:global-sandwich}
 
-We now construct the ordered sandwich for every positive ordered area vector.  The construction uses only two classical ingredients.  First, the standard planar triple bubble exists uniquely for every positive triple of areas.  Second, the structure of decorations established in \cref{sec:mobius-decoration}, in particular the reachability \cref{lem:reachability}.
+We first treat the case of four positive areas.  The construction uses only two classical ingredients.  First, for every triple of positive areas there exists a unique standard planar triple bubble up to isometry \cite[Theorems~2.1 and~4.2]{Montesinos2001}.  Second, the structure of decorations established in \cref{sec:mobius-decoration}, in particular the reachability \cref{lem:reachability}.
 
 Fix
 \begin{equation}\label{eq:ordered-vector}
  a_1\ge a_2\ge a_3\ge a_4>0.
 \end{equation}
-We prescribe the sandwich roles $Q=\{1,2\}$: chambers $1,2$ are quadrangular and chambers $3,4$ triangular.
+We require chambers $1$ and $2$ to be quadrangular and chambers $3$ and $4$ to be triangular.
 
 \subsubsection{Reserve areas and the loss map}
-Define the compact triangle
+For $a>0$, define the compact triangle
 \begin{equation}\label{eq:reserve-simplex}
- K_{a_4}:=\{\vec x=(x_1,x_2)\in\R_+^2:x_1+x_2\le a_4\}.
+ K_a:=\{(x,y)\in\R_+^2:x+y\le a\}.
 \end{equation}
-For $\vec x\in K_{a_4}$ let $\cT_{\vec x}$ be the unique standard triple bubble with areas
+For $(x,y)\in K_{a_4}$ let $\vec E^{x,y}$ be the unique standard triple bubble with areas
 \[
- (a_1+x_1,\ a_2+x_2,\ a_3).
+ (a_1+x,\ a_2+y,\ a_3).
 \]
 It has a unique exterior triple junction incident to chambers $1,2$ and the exterior.  Decorate this junction by a new triangular chamber $E_4$ and increase the decoration until
 \[
  |E_4|=a_4.
 \]
-This is possible by \cref{lem:reachability}: in $\cT_{\vec x}$ the third chamber is the smallest, since $a_3\le a_2\le a_2+x_2$ and $a_3\le a_1+x_1$, and $a_4\le a_3<t_{\max}$.  The decoration with $|E_4|=a_4$ is unique and its vertices lie in the open incident edges.  Let $\ell_i(\vec x)$, $i=1,2$, be the areas it removes from chambers $1$ and $2$.  By the lemma,
+This is possible by \cref{lem:reachability}: in $\vec E^{x,y}$ the third chamber is the smallest, since $a_3\le a_2\le a_2+y$ and $a_3\le a_1+x$, and $a_4\le a_3<t_{\max}$.  The decoration with $|E_4|=a_4$ is unique and its vertices lie in the open incident edges.  Let $\Delta a_i(x,y)$, $i=1,2$, be the areas it removes from chambers $1$ and $2$.  By the lemma,
 \begin{equation}\label{eq:loss-bookkeeping}
- \ell_1(\vec x)>0,\qquad \ell_2(\vec x)>0,\qquad
- \ell_1(\vec x)+\ell_2(\vec x)<a_4.
+ \Delta a_1(x,y)>0,\qquad \Delta a_2(x,y)>0,\qquad
+ \Delta a_1(x,y)+\Delta a_2(x,y)<a_4.
 \end{equation}
 Hence, using \eqref{eq:ordered-vector},
 \[
- a_i+x_i-\ell_i(\vec x)>a_i-a_4\ge0,
- \qquad i=1,2,
+ a_1+x-\Delta a_1(x,y)>a_1-a_4\ge0,
+ \qquad
+ a_2+y-\Delta a_2(x,y)>a_2-a_4\ge0,
 \]
-and chamber $3$ is unchanged.  Let $\mathcal L_{\vec a}(\vec x)=(\ell_1(\vec x),\ell_2(\vec x))$.  By \cref{lem:reachability} and the continuous dependence just proved, $\mathcal L_{\vec a}$ is continuous, and \eqref{eq:loss-bookkeeping} gives
+and chamber $3$ is unchanged.  Let $f_{\vec a}(x,y)=(\Delta a_1(x,y),\Delta a_2(x,y))$.  By \cref{lem:reachability} and the continuous dependence just proved, $f_{\vec a}$ is continuous, and \eqref{eq:loss-bookkeeping} gives
 \begin{equation}\label{eq:loss-map-interior}
- \mathcal L_{\vec a}(K_{a_4})\subset\operatorname{int}K_{a_4}.
+ f_{\vec a}(K_{a_4})\subset\operatorname{int}K_{a_4}.
 \end{equation}
 
 \begin{theorem}[Global existence of the ordered stationary sandwich]\label{thm:global-sandwich-existence}
-For every ordered positive vector \eqref{eq:ordered-vector}, there exists a stationary sandwich with areas $(a_1,a_2,a_3,a_4)$, with chambers $1,2$ quadrangular and chambers $3,4$ triangular.
+For every $a_1\ge a_2\ge a_3\ge a_4\ge0$, there exists a possibly
+degenerate ordered stationary sandwich with chamber areas
+$(a_1,a_2,a_3,a_4)$. If $a_4>0$, chambers $1$ and $2$ are
+quadrangular and chambers $3$ and $4$ are triangular.
 \end{theorem}
 
 \begin{proof}
-By Brouwer's fixed-point theorem, $\mathcal L_{\vec a}$ has a fixed point $\vec x^*\in K_{a_4}$.  Starting from $\cT_{\vec x^*}$ and performing the decoration, the final areas are
+Suppose first that $a_4=0$. If three or two areas are positive, take
+the standard triple or double bubble with those areas
+\cite[Theorem~2.1]{Montesinos2001}. If only $a_1$ is positive, take
+a disk of area $a_1$. In each case leave all remaining chambers empty.
+This also gives the empty cluster when $a_1=0$.
+
+Now suppose that $a_4>0$.
+By Brouwer's fixed-point theorem, $f_{\vec a}$ has a fixed point $(x^*,y^*)\in K_{a_4}$.  Starting from $\vec E^{x^*,y^*}$ and performing the decoration, the final areas are
 \[
- |E_1|=a_1+x_1^*-\ell_1(\vec x^*)=a_1,
+ |E_1|=a_1+x^*-\Delta a_1(x^*,y^*)=a_1,
  \qquad
- |E_2|=a_2+x_2^*-\ell_2(\vec x^*)=a_2,
+ |E_2|=a_2+y^*-\Delta a_2(x^*,y^*)=a_2,
 \]
 while $|E_3|=a_3$ is unchanged and $|E_4|=a_4$.  By \cref{lem:decoration}(a) the result is stationary, and its topology is the sandwich.
 \end{proof}
 
-\begin{remark}[Every ordered sandwich arises from the construction]\label{rem:every-sandwich}
-Let $\vec S$ be any stationary sandwich with areas $\vec a$ in the roles $Q=\{1,2\}$.  Removing chamber $4$ by \cref{triangle-removal} produces a standard triple bubble with areas $(a_1+x_1,a_2+x_2,a_3)$, where $x_i$ is the area chamber $i$ recovers.  Then $\vec x\in K_{a_4}$ and $\vec x=\mathcal L_{\vec a}(\vec x)$.  Thus the ordered sandwiches with areas $\vec a$ are in bijection with the fixed points of $\mathcal L_{\vec a}$.
+\begin{remark}[Every nondegenerate ordered stationary sandwich arises from the construction]\label{rem:every-sandwich}
+Let $\vec S$ be any stationary sandwich with areas $\vec a$ in which chambers $1$ and $2$ are quadrangular.  Removing chamber $4$ by \cref{triangle-removal} produces a standard triple bubble with areas $(a_1+x,a_2+y,a_3)$, where $x$ and $y$ are the areas recovered by chambers $1$ and $2$, respectively.  Then $(x,y)\in K_{a_4}$ and $(x,y)=f_{\vec a}(x,y)$.  Thus the ordered sandwiches with areas $\vec a$ are in bijection with the fixed points of $f_{\vec a}$.
 \end{remark}
 
 
@@ -1064,9 +1101,9 @@ Equations \eqref{eq:pressures12}--\eqref{eq:pressures34} give
 $0<p_1\le p_2$ and $p_3\le p_4$, with the asserted equality cases.
 
 Erase chamber $4$ by inverse decoration. The resulting standard triple
-has areas $(b_1,b_2,b_3)=(a_1+\ell_1,a_2+\ell_2,a_3)$ and the same
+has areas $(b_1,b_2,b_3)=(a_1+\Delta a_1,a_2+\Delta a_2,a_3)$ and the same
 pressures $p_1,p_2,p_3$: its surviving arcs are unchanged.
-Here $\ell_1,\ell_2>0$, since a positive decoration occupies positive area
+Here $\Delta a_1,\Delta a_2>0$, since a positive decoration occupies positive area
 in both adjacent sectors. Hence $b_2>a_2\ge a_3=b_3$.
 \cref{lem:triple-order} gives $p_2<p_3$.
 The triangular side curvatures are $(p_j-p_1,p_j-p_2,p_j)$,
@@ -1087,7 +1124,7 @@ Moreover,
 \begin{equation}\label{threshold-identity}
  B_2(\theta)=f_\theta(L_\theta)+m_2(\theta,L_\theta).
 \end{equation}
-For every ordered sandwich,
+For every nondegenerate ordered sandwich,
 $0<\mu\le\lambda<L_\theta$.
 \end{lemma}
 \begin{proof}
@@ -1496,7 +1533,7 @@ since $D\ge1$. Adding yields $2/7+1/8=23/56$.
 
 \begin{theorem}[Stieltjes pressure Hessian]
 \label{stieltjes}
-For every ordered stationary sandwich, the positive-definite pressure
+For every nondegenerate ordered stationary sandwich, the positive-definite pressure
 Hessian $H=-2D_{\vec p}\vec a$ has nonpositive off-diagonal entries. More precisely,
 \[
  H_{34}=0,\qquad
@@ -1561,8 +1598,8 @@ and
  p_3\ge\phi(p_1,p_2),\quad p_4\ge\phi(p_1,p_2)\}.
 \]
 Then $\Omega$ is convex. Every pressure vector in $\Omega$ uniquely
-parametrizes a regular stationary sandwich with the labelled roles
-$Q=\{1,2\}$, and corresponds to chart parameters
+parametrizes a regular stationary sandwich in which chambers $1$ and $2$
+are quadrangular, and corresponds to chart parameters
 $|\theta|<\pi/3$, $0<\lambda,\mu\le\sqrt3/2$ (and a positive
 independent scale). Conversely, this chart subfamily maps onto $\Omega$.
 \end{lemma}
@@ -1757,8 +1794,8 @@ corners where several areas vanish simultaneously.
 \begin{proof}
 Erase the fourth, strictly convex triangular chamber of the ordered
 stationary sandwich by inverse decoration. The resulting cluster is a
-standard triple with areas $(a_1+\ell_1,a_2+\ell_2,a_3)$, where
-$\ell_i>0$ and $\ell_1+\ell_2<a_4$.
+standard triple with areas $(a_1+\Delta a_1,a_2+\Delta a_2,a_3)$, where
+$\Delta a_i>0$ and $\Delta a_1+\Delta a_2<a_4$.
 The change in interface perimeter is at most the perimeter of the
 removed triangular chamber, because insertion replaces pieces of
 existing interfaces by its sides.
@@ -1778,12 +1815,12 @@ $|T|\ge(4k_T^2)^{-1}$, because
 $2\prod_i\sin(\theta_i/2+\pi/6)\ge1/4$ and all circular
 segment areas are nonnegative. This proves the bound.
 
-Adding two far-away disjoint disks of areas $\ell_1,\ell_2$ to a
+Adding two far-away disjoint disks of areas $\Delta a_1,\Delta a_2$ to a
 minimizing triple gives the comparison
 \[
-I_3(a_1+\ell_1,a_2+\ell_2,a_3)
+I_3(a_1+\Delta a_1,a_2+\Delta a_2,a_3)
 \le I_3(a_1,a_2,a_3)
-+2\sqrt\pi(\sqrt{\ell_1}+\sqrt{\ell_2})
++2\sqrt\pi(\sqrt{\Delta a_1}+\sqrt{\Delta a_2})
 \le I_3(a_1,a_2,a_3)+2\sqrt{2\pi a_4}.
 \]
 Hence the claimed upper bound follows. Relabeling the fourth chamber
@@ -1806,7 +1843,11 @@ uniform at every boundary stratum.
 \label{sec:quotient-attainment}
 
 Let $J(\vec a)$ be the perimeter of the unique ordered stationary sandwich,
-with labels assigned by sorting the four positive areas. Because equal-area
+with labels assigned by sorting the four areas. On the boundary of
+$[0,\infty)^4$ we use the degenerate ordered sandwich, so $J$ is the
+perimeter of the standard triple bubble, the standard double bubble
+or the disk for the positive areas, with $J(0,0,0,0)=0$.
+For positive areas, because equal-area
 label permutations do not change perimeter, $J$ is well-defined and continuous
 across ordering walls. It is $1/2$-homogeneous, locally Lipschitz in the positive
 orthant, and smooth on each strict order chamber. Within each chamber its
