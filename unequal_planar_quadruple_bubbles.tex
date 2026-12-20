@@ -1936,7 +1936,7 @@ Hence $\vec E(\vec p)$ is defined throughout $\Omega$.
 \begin{theorem}[Ordered stationary uniqueness]\label{ordered-unique}
 For every positive ordered area vector, the regular ordered stationary
 sandwich is unique up to Euclidean isometry. Its area differential is
-invertible. The perimeter profile $J$ is analytic in each strict
+invertible. The perimeter profile $J$ is $C^2$ in each strict
 area-order sector and satisfies
 $\nabla_{\vec a} J=\vec p$ and $D_{\vec a}^2J=-2H^{-1}$.
 \end{theorem}
@@ -1981,11 +1981,11 @@ where $\vec a^\downarrow$ lists the areas in decreasing order, allowing ties.
 
 At each sorted vector $\vec a$, including one with ties, the pressure
 vector lies in the open domain of the two-decoration chart and the
-differential of the area map is invertible. By the analytic inverse
+differential of the area map is invertible. By the $C^2$ inverse
 function theorem, $\vec S(\vec x)$ is therefore defined locally for
 $\vec x$ near $\vec a$, keeping chambers $1,2$ quadrangular and $3,4$
 triangular even when the order of the areas changes. In particular,
-$\vec x\mapsto P(\vec S(\vec x))$ is analytic there.
+$\vec x\mapsto P(\vec S(\vec x))$ is $C^2$ there.
 On each ordering cone, $J$ is obtained by permuting the arguments of
 this function. These expressions agree on shared walls, so $J$ is
 continuous and locally Lipschitz. When $a_2=a_3$, the two chambers
@@ -2219,7 +2219,7 @@ $\vec p$. If $a_2=a_3$, exchanging labels $2$ and $3$ gives a distinct
 pressure vector because $p_2<p_3$.
 
 For each permutation $\sigma$ in \eqref{pressure-hull}, the function
-$\vec x\mapsto P(\vec S(\sigma^{-1}\vec x))$ is analytic near $\vec a$
+$\vec x\mapsto P(\vec S(\sigma^{-1}\vec x))$ is $C^2$ near $\vec a$
 and agrees with $J$ whenever $\sigma^{-1}\vec x$ is sorted.
 By the first variation formula, the gradient of
 $\vec x\mapsto P(\vec S(\vec x))$ at $\vec a$ is $\vec p$.
@@ -2549,6 +2549,8 @@ among all admissible four-clusters with positive areas. Then every bounded
 labelled region of $\vec E$ is connected. No a priori bound on the number of connected components is needed.
 \end{theorem}
 
+The remainder of this section is devoted to the proof of this theorem.
+
 Global quotient minimality permits both perimeter and prescribed areas
 to change; fixed-area minimality alone would not justify the relabeling
 comparison.
@@ -2556,56 +2558,63 @@ comparison.
 \subsection{Model inputs and an infinitesimal pressure bound}
 \label{inputs}
 
-We recall the model properties established in the preceding sections.
+We recall the properties of the ordered sandwich used below.
 \begin{enumerate}
-\item $J$ is continuous, positive, symmetric, $1/2$-homogeneous, coordinatewise
-increasing, globally strictly concave, and analytic in every fixed area-order
-sector. Its derivatives there are the physical pressures $p_i>0$.
-\item With $a_1\ge a_2\ge a_3\ge a_4$, the pressures satisfy
-$p_1\le p_2<p_3\le p_4$. Ties between the two quadrangular areas give
-$p_1=p_2$; ties between the triangular areas give $p_3=p_4$.
-At a ordering wall, the generalized gradients lie in the convex hull of
-pressure vectors obtained by permuting tied-area labels.
-\item The pressure Hessian $H=-2D_{\vec p}\vec a$ is a positive-definite Stieltjes matrix.
-In particular $M:=H^{-1}$ is entrywise positive, and
+\item By construction, $J$ is positive and symmetric on $(0,\infty)^4$,
+and scaling gives $J(c\vec a)=\sqrt c\,J(\vec a)$ for $c>0$.
+It is continuous and strictly concave by \cref{globalconcavity}.
+In each strict area-order sector, $J$ is $C^2$ and $\nabla J=\vec p$
+by \cref{ordered-unique}.
+\item For $a_1\ge a_2\ge a_3\ge a_4>0$, \cref{thm:order} gives
+$0<p_1\le p_2<p_3\le p_4$, with $p_1=p_2$ if $a_1=a_2$ and
+$p_3=p_4$ if $a_3=a_4$. By \cref{sec:walls}, the superdifferential
+of $J$ is the convex hull $\mathcal P(\vec a)$ in \eqref{pressure-hull}.
+All its elements have positive entries, so $J$ is strictly increasing
+in each coordinate by the supergradient inequality at the larger vector.
+\item By \cref{stieltjes}, the pressure Hessian $H=-2D_{\vec p}\vec a$
+is a Stieltjes matrix with entrywise positive inverse $M=H^{-1}$.
+By \cref{prop:reciprocity}, $H\vec p=4\vec a$, hence $M\vec a=\vec p/4$.
+In each strict area-order sector, \cref{ordered-unique} gives
+$D_{\vec a}^2J=-2M$.
+\item By \cref{saturation}, for ordered areas we have
 \[
- D_{\vec a}^2J=-2M,\qquad H\vec p=4\vec a,\qquad M\vec a=\vec p/4.
-\]
-\item The pressure--area bounds are
-\[
- p_i\sqrt{a_i}<\sqrt\pi,\qquad
+ p_i\sqrt{a_i}<\sqrt\pi\quad (i=1,\ldots,4),\qquad
  p_2\sqrt{a_2}<\sqrt{C_2},\qquad
- C_2:=\frac{2\pi}{3}+\frac{\sqrt3}{4}.
+ p_j\sqrt{a_j}<\sqrt{C_3}\quad (j=3,4),
 \]
-For the two triangular chambers,
-$p_3\sqrt{a_3}<\sqrt{C_3}$ and $p_4\sqrt{a_4}<\sqrt{C_3}$, where
-$C_3:=\pi/2+1/\sqrt3$.
-\item Every convex circular triangle $T$ with side
-curvatures $k_1,k_2,k_3$ satisfies the average-curvature Reuleaux
-inequality (\cref{thm:reuleaux-mean})
+where $C_2=2\pi/3+\sqrt3/4$ and $C_3=\pi/2+1/\sqrt3$.
+\item By \cref{thm:order}, both triangular chambers are strictly convex.
+Thus \cref{thm:reuleaux-mean} applies to either chamber $T$ with inward
+side curvatures $k_1,k_2,k_3$, giving
 \[
  |T|\left(\frac{k_1+k_2+k_3}{3}\right)^2
  \le A_0,\qquad A_0=\frac{\pi-\sqrt3}{2}.
 \]
-The coordinatewise signed-curvature comparison and the decoration normal
-form are also available, including their straight-side limits.
+For the signed-curvature comparison, including straight sides, see
+\cref{signed-monotonicity}. For the normal form of decorations, see
+\cref{lem:reuleaux-normal,lem:decoration}.
 \end{enumerate}
 
-In particular, symmetry and strict concavity make $J$ strictly Schur-concave:
-balancing an unequal pair of areas, without merely permuting the pair,
-strictly increases $J$.
+Symmetry and strict concavity make $J$ strictly Schur-concave.
+Indeed, balancing two unequal areas gives a strict convex combination
+of the original vector and the vector obtained by exchanging those
+areas, so $J$ strictly increases.
 
-If label $i$ loses area at unit rate while each of the other three
-bounded labels gains a quarter of it, $\dot{\vec a}=-\vec e_i+\frac14\sum_{j\ne i}\vec e_j$, then
-$\dot J=-\bigl(p_i-\frac14\sum_{j\ne i}p_j\bigr)$, since the
-derivatives of $J$ are the pressures. We call
+Suppose label $i$ loses area at unit rate while each of the other three
+bounded labels gains a quarter of it. For the resulting direction
+$\vec v=-\vec e_i+\frac14\sum_{j\ne i}\vec e_j$, define the
+\emph{transfer drift} at pressure $\vec p$ by
 \[
- p_i-\frac14\sum_{j\ne i}p_j
+ -\vec p\cdot\vec v=p_i-\frac14\sum_{j\ne i}p_j.
 \]
-the \emph{transfer drift} of label $i$: it is the rate at which the
-perimeter decreases under this transfer. The next lemma bounds it
-uniformly, and \cref{comparabledrift} improves the bound when some
-recipient has area comparable to that of the donor.
+Within a strict ordering sector this is the rate of decrease of $J$.
+At an ordering wall, \eqref{eq:directional-minimum} gives
+\[
+ -J'(\vec a;\vec v)=\max_{\vec q\in\mathcal P(\vec a)}(-\vec q\cdot\vec v).
+\]
+The next lemma bounds the drift uniformly, and \cref{comparabledrift}
+improves the bound when some recipient has area comparable to that of
+the donor.
 
 \begin{lemma}[Uniform infinitesimal transfer bound]
 \label{K}
