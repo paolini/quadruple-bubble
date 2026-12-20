@@ -201,7 +201,9 @@ under the four relabelings. The finite-transfer inequality
 and $53/15<2\sqrt\pi\approx3.545$ gives the contradiction.
 
 The difficulty in proving the finite-transfer inequality is that $J$ is
-not smooth where two areas cross. The roles of the chambers in the
+not smooth where two areas cross. We call each hyperplane $a_j=a_k$
+with $j\ne k$ an \emph{ordering wall}. Crossing it reverses the relative
+order of these two areas. The roles of the chambers in the
 sandwich are fixed by the order of their areas: when a quadrangular and a
 triangular chamber exchange their roles, the pressures, which are the
 partial derivatives of $J$, jump, and the sorted profile is not
@@ -1521,6 +1523,46 @@ pressure inequality is strict, since then at least one $k_i<k'_i$.
 
 \subsection{Variational identities in pressure variables}
 
+\begin{lemma}[Almgren's lemma]\label{lem:almgren}
+Let $\vec E$ be a regular stationary planar $N$-cluster with positive
+chamber areas. Every smooth variation $\vec E_t$ with $\vec E_0=\vec E$
+satisfies
+\[
+ \left.\frac{d}{dt}P(\vec E_t)\right|_{t=0}
+ =\vec p(\vec E)\cdot
+ \left.\frac{d}{dt}\vec a(\vec E_t)\right|_{t=0}.
+\]
+Moreover, for every $\vec v\in\mathbb R^N$ there is such a variation,
+induced by compactly supported diffeomorphisms of the plane, with
+\[
+ \left.\frac{d}{dt}\vec a(\vec E_t)\right|_{t=0}=\vec v.
+\]
+\end{lemma}
+\begin{proof}
+On an interface between chambers $i$ and $j$, let $u$ be the normal
+velocity pointing out of $E_i$. The first variation of arc length
+contributes $(p_i-p_j)\int u\,ds$ to the perimeter derivative, apart
+from endpoint terms, since the inward curvature is $p_i-p_j$.
+At each triple junction the endpoint terms cancel because the three
+outgoing unit tangents sum to zero. The same interface contributes
+$\int u\,ds$ to the area derivative of $E_i$ and its negative to that
+of $E_j$. Summing over all interfaces and using $p_0=0$ gives the
+first identity. Only the initial cluster needs to be stationary.
+
+To prescribe the area derivatives, we use Almgren's volume-fixing
+argument. The adjacency graph of the $N+1$ labels is connected, since
+a generic path from any chamber to the exterior crosses only regular
+interfaces. Choose a spanning tree and, for each edge $ij$, a small
+disc meeting only the interior of a corresponding interface, with all
+$N$ discs disjoint. In that disc choose a smooth vector field whose
+outward flux from $E_i$ across the interface is one. Its flow gives
+the area derivative $\vec e_i-\vec e_j$, where $\vec e_1,\ldots,\vec e_N$
+are the standard basis vectors and $\vec e_0=0$. These $N$ differences
+span $\mathbb R^N$, since summing them with appropriate signs along
+the tree path from $0$ to $i$ gives $\vec e_i$. The flow of a suitable
+linear combination of the fields therefore realizes $\vec v$.
+\end{proof}
+
 Let $V\subset\mathbb R^N$ be an open neighbourhood of $\vec{\bar p}$.
 Let $(\vec E(\vec p))_{\vec p\in V}$ be a smooth family of regular
 stationary planar $N$-clusters of fixed topology, with pressure vector
@@ -1548,15 +1590,9 @@ In particular $D_{\vec p}\vec a$ is symmetric.  If $H=D_{\vec p}^2P$, then
 \end{proposition}
 
 \begin{proof}
-Fix $\vec p\in V$ and consider any smooth variation $\vec E(t)$ of
-$\vec E(0)=\vec E(\vec p)$. Stationarity at $t=0$ gives the first
-variation formula
-\[
- \left.\frac{d}{dt}P(\vec E(t))\right|_{t=0}
- =\vec p\cdot\left.\frac{d}{dt}\vec a(\vec E(t))\right|_{t=0}.
-\]
-In particular, for the dilation $\vec E(t)=(1+t)\vec E(0)$ the
-perimeter is $(1+t)P$ and the area vector is $(1+t)^2\vec a$.
+Fix $\vec p\in V$ and apply \cref{lem:almgren} to the dilation
+$\vec E_t=(1+t)\vec E(\vec p)$. Its perimeter is $(1+t)P$ and its
+area vector is $(1+t)^2\vec a$.
 Taking derivatives at zero gives the Minkowski identity
 $P=2\vec p\cdot\vec a$.
 
@@ -1936,16 +1972,24 @@ pressure--area reciprocity. This proves uniqueness and the asserted regularity.
 \end{proof}
 
 \subsection{Concavity of the globally sorted stationary profile}
-Let ${J}:(0,\infty)^4\to(0,\infty)$ be the symmetric profile
-obtained by sorting the areas and assigning the two largest to the
-quadrangular chambers. At each ordered area vector, including one with
-ties, the pressure vector lies in the open domain of the two-decoration
-chart. The inverse function theorem therefore extends its fixed-role
-profile analytically to a neighbourhood of that vector. By uniqueness,
-this extension agrees with the sorted profile on the corresponding
-ordering cone. The finitely many permuted branches agree in value at
-shared walls, proving continuity and local Lipschitz regularity. A role-crossing wall can be a genuine nondifferentiability
-wall, since the two equal-area chambers can have distinct pressures.
+For $a_1\ge a_2\ge a_3\ge a_4>0$, denote by $\vec S(\vec a)$ the ordered
+stationary sandwich with areas $\vec a$. For arbitrary positive areas, set
+\[
+ J(\vec a)=P(\vec S(\vec a^\downarrow)),
+\]
+where $\vec a^\downarrow$ lists the areas in decreasing order, allowing ties.
+
+At each sorted vector $\vec a$, including one with ties, the pressure
+vector lies in the open domain of the two-decoration chart and the
+differential of the area map is invertible. By the analytic inverse
+function theorem, $\vec S(\vec x)$ is therefore defined locally for
+$\vec x$ near $\vec a$, keeping chambers $1,2$ quadrangular and $3,4$
+triangular even when the order of the areas changes. In particular,
+$\vec x\mapsto P(\vec S(\vec x))$ is analytic there.
+On each ordering cone, $J$ is obtained by permuting the arguments of
+this function. These expressions agree on shared walls, so $J$ is
+continuous and locally Lipschitz. When $a_2=a_3$, the two chambers
+have different pressures, so $J$ is not differentiable there.
 
 \begin{theorem}[Concavity after sorting]
 \label{globalconcavity}
@@ -1996,7 +2040,7 @@ chambers occupy a positive part of the defining disk.  Thus
 $a_i<\pi/(p_i)^2$.  The defining-disk description is explicit in the standard
 triple construction, for example Lawlor, Definition 2.1 and Proposition 2.4 \cite{Lawlor2019}.
 Integrate the bound as the $i$th coordinate decreases from $a_i$ to $a_i-c$.
-The segment crosses only finitely many sorting walls, so the sectorwise
+The segment crosses only finitely many ordering walls, so the sectorwise
 calculation gives the displayed strict inequality globally.
 \end{proof}
 
@@ -2134,7 +2178,9 @@ to one, uniformly even at corners with several vanishing areas. A minimizing
 sequence for a value $\nu<1$ stays in a compact subset of the positive
 normalized simplex. For completeness, $I_N$ is continuous on the
 positive orthant. For positive vectors $\vec a,\vec b$, put
-$t=\min(1,\min_i\sqrt{a_i/b_i})$. Dilate a bounded minimizer of areas $\vec b$
+$t=\min(1,\min_i\sqrt{a_i/b_i})$. Thus $t$ is the largest scale factor
+not exceeding $1$ such that $t^2b_i\le a_i$ for every $i$.
+Dilate a bounded minimizer of areas $\vec b$
 by $t$ and add disjoint disks far from it, of areas $a_i-t^2b_i$, to the
 respective labels. This gives
 \[
@@ -2155,125 +2201,132 @@ $\vec b\ge\vec a^*$ and $P(\vec E')<P(\vec E)$, then
 a contradiction. The same argument excludes $P(\vec E')=P(\vec E)$ whenever $\vec b\ne\vec a^*$.
 \end{proof}
 
-\subsection{Reference triangles and the strict-order comparison}\label{reference-triangles}
-\begin{lemma}[Reference triangles at a strict middle-area order]\label{reference-lemma}
-Let $\vec S$ be an ordered stationary sandwich with $a_2>a_3$ and
-pressures $p_1\le p_2<p_3\le p_4$. For $i=1,2,3$, let $C_i$ be
-chamber $i$ of the standard triple obtained by erasing the fourth
-chamber. Let $C_4$ be chamber $4$ of the standard triple obtained by
-erasing chamber $3$. Then each $C_i$ is a circular triangle
-with pressure $p_i$ and with the three smallest available neighbour
-pressures among $\{0,p_1,p_2,p_3,p_4\}\setminus\{p_i\}$.
-Moreover their areas $b_i=|C_i|$ satisfy
-\[
- b_1>a_1,\quad b_2>a_2,\quad b_3=a_3,\quad b_4=a_4.
-\]
-\end{lemma}
-\begin{proof}
-The inverse decoration removes a complete triangular chamber while
-retaining the other pressures and all unaffected interfaces. Erasing
-chamber $4$ adds strictly positive recovered areas to chambers $1,2$
-and does not alter chamber $3$; erasing chamber $3$ does not alter
-chamber $4$. In the standard triple the three neighbours of chamber
-$i$ have the indicated pressures, including the exterior pressure
-zero. The pressure ordering makes them the three smallest values among
-all other labels.
-\end{proof}
-
 \subsection{Triangle comparison across an ordering wall}
 \label{sec:walls}
 
-For a sorted vector $a_1\ge a_2\ge a_3\ge a_4>0$, let
-$p_1\le p_2<p_3\le p_4$ be its pressures. The strict middle inequality
-holds even at $a_2=a_3$, since deleting the second decoration strictly
-increases the second quadrangular area. If $a_1=a_2$, then $p_1=p_2$;
-if $a_3=a_4$, then $p_3=p_4$.
-
-At an ordering wall, let
+For every $\vec a\in(0,\infty)^4$, let $\vec p$ be the pressure vector
+of the ordered sandwich $\vec S(\vec a^\downarrow)$ and define
 \begin{equation}\label{pressure-hull}
  \mathcal P(\vec a)=\operatorname{co}\{\sigma\vec p:
- \sigma\text{ permutes labels within the equal-area blocks of }\vec a\}.
+ \sigma\in S_4,\ \sigma\vec a^\downarrow=\vec a\}.
 \end{equation}
-Every compatible role branch extends analytically through the wall, by
-the invertibility of its area differential. Its gradient there is the
-corresponding permutation of $\vec p$. Since $J$ is concave, its
-superdifferential is therefore
+After relabelling, assume $a_1\ge a_2\ge a_3\ge a_4$. The permutations
+in \eqref{pressure-hull} then act only within equal-area blocks.
+We claim that $\mathcal P(\vec a)$ is a singleton if and only if $a_2>a_3$.
+Indeed, by \cref{thm:order}, $a_1=a_2$ implies $p_1=p_2$ and $a_3=a_4$
+implies $p_3=p_4$. Thus if $a_2>a_3$, every such permutation fixes
+$\vec p$. If $a_2=a_3$, exchanging labels $2$ and $3$ gives a distinct
+pressure vector because $p_2<p_3$.
+
+For each permutation $\sigma$ in \eqref{pressure-hull}, the function
+$\vec x\mapsto P(\vec S(\sigma^{-1}\vec x))$ is analytic near $\vec a$
+and agrees with $J$ whenever $\sigma^{-1}\vec x$ is sorted.
+By the first variation formula, the gradient of
+$\vec x\mapsto P(\vec S(\vec x))$ at $\vec a$ is $\vec p$.
+Since $\sigma^{-1}\vec a=\vec a$ and $\sigma$ is orthogonal, the chain rule gives
 \[
- \partial^+J(\vec a)=\mathcal P(\vec a),\qquad
- J'(\vec a;\vec v)=\min_{\vec q\in\mathcal P(\vec a)}\vec q\cdot\vec v.
+ \left.\nabla_{\vec x} P(\vec S(\sigma^{-1}\vec x))\right|_{\vec x=\vec a}
+ =(\sigma^{-1})^T\vec p=\sigma\vec p.
+\]
+Since $J$ is concave, its superdifferential is
+\[
+ \partial^+J(\vec a)=\mathcal P(\vec a).
 \]
 Here $\partial^+J(\vec a)$ is the set of vectors $\vec q$ such that
 $J(\vec b)\le J(\vec a)+\vec q\cdot(\vec b-\vec a)$ for all positive $\vec b$.
-The formula also follows by restricting $J$ to a line: the ordering
-immediately to the right of $\vec a$ assigns the smaller pressures to the
-larger components of $\vec v$, and hence realizes the displayed minimum.
+We write $J'(\vec a;\vec v)$ for the right directional derivative
+\[
+ J'(\vec a;\vec v)=\lim_{t\to 0^+}
+ \frac{J(\vec a+t\vec v)-J(\vec a)}{t}.
+\]
+It follows from the superdifferential formula that
+\begin{equation}\label{eq:directional-minimum}
+ J'(\vec a;\vec v)=\min_{\vec q\in\mathcal P(\vec a)}\vec q\cdot\vec v.
+\end{equation}
+We can also derive \eqref{eq:directional-minimum} by restricting $J$ to a line.
+Within each equal-area block, sorting $\vec a+t\vec v$ in decreasing
+order for small $t>0$ amounts to sorting the corresponding components
+of $\vec v$ in decreasing order. Thus the smallest pressures are paired
+with the largest components of $\vec v$, realizing the minimum in
+\eqref{eq:directional-minimum}.
 
 \begin{proposition}[First variation of the unified quotient]
 \label{quotient-first-variation}
 Let $\vec E$ be a regular stationary four-cluster with area vector $\vec a>0$,
-pressures $\vec p^{\vec E}$ normalized by $p^{\vec E}_0=0$, and
+pressures $\vec p(\vec E)$, and
 $\nu=P(\vec E)/J(\vec a)$. If $\vec E$ locally minimizes this quotient, then
 \[
- \vec p^{\vec E}/\nu\in\mathcal P(\vec a).
+ \vec p(\vec E)/\nu\in\mathcal P(\vec a).
 \]
-The same conclusion holds when the local minimization is restricted by
-$\sum_i a_i=M$. The dilated cluster $\nu\vec E$ then has areas $\nu^2\vec a$
-and pressures $\vec p^{\vec E}/\nu$.
+The dilated cluster $\nu\vec E$ then has areas $\nu^2\vec a$
+and pressures $\vec p(\vec E)/\nu$.
 \end{proposition}
 \begin{proof}
-We first justify independent area variations. The adjacency graph of
-the five labels, including the exterior, is connected: a generic path
-from an interior point of any chamber to a sufficiently distant point
-crosses regular interfaces and gives a path to the exterior in this
-graph. Choose a spanning tree and one point in the interior of a
-regular interface for each of its four edges. Compactly supported
-normal variations in four disjoint neighbourhoods of these points
-have area derivatives proportional to the corresponding incidence
-vectors $\vec e_i-\vec e_j$, with $\vec e_0=\mathbf 0$. After omitting the exterior row,
-these four vectors form a basis of $\mathbb R^4$. Thus, for every
-$\vec v\in\mathbb R^4$, there is a smooth deformation $\vec E_t$ with
+By \cref{lem:almgren}, for every $\vec v\in\mathbb R^4$ there is a
+smooth variation $\vec E_t$ of $\vec E$ such that
 \[
  \vec a(\vec E_t)=\vec a+t\vec v+O(t^2),\qquad
- P(\vec E_t)=P(\vec E)+t\,\vec p^{\vec E}\cdot\vec v+O(t^2).
+ P(\vec E_t)=P(\vec E)+t\,\vec p(\vec E)\cdot\vec v+O(t^2).
 \]
 All areas remain positive for sufficiently small $|t|$.
 
-Local minimality and the right directional derivative of $J$ give
+Since $J$ is locally Lipschitz and $\vec a(\vec E_t)=\vec a+t\vec v+O(t^2)$,
 \[
- \vec p^{\vec E}\cdot\vec v\ge\nu J'(\vec a;\vec v)
+ \lim_{t\to0^+}\frac{J(\vec a(\vec E_t))-J(\vec a)}{t}
+ =J'(\vec a;\vec v).
+\]
+By local minimality, $P(\vec E_t)\ge\nu J(\vec a(\vec E_t))$ for
+sufficiently small $|t|$, with equality at $t=0$. Subtracting
+$P(\vec E)=\nu J(\vec a)$ and dividing by $t>0$, we obtain
+\[
+ \frac{P(\vec E_t)-P(\vec E)}{t}
+ \ge \nu\,\frac{J(\vec a(\vec E_t))-J(\vec a)}{t}.
+\]
+Letting $t\to0^+$ and using \eqref{eq:directional-minimum}, we obtain
+\[
+ \vec p(\vec E)\cdot\vec v\ge\nu J'(\vec a;\vec v)
  =\nu\min_{\vec q\in\mathcal P(\vec a)}\vec q\cdot\vec v
  \quad\text{for every }\vec v\in\mathbb R^4.
 \]
 The separation theorem for compact convex sets implies
-$\vec p^{\vec E}/\nu\in\mathcal P(\vec a)$: if this vector lay outside that hull,
+$\vec p(\vec E)/\nu\in\mathcal P(\vec a)$: if this vector lay outside that hull,
 a separating direction would contradict the displayed inequality.
 
-For a normalized local minimum, rescale each $\vec E_t$ by
-$\sqrt{M/\sum_i|E_{t,i}|}$. This preserves the quotient, so normalized
-minimality implies unrestricted local minimality as well. Finally,
-dilation by $\nu$ multiplies areas by $\nu^2$ and divides all
+Finally, dilation by $\nu$ multiplies areas by $\nu^2$ and divides all
 curvatures, and hence the normalized pressures, by $\nu$.
 \end{proof}
 
 The following comparisons apply to these generalized model pressures,
-including every equal-area wall.
+including every ordering wall.
 
-\begin{lemma}[An auxiliary triangle on the middle equality wall]
+\begin{lemma}[A symmetric comparison triangle]
 \label{auxiliary}
-Suppose $a_1>a_2=a_3\ge a_4>0$. There exists a standard-triple chamber
-$C_1^*$ of pressure $p_1$ with neighbouring pressures $(0,p_2,p_2)$ and
+Suppose $a_1>a_2=a_3\ge a_4>0$. There exists a circular triangle $T$
+with inward side curvatures
 \[
- |C_1^*|>a_1.
+ (p_1,p_1-p_2,p_1-p_2)
 \]
+and area $|T|>a_1$.
 \end{lemma}
 \begin{proof}
-Work at chart scale one; a common rescaling does not affect the argument.
-Write $\lambda,\mu$ for the two decoration parameters and
-$\lambda_*=s_\theta$ for the unique value at which
+By \cref{prop:sandwich-chart}, up to an isometry we can write
+\[
+ \vec S(\vec a)=k\Psi_\theta(\vec F(\lambda,\mu)),
+ \qquad (\theta,\lambda,\mu)\in U,\quad k>0.
+\]
+Here $\theta$ is the argument of the pole of $\Psi_\theta$,
+$\lambda$ and $\mu$ are the decoration parameters of chambers $3$ and $4$,
+respectively, and $k$ is the scale factor. By scaling, we may assume
+that $k=1$. At this scale, \cref{lem:pressures} gives
+$p_3=p(\theta,\lambda)$. By \cref{threshold-decoration},
+$\lambda_*=s_\theta$ is the unique value at which
 $p(\theta,\lambda_*)=p_2$. Ordered pressure inequalities give
 $0<\lambda<\lambda_*\le\sqrt3/2$.
-The standard triple with pressures $(p_1,p_2,p_2)$ is obtained by
-retaining the single decoration $\lambda_*$. Its second and third
+Remove the fourth chamber of the sandwich and enlarge the third
+by increasing $\lambda$ to $\lambda_*$. This gives a standard triple
+bubble with pressures $(p_1,p_2,p_2)$. Let $T$ be its first chamber.
+It is a circular triangle with inward curvature $p_1$ along the exterior
+arc and $p_1-p_2$ along each of the other two arcs. The second and third
 areas agree, by inverse area--pressure ordering for the standard triple:
 \[
  A_2^0-\Delta a_2(\theta,\lambda_*)=t(\theta,\lambda_*).
@@ -2283,92 +2336,134 @@ On the other hand, the sandwich equality $a_2=a_3$ says
  A_2^0-\Delta a_2(\theta,\lambda)-t(\theta,\lambda)=\Delta a_2(\theta,\mu).
 \]
 Write $d_i=\Delta a_i(\theta,\lambda_*)-\Delta a_i(\theta,\lambda)$
+for $i=0,1,2$
 and $d=t(\theta,\lambda_*)-t(\theta,\lambda)$. Subtracting gives
 \[
  d_2+d=\Delta a_2(\theta,\mu).
 \]
-Every sector area is strictly increasing in the decoration size, so
-$d_1<d$. Sector reflection gives
-$\Delta a_2(\theta,\mu)\le \Delta a_1(\theta,\mu)$. Consequently
+By \cref{cor:areas}, $d=d_0+d_1+d_2$. Since $\lambda_*>\lambda$,
+\cref{lem:chart-order}(b) gives $d_i>0$ for all three sectors.
+Thus $d_1<d$ and $d<\Delta a_2(\theta,\mu)$.
+Moreover, $a_1>a_2$ implies $\theta>0$ by \cref{lem:chart-order}(a).
+As in the proof of that lemma, complex conjugation maps $R_\mu\cap G_1$
+onto $R_\mu\cap G_2$, and $|z-e^{i\theta}|<|\bar z-e^{i\theta}|$
+for $z\in G_1$. Comparing the integrals in \cref{cor:areas} therefore gives
 \[
- d_1<d<\Delta a_2(\theta,\mu)\le \Delta a_1(\theta,\mu).
+ d_1<d<\Delta a_2(\theta,\mu)<\Delta a_1(\theta,\mu).
 \]
-The first chamber of this auxiliary triple therefore satisfies
+Consequently, the area of $T$ satisfies
 \[
- |C_1^*|=A_1^0-\Delta a_1(\theta,\lambda_*)
+ |T|=A_1^0-\Delta a_1(\theta,\lambda_*)
  =A_1^0-\Delta a_1(\theta,\lambda)-d_1
  >A_1^0-\Delta a_1(\theta,\lambda)-\Delta a_1(\theta,\mu)=a_1.
 \]
-Its neighbour pressures are $(0,p_2,p_2)$, as required.
 \end{proof}
 
-\begin{theorem}[Triangular obstruction for every generalized model pressure]
+\begin{theorem}[Area comparison for triangular components]
 \label{alltriangles}
-Let $\vec q\in\mathcal P(\vec a)$. Suppose a regular stationary cluster $\vec E$ has
-labelled areas $\nu^2\vec a$ and pressures $\vec q$, with $\nu>0$.
-If any component of a bounded chamber $E_i$ is a circular triangle, then $\nu\ge1$.
-Moreover, a component of this kind with no exterior edge is impossible
-when $\nu\le1$. In particular this rules out the flower topology
-(a central triangular chamber surrounded by the other three chambers).
+Let $\vec a\in(0,\infty)^4$ and let $\vec E$ be a regular stationary
+four-cluster with $\vec p(\vec E)\in\mathcal P(\vec a)$.
+If $T$ is a triangular component of $E_i$, with $i\in\{1,2,3,4\}$, then
+\[
+ |T|\ge a_i,
+\]
+with strict inequality if $T$ has no exterior edge.
 \end{theorem}
 \begin{proof}
-Three neighbours of a triangular component are distinct: every two
+After relabelling, assume $a_1\ge a_2\ge a_3\ge a_4$.
+Write $\vec q=\vec p(\vec E)$ and let $\vec p$ be the pressure vector
+of the ordered stationary sandwich $\vec S=\vec S(\vec a)$.
+The three neighbours of $T$ are distinct: every two
 sides are consecutive and their neighbour labels must differ at the
 intervening regular triple junction.
 
-If $a_2>a_3$, all equal-area permutations preserve $\vec p$ because equal
-quadrangular areas and equal triangular areas have equal pressures.
-Hence $\vec q=\vec p$. The sorted neighbour pressures of a triangular
-$i$-component are at least the three smallest values in
-$\{0,p_1,p_2,p_3,p_4\}\setminus\{p_i\}$, which are the neighbour
-pressures of the reference triangle $C_i$ of Lemma~\ref{reference-lemma}.
-\Cref{sorted-comparison} gives component area at least $b_i$:
-strictly greater than $a_i$ for labels $1,2$, and at least $a_i$
-for labels $3,4$.
+Following Lawlor's argument for a \emph{lone leaf} in the triple bubble
+problem \cite[Section~4]{Lawlor2019}, we seek a comparison triangle $C_i$ of area at least
+$a_i$ such that the inward curvatures of $T$ are no greater than
+the corresponding curvatures of $C_i$. By \cref{signed-monotonicity},
+this gives $|T|\ge |C_i|\ge a_i$. We use \cref{sorted-comparison}
+to make this comparison through pressures whenever possible.
+It suffices that the pressure of $T$ be at most that of $C_i$ and
+that the neighbour pressures of $T$, in increasing order, be at least
+the corresponding ones for $C_i$.
 
-Suppose now $a_2=a_3$, and let $K$ be the maximal equal-area block
+\noindent\textbf{Case 1.} Suppose $a_2>a_3$.
+Then $\mathcal P(\vec a)=\{\vec p\}$, so $\vec q=\vec p$.
+We choose a comparison triangle $C_i$ as follows.
+
+\noindent\emph{Subcase 1a.} Suppose $i<4$.
+Remove $S_4$ to obtain a standard triple bubble $(C_1,C_2,C_3)$
+with pressures $(p_1,p_2,p_3)$. The first two chambers gain area
+and $C_3=S_3$, so $|C_i|\ge a_i$. The neighbours of $C_i$ have
+labels $\{0,1,2,3\}\setminus\{i\}$. The omitted label $4$ has
+the largest pressure among the possible neighbours of $T$.
+
+\noindent\emph{Subcase 1b.} Suppose $i=4$.
+Take $C_4=S_4$, so $|C_4|=a_4$. Its neighbours have labels $0,1,2$.
+The omitted label $3$ has the largest pressure among the possible
+neighbours of $T$, since label $4$ belongs to $T$ itself.
+
+In both subcases the neighbours of $C_i$ have the three smallest
+pressures among the labels in $\{0,1,2,3,4\}\setminus\{i\}$, where $p_0=0$.
+Since the neighbours of $T$ have distinct labels, their sorted
+pressures are at least the corresponding ones for $C_i$. Both chambers
+have pressure $p_i$, so \cref{sorted-comparison} gives
+\[
+ |T|\ge |C_i|\ge a_i.
+\]
+
+\noindent\textbf{Case 2.} Suppose $a_2=a_3$.
+Let $K$ be the maximal equal-area block
 containing labels $2,3$. It is one of
 \[
  \{2,3\},\quad\{1,2,3\},\quad\{2,3,4\},\quad\{1,2,3,4\}.
 \]
-Let $j=\max K$ and $t=p_j$. Then $j$ is triangular in the model,
-$a_j=a_i$ for every $i\in K$, and $q_i\le t$ for $i\in K$.
-For any label $i$, the three distinct neighbour pressures, placed in
+The pressures of the three distinct neighbours of $T$, placed in
 increasing order, dominate $(0,p_1,p_2)$. Indeed, all bounded pressures
 are at least $p_1$; if $p_1<p_2$, label $1$ is the only one whose
 pressure can be below $p_2$, while if $p_1=p_2$ the assertion is immediate.
-The model triangle of label $j$ has pressure $t$, neighbour pressures
-$(0,p_1,p_2)$, and area $a_j=a_i$. Thus every side curvature of an
-$i$-component, $i\in K$, is no greater than the corresponding model
-curvature, after sorting the neighbour pressures. \Cref{sorted-comparison} gives component area at least $a_i$.
+Since $2,3\in K$, there are three possibilities for $i$.
 
-If label $4$ lies outside $K$, then $q_4=p_4$ and the same neighbour-row
-comparison with the original model triangle $4$ gives area at least
-$a_4$. If label $1$ lies outside $K$, then $a_1>a_2=a_3$, $q_1=p_1$,
-and all other bounded pressures are at least $p_2$. Its neighbour row
-therefore dominates $(0,p_2,p_2)$. Lemma~\ref{auxiliary} and
-\cref{sorted-comparison} give component area at least $|C_1^*|>a_1$.
-These cases exhaust all labels. Since a component area is no greater
-than its total labelled area $\nu^2a_i$, they imply $\nu\ge1$.
+\noindent\emph{Subcase 2a.} Suppose $i\in K$.
+Let $j=\max K$. Then $S_j$ is a triangular chamber of the ordered
+sandwich with area $a_j=a_i$ and neighbour pressures $(0,p_1,p_2)$.
+Since $q_i\le p_j$, \cref{sorted-comparison} gives $|T|\ge |S_j|=a_i$.
 
-If the component has no exterior edge, all three neighbours have
+\noindent\emph{Subcase 2b.} Suppose $i=4\notin K$.
+Then $q_4=p_4$. The neighbours of $S_4$ have pressures $(0,p_1,p_2)$,
+so \cref{sorted-comparison} gives $|T|\ge |S_4|=a_4$.
+
+\noindent\emph{Subcase 2c.} Suppose $i=1\notin K$.
+Then $a_1>a_2=a_3$, $q_1=p_1$,
+and all other bounded pressures are at least $p_2$. Thus the inward
+side curvatures of a triangular component of label $1$, in decreasing
+order, are bounded above componentwise by $(p_1,p_1-p_2,p_1-p_2)$.
+These are the curvatures of the comparison triangle $C_1$ given by
+\cref{auxiliary}. Thus for $i=1$ we obtain $|T|\ge |C_1|>a_1$
+by \cref{signed-monotonicity}.
+
+In either case, if $T$ has no exterior edge, all three neighbours have
 strictly positive pressures. Each comparison above uses a reference
 triangle whose neighbour row starts with zero. Thus at least one of
-the coordinatewise curvature inequalities is strict, and the component
-has area strictly greater than $a_i$. This contradicts $\nu\le1$.
+the coordinatewise curvature inequalities is strict, so $|T|>a_i$,
+as claimed.
 \end{proof}
 
 \begin{theorem}[Equality rigidity in the presence of a triangle]
 \label{equality}
-Under the hypotheses of Theorem~\ref{alltriangles}, suppose
-$\nu=1$ and at least one bounded triangular component exists. Then $\vec E$
-is the ordered model, up to Euclidean isometry and permutations of equal-area
-labels.
+Let $\vec E$ be a regular stationary four-cluster with positive areas
+$\vec a=\vec a(\vec E)$ and $\vec p(\vec E)\in\mathcal P(\vec a)$.
+If some bounded chamber has a triangular component, then $\vec E$ is the ordered stationary
+sandwich, up to Euclidean isometry and permutations of equal-area labels.
 \end{theorem}
 \begin{proof}
-The area comparison is an equality, since the component area is at least
-$a_i$ and the entire labelled area equals $a_i$. Thus the component fills
-its label. The strict auxiliary bounds exclude label $1$ outside the
+Let $T$ be a triangular component of $E_i$ as in \cref{alltriangles}.
+Use the notation of its proof. Since
+\[
+ a_i=|E_i|\ge |T|\ge a_i,
+\]
+$T$ fills $E_i$ and equality holds in the area comparison.
+The strict auxiliary bounds exclude label $1$ outside the
 crossing equal-area block, and exclude both quadrangular labels when
 there is no crossing block. In every remaining case, strict coordinatewise
 monotonicity forces the component's own pressure to equal the reference
@@ -2382,26 +2477,26 @@ has pressure $p_3$, or an outside label-$4$ triangle has a neighbour of
 pressure $p_2$; either equality fixes the two-coordinate mixture at an
 endpoint. For $K=\{1,2,3\}$, write
 \[
- (q_i)_{i\in K}=\alpha(1,1,1)+(t-\alpha)\vec w,
+ (q_i)_{i\in K}=\alpha(1,1,1)+(p_j-\alpha)\vec w,
  \quad w_i\ge0,\quad \sum w_i=1,
 \]
-where $\alpha=p_1=p_2<t=p_3$. A triangular centre of pressure $t$ gives
+where $\alpha=p_1=p_2<p_j$. A triangular centre of pressure $p_j$ gives
 one $w_i=1$. For a triangle of outside label $4$, its two bounded
 neighbours of pressure $\alpha$ give two zero entries of $\vec w$. Either
 way $\vec w$ is a simplex vertex.
 For $K=\{2,3,4\}$, write
 \[
- (q_i)_{i\in K}=t(1,1,1)-(t-\alpha)\vec w,
+ (q_i)_{i\in K}=p_j(1,1,1)-(p_j-\alpha)\vec w,
  \quad w_i\ge0,\quad \sum w_i=1,
 \]
-with $\alpha=p_2<t=p_3=p_4$. The triangular centre has pressure $t$ and
+with $\alpha=p_2<p_3=p_j$. The triangular centre has pressure $p_j$ and
 one of its neighbours has pressure $\alpha$, forcing a zero and a unit
-entry of $\vec w$. Finally, if $K$ contains all four labels, then
+entry of $\vec w$. Finally, if $K$ contains all four labels, set $\alpha=p_1=p_2$ and recall that $p_3=p_j$. Then
 \[
- q_i=\alpha+(t-\alpha)w_i,
+ q_i=\alpha+(p_j-\alpha)w_i,
  \quad 0\le w_i\le1,\quad \sum_iw_i=2.
 \]
-A centre of pressure $t$ and two bounded neighbours of pressure $\alpha$
+A centre of pressure $p_j$ and two bounded neighbours of pressure $\alpha$
 force the four weights to be a permutation of $(1,1,0,0)$.
 This proves the claim in all cases. Relabel equal-area chambers so that
 $\vec q=\vec p$ and the component is one of the model's triangular chambers.
@@ -2439,10 +2534,8 @@ at that junction reconstructs the ordered model.
 \section{Exclusion of disconnected quotient minimizers}
 \label{outcome}
 
-Let $\vec S(\vec a)$ be the ordered stationary planar sandwich with prescribed positive
-areas $\vec a=(a_1,a_2,a_3,a_4)$, and put $J(\vec a)=P(\vec S(\vec a))$, with the areas sorted
-before assigning the two quadrangular roles. Thus $J$ is a symmetric function
-of the four labelled areas. The model results established above are recalled explicitly below. This section supplies the global comparison through an analytic
+Recall that $J(\vec a)=P(\vec S(\vec a^\downarrow))$ is symmetric in
+the four labelled areas. The model results established above are recalled explicitly below. This section supplies the global comparison through an analytic
 pressure-gap bound and a uniform finite-transfer inequality.
 
 \begin{theorem}[Exclusion of all disconnected quotient minimizers]
@@ -2471,7 +2564,7 @@ sector. Its derivatives there are the physical pressures $p_i>0$.
 \item With $a_1\ge a_2\ge a_3\ge a_4$, the pressures satisfy
 $p_1\le p_2<p_3\le p_4$. Ties between the two quadrangular areas give
 $p_1=p_2$; ties between the triangular areas give $p_3=p_4$.
-At a sorting wall, the generalized gradients lie in the convex hull of
+At a ordering wall, the generalized gradients lie in the convex hull of
 pressure vectors obtained by permuting tied-area labels.
 \item The pressure Hessian $H=-2D_{\vec p}\vec a$ is a positive-definite Stieltjes matrix.
 In particular $M:=H^{-1}$ is entrywise positive, and
@@ -2635,10 +2728,10 @@ Substitute in \eqref{summed} to obtain
  D_i(\vec a)\ge\frac{2h\sqrt\pi}{\nu\sqrt x}
  \ge\frac{2\sqrt{\pi h}}\nu.
 \]
-No differentiability at sorting walls is used here.
+No differentiability at ordering walls is used here.
 \end{proof}
 
-\subsection{An analytic estimate at the middle sorting wall}
+\subsection{An analytic estimate at the middle ordering wall}
 \label{wall}
 
 The estimate in this subsection controls the jump of the gradient of $J$
@@ -2720,7 +2813,7 @@ This is the asserted strict monotonicity.
 
 \begin{proposition}[An analytic bound on the middle-wall pressure gap]
 \label{pressure-gap}
-On the middle sorting wall $a_1\ge a_2=a_3\ge a_4>0$,
+On the middle ordering wall $a_1\ge a_2=a_3\ge a_4>0$,
 \[
  (p_3-p_2)\sqrt{a_4}<\frac{4}{15}.
 \]
@@ -2848,7 +2941,7 @@ At a triple recipient tie, $p_1=p_2$, and the jump of $J_c$ is
 The minimum function has the same jump with coefficient one, so the same
 bound applies. Lines persistently contained in a wall are treated by
 restriction to any compatible ordering sector. Every remaining line meets
-only finitely many sorting walls. Convexity within sectors and nonnegative
+only finitely many ordering walls. Convexity within sectors and nonnegative
 derivative jumps therefore prove global convexity. Continuity extends it
 to the closed domain $[c,\infty)^3$.
 \end{proof}
@@ -3060,18 +3153,21 @@ to every global quotient minimizer, so $\vec E$ is a weak perimeter
 minimizer for its own area vector. The disconnectedness
 exclusion theorem \cref{exclusion} shows that all four bounded
 labels are connected. Thus \cref{triangle-topology} gives a
-bounded triangular component. By \cref{quotient-first-variation}, dilating $\vec E$ by $\nu$
-gives areas $\nu^2\vec a(\vec E)$ and a pressure vector in $\mathcal P(\vec a(\vec E))$.
-The pressure-comparison theorem \cref{alltriangles},
-including its sorting-wall cases, then excludes this triangular
-component when $\nu<1$.
+triangular component $T$ of some bounded chamber $E_i$.
+Set $\vec a=\vec a(\vec E)$. By \cref{quotient-first-variation},
+$\vec p(\nu\vec E)\in\mathcal P(\vec a)$.
+Applying \cref{alltriangles} to the component $\nu T$ of $\nu E_i$ gives
+\[
+ \nu^2a_i=|\nu E_i|\ge|\nu T|\ge a_i,
+\]
+contrary to $\nu<1$.
 This contradiction establishes $I_4(\vec a)=J(\vec a)$ for all positive $\vec a$.
 
 For the equality case, every minimizing cluster of a fixed positive
 area vector has quotient one, because $I_4=J$ globally. It is thus
 a global quotient minimizer, hence a weak minimizer as above, and the
 same disconnectedness exclusion
-and topological lemma produce a bounded triangular chamber. The first-variation proposition gives $\vec p^{\vec E}\in\mathcal P(\vec a(\vec E))$,
+and topological lemma produce a bounded triangular chamber. The first-variation proposition gives $\vec p(\vec E)\in\mathcal P(\vec a(\vec E))$,
 and the equality-rigidity result \cref{equality} reconstructs the
 ordered sandwich, up to Euclidean isometries and permutations of
 equal-area labels.
