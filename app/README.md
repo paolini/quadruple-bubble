@@ -1,39 +1,49 @@
-# Sandwich a quattro bolle
+# Four-bubble sandwich
 
-Disegna il sandwich stazionario planare (camere 1 e 2 quadrangolari sopra e sotto,
-3 e 4 triangolari a sinistra e a destra) date le quattro aree o le quattro pressioni,
-controlla le autointersezioni e calcola il perimetro.
+The app draws a stationary planar sandwich from four prescribed areas or
+pressures, checks for self-intersections, and computes the perimeter.
+Quadrangular chambers 1 and 2 sit at the top and bottom, respectively.
+Triangular chambers 3 and 4 sit on the left and right.
 
-- `sandwich-core.js`: calcolo (carta di Möbius della Sez. 2, potenziale convesso nelle pressioni).
-- `index.html`: applicazione interattiva, online su <https://paolini.github.io/quadruple-bubble/app/>.
-- `sandwich-cli.js`: riga di comando (Node.js), per le figure dell'articolo.
+- `sandwich-core.js` implements the Möbius chart from Section 2 and the convex potential in pressure coordinates.
+- `index.html` runs the [interactive app](https://paolini.github.io/quadruple-bubble/app/).
+- `sandwich-cli.js` provides a Node.js command-line interface for generating the figures in the paper.
 
-## Riga di comando
+## Command-line examples
 
-```
-node app/sandwich-cli.js --areas 4,3,2,1 > figura.tikz          # TikZ con archi esatti
+Run these commands from the repository root.
+
+```sh
+node app/sandwich-cli.js --areas 4,3,2,1 > figura.tikz          # TikZ with exact circular arcs
 node app/sandwich-cli.js --pressures 1,1,0.5,0.5 --fill --standalone -o figura.tex
 node app/sandwich-cli.js --areas 1,2,3,4 --format svg -o figura.svg
-node app/sandwich-cli.js --areas 1,1,1,1 --format json         # aree, pressioni, archi
+node app/sandwich-cli.js --areas 1,1,1,1 --format json         # areas, pressures, arcs
 node app/sandwich-cli.js --help
 ```
 
-Opzioni principali: `--width` (cm in TikZ, default 6), `--labels '$A$,$B$,$C$,$D$'` o `none`,
-`--fill`, `--no-vertices`, `--standalone`, `--digits`, `--allow-invalid`.
-Aree, pressioni, perimetro e validità vengono stampati su stderr e, nel TikZ, come commenti.
-Una configurazione con autointersezioni dà errore, a meno di `--allow-invalid`.
+Use `--width` to set the figure width (in centimeters for TikZ, default 6).
+Use `--labels '$A$,$B$,$C$,$D$'` for custom labels or `--labels none` to omit them.
+Other options include `--fill`, `--no-vertices`, `--standalone`, and `--digits`.
 
-Il TikZ usa lo stile della figura schematica del paper (`line width=0.8pt`, punti tripli
-`circle (1.3pt)`, etichette `$E_i$`) e si include con `\input{figura.tikz}`.
+The CLI reports areas, pressures, perimeter, and validity on standard error
+and includes them as comments in TikZ output. A self-intersection raises
+an error unless you pass `--allow-invalid`.
 
-## Digoni circolari
+The TikZ output follows the style of the schematic figure in the paper,
+with `line width=0.8pt`, `circle (1.3pt)` for triple junctions, and `$E_i$`
+for chamber labels. Include the figure in LaTeX with `\input{figura.tikz}`.
 
-`digon-cli.js` disegna (TikZ, archi esatti) un digono circolare con una famiglia di tagli
-triangolari al vertice $v$ (lemma *Triangular cuts of a circular digon*), come immagine del
-settore $W$ e dei tagli $D_\rho$ tramite $Z(w)=w/(w-q)$; il polo `--pole q` decide se il
-digono è limitato ($q\notin\overline W$) o illimitato ($q\in W$). Le figure dell'articolo:
+## Circular digons
 
-```
+`digon-cli.js` draws a circular digon and a family of triangular cuts at
+vertex $v$ using exact circular arcs in TikZ. See the lemma *Triangular
+cuts of a circular digon*. The script maps the sector $W$ and the cuts
+$D_\rho$ under $Z(w)=w/(w-q)$. The pole specified by `--pole` determines
+whether the digon is bounded ($q\notin\overline W$) or unbounded ($q\in W$).
+
+Run the following commands to reproduce the digon figures in the paper.
+
+```sh
 node app/digon-cli.js --pole -1,0.6 --width 4.6 --label-T 0.19,0.2 -o figures/digon-bounded.tikz
 node app/digon-cli.js --pole 1.6,0.35 --cuts 0.3,0.6,0.8,0.92 --shade 2 --limit \
   --clip -2.4,-1.45,1.4,1.05 --label-B -2.0,0.75 --label-T -0.85,0.05 --width 2.6 \

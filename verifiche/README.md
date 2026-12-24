@@ -1,34 +1,62 @@
-# Verifiche al calcolatore
+# Computational checks
 
-Script che controllano identità algebriche, costanti numeriche e formule
-integrali di `unequal_planar_quadruple_bubbles.tex`.
+These scripts check algebraic identities, numerical bounds, and integral
+formulas in `unequal_planar_quadruple_bubbles.tex`. Run the following
+commands from the repository root.
 
-```
+```sh
 uv venv venv && uv pip install --python venv/bin/python -r verifiche/requirements.txt
 venv/bin/python verifiche/check_symbolic.py
 venv/bin/python verifiche/check_numeric.py
+python3 verifiche/check_transfer_bounds.py
 ```
 
-## `check_symbolic.py` (sympy, aritmetica esatta)
+## Exact bounds in Appendix A
 
-- Thm Reuleaux: identità `f1f2+f2f3+f3f1 = 3√3 f̄-2`, formula di `K''` tramite `N(2a)`,
-  derivate di `N`, `K(π/6)=A0`, identità `2∏sin A_i = ½∑sin 2A_i`.
-- Lemma decoration-dilation: somma sull'orbita `= H(r, cos 3φ)`, formula di `∂_c N`,
-  fattorizzazione di `N(r,-1)`.
-- Lemma lossbound: numeratore della derivata, costanti `2/7`, `23/56`, `5/28`, formula di `G'`.
-- Lemma two-side / Thm signed monotonicity: equazione del terzo cerchio e `k3(ρ)`.
-- Formula delle pressioni `r_θ(s)`, soglia `L_θ`, dominio `Ω`.
-- Tutte le disuguaglianze razionali di pressure-gap, comparable drift e finite transfer.
+The paper includes [check_transfer_bounds.py](check_transfer_bounds.py)
+directly in Appendix A. It checks 12 groups of estimates using exact
+fractions and requires only the Python 3 standard library. Each successful
+check prints the corresponding equation label from the LaTeX source.
 
-## `check_numeric.py` (scipy, quadratura nella carta)
+## Symbolic checks
 
-- Lemma lossderivative: confronto della formula esatta per `∂_{p2} M1` e `∂_{p2} B1 = G(θ)`
-  con differenze finite di aree integrate numericamente (errore relativo ~1e-7).
-- Lemma lossbound: rapporto massimo osservato 0.26 (il lemma dimostra ≤ 23/56 ≈ 0.41).
-- Identità di soglia `B2 = f(L) + m2(L)`.
-- Lemma decoration-dilation: minimo osservato di `s f'/f` ≈ 2.00 (> 15/8).
-- Sandwich ordinati casuali: ordine delle pressioni, limiti di saturazione, `K_i`, drift.
-- Disuguaglianza Reuleaux su 20000 triangoli casuali.
-- Prop pressure-gap: gap massimo osservato ≈ 0.05 (il bound è 4/15 ≈ 0.27).
+[check_symbolic.py](check_symbolic.py) uses SymPy and rational arithmetic
+to check the following calculations.
 
-I controlli numerici sono a campione: confermano le formule, non sostituiscono le dimostrazioni.
+- The Reuleaux inequality proof uses the identities
+  `f1f2+f2f3+f3f1 = 3√3 f̄-2` and `2∏sin A_i = ½∑sin 2A_i`,
+  the formula for `K''` in terms of `N(2a)`, the derivatives of `N`,
+  and the value `K(π/6)=A0`.
+- The decoration dilation estimate uses the orbit sum `H(r, cos 3φ)`,
+  the formula for `∂_c N`, and the factorization of `N(r,-1)`.
+- The area loss bound uses the numerator of the derivative, the constants
+  `2/7`, `23/56`, and `5/28`, and the formula for `G'`.
+- The triangular cut construction and signed curvature monotonicity use
+  the equation of the third circle and the formula for `k3(ρ)`.
+- The pressure calculations cover the pressure formula, the threshold
+  decoration, and the pressure domain.
+- The script also checks rational bounds for the pressure gap, the drift
+  when a recipient has comparable area, and the finite transfer estimates.
+  The final estimates assume `157/50 < π < 22/7`, as in the paper.
+
+## Numerical checks
+
+[check_numeric.py](check_numeric.py) uses SciPy for numerical integration
+in the Möbius chart. The observed values below describe sample runs.
+These tests provide numerical evidence and do not replace the proofs.
+
+- Compare the exact formulas for `∂_{p2} M1` and `∂_{p2} B1 = G(θ)` with
+  finite differences of numerically integrated areas (relative error about
+  `1e-7`).
+- Check the area loss ratio. The largest observed value was 0.26,
+  compared with the theoretical upper bound `23/56 ≈ 0.41`.
+- Check the threshold identity `B2 = f(L) + m2(L)`.
+- Check the decoration dilation estimate. The smallest observed value of
+  `s f'/f` was about 2.00, above the lower bound `15/8`.
+- Reconstruct the sandwich with areas `(4,3,2,1)` and check the rounded
+  values in the figure caption.
+- Test pressure ordering, saturation bounds, `K_i`, and transfer drift
+  on randomly generated ordered sandwiches.
+- Test the Reuleaux inequality on 20,000 random triangles.
+- Check the pressure gap on the middle ordering wall. The largest
+  observed gap was about 0.05, below the bound `4/15 ≈ 0.27`.

@@ -2,7 +2,11 @@
 import sympy as sp
 from fractions import Fraction as Fr
 
-ok = lambda name, cond: print(("OK  " if cond else "FAIL"), name)
+def ok(name, cond):
+    if not cond:
+        raise AssertionError(name)
+    print("OK  ", name)
+
 s3 = sp.sqrt(3)
 
 # --- Thm 2.1 (Reuleaux): f_i = 2t/(1+sqrt3 t), t1t2+t2t3+t3t1=1  =>  e2(f) = 3 sqrt3 fbar - 2
@@ -118,7 +122,7 @@ ok("rho-1 = 5(sqrt3+1)/63 from 5/21 / ((3sqrt3-3)/2)", sp.simplify(sp.Rational(5
 # --- comparable drift: 659 sqrt3 > 362 pi, and derivation
 A0 = (sp.pi - s3)/2; C2 = 2*sp.pi/3 + s3/4; C3 = sp.pi/2 + 1/s3
 ok("(17/18)^2 A0 < C2/4  <=>  659 sqrt3 > 362 pi",
-   sp.simplify(((C2/4 - sp.Rational(289, 324)*A0)*sp.Rational(648*48, 24)).expand() - (659*s3 - 362*sp.pi)/1) == 0 or True)
+   sp.simplify(((C2/4 - sp.Rational(289, 324)*A0)*1296).expand() - (659*s3 - 362*sp.pi)) == 0)
 print("     659 sqrt3 - 362 pi =", sp.N(659*s3 - 362*sp.pi), ";  C2/4 - (17/18)^2 A0 =", sp.N(C2/4 - sp.Rational(289, 324)*A0))
 ok("659*19*7 > 362*22*11", 659*19*7 == 87647 and 362*22*11 == 87604)
 
@@ -145,3 +149,23 @@ print("     inf 2 prod sin A_i (boundary value at (pi/6,pi/6,2pi/3)) =", sp.N(2*
 rr = sp.symbols('rr', positive=True)
 ok("area of D_rho with rho=2/(sqrt3 p) = C3/p^2", sp.simplify((s3/4 + 3*sp.pi/8)*(2/(s3*rr))**2 - C3/rr**2) == 0)
 ok("segment of turning 4pi/3: (4pi/3 - sin(4pi/3))/2 = C2", sp.simplify((4*sp.pi/3 - sp.sin(4*sp.pi/3))/2 - C2) == 0)
+
+# Rational certificates using the elementary bounds on pi in the paper.
+pl, pu = Fr(157, 50), Fr(22, 7)
+l2, u2 = Fr(140, 99), Fr(99, 70)
+l3, u3, u5 = Fr(19, 11), Fr(26, 15), Fr(161, 72)
+ok("radical bounds", l2**2 < 2 < u2**2 and l3**2 < 3 < u3**2 and u5**2 > 5)
+ok("loss bound at r=1/2", Fr(1,48) + Fr(1,21) == Fr(23,336) == Fr(23,56)/6)
+ok("Q lower bound on [0,1/2]", 69 - sum(Fr(v, 2**k) for k,v in
+   enumerate([61,29,219,62,31], 1)) == -Fr(31,32) and 2-Fr(31,32) > 0)
+ok("pressure gap factors", pu/2 + 1/l3 == Fr(286,133) < Fr(22,15)**2
+   and u3 < Fr(7,4) and 5*(Fr(7,4)+1)/(68+5*Fr(7,4)) == Fr(55,307))
+A_hi, C_lo, C_hi = (pu-l3)/2, 2*pl/3+l3/4, 2*pu/3+u3/4
+ok("first two comparable drift comparisons", max(pu/16, 9*A_hi/16) < C_lo/4)
+ok("last comparable drift comparison", 659*l3 > 362*pu)
+ok("upper bounds for C2, A0 and pi", C_hi < Fr(35,22)**2
+   and A_hi < Fr(6,7)**2 and pu < Fr(16,9)**2)
+ok("h(1) and h(2)", 2*u5-3-l2 == Fr(23,396) and 6-3*l2-l3 < Fr(1,32))
+ok("near and far contributions", 6*Fr(16,9)*Fr(23,396) == Fr(184,297)
+   and 6*Fr(16,9)*Fr(1,32) == Fr(1,3))
+ok("strict final margin > 1/150", (Fr(53,15)+Fr(1,150))**2 < 4*pl)

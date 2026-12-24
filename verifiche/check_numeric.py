@@ -8,7 +8,7 @@ import math
 import random
 import numpy as np
 from scipy.integrate import quad
-from scipy.optimize import brentq
+from scipy.optimize import brentq, root
 
 S3 = math.sqrt(3)
 A0 = (math.pi - S3) / 2
@@ -126,6 +126,22 @@ def sandwich(theta, lam, mu):
     return a, p
 
 
+# Recover the example in the figure from its areas at an unknown scale.
+target = np.array([4, 3, 2, 1])
+def residual(params):
+    theta, lam, mu, scale = params
+    return scale**2 * np.array(sandwich(theta, lam, mu)[0]) - target
+
+solution = root(residual, [0.08, 0.7, 0.5, 2.2], tol=1e-11)
+ok("figure area residual", solution.success and max(abs(solution.fun)) < 1e-9)
+theta, lam, mu, scale = solution.x
+pressures = np.array(sandwich(theta, lam, mu)[1]) / scale
+values = [*pressures, 2 * pressures @ target, theta, lam, mu]
+ok("figure caption rounded to four decimals",
+   [round(float(x), 4) for x in values] ==
+   [0.7454, 0.8205, 0.9679, 1.2543, 17.2659, 0.0829, 0.6922, 0.5114],
+   " ".join(f"{x:.7f}" for x in values))
+
 random.seed(1)
 n_ord = 0
 viol = {k: 0 for k in ("order", "disk", "C2", "C3", "K", "drift")}
@@ -192,3 +208,6 @@ for th in np.linspace(0, math.pi / 3 - 1e-3, 7):
 ok("max gap < 4/15", worst < 4 / 15, "max sampled gap %.4f (bound %.4f)" % (worst, 4 / 15))
 
 print("\nTOTAL FAILURES:", len(FAILS), FAILS)
+
+if FAILS:
+    raise SystemExit(1)
