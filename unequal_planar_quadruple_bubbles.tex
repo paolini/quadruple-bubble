@@ -77,14 +77,19 @@ stationary sandwich, pressure comparison.
 \section{Introduction and main theorem}
 A planar $N$-cluster is a family $\vec E=(E_1,\ldots,E_N)$ of pairwise
 disjoint measurable sets of finite area and finite perimeter, with
-disjointness understood up to null sets. We allow empty chambers
+disjointness understood up to null sets. We call $E_i$ a \emph{chamber} and its index $i$
+its \emph{label}. We use the label $0$ for the exterior chamber
+$E_0=\R^2\setminus\bigcup_{i=1}^N E_i$. A chamber may be disconnected.
+By a \emph{component} of a chamber we mean a connected component of its
+regular representative. We reserve \emph{region} for geometric sets that need not be chambers.
+
+We allow empty chambers
 and call the cluster \emph{degenerate} if $|E_i|=0$ for some
 $i\in\{1,\ldots,N\}$, and \emph{nondegenerate} otherwise.
 Empty chambers retain their labels and may be omitted when describing
 the geometry of the cluster. In particular, we may view a triple
 bubble as a degenerate four-cluster with one empty chamber.
-The exterior of $\vec E$ is
-$E_0=\R^2\setminus\bigcup_{i=1}^N E_i$, its area vector is
+The area vector of $\vec E$ is
 $\vec a(\vec E)=(|E_1|,\ldots,|E_N|)$, and its perimeter is
 \[
  P(\vec E)=\frac12\sum_{i=0}^N P(E_i).
@@ -98,7 +103,7 @@ topological restriction is imposed. Existence and planar regularity
 give minimizers with bounded chambers and finitely many circular arcs
 or straight segments meeting in triples at $120^\circ$; see
 \cite[Theorems~2.1--2.2]{PaoliniTortorelli2020}. For these regular
-representatives, the first variation gives one pressure $p_i$ per nonempty label,
+representatives, the first variation gives one pressure $p_i$ per nonempty chamber,
 normalized by $p_0=0$, with inward interface curvature $p_i-p_j$.
 We use ``stationary'' with this global pressure compatibility included.
 A weak minimizer for targets $\vec a$ minimizes perimeter under the
@@ -150,7 +155,7 @@ Earlier partial results for four unequal areas include the restrictions
 of Kaewkhao--Wichiramala \cite{KaewkhaoWichiramala2007}; see also the
 multi-bubble survey \cite[Section~4]{Milman2026}. The difficulty of
 extending the result to unequal areas includes the fact that the
-combinatorial role of a prescribed label can change when its area
+combinatorial role of a prescribed chamber can change when its area
 crosses another. We use Lawlor's continuous and discrete unification
 method \cite{Lawlor2019}, but require new quantitative estimates to
 handle these role changes and exclude disconnected competitors.
@@ -182,13 +187,13 @@ Finally, \cref{sec:completion} uses a structural theorem for weak
 minimizers to obtain a triangular chamber and complete the proof.
 
 The heart of the argument is the exclusion of disconnected chambers in
-\cref{outcome}. Let $\vec E$ minimize the quotient $P/J$, with minimum value
-$\nu\le1$, and suppose that a bounded chamber $E_i$ has a proper connected
+\cref{outcome}. Let $\vec E$ minimize the quotient $\nu(\vec E)=P(\vec E)/J(\vec a(\vec E))$, with minimum value
+$\nu^*=\nu(\vec E)\le1$, and suppose that a bounded chamber $E_i$ has a proper connected
 component $C$ of area $x\le a_i/2$. By the planar isoperimetric inequality,
 the boundary of $C$ has length at least $2\sqrt{\pi x}$. On the other hand,
 relabeling $C$ as one of the other chambers, or as the exterior, removes
 the interface between $C$ and that chamber without creating new ones, and
-minimality of the quotient bounds the length removed by $\nu$ times the
+minimality of the quotient bounds the length removed by $\nu^*$ times the
 corresponding decrease of $J$. Summing over the four possible targets, and
 using the concavity of $J$ to replace $x$ by $a_i/2$, we find that a
 disconnected chamber can exist only if
@@ -529,18 +534,18 @@ circular arcs meeting at $120^\circ$, the cocycle condition is
 equivalent to the three supporting circles meeting again at a single
 point of the extended plane.
 
-M\"obius maps do not preserve a privileged unbounded region, so in
+M\"obius maps do not preserve a privileged unbounded chamber, so in
 $\hCC$ we work with partitions rather than clusters. A \emph{partition}
-$\vec F=(F_0,\dots,F_n)$ of $\hCC$ is a finite family of disjoint open regions whose closures
+$\vec F=(F_0,\dots,F_n)$ of $\hCC$ is a finite family of disjoint open chambers whose closures
 cover $\hCC$ and whose boundaries consist of finitely many arcs of
 generalized circles. It is \emph{stationary} if these arcs meet in
 threes at angles $2\pi/3$ and, at every triple junction, the three
 supporting generalized circles meet again at a second common point.
 M\"obius and anti-M\"obius maps send stationary partitions to stationary
 partitions. By \cref{lem:second-point}, a stationary planar cluster is a
-stationary partition of $\hCC$, whose exterior chamber is the region
+stationary partition of $\hCC$, whose exterior chamber is the one
 containing $\infty$. Conversely, by the equivalence quoted above, a
-stationary partition in which $\infty$ is an interior point of a region
+stationary partition in which $\infty$ is an interior point of a chamber
 satisfies the local curvature balance at every junction, and in the
 setting described at the beginning of this subsection it is a stationary
 planar cluster.
@@ -617,7 +622,7 @@ Let $T$ be a bounded triangular component of a regular stationary
 cluster. The three incident edges that are not sides of $T$ can be
 prolonged inside $T$ to a regular triple junction. Replacing $T$ by this
 triod preserves all other interfaces and the pressures of the remaining
-labels. If $T$ is an entire chamber, its label is retained
+chambers. If $T$ is an entire chamber, its label is retained
 and the chamber becomes empty.
 \end{proposition}
 \begin{proof}
@@ -633,7 +638,7 @@ vector, restricted to the nonempty chambers, consequently
 still satisfies all interface equations. This proves the pressure claim.
 \end{proof}
 
-The converse operation inserts a new triangular region at a junction.
+The converse operation inserts a new triangular chamber at a junction.
 We first describe it in the normal situation where the three exterior
 arcs are straight, and then transfer it to a general junction by a
 M\"obius map.
@@ -651,7 +656,7 @@ s^*=\inf\{s>0:
 \overline{R_s}\cap S\ne\varnothing\},
 \]
 with $\inf\varnothing=+\infty$. For $0<s<s^*$,
-making $R_s$ a new region, removing it from the three regions
+making $R_s$ a new chamber, removing it from the three chambers
 incident to $0$, and erasing the parts of the three segments inside it,
 gives a stationary partition, which coincides with $\vec F$ outside
 $R_s$. The triangles $R_s$ are strictly nested, depend
@@ -709,7 +714,7 @@ t(s)=|D_s|,\qquad t^*=\sup_{0\le s<s^*}t(s).
 \]
 For $0\le s<s^*$, let $\vec E_{t(s)}$ be the $N$-cluster obtained
 from $\vec E_0$ by setting its $i$-th chamber equal to $D_s$ and
-removing $D_s$ from the other regions, including the exterior.
+removing $D_s$ from the other chambers, including the exterior.
 Then the following hold.
 \begin{enumerate}[label=(\alph*)]
 \item Each $D_s$ is bounded and $\vec E_{t(s)}$ is a regular stationary
@@ -727,7 +732,7 @@ increasing from zero.
 $R_s$ reaches an endpoint $M(e_k)$, its boundary meets another
 interface of $\vec F$, or its boundary reaches the pole $M(\infty)$
 of $M^{-1}$. In the last case $t^*=+\infty$.
-\item Decorations at distinct junctions of $\vec E_0$ using distinct empty labels
+\item Decorations at distinct junctions of $\vec E_0$ using distinct empty chambers
 can be performed
 in either order with the same result whenever their closures are disjoint.
 \end{enumerate}
@@ -2014,7 +2019,7 @@ orthant.
 Within each open ordering cone, strict concavity of ${J}$ follows
 from Theorem~\ref{stieltjes}. Consider a line in the positive
 orthant crossing an ordering wall, and write $\vec v$ for its direction.
-At the crossing, labels with equal areas form disjoint blocks. In each
+At the crossing, labels of equal-area chambers form disjoint blocks. In each
 block the right-hand ordering assigns smaller pressures to larger
 components of $\vec v$, while the left-hand ordering assigns smaller
 pressures to smaller components of $\vec v$. By the rearrangement inequality,
@@ -2178,7 +2183,7 @@ partial derivatives are the positive model pressures.
 \label{quotient-attainment}
 Suppose $I_4(\vec a)<J(\vec a)$ at some positive area vector. Then
 \[
- \nu=\inf_{a_i>0}\frac{I_4(\vec a)}{J(\vec a)}<1
+ \nu^*=\inf_{a_i>0}\frac{I_4(\vec a)}{J(\vec a)}<1
 \]
 is achieved at a positive normalized area vector $\vec a^*$ with $\sum_i a_i^*=1$.
 Any perimeter-minimizing cluster $\vec E^*$ at $\vec a^*$ is a global minimizer of
@@ -2189,7 +2194,7 @@ minimizer for the targets $\vec a^*$.
 By the last display in the proof of Lemma~\ref{boundary-lemma},
 every sequence approaching any boundary stratum has quotient tending
 to one, uniformly even at corners with several vanishing areas. A minimizing
-sequence for a value $\nu<1$ stays in a compact subset of the positive
+sequence for a value $\nu^*<1$ stays in a compact subset of the positive
 normalized simplex. For completeness, $I_N$ is continuous on the
 positive orthant. For positive vectors $\vec a,\vec b$, put
 $t=\min(1,\min_i\sqrt{a_i/b_i})$. Thus $t$ is the largest scale factor
@@ -2210,7 +2215,7 @@ has a positive derivative except at finitely many ordering crossings, with
 both one-sided derivatives positive at a crossing. If $\vec E'$ had volumes
 $\vec b\ge\vec a^*$ and $P(\vec E')<P(\vec E^*)$, then
 \[
- \frac{P(\vec E')}{J(\vec b)}\le\frac{P(\vec E')}{J(\vec a^*)}<\nu,
+ \frac{P(\vec E')}{J(\vec b)}\le\frac{P(\vec E')}{J(\vec a^*)}<\nu^*,
 \]
 a contradiction. The same argument excludes $P(\vec E')=P(\vec E^*)$ whenever $\vec b\ne\vec a^*$.
 \end{proof}
@@ -2409,16 +2414,16 @@ We choose a comparison triangle $C_i$ as follows.
 Remove $S_4$ to obtain a standard triple bubble $(C_1,C_2,C_3)$
 with pressures $(p_1,p_2,p_3)$. The first two chambers gain area
 and $C_3=S_3$, so $|C_i|\ge a_i$. The neighbours of $C_i$ have
-labels $\{0,1,2,3\}\setminus\{i\}$. The omitted label $4$ has
+labels $\{0,1,2,3\}\setminus\{i\}$. The omitted chamber $S_4$ has
 the largest pressure among the possible neighbours of $T$.
 
 \noindent\emph{Subcase 1b.} Suppose $i=4$.
 Take $C_4=S_4$, so $|C_4|=a_4$. Its neighbours have labels $0,1,2$.
-The omitted label $3$ has the largest pressure among the possible
-neighbours of $T$, since label $4$ belongs to $T$ itself.
+The omitted chamber $S_3$ has the largest pressure among the possible
+neighbours of $T$, since $T$ is a component of $E_4$.
 
 In both subcases the neighbours of $C_i$ have the three smallest
-pressures among the labels in $\{0,1,2,3,4\}\setminus\{i\}$, where $p_0=0$.
+pressures among chambers with labels in $\{0,1,2,3,4\}\setminus\{i\}$, where $p_0=0$.
 Since the neighbours of $T$ have distinct labels, their sorted
 pressures are at least the corresponding ones for $C_i$. Both chambers
 have pressure $p_i$, so \cref{sorted-comparison} gives
@@ -2434,7 +2439,7 @@ containing labels $2,3$. It is one of
 \]
 The pressures of the three distinct neighbours of $T$, placed in
 increasing order, dominate $(0,p_1,p_2)$. Indeed, all bounded pressures
-are at least $p_1$; if $p_1<p_2$, label $1$ is the only one whose
+are at least $p_1$; if $p_1<p_2$, $E_1$ is the only chamber whose
 pressure can be below $p_2$, while if $p_1=p_2$ the assertion is immediate.
 Since $2,3\in K$, there are three possibilities for $i$.
 
@@ -2450,7 +2455,7 @@ so \cref{sorted-comparison} gives $|T|\ge |S_4|=a_4$.
 \noindent\emph{Subcase 2c.} Suppose $i=1\notin K$.
 Then $a_1>a_2=a_3$, $q_1=p_1$,
 and all other bounded pressures are at least $p_2$. Thus the inward
-side curvatures of a triangular component of label $1$, in decreasing
+side curvatures of a triangular component of $E_1$, in decreasing
 order, are bounded above componentwise by $(p_1,p_1-p_2,p_1-p_2)$.
 These are the curvatures of the comparison triangle $C_1$ given by
 \cref{auxiliary}. Thus for $i=1$ we obtain $|T|\ge |C_1|>a_1$
@@ -2468,7 +2473,7 @@ as claimed.
 Let $\vec E$ be a regular stationary four-cluster with positive areas
 $\vec a=\vec a(\vec E)$ and $\vec p(\vec E)\in\mathcal P(\vec a)$.
 If some bounded chamber has a triangular component, then $\vec E$ is the ordered stationary
-sandwich, up to Euclidean isometry and permutations of equal-area labels.
+sandwich, up to Euclidean isometry and permutations of the labels of equal-area chambers.
 \end{theorem}
 \begin{proof}
 Let $T$ be a triangular component of $E_i$ as in \cref{alltriangles}.
@@ -2477,8 +2482,8 @@ Use the notation of its proof. Since
  a_i=|E_i|\ge |T|\ge a_i,
 \]
 $T$ fills $E_i$ and equality holds in the area comparison.
-The strict auxiliary bounds exclude label $1$ outside the
-crossing equal-area block, and exclude both quadrangular labels when
+The strict auxiliary bounds exclude $i=1$ outside the
+crossing equal-area block, and exclude $i=1,2$ when
 there is no crossing block. In every remaining case, strict coordinatewise
 monotonicity forces the component's own pressure to equal the reference
 triangular pressure and its neighbour row to equal exactly
@@ -2486,8 +2491,8 @@ $(0,p_1,p_2)$. In particular the exterior is one of its neighbours.
 
 We verify that these equalities force $\vec q$ to be a permuted model pressure
 vector, rather than a proper convex mixture. Without a crossing block
-this is immediate. For $K=\{2,3\}$, either the triangular label in $K$
-has pressure $p_3$, or an outside label-$4$ triangle has a neighbour of
+this is immediate. For $K=\{2,3\}$, either $i\in K$ and $E_i$
+has pressure $p_3$, or $i=4$ and $E_4$ has a neighbour of
 pressure $p_2$; either equality fixes the two-coordinate mixture at an
 endpoint. For $K=\{1,2,3\}$, write
 \[
@@ -2495,8 +2500,8 @@ endpoint. For $K=\{1,2,3\}$, write
  \quad w_i\ge0,\quad \sum w_i=1,
 \]
 where $\alpha=p_1=p_2<p_j$. A triangular centre of pressure $p_j$ gives
-one $w_i=1$. For a triangle of outside label $4$, its two bounded
-neighbours of pressure $\alpha$ give two zero entries of $\vec w$. Either
+one $w_i=1$. If $i=4$, the two bounded
+neighbours of $E_4$ with pressure $\alpha$ give two zero entries of $\vec w$. Either
 way $\vec w$ is a simplex vertex.
 For $K=\{2,3,4\}$, write
 \[
@@ -2533,7 +2538,7 @@ Euler's stationary identity and equal-area permutation invariance give
 \[
  P(\vec E)=2\vec q\cdot\vec a=2\vec p\cdot\vec a=J(\vec a).
 \]
-After deleting the complete triangular label, the remaining three-cluster
+After deleting the entire triangular chamber, the remaining three-cluster
 has the same labelled areas and perimeter as the standard triple obtained
 by the same deletion from the model. The planar triple-bubble theorem,
 including its equality statement, makes the two remaining clusters
@@ -2554,13 +2559,13 @@ pressure-gap bound and a uniform finite-transfer inequality.
 
 \begin{theorem}[Exclusion of all disconnected quotient minimizers]
 \label{exclusion}
-Let $\vec E^*$ be a regular planar four-cluster with positive bounded-region areas
-which globally minimizes
+Let $\vec E^*$ be a regular planar four-cluster with positive chamber areas
+that globally minimizes
 \[
- \frac{P(\vec E^*)}{J(\vec a(\vec E^*))}=\nu\le1
+ \frac{P(\vec E^*)}{J(\vec a(\vec E^*))}=\nu^*\le1
 \]
 among all admissible four-clusters with positive areas. Then every bounded
-labelled region of $\vec E^*$ is connected. No a priori bound on the number of connected components is needed.
+chamber of $\vec E^*$ is connected. No a priori bound on the number of connected components is needed.
 \end{theorem}
 
 The remainder of this section is devoted to the proof of this theorem.
@@ -2576,7 +2581,7 @@ and its consequences for the completion of the proof in \cref{sec:completion}.
 \item For every admissible four-cluster $\vec F$ with positive areas,
 global quotient minimality gives
 \[
- P(\vec F)\ge\nu J(\vec a(\vec F)),\qquad P(\vec E^*)=\nu J(\vec a^*).
+ P(\vec F)\ge\nu^* J(\vec a(\vec F)),\qquad P(\vec E^*)=\nu^* J(\vec a^*).
 \]
 In particular, we may relabel a component even when this changes the
 area vector, provided all four areas remain positive.
@@ -2585,16 +2590,16 @@ gives $P(\vec F)\ge P(\vec E^*)$. Thus $\vec E^*$ is a weak perimeter
 minimizer for $\vec a^*$, as in the proof of \cref{quotient-attainment}.
 \item In particular $\vec E^*$ is stationary. By \cref{quotient-first-variation},
 \[
- \vec p(\nu\vec E^*)=\vec p(\vec E^*)/\nu\in\mathcal P(\vec a^*).
+ \vec p(\nu^*\vec E^*)=\vec p(\vec E^*)/\nu^*\in\mathcal P(\vec a^*).
 \]
 \item If $T$ is a triangular component of $E_i^*$, applying
-\cref{alltriangles} to $\nu T$ gives
+\cref{alltriangles} to $\nu^* T$ gives
 \[
- a_i^*\le \nu^2|T|\le\nu^2a_i^*.
+ a_i^*\le (\nu^*)^2|T|\le(\nu^*)^2a_i^*.
 \]
-Thus no such component exists if $\nu<1$. If $\nu=1$ and such a
+Thus no such component exists if $\nu^*<1$. If $\nu^*=1$ and such a
 component exists, \cref{equality} identifies $\vec E^*$ with the ordered
-sandwich up to isometry and permutations of equal-area labels.
+sandwich up to isometry and permutations of the labels of equal-area chambers.
 \end{enumerate}
 
 \paragraph{The ordered sandwich.}
@@ -2652,8 +2657,8 @@ since $p_k\le p_{k+1}$. In particular, balancing two unequal areas
 strictly increases $J$ unless it merely permutes them.
 
 \paragraph{An infinitesimal pressure bound.}
-Suppose label $i$ loses area at unit rate while each of the other three
-bounded labels gains a quarter of it. For the resulting direction
+Suppose chamber $i$ loses area at unit rate while each of the other three
+bounded chambers gains a quarter of it. For the resulting direction
 $\vec v=-\vec e_i+\frac14\sum_{j\ne i}\vec e_j$, define the
 \emph{transfer drift} at pressure $\vec p$ by
 \[
@@ -2672,7 +2677,7 @@ the donor.
 \begin{lemma}[Uniform infinitesimal transfer bound]
 \label{K}
 Let $A_0=(\pi-\sqrt3)/2$ be the area of the Reuleaux triangle
-of unit width. For every label $i$, define
+of unit width. For $i=1,\ldots,4$, define
 \[
  K_i(\vec p)=\sum_{j=0}^4(p_i-p_j)_+,
 \]
@@ -2725,80 +2730,79 @@ which proves \eqref{linear-pressure-bound}.
 \subsection{Keeping every relabeling cost}
 \label{relabel}
 
-Suppose $\vec E^*$ has a disconnected label $i$, and write $\vec a^*=\vec a(\vec E^*)$.
-Choose a connected component $C\subset E_i^*$ with $0<|C|\le a_i^*/2$,
-which is possible because the label is disconnected, and put
+For $\vec a\in(0,\infty)^4$, $i\in\{1,2,3,4\}$ and $0\le t<a_i$, define
 \[
- x=|C|,\qquad h=a_i^*/2.
+ \Delta_i^j(\vec a,t)=J(\vec a)-J(\vec a-t\vec e_i+t\vec e_j),
+ \qquad j=0,\ldots,4,\qquad \vec e_0=\vec 0.
 \]
-Then $0<x\le h$. For the other bounded labels and the exterior define
-\[
- \Delta_j(\vec a,t)=J(\vec a)-J(\vec a-t\vec e_i+t\vec e_j)\quad(j\ne i,\ j>0),
- \qquad
- \Delta_0(\vec a,t)=J(\vec a)-J(\vec a-t\vec e_i).
-\]
+Thus $\Delta_i^0(\vec a,t)=J(\vec a)-J(\vec a-t\vec e_i)$ and
+$\Delta_i^i(\vec a,t)=0$.
 
 \begin{lemma}[Summed interface comparison]
 \label{interfaces}
-If $L_j$ is the total interface length between $C$ and label $j$, then
+Let $\vec E^*$ be a global quotient minimizer as in \cref{exclusion},
+with $\vec a^*=\vec a(\vec E^*)$ and $\nu^*=P(\vec E^*)/J(\vec a^*)$.
+Suppose $E_i^*$ is disconnected and let $C$ be a connected component
+of $E_i^*$ with area $x=|C|$ satisfying $0<x\le a_i^*/2$.
+For $j\ne i$, let $\ell_j$ be the total interface length between $C$ and
+chamber $E_j^*$, and set $\ell_i=0$. Then
 \[
- L_j\le\nu\Delta_j^*(\vec a^*,x).
+ \ell_j\le\nu^*\Delta_i^j(\vec a^*,x),\qquad j=0,\ldots,4.
 \]
-This applies also to a nonadjacent target label, for which $L_j=0$.
+This holds even when $C$ and $E_j^*$ are not adjacent, in which case $\ell_j=0$.
 Consequently,
 \begin{equation}\label{summed}
- 2\sqrt{\pi x}\le P(C)=\sum_{j\ne i}L_j
- \le\nu\sum_{j\ne i}\Delta_j^*(\vec a^*,x),
+ 2\sqrt{\pi x}\le P(C)=\sum_{j=0}^4 \ell_j
+ \le\nu^*\sum_{j=0}^4\Delta_i^j(\vec a^*,x).
 \end{equation}
-where these sums include the exterior label zero.
 \end{lemma}
 \begin{proof}
-Relabel all of $C$ as $j$. No interface is added, and precisely the interface
-of length $L_j$ disappears. The resulting cluster has perimeter $P(\vec E^*)-L_j$
-and the area vector in the definition of $\Delta_j^*$. All four bounded areas
+For $j=i$ both sides vanish. For $j\ne i$, relabel all of $C$ as $j$.
+No interface is added, and precisely the interface
+of length $\ell_j$ disappears. The resulting cluster has perimeter $P(\vec E^*)-\ell_j$
+and area vector $\vec a^*-x\vec e_i+x\vec e_j$. All four bounded areas
 remain positive because $C$ is a proper component. Global quotient minimality
 gives
 \[
- P(\vec E^*)-L_j\ge\nu J(\vec a^*-t\vec e_i+t\vec e_j)\big|_{t=x}
+ P(\vec E^*)-\ell_j\ge\nu^* J(\vec a^*-x\vec e_i+x\vec e_j).
 \]
-with the evident exterior convention. Since $P(\vec E^*)=\nu J(\vec a^*)$, this is the
-claimed estimate. Sum over all four target labels and apply the planar
+Since $P(\vec E^*)=\nu^* J(\vec a^*)$, this gives the claimed estimate.
+Sum over $j=0,\ldots,4$ and apply the planar
 isoperimetric inequality to $C$.
 \end{proof}
 
-All deficits in this argument are nonnegative. If $a_i^*>a_j^*$ and
+Under the hypotheses of \cref{interfaces}, all deficits
+$\Delta_i^j(\vec a^*,x)$ are nonnegative. Fix $j\in\{1,2,3,4\}$. If $a_i^*>a_j^*$ and
 $0<x<a_i^*-a_j^*$, the transferred pair is a strict convex combination of
 $(a_i^*,a_j^*)$ and $(a_j^*,a_i^*)$, so symmetry and strict concavity of $J$
-give $\Delta_j^*(\vec a^*,x)<0$. Thus
+give $\Delta_i^j(\vec a^*,x)<0$. Thus
 \[
- x\ge(a_i^*-a_j^*)_+,\qquad a_j^*\ge a_i^*-x\ge a_i^*/2=h\quad(j\ne i).
+ x\ge(a_i^*-a_j^*)_+,\qquad a_j^*\ge a_i^*-x\ge a_i^*/2\quad(j\ne i).
 \]
 
 \begin{proposition}[Necessary half-component inequality]
 \label{half}
 Set
 \[
- D_i(\vec a)=4J(\vec a)-J(\vec a-h\vec e_i)
-              -\sum_{j\ne i,\ j>0}J(\vec a-h\vec e_i+h\vec e_j),
- \qquad h=a_i/2.
+ D_i(\vec a)=\sum_{j=0}^4\Delta_i^j(\vec a,a_i/2).
 \]
-For every disconnected label $i$ of $\vec E^*$, with $h=a_i^*/2$, we have
+For every disconnected chamber $E_i^*$, we have
 \begin{equation}\label{necessary-half}
- D_i(\vec a^*)\ge\frac{2\sqrt{\pi h}}\nu,
- \qquad a_j^*\ge h\quad(j\ne i).
+ D_i(\vec a^*)\ge\frac{\sqrt{2\pi a_i^*}}{\nu^*},
+ \qquad a_j^*\ge a_i^*/2\quad(j\ne i).
 \end{equation}
 \end{proposition}
 \begin{proof}
-Global concavity of $J$ makes every function $t\mapsto\Delta_j^*(\vec a^*,t)$ convex,
-and $\Delta_j^*(\vec a^*,0)=0$. Hence
+Global concavity of $J$ makes every function $t\mapsto\Delta_i^j(\vec a^*,t)$ convex,
+and $\Delta_i^j(\vec a^*,0)=0$. Hence
 \[
- \Delta_j^*(\vec a^*,x)\le\frac{x}{h}\Delta_j^*(\vec a^*,h)
- \qquad(0<x\le h).
+ \Delta_i^j(\vec a^*,x)\le\frac{2x}{a_i^*}\Delta_i^j(\vec a^*,a_i^*/2)
+ \qquad(0<x\le a_i^*/2).
 \]
 Substitute in \eqref{summed} to obtain
 \[
- D_i(\vec a^*)\ge\frac{2h\sqrt\pi}{\nu\sqrt x}
- \ge\frac{2\sqrt{\pi h}}\nu.
+ D_i(\vec a^*)\ge\frac{a_i^*\sqrt\pi}{\nu^*\sqrt x}
+ \ge\frac{\sqrt{2\pi a_i^*}}{\nu^*}.
 \]
 No differentiability at ordering walls is used here.
 \end{proof}
@@ -3092,17 +3096,16 @@ the generalized-gradient convex hull.
 \label{finite-transfer}
 For $a_i=2c$ and $a_j\ge c$ for every $j\ne i$,
 \begin{equation}\label{finite-bound}
- 4J(\vec a)-J(\vec a-c\vec e_i)-\sum_{j\ne i}J(\vec a-c\vec e_i+c\vec e_j)
+ D_i(\vec a)=\sum_{j=0}^4\Delta_i^j(\vec a,c)
  <\frac{53}{15}\sqrt c<2\sqrt{\pi c}.
 \end{equation}
-The sum is over the other three bounded labels.
 \end{theorem}
 \begin{proof}
 Relabel so that $\vec a=(2c,b_1,b_2,b_3)$, put $m=\min_jb_j$, and let
 \[
  \bar{\vec a}=(c,\vec b+c\mathbf 1/4).
 \]
-The four vectors in the subtracted terms are $(c,\vec b)$ and
+Since $\Delta_i^i(\vec a,c)=0$, only four transfers contribute to $D_i(\vec a)$. Their area vectors are $(c,\vec b)$ and
 $(c,\vec b+c\vec e_j)$, $j=1,2,3$, whose mean is $\bar{\vec a}$.
 
 Along the path
@@ -3178,10 +3181,10 @@ This proves the claim.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{exclusion}]
-If a label were disconnected, Proposition~\ref{half} would give
-$D_i(\vec a^*)\ge2\sqrt{\pi h}/\nu\ge2\sqrt{\pi h}$, with all other areas
-at least $h=a_i^*/2$. Theorem~\ref{finite-transfer} gives the strict
-opposite inequality. This contradiction excludes every disconnected label.
+If a chamber $E_i^*$ were disconnected, Proposition~\ref{half} would give
+$D_i(\vec a^*)\ge\sqrt{2\pi a_i^*}/\nu^*\ge\sqrt{2\pi a_i^*}$, with all other areas
+at least $a_i^*/2$. Theorem~\ref{finite-transfer} gives the strict
+opposite inequality. This contradiction proves that every bounded chamber is connected.
 \end{proof}
 
 \section{Completion of the proof}\label{sec:completion}
@@ -3195,28 +3198,28 @@ assuming a connected interface graph or simply connected faces.
 Let $\vec E$ be a planar weak perimeter minimizer with four positive
 bounded-area constraints, in the sense that it minimizes perimeter
 among clusters whose four bounded areas are at least the given ones.
-If each of the four bounded labelled regions is connected, then
+If each of the four bounded chambers is connected, then
 one of them has exactly three sides.
 \end{lemma}
 \begin{proof}
 % Verificato su arXiv:1612.00178v2: Prop. 2.5 e 2.8 sono enunciate per E in M^*(a), a in R^N_+ arbitrario.
 We use Paolini--Tamagnini \cite[Propositions~2.5 and~2.8, pp.~1306--1308]{PaoliniTamagnini2018}.
 The precise assertions needed, valid for every positive area vector,
-are: the exterior region is connected; every bounded connected
+are: the exterior chamber is connected; every bounded connected
 component is simply connected; when $N>2$ every connected face,
 including the exterior, has at least three edges; a component in a
-label with $k$ components has at most $M+1-k$ edges; and the total
+chamber with $k$ components has at most $M+1-k$ edges; and the total
 number of edges is $3(M-1)$, where $M$ counts bounded connected
 components. These properties hold for weak minimizers, not only for
 fixed-area minimizers with equal areas.
 
-Here $M=4$ and every bounded label has $k=1$, so each bounded face
+Here $M=4$ and every bounded chamber has $k=1$, so each bounded face
 is a simply connected Jordan region with between three and four sides.
 Indeed, the regular triple-junction structure gives a single boundary
 arc of the component through each incident vertex, and simple
 connectivity excludes additional boundary cycles. The exterior has at least three
 sides. The cited edge formula gives nine edges and hence eighteen total
-face--edge incidences, since each edge separates two distinct labels.
+face--edge incidences, since each edge separates two distinct chambers.
 If all four bounded faces had at least four sides, the incidence
 count would be at least $4\cdot4+3=19$, a contradiction. Hence some
 bounded face has at most three sides, and the same structural
@@ -3231,21 +3234,21 @@ stationary sandwich. Suppose first that $I_4(\vec a)<J(\vec a)$ for some
 positive $\vec a$. By the quotient-attainment result
 \cref{quotient-attainment} and the uniform boundary estimate
 \cref{boundary-lemma}, there is a positive-area global
-quotient minimizer $\vec E^*$ of value $\nu<1$.
+quotient minimizer $\vec E^*$ of value $\nu^*<1$.
 
 The last paragraph of the proof of \cref{quotient-attainment} applies
 to every global quotient minimizer, so $\vec E^*$ is a weak perimeter
 minimizer for its own area vector. The disconnectedness
 exclusion theorem \cref{exclusion} shows that all four bounded
-labels are connected. Thus \cref{triangle-topology} gives a
+chambers are connected. Thus \cref{triangle-topology} gives a
 triangular component $T$ of some bounded chamber $E_i^*$.
 Set $\vec a^*=\vec a(\vec E^*)$. By \cref{quotient-first-variation},
-$\vec p(\nu\vec E^*)\in\mathcal P(\vec a^*)$.
-Applying \cref{alltriangles} to the component $\nu T$ of $\nu E_i^*$ gives
+$\vec p(\nu^*\vec E^*)\in\mathcal P(\vec a^*)$.
+Applying \cref{alltriangles} to the component $\nu^* T$ of $\nu^* E_i^*$ gives
 \[
- \nu^2a_i^*=|\nu E_i^*|\ge|\nu T|\ge a_i^*,
+ (\nu^*)^2a_i^*=|\nu^* E_i^*|\ge|\nu^* T|\ge a_i^*,
 \]
-contrary to $\nu<1$.
+contrary to $\nu^*<1$.
 This contradiction establishes $I_4(\vec a)=J(\vec a)$ for all positive $\vec a$.
 
 For the equality case, every minimizing cluster $\vec E^*$ with a fixed positive
@@ -3254,8 +3257,8 @@ a global quotient minimizer, hence a weak minimizer as above, and the
 same disconnectedness exclusion
 and topological lemma produce a bounded triangular chamber. The first-variation proposition gives $\vec p(\vec E^*)\in\mathcal P(\vec a^*)$,
 and the equality-rigidity result \cref{equality} reconstructs the
-ordered sandwich, up to Euclidean isometries and permutations of
-equal-area labels.
+ordered sandwich, up to Euclidean isometries and permutations of the labels of
+equal-area chambers.
 \end{proof}
 
 \clearpage
