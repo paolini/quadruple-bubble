@@ -139,12 +139,12 @@ for R in np.linspace(0.01, 0.5, 25):
         derivative = R / (1 + R**2 - 2*R*math.cos(phi))**2
         if R*derivative + 1e-13 < (8/7)*radial(phi, 0, R):
             FAILS.append(("single-ray growth", R, phi))
-    edge = ((1-R+R**2)**-2 + (1+R)**-4)/2
+    edge = radial(math.pi/3, 0, R) + radial(math.pi, 0, R)
     for theta in np.linspace(0, math.pi/3, 21):
         for alpha in np.linspace(0, math.pi/3, 21):
-            pair = sum((1+R*R-2*R*math.cos(2*math.pi/3+theta+sign*alpha))**-2
-                       for sign in (-1, 1))/2
-            if pair > edge + 1e-13 or edge > 1:
+            pair = sum(radial(-2*math.pi/3+sign*alpha, theta, R)
+                       for sign in (-1, 1))
+            if pair > edge + 1e-13 or edge > R**2 + 1e-13:
                 FAILS.append(("sector pair", R, theta, alpha))
 
 # ---------------------------------------------------------------- inequalities on random sandwiches

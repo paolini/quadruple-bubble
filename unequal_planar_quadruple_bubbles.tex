@@ -2357,20 +2357,38 @@ Their squared distances from the pole are $a\pm d$, where
 \]
 The mean of $(a+d)^{-2}$ and $(a-d)^{-2}$ decreases with $a$ and
 increases with $d$ for $a>d\ge0$. Both the smallest $a$ and the
-largest $d$ occur at $\theta=0$ and $\alpha=\pi/3$. Thus the mean
-area density is bounded by
-\begin{equation}\label{eq:sector-density}
- \frac12\left(\frac1{(1-r+r^2)^2}+\frac1{(1+r)^4}\right)\le1.
-\end{equation}
-Indeed, after clearing denominators the last inequality reads
-$rP(r)\ge0$, where
+largest $d$ occur at $\theta=0$ and $\alpha=\pi/3$. By reflection symmetry of
+$R_\lambda$, the two rays have the same outer radius
+$R\le\lambda/\sqrt3\le1/2$. Thus the sum of their area contributions
+per unit angle is at most
 \[
- P(r)=2r^7+4r^6+2r^5+4r^4+6r^3+2r^2-7r+2.
+ \int_0^R\frac{r}{D(r)^2}\,dr+\int_0^R\frac{r}{(1+r)^4}\,dr,
+ \qquad D(r)=1-r+r^2.
 \]
-This polynomial is convex for $r\ge0$ and its tangent at $3/7$
-has positive slope and positive intercept (see Appendix~\ref{app:checks}
-for an independent verification). Integrating over the reflected
-pairs proves the claimed area bound.
+We compare this sum with the original contribution $2\int_0^R r\,dr=R^2$.
+
+For the second integral, the calculation in \cref{sector-growth} gives
+\begin{equation}\label{eq:sector-opposite}
+ \int_0^R\frac{r}{(1+r)^4}\,dr
+ =\frac{R^2}{2(1+R)^2}\left(1-\frac{2R}{3(1+R)}\right)
+ \le\frac{R^2}{2}\frac{1-4R/9}{(1+R)^2},
+\end{equation}
+since $1+R\le3/2$. For the first integral we use the same correction
+with the opposite sign. Indeed,
+\begin{equation}\label{eq:sector-primitive}
+ \frac{d}{dr}\left(\frac{r^2}{2}\frac{1+4r/9}{D(r)}\right)
+ -\frac{r}{D(r)^2}
+ =\frac{r^2(1-2r)(3-2r)}{18D(r)^2}\ge0.
+\end{equation}
+Integrating from $0$ to $R$ and adding \eqref{eq:sector-opposite}
+gives the desired bound $R^2$, since
+\begin{equation}\label{eq:sector-sum}
+ 2-\frac{1+4R/9}{D(R)}-\frac{1-4R/9}{(1+R)^2}
+ =\frac{R\bigl[R+3(R+2)(1-2R)^2\bigr]}{6D(R)(1+R)^2}\ge0.
+\end{equation}
+For an independent verification of \eqref{eq:sector-opposite}--\eqref{eq:sector-sum},
+see Appendix~\ref{app:checks}.
+Integrating over $0\le\alpha\le\pi/3$ proves the claimed area bound.
 
 Put $u=q-1$ and $T=t(\lambda)/\lambda^2$. By \eqref{eq:wall-increments},
 \[
@@ -3340,7 +3358,8 @@ raises an exception on failure.
 \item The area growth lemma uses \eqref{eq:radial-tangent} and
 \eqref{eq:radial-primitive}.
 \item The loss estimate uses \eqref{eq:loss-constants}.
-\item The pressure gap estimate uses \eqref{eq:sector-density} and
+\item The pressure gap estimate uses \eqref{eq:sector-opposite},
+\eqref{eq:sector-primitive}, \eqref{eq:sector-sum} and
 \eqref{eq:pressure-gap-constants}.
 \item The uniform drift and finite transfer estimates use
 \eqref{eq:uniform-transfer-constants}, \eqref{eq:finite-transfer-constants}
@@ -3355,9 +3374,11 @@ by squaring. For \eqref{eq:radial-tangent} and \eqref{eq:radial-primitive},
 clearing denominators and cancelling the common factor
 $4r^3/(1-r^2)^3$ in the derivative reduces each identity to a polynomial
 identity of degree at most three. Four distinct rational arguments therefore
-suffice to verify each identity exactly. Similarly, the cleared identity
-in \eqref{eq:sector-density} has degree at most eight, so nine points
-suffice. The script also checks the tangent to $P$ at $3/7$.
+suffice to verify each identity exactly. For the two rays in
+\eqref{eq:sector-opposite}--\eqref{eq:sector-sum}, the script differentiates
+the proposed primitives by the quotient rule and checks the sum of the
+bounds. After clearing denominators the degrees are at most four,
+so five distinct rational arguments suffice.
 
 \lstinputlisting[language=Python,basicstyle=\small\ttfamily,
   columns=fullflexible,keepspaces=true,showstringspaces=false,

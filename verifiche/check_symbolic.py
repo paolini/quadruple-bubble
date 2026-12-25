@@ -122,12 +122,15 @@ ok("opposite ray primitive", sp.simplify(sp.diff(primitive, R)-R/(1+R)**4) == 0
    and primitive.subs(R, 0) == 0)
 ok("growth exponent", sp.simplify(primitive*(1+R)**4/R**2-(1+R)*(3+R)/6) == 0
    and ((1+R)*(3+R)/6).subs(R, sp.Rational(1, 2)) == sp.Rational(7, 8))
-P = 2*r**7+4*r**6+2*r**5+4*r**4+6*r**3+2*r**2-7*r+2
-a, b = (1-r+r*r)**2, (1+r)**4
-ok("paired density", sp.expand(2*a*b-a-b-r*P) == 0)
-z = sp.Rational(3, 7)
-slope = P.diff(r).subs(r, z)
-ok("positive tangent", slope > 0 and P.subs(r, z)-z*slope > 0)
+d = 1-R+R**2
+first = R**2*(1+4*R/9)/(2*d)
+second = R**2*(1-4*R/9)/(2*(1+R)**2)
+ok("opposite ray upper bound", sp.cancel(
+    second-primitive-R**3*(1-2*R)/(9*(1+R)**3)) == 0)
+ok("other ray upper primitive", first.subs(R, 0) == 0 and sp.cancel(
+    first.diff(R)-R/d**2-R**2*(1-2*R)*(3-2*R)/(18*d**2)) == 0)
+ok("sum of the two ray bounds", sp.cancel(
+    R**2-first-second-R**3*(R+3*(R+2)*(1-2*R)**2)/(12*d*(1+R)**2)) == 0)
 g = u*(1-8*u/7)/(2+u)*((3+2*u)/(2*(1+u)**2))**2
 ok("pressure gap factor", sp.cancel(g-(1-8*u/7)/(u*(2+u))*
    (u/(1+u)*(1+1/(2*(1+u))))**2) == 0)

@@ -47,20 +47,30 @@ check("eq:loss-constants", F(1, 48) + F(1, 21) == F(23, 336)
       and 6*F(23, 336) == F(23, 56) and 1-2*F(23, 56) == F(5, 28))
 check("eq:uniform-transfer-constants", max(pu, 4*cu) < 16*al)
 
-# Nine points determine the cleared polynomial of degree eight.
-coeff = [2, -7, 2, 6, 4, 2, 4, 2]
-def P(r):
-    return sum(c*r**k for k, c in enumerate(coeff))
+# Reflected rays. Clear denominators after differentiation.
+points = [F(k, 8) for k in range(5)]
 
-def identity(r):
-    a, b = (1-r+r*r)**2, (1+r)**4
-    return 2*a*b - a - b == r*P(r)
+def opposite(r):
+    # Primitive r^2(3+r)/(6(1+r)^3).
+    n = r*r*(3+r)
+    return ((6*r+3*r*r)*(1+r)-3*n == 6*r
+            and (9-4*r)*(1+r)-3*(3+r) == 2*r*(1-2*r))
 
-x = F(3, 7)
-slope = sum(k*c*x**(k-1) for k, c in enumerate(coeff) if k)
-check("eq:sector-density",
-      all(identity(F(k, 16)) for k in range(9))
-      and min(coeff[2:]) >= 0 and slope > 0 and P(x) > x*slope)
+def upper(r):
+    d = 1-r+r*r
+    n = r*r*(9+4*r)
+    return ((18*r+12*r*r)*d-n*(2*r-1)-18*r
+            == r*r*(1-2*r)*(3-2*r))
+
+def paired(r):
+    d, e = 1-r+r*r, (1+r)**2
+    return (6*(2*d*e-(1+4*r/9)*e-(1-4*r/9)*d)
+            == r*(r+3*(r+2)*(1-2*r)**2))
+
+check("eq:sector-opposite", all(map(opposite, points))
+      and 2/(3*(1+F(1, 2))) == F(4, 9))
+check("eq:sector-primitive", all(map(upper, points)))
+check("eq:sector-sum", all(map(paired, points)))
 
 u = F(2, 15)
 g = u*(1-8*u/7)/(2+u)*((3+2*u)/(2*(1+u)**2))**2
