@@ -100,7 +100,7 @@ $\vec a(\vec E)=(|E_1|,\ldots,|E_N|)$, and its perimeter is
 \]
 Thus each interface is counted once. We write
 \[
- I_N(\vec a)=\inf\{P(\vec E):\vec a(\vec E)=\vec a\},\qquad \vec a\in(0,\infty)^N.
+ I_N(\vec a)=\inf\{P(\vec E):\vec a(\vec E)=\vec a\},\qquad \vec a\in[0,\infty)^N.
 \]
 The competitors may be disconnected, and no a priori boundedness or
 topological restriction is imposed. Existence and planar regularity
@@ -238,7 +238,7 @@ quotient minimizer and uses the triangle comparisons to identify
 the ordered sandwich.
 
 The heart of the argument is the exclusion of disconnected chambers in
-\cref{outcome}. Let $\vec E$ minimize the quotient $\nu(\vec E)=P(\vec E)/J(\vec a(\vec E))$, with minimum value
+\cref{outcome}. Let $\vec E$ be a nondegenerate minimizer of the quotient $\nu(\vec E)=P(\vec E)/J(\vec a(\vec E))$, with minimum value
 $\nu^*=\nu(\vec E)\le1$, and suppose that a bounded chamber $E_i$ has a proper connected
 component $C$ of area $x\le a_i/2$. By the planar isoperimetric inequality,
 the boundary of $C$ has length at least $2\sqrt{\pi x}$. On the other hand,
@@ -531,8 +531,20 @@ each coordinate and homogeneous of degree $1/2$. In particular $J$
 is continuous and locally Lipschitz in the positive orthant.
 We shall verify these hypotheses separately for each model.
 
+We extend the model to zero areas by omitting the empty chambers.
+Thus, if $\vec a_+$ lists the $m$ positive entries of $\vec a$, then
+\[
+ J_N(\vec a)=J_m(\vec a_+),\qquad I_N(\vec a)=I_m(\vec a_+)
+ \quad(1\le m<N).
+\]
+The second identity follows by inserting or removing empty chambers.
+We set $J_N(\vec 0)=I_N(\vec 0)=0$. In particular, the induction
+hypothesis $I_{N-1}=J_{N-1}$ on the closed orthant gives
+$I_N=J_N$ on the boundary of $[0,\infty)^N$.
+
 \begin{lemma}[Uniform boundary estimate]\label{boundary-lemma}
-Suppose $J_{N-1}=I_{N-1}$. Let $a_N=\min_i a_i$ and put
+Suppose $J_{N-1}=I_{N-1}$ on $[0,\infty)^{N-1}$. For a positive
+area vector let $a_N=\min_i a_i$ after relabelling and put
 $\vec a'=(a_1,\ldots,a_{N-1})$. Suppose that deleting chamber $N$
 from the stationary model gives the stationary model with one fewer
 chamber, preserving the remaining pressures. Assume the new areas
@@ -569,48 +581,84 @@ areas tend to zero.
 
 \subsection{The unified quotient}\label{sec:quotient-attainment}
 Following Lawlor \cite{Lawlor2019}, we compare clusters with different
-areas by minimizing
+areas by minimizing the perimeter quotient over all nonempty $N$-clusters.
+We write
 \[
- \nu(\vec E)=\frac{P(\vec E)}{J(\vec a(\vec E))}
- \quad\text{over all clusters with positive areas},\qquad
- \nu^*=\inf_{\vec E}\nu(\vec E)\le1.
+ \nu(\vec E)=\frac{P(\vec E)}{J_N(\vec a(\vec E))},
+ \qquad \nu^*=\inf_{\vec a(\vec E)\ne\vec 0}\nu(\vec E)\le1.
 \]
-The quotient is invariant under dilation. A cluster attaining the
-infimum is called a \emph{global quotient minimizer}.
+A cluster attaining this infimum is called a \emph{global quotient minimizer}.
+Since the quotient is invariant under dilation, we may normalize the
+total area to one and work on the closed simplex
+\[
+ \Sigma_N=\left\{\vec a\in[0,\infty)^N:\sum_{i=1}^N a_i=1\right\}.
+\]
 
 \begin{proposition}[Attainment and weak minimality]\label{quotient-attainment}
-Every global quotient minimizer is a weak perimeter minimizer for its
-own area vector. Suppose in addition that $I_N/J$ tends uniformly to one at the boundary of the normalized
-simplex. If $I_N<J$ somewhere, a global quotient minimizer exists
-with positive areas and $\nu^*<1$.
+Suppose $I_{N-1}=J_{N-1}$ on the closed orthant and the estimate
+of \cref{boundary-lemma} holds for all positive area vectors.
+Then a global quotient minimizer exists and
+\[
+ \nu^*=\min_{\vec a\in\Sigma_N}\frac{I_N(\vec a)}{J_N(\vec a)}.
+\]
+Every global quotient minimizer is a weak perimeter minimizer for
+its own area vector. If $\nu^*<1$, every global quotient minimizer
+is nondegenerate.
 \end{proposition}
 \begin{proof}
-If $I_N<J$ somewhere, then $\nu^*=\inf_{\vec a} I_N(\vec a)/J(\vec a)<1$.
-By homogeneity and the boundary hypothesis a minimizing
-sequence for a value $\nu^*<1$ stays in a compact subset of the positive
-normalized simplex. For completeness, $I_N$ is continuous on the
-positive orthant. For positive vectors $\vec a,\vec b$, put
-$t=\min(1,\min_i\sqrt{a_i/b_i})$. Thus $t$ is the largest scale factor
-not exceeding $1$ such that $t^2b_i\le a_i$ for every $i$.
-Dilate a bounded minimizer of areas $\vec b$
-by $t$ and add disjoint disks far from it, of areas $a_i-t^2b_i$, to the
-respective labels. This gives
+First, $I_N$ is continuous when the set of positive coordinates is fixed. Indeed, for $\vec a,\vec b$ with the same
+support $S$, put
 \[
- I_N(\vec a)\le t I_N(\vec b)+2\sqrt\pi\sum_i\sqrt{a_i-t^2b_i}.
+ t=\min\left\{1,\min_{i\in S}\sqrt{a_i/b_i}\right\}.
 \]
-The reversed comparison and $t\to1$ as $\vec b\to\vec a$ prove continuity.
-Compactness and existence of a perimeter minimizer for the limiting
-areas now give a global quotient minimizer.
+This is the largest scale factor at most one such that $t^2b_i\le a_i$
+for every $i$. Dilate a bounded minimizer for $\vec b$ by $t$ and
+add disjoint disks of areas $a_i-t^2b_i$ far from it. This gives
+\[
+ I_N(\vec a)\le t I_N(\vec b)+2\sqrt\pi\sum_{i\in S}\sqrt{a_i-t^2b_i}.
+\]
+Interchanging the vectors gives the reverse comparison, and both
+scale factors tend to one as $\vec b\to\vec a$ within the face.
 
-For any global quotient minimizer $\vec E^*$ put
-$\vec a^*=\vec a(\vec E^*)$. If $\vec a(\vec F)\ge\vec a^*$,
-then $P(\vec F)\ge\nu^*J(\vec a(\vec F))\ge\nu^*J(\vec a^*)=P(\vec E^*)$.
+Now fix $\vec a\in\Sigma_N$ with support $S$ and let $\vec b\to\vec a$
+in the closed simplex. Write $\vec b_S$ for the vector obtained by
+setting the coordinates outside $S$ to zero. Relabelling the omitted
+chambers as exterior and, conversely, adding disjoint disks gives
+\[
+ I_N(\vec b_S)\le I_N(\vec b)
+ \le I_N(\vec b_S)+2\sqrt\pi\sum_{i\notin S}\sqrt{b_i}.
+\]
+By the preceding comparison,
+$I_N(\vec b_S)\to I_N(\vec a)$. Hence $I_N$ is continuous on $\Sigma_N$.
+
+On the boundary $J_N=I_N$ by induction. In the interior,
+\cref{boundary-lemma} gives
+\[
+ 0\le J_N(\vec a)-I_N(\vec a)
+ \le 2\sqrt\pi(1+\sqrt{N-1})\sqrt{\min_i a_i}.
+\]
+Thus $J_N$ is continuous up to the boundary. Since
+$J_N\ge I_N\ge2\sqrt\pi$ on $\Sigma_N$, the ratio is continuous
+on this compact simplex and equals one on its boundary.
+For each area vector the least quotient is attained by a perimeter
+minimizer for those areas. This proves the minimum formula and
+existence, and forces every minimizing vector into the interior
+if $\nu^*<1$.
+
+Finally, continuity and homogeneity extend coordinatewise monotonicity
+of $J_N$ to the closed orthant. For any global quotient minimizer
+$\vec E^*$ put $\vec a^*=\vec a(\vec E^*)$. If $\vec a(\vec F)\ge\vec a^*$,
+then
+\[
+ P(\vec F)\ge\nu^*J_N(\vec a(\vec F))
+ \ge\nu^*J_N(\vec a^*)=P(\vec E^*).
+\]
 \end{proof}
 
-It thus suffices to show that every global quotient minimizer belongs
-to the model family. This excludes $\nu^*<1$ and gives $I_N=J$.
-Every fixed-area minimizer then has quotient one and is itself a
-global quotient minimizer.
+It thus suffices to identify the nondegenerate global quotient
+minimizers. If they all belong to the model family, then $\nu^*<1$
+is impossible. Hence $I_N=J_N$ and every fixed-area minimizer with
+positive areas is itself a nondegenerate global quotient minimizer.
 
 \subsection{Keeping every relabeling cost}
 \label{relabel}
@@ -625,7 +673,7 @@ $\Delta_i^i(\vec a,t)=0$.
 
 \begin{lemma}[Summed interface comparison]
 \label{interfaces}
-Let $\vec E^*$ be a global quotient minimizer,
+Let $\vec E^*$ be a nondegenerate global quotient minimizer,
 with $\vec a^*=\vec a(\vec E^*)$ and $\nu^*=P(\vec E^*)/J(\vec a^*)$.
 Suppose $E_i^*$ is disconnected and let $C$ be a connected component
 of $E_i^*$ with area $x=|C|$ satisfying $0<x\le a_i^*/2$.
@@ -663,7 +711,7 @@ For $\vec a\in(0,\infty)^N$ and $i\in\{1,\ldots,N\}$, set
 
 \begin{proposition}[Necessary half-component inequality]
 \label{half}
-Let $\vec E^*$ be a global quotient minimizer with $\vec a^*=\vec a(\vec E^*)$. Suppose that $E_i^*$ is disconnected for some $i\in\{1,\ldots,N\}$. Then
+Let $\vec E^*$ be a nondegenerate global quotient minimizer with $\vec a^*=\vec a(\vec E^*)$. Suppose that $E_i^*$ is disconnected for some $i\in\{1,\ldots,N\}$. Then
 \begin{equation}\label{necessary-half}
  D_i(\vec a^*)\ge\frac{\sqrt{2\pi a_i^*}}{\nu^*}
  \qquad\text{and}\qquad a_j^*\ge a_i^*/2
@@ -697,7 +745,7 @@ No differentiability at ordering walls is used here.
 
 \subsection{The adjacency graph after connectivity}\label{sec:graph}
 \begin{lemma}\label{graph-count}
-Let $2\le N\le4$. If every bounded chamber of a global quotient
+Let $2\le N\le4$. If every bounded chamber of a nondegenerate global quotient
 minimizer is connected, its adjacency graph is $K_3$ for $N=2$,
 $K_4$ for $N=3$ and $K_5$ with one edge removed for $N=4$.
 For $N=2,3$ the cluster is a standard double or triple bubble.
@@ -858,7 +906,7 @@ a standard double bubble.
 The disk solves the one-area problem. By \cref{delete-site} and
 \eqref{eq:simplex-disk}, the boundary estimate \cref{boundary-lemma}
 applies. By \cref{quotient-attainment} it suffices to identify any
-global quotient minimizer.
+nondegenerate global quotient minimizer.
 
 Suppose chamber $i$ were disconnected, and put $a_i^*=2c$.
 There are only two targets for relabelling a component. The transfer
@@ -1648,7 +1696,7 @@ a standard triple bubble.
 \begin{proof}
 By \cref{double-minimum,delete-site} and \eqref{eq:simplex-disk},
 \cref{boundary-lemma} applies. As in the double bubble, we need only
-identify global quotient minimizers.
+identify nondegenerate global quotient minimizers.
 
 We verify \cref{mean-transfer} with $B=2\sqrt\pi/3$ and $\delta=0$.
 For any donor $i$ and the other two labels $j,k$,
@@ -1669,7 +1717,7 @@ By \cref{Hbound,triple-model}, the Hessian of
 $J_3(\vec a)-2\sqrt\pi\sum_j\sqrt{a_j}$ is positive semidefinite
 throughout the positive orthant. Restricting to $a_i=c$ proves (b).
 
-If chamber $i$ of a global quotient minimizer were disconnected,
+If chamber $i$ of a nondegenerate global quotient minimizer were disconnected,
 \cref{half} would give $a_j^*\ge c=a_i^*/2$ for all $j\ne i$.
 But \eqref{eq:common-transfer} yields
 \[
@@ -3259,57 +3307,63 @@ as claimed.
 \section{Exclusion of disconnected quotient minimizers}
 \label{outcome}
 
-Recall that $J(\vec a)=P(\vec S(\vec a^\downarrow))$ is symmetric in
-the four labelled areas. The model results established above are recalled explicitly below. This section supplies the global comparison through an analytic
-pressure-gap bound and a uniform finite-transfer inequality.
-
-\begin{theorem}[Exclusion of all disconnected quotient minimizers]
-\label{exclusion}
-Let $\vec E^*$ be a regular planar four-cluster with positive chamber areas
-that globally minimizes
-\[
- \frac{P(\vec E^*)}{J(\vec a(\vec E^*))}=\nu^*\le1
-\]
-among all admissible four-clusters with positive areas. Then every bounded
-chamber of $\vec E^*$ is connected. No a priori bound on the number of connected components is needed.
-\end{theorem}
-
-The remainder of this section is devoted to the proof of this theorem.
-
-\subsection{The unified minimizer, the model and an infinitesimal pressure bound}
-\label{inputs}
+We prove that every bounded chamber of a nondegenerate global quotient minimizer
+is connected. As for the triple bubble, we compare the cost of
+transferring half the area of a chamber to each possible recipient.
 
 \paragraph{The unified minimizer.}
-Let $\vec E^*$ be as in \cref{exclusion} and put $\vec a^*=\vec a(\vec E^*)$.
+Let $\vec E^*$ be a global quotient minimizer for four positive areas and put $\vec a^*=\vec a(\vec E^*)$.
 We first recall the comparison underlying the relabeling argument
 and its consequences for the completion of the proof in \cref{sec:completion}.
 \begin{enumerate}
-\item For every admissible four-cluster $\vec F$ with positive areas,
+\item For every nonempty four-cluster $\vec F$,
 global quotient minimality gives
 \[
  P(\vec F)\ge\nu^* J(\vec a(\vec F)),\qquad P(\vec E^*)=\nu^* J(\vec a^*).
 \]
 In particular, we may relabel a component even when this changes the
-area vector, provided all four areas remain positive.
-\item If $\vec a(\vec F)\ge\vec a^*$ componentwise, monotonicity of $J$
-gives $P(\vec F)\ge P(\vec E^*)$. Thus $\vec E^*$ is a weak perimeter
-minimizer for $\vec a^*$, as in the proof of \cref{quotient-attainment}.
-\item In particular $\vec E^*$ is stationary. By \cref{quotient-first-variation},
+area vector, provided the resulting cluster is nonempty.
+\item By \cref{quotient-attainment}, $\vec E^*$ is a weak perimeter minimizer for $\vec a^*$.
+\item In particular, $\vec E^*$ minimizes perimeter at fixed areas
+and is therefore stationary. By \cref{quotient-first-variation},
 \[
  \vec p(\nu^*\vec E^*)=\vec p(\vec E^*)/\nu^*\in\mathcal P(\vec a^*).
 \]
 \item If $T$ is a triangular component of $E_i^*$, applying
-\cref{alltriangles} to $\nu^* T$ gives
+\cref{alltriangles} to $\nu^*\vec E^*$ with reference areas $\vec a^*$ gives
 \[
- a_i^*\le (\nu^*)^2|T|\le(\nu^*)^2a_i^*.
+ a_i^*\le (\nu^*)^2|T|\le(\nu^*)^2a_i^*\le a_i^*.
 \]
 Thus no such component exists if $\nu^*<1$. If $\nu^*=1$, every
 triangular component fills its chamber and has an exterior edge,
 by the strict inequality in \cref{alltriangles}.
+\item If $E_i^*$ is disconnected, put $c=a_i^*/2$. By \cref{half}
+and $\nu^*\le1$ we have
+\[
+ a_j^*\ge c\quad(1\le j\le4,\ j\ne i)
+ \qquad\text{and}\qquad
+ D_i(\vec a^*)\ge\frac{2\sqrt{\pi c}}{\nu^*}\ge2\sqrt{\pi c}.
+\]
 \end{enumerate}
 
+\paragraph{The finite transfer estimate.}
+To rule out the last possibility, it suffices to prove that whenever
+$a_i=2c$ and $a_j\ge c>0$ for every other bounded chamber,
+\[
+ D_i(\vec a)=\sum_{j=0}^4\Delta_i^j(\vec a,c)<2\sqrt{\pi c}.
+\]
+As in the proof of \cref{triple-minimum}, we apply \cref{mean-transfer}.
+Hypothesis~(a) bounds the decrease of $J$ along the mean transfer
+by controlling the drift. We shall verify it with $B=\sqrt{A_0}$.
+Hypothesis~(b) bounds the Jensen deficit by convexity of a corrected
+profile. For three chambers the square-root correction alone sufficed.
+Here a triangular and a quadrangular chamber can exchange roles,
+causing a jump in the gradient of $J$. The pressure gap estimate
+of \cref{pressure-gap} will allow us to compensate for this jump
+by taking $\delta=1/7$.
+
 \paragraph{The ordered sandwich.}
-We recall the properties of the model used below.
+We recall the properties of $J(\vec a)=P(\vec S(\vec a^\downarrow))$ used below.
 \begin{enumerate}
 \item By construction, $J$ is positive and symmetric on $(0,\infty)^4$,
 and scaling gives $J(c\vec a)=\sqrt c\,J(\vec a)$ for $c>0$.
@@ -3341,27 +3395,6 @@ $D_{\vec a}^2J=-2H^{-1}$.
 where $C_2=2\pi/3+\sqrt3/4$ and $C_3=\pi/2+1/\sqrt3$.
 \end{enumerate}
 
-We say that $\vec a$ \emph{majorizes} $\vec b$ if
-\[
- \sum_{i=1}^k a_i^\downarrow\ge\sum_{i=1}^k b_i^\downarrow
- \quad\text{for } k=1,2,3,\qquad\text{and}\qquad
- \sum_{i=1}^4 a_i=\sum_{i=1}^4 b_i.
-\]
-A function $J$ is \emph{Schur-concave} if majorization of $\vec b$ by
-$\vec a$ implies $J(\vec a)\le J(\vec b)$, and \emph{strictly
-Schur-concave} if the inequality is strict unless the vectors are
-permutations of one another.
-Here $J$ is strictly Schur-concave. Indeed, by symmetry we may sort
-both vectors in decreasing order. Let $\vec p$ be the ordered sandwich
-pressures at $\vec b$. If the sorted vectors differ, strict concavity
-and summation by parts give
-\[
- J(\vec a)-J(\vec b)<\vec p\cdot(\vec a-\vec b)
- =\sum_{k=1}^3(p_k-p_{k+1})\sum_{i=1}^k(a_i-b_i)\le0,
-\]
-since $p_k\le p_{k+1}$. In particular, balancing two unequal areas
-strictly increases $J$ unless it merely permutes them.
-
 \paragraph{An infinitesimal pressure bound.}
 Recall the transfer direction and drift of \cref{sec:mean-transfer}.
 For four chambers these are
@@ -3375,8 +3408,8 @@ At an ordering wall, \eqref{eq:directional-minimum} gives
 \[
  -J'(\vec a;\vec v_i)=\max_{\vec q\in\mathcal P(\vec a)}s_i(\vec q).
 \]
-The next lemma bounds the drift uniformly along the transfer path
-used in \cref{finite-transfer}.
+The following bound on the drift will give hypothesis~(a) of
+\cref{mean-transfer}.
 
 \begin{lemma}[Uniform infinitesimal transfer bound]
 \label{K}
@@ -3433,11 +3466,8 @@ Finally, since $p_0=0$,
 which proves \eqref{linear-pressure-bound}.
 \end{proof}
 
-\subsection{A globally convex correction of the sorted profile}
-\label{convexity}
-
-To contradict \eqref{necessary-half}, we seek an upper bound for
-$D_i(\vec a)$ when $a_i=2c$ and all other areas are at least $c$.
+\paragraph{Convexity of the corrected profile.}
+We now verify hypothesis~(b) of \cref{mean-transfer}.
 After transferring half the area of chamber $i$, its area is $c$.
 We therefore fix $c>0$ and consider
 \[
@@ -3483,9 +3513,6 @@ derivative jumps therefore prove global convexity. Continuity extends it
 to the closed domain $[c,\infty)^3$.
 \end{proof}
 
-\subsection{The uniform finite-transfer inequality}
-\label{finite}
-
 \begin{theorem}[Uniform half-component inequality]
 \label{finite-transfer}
 For $a_i=2c$ and $a_j\ge c$ for every $j\ne i$,
@@ -3521,11 +3548,29 @@ For an independent verification of \eqref{eq:finite-transfer-constants}
 and \eqref{eq:elementary-bounds}, see Appendix~\ref{app:checks}.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{exclusion}]
-If a chamber $E_i^*$ were disconnected, Proposition~\ref{half} would give
-$D_i(\vec a^*)\ge\sqrt{2\pi a_i^*}/\nu^*\ge\sqrt{2\pi a_i^*}$, with all other areas
-at least $a_i^*/2$. Theorem~\ref{finite-transfer} gives the strict
-opposite inequality. This contradiction proves that every bounded chamber is connected.
+\begin{theorem}[Exclusion of all disconnected quotient minimizers]
+\label{exclusion}
+Let $\vec E^*$ be a regular planar four-cluster with positive chamber areas
+that globally minimizes
+\[
+ \frac{P(\vec E^*)}{J(\vec a(\vec E^*))}=\nu^*\le1
+\]
+among all nonempty four-clusters. Then every bounded
+chamber of $\vec E^*$ is connected. No a priori bound on the number of connected components is needed.
+\end{theorem}
+
+\begin{proof}
+Put $\vec a^*=\vec a(\vec E^*)$. If a chamber $E_i^*$ were disconnected,
+Proposition~\ref{half} would give both
+\[
+ a_j^*\ge a_i^*/2\qquad\text{for all }j\in\{1,\ldots,4\}\setminus\{i\}
+\]
+and
+\[
+ D_i(\vec a^*)\ge\frac{\sqrt{2\pi a_i^*}}{\nu^*}\ge\sqrt{2\pi a_i^*}.
+\]
+The first inequality allows us to apply Theorem~\ref{finite-transfer},
+which contradicts the second.
 \end{proof}
 
 \section{Completion of the proof}\label{sec:completion}
@@ -3534,8 +3579,7 @@ opposite inequality. This contradiction proves that every bounded chamber is con
 We first show that any global quotient minimizer $\vec E^*$ with
 positive areas $\vec a^*=\vec a(\vec E^*)$ has quotient $\nu^*=1$
 and is an ordered sandwich. Since the model has quotient one,
-$\nu^*\le1$. As observed in \cref{inputs}, monotonicity of $J$
-implies that $\vec E^*$ is a weak perimeter minimizer for $\vec a^*$.
+$\nu^*\le1$. By \cref{quotient-attainment}, $\vec E^*$ is a weak perimeter minimizer for $\vec a^*$.
 In particular it is regular and stationary. By \cref{exclusion},
 its four bounded chambers are connected.
 
@@ -3577,11 +3621,11 @@ quadrangular and every strictly smaller one is triangular. This
 proves the required ordering, allowing permutations within ties.
 
 Finally, if $I_4(\vec a)<J(\vec a)$ for some positive $\vec a$,
-\cref{four-boundary,quotient-attainment} would give a global
+\cref{four-boundary,quotient-attainment} would give a nondegenerate global
 quotient minimizer with $\nu^*<1$, which we have excluded.
 Since the model is admissible, $I_4=J$ for all positive areas.
-Every fixed-area minimizer is therefore a global quotient minimizer
-and hence an ordered stationary sandwich. Its uniqueness up to
+Every minimizer for four positive areas is therefore a nondegenerate
+global quotient minimizer and hence an ordered stationary sandwich. Its uniqueness up to
 isometry and relabelling of equal-area chambers follows from
 \cref{ordered-unique}.
 \end{proof}
