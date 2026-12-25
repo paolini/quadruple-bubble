@@ -64,11 +64,11 @@ kernel = sp.Function("kernel")
 polar = sp.diff(rho_p*kernel(scale*rho_p), scale).subs(rho_p, r/scale)/scale
 ok("polar derivative weight", sp.simplify(polar - r**2*kernel(r).diff(r)/scale**3) == 0)
 line = sp.Rational(2,3) - sp.Rational(3,2)*r
-Phi_rad = sp.Rational(2,3)*r**4*(1-2*r)/(1-r**2)**2
+Xi_rad = sp.Rational(2,3)*r**4*(1-2*r)/(1-r**2)**2
 ok("radial tangent", sp.cancel(G_rad-line-(3*r-1)**2*(r+2)/(6*(1+r)**2)) == 0)
-ok("radial primitive", sp.cancel(Phi_rad.diff(r)
+ok("radial primitive", sp.cancel(Xi_rad.diff(r)
    - 4*r**3/(1-r**2)**3*(line-r*(1-2*r**2)/6)) == 0)
-ok("primitive endpoints", Phi_rad.subs(r,0) == Phi_rad.subs(r,sp.Rational(1,2)) == 0)
+ok("primitive endpoints", Xi_rad.subs(r,0) == Xi_rad.subs(r,sp.Rational(1,2)) == 0)
 
 # --- lossbound: derivative numerator of 6r^3/((1+r+r^2)(1+2r^2))
 R6 = 6*r**3/((1 + r + r**2)*(1 + 2*r**2))

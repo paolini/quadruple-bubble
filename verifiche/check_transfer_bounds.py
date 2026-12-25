@@ -35,7 +35,7 @@ check("eq:radial-tangent", all(
     4*(3+r*r) - 6*(1+r)**2*(1+line(r)) == (3*r-1)**2*(r+2)
     for r in points))
 
-# Differentiate Phi by the product rule and divide by 4r^3/(1-r^2)^3.
+# Differentiate Xi by the product rule and divide by 4r^3/(1-r^2)^3.
 check("eq:radial-primitive", all(
     F(2, 3)*(1-2*r-r*(1-r*r)/2) == line(r)-r*(1-2*r*r)/6
     for r in points))

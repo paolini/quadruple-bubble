@@ -63,5 +63,6 @@ These tests provide numerical evidence and do not replace the proofs.
   on randomly generated ordered sandwiches.
 - Test the Reuleaux inequality on 20,000 random triangles.
 - Test the single-ray growth bound and the integrated area bound for reflected rays.
-- Check the pressure gap on the middle ordering wall. The largest
-  observed gap was about 0.05, below the bound `1/7 ≈ 0.143`.
+- Sample the middle ordering wall at 13 angles and six widths per angle,
+  including the endpoint where `λ = μ`. The largest sampled pressure
+  gap was about 0.0822, below the bound `1/7 ≈ 0.143`.

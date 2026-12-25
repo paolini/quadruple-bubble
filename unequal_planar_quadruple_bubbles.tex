@@ -183,8 +183,9 @@ In \cref{sec:comparison} we minimize the quotient $P/J$ over all positive
 area vectors and compare triangular components at such a minimum. In
 \cref{outcome} we exclude disconnected quotient minimizers by relabeling
 a proper component and proving a uniform finite-transfer inequality.
-Finally, \cref{sec:completion} uses a structural theorem for weak
-minimizers to obtain a triangular chamber and complete the proof.
+Finally, \cref{sec:completion} determines the adjacency graph of a
+quotient minimizer and uses the triangle comparisons to identify
+the ordered sandwich.
 
 The heart of the argument is the exclusion of disconnected chambers in
 \cref{outcome}. Let $\vec E$ minimize the quotient $\nu(\vec E)=P(\vec E)/J(\vec a(\vec E))$, with minimum value
@@ -675,19 +676,19 @@ Indeed, the tangent line to $G$ at $r=1/3$ satisfies
 To obtain a lower bound with a nonnegative primitive on $[0,1/2]$,
 put
 \[
- \Phi(r)=\frac23\frac{r^4(1-2r)}{(1-r^2)^2}.
+ \Xi(r)=\frac23\frac{r^4(1-2r)}{(1-r^2)^2}.
 \]
 Differentiation gives
 \begin{equation}\label{eq:radial-primitive}
- \Phi'(r)=\frac{4r^3}{(1-r^2)^3}
+ \Xi'(r)=\frac{4r^3}{(1-r^2)^3}
  \left(\frac23-\frac32r-\frac{r(1-2r^2)}6\right).
 \end{equation}
 For an independent verification of \eqref{eq:radial-tangent}--\eqref{eq:radial-primitive},
 see Appendix~\ref{app:checks}.
-Since $1-2r^2\ge1/2$, we have $r^2\partial_r H(r,\varphi)>\Phi'(r)$
+Since $1-2r^2\ge1/2$, we have $r^2\partial_r H(r,\varphi)>\Xi'(r)$
 for $0<r\le1/2$. Consequently, for every $0<b\le1/2$,
 \[
- \int_0^b r^2\partial_r H(r,\varphi)\,dr>\Phi(b)-\Phi(0)=\Phi(b)\ge0.
+ \int_0^b r^2\partial_r H(r,\varphi)\,dr>\Xi(b)-\Xi(0)=\Xi(b)\ge0.
 \]
 Taking $b=s g(\alpha)$ proves that $F'(s)>0$.
 \end{proof}
@@ -1954,7 +1955,8 @@ original defining function evaluated at $e^{i\theta}$. Hence
  =-2\sin\theta-2t(A-B\cos\theta+C)+O(t^2).
 \]
 
-The angle with the fixed straight side at $x=0$ is constant, so
+At the endpoint $x=0$ of the initial segment, the angle with the fixed
+straight side is constant, so
 $v'(0)=B=0$ and $A+C=1/2$. At $x=r$ the other fixed side lies on
 the circle with centre $(-r/2,\sqrt3 r/2)$ and radius $\sqrt3 r$.
 The angle between the normals is constant there as well. At the
@@ -2028,7 +2030,9 @@ Hessian $H=-2D_{\vec p}\vec a$ has nonpositive off-diagonal entries. More precis
  H_{12}\le\frac5{28}(H_D)_{12}<0,
 \]
 where $H_D$ is the pressure Hessian of the underlying double bubble.
-Consequently $H^{-1}$ is entrywise strictly positive. On every open ordering cone,
+Consequently $H^{-1}$ is entrywise strictly positive. At the area vector
+of this sandwich, the local stationary profile $J$ defined after
+\cref{prop:reciprocity} satisfies
 \[
  \partial_{a_i}\partial_{a_j}J=-2(H^{-1})_{ij}<0
  \qquad(i\ne j).
@@ -2194,34 +2198,8 @@ jumps proves global strict concavity.
 
 \subsection{Quantitative model pressure bounds}\label{pressure-bounds}
 The following pointwise estimates will be used in the finite-transfer inequality.
-\begin{lemma}[A global disk pressure bound]\label{disk-pressure}
-For every positive area vector and every ordering compatible with it,
-\[
- 0<p_i(\vec a)<\sqrt{\frac\pi{a_i}}.
-\]
-Consequently, if $0<c<a_i$ and $\vec e_1,\dots,\vec e_4$ denotes the standard
-basis of $\mathbb R^4$, then
-\[
- 0<J(\vec a)-J(\vec a-c\vec e_i)
- <2\sqrt\pi\bigl(\sqrt{a_i}-\sqrt{a_i-c}\bigr).
-\]
-\end{lemma}
-\begin{proof}
-A quadrangular chamber is contained in the corresponding chamber of the
-underlying standard double bubble, whose exterior defining disk has radius
-$1/p_i$.  A triangular chamber is a chamber of the standard triple obtained
-by removing the other triangle; it too lies in its exterior defining disk of
-radius $1/p_i$.  The containment is strict in area because the neighboring
-chambers occupy a positive part of the defining disk.  Thus
-$a_i<\pi/(p_i)^2$.  The defining-disk description is explicit in the standard
-triple construction, for example Lawlor, Definition 2.1 and Proposition 2.4 \cite{Lawlor2019}.
-Integrate the bound as the $i$th coordinate decreases from $a_i$ to $a_i-c$.
-The segment crosses only finitely many ordering walls, so the piecewise
-calculation gives the displayed strict inequality globally.
-\end{proof}
-
 \begin{lemma}[Pressure saturation by sorted rank]\label{saturation}
-On the ordered model $a_1\ge a_2\ge a_3\ge a_4$, put
+On the ordered model $a_1\ge a_2\ge a_3\ge a_4>0$, put
 \[
  C_2=\frac{2\pi}{3}+\frac{\sqrt3}{4},\qquad
  C_3=\frac\pi2+\frac1{\sqrt3}.
@@ -2231,10 +2209,19 @@ Then
  p_1^2a_1<\pi,\qquad p_2^2a_2<C_2,\qquad
  p_3^2a_3<C_3,\qquad p_4^2a_4<C_3.
 \]
+Since $C_2,C_3<\pi$, every compatible ordering gives
+$0<p_i\sqrt{a_i}<\sqrt\pi$ for $i=1,\ldots,4$.
 \end{lemma}
 \begin{proof}
-For chamber $2$, use the underlying standard double bubble with
-pressures $0<p_1\le p_2$. By \cref{prop:reciprocity}, applied to this
+By \cref{thm:order}, $0<p_1\le p_2<p_3\le p_4$.
+In the chart of \cref{prop:sandwich-chart}, the line through the
+common ray of $G_1$ and $G_0$ separates $G_1$ from the pole $e^{i\theta}$.
+Thus $k\Psi_\theta$ maps the half-plane containing $G_1$ onto a disk.
+Its boundary supports the exterior arc of chamber $1$, so its radius
+is $1/p_1$. The decorations remove positive area from $k\Psi_\theta(G_1)$,
+giving $a_1<\pi/p_1^2$.
+
+For chamber $2$, use the underlying standard double bubble. By \cref{prop:reciprocity}, applied to this
 smooth two-pressure family,
 \[
  \partial_{p_1}\mathcal B_2=\partial_{p_2}\mathcal B_1>0,
@@ -2259,8 +2246,6 @@ It consists of a chord triangle and a semicircle, so its area is
  \left(\frac{\sqrt3}{4}+\frac{3\pi}{8}\right)\rho^2
  =\frac{C_3}{p_i^2}.
 \]
-The first-rank assertion follows from the disk bound. This proves all
-four inequalities without any radius-monotonicity assumption.
 \end{proof}
 
 \subsection{An analytic estimate at the middle ordering wall}
@@ -2784,88 +2769,6 @@ the coordinatewise curvature inequalities is strict, so $|T|>a_i$,
 as claimed.
 \end{proof}
 
-\begin{theorem}[Equality rigidity in the presence of a triangle]
-\label{equality}
-Let $\vec E$ be a regular stationary four-cluster with positive areas
-$\vec a=\vec a(\vec E)$ and $\vec p(\vec E)\in\mathcal P(\vec a)$.
-If some bounded chamber has a triangular component, then $\vec E$ is the ordered stationary
-sandwich, up to Euclidean isometry and permutations of the labels of equal-area chambers.
-\end{theorem}
-\begin{proof}
-Let $T$ be a triangular component of $E_i$ as in \cref{alltriangles}.
-Use the notation of its proof. Since
-\[
- a_i=|E_i|\ge |T|\ge a_i,
-\]
-$T$ fills $E_i$ and equality holds in the area comparison.
-The strict auxiliary bounds exclude $i=1$ outside the
-crossing equal-area block, and exclude $i=1,2$ when
-there is no crossing block. In every remaining case, strict coordinatewise
-monotonicity forces the component's own pressure to equal the reference
-triangular pressure and its neighbour row to equal exactly
-$(0,p_1,p_2)$. In particular the exterior is one of its neighbours.
-
-We verify that these equalities force $\vec q$ to be a permuted model pressure
-vector, rather than a proper convex mixture. Without a crossing block
-this is immediate. For $K=\{2,3\}$, either $i\in K$ and $E_i$
-has pressure $p_3$, or $i=4$ and $E_4$ has a neighbour of
-pressure $p_2$; either equality fixes the two-coordinate mixture at an
-endpoint. For $K=\{1,2,3\}$, write
-\[
- (q_i)_{i\in K}=\alpha(1,1,1)+(p_j-\alpha)\vec w,
- \quad w_i\ge0,\quad \sum w_i=1,
-\]
-where $\alpha=p_1=p_2<p_j$. A triangular centre of pressure $p_j$ gives
-one $w_i=1$. If $i=4$, the two bounded
-neighbours of $E_4$ with pressure $\alpha$ give two zero entries of $\vec w$. Either
-way $\vec w$ is a simplex vertex.
-For $K=\{2,3,4\}$, write
-\[
- (q_i)_{i\in K}=p_j(1,1,1)-(p_j-\alpha)\vec w,
- \quad w_i\ge0,\quad \sum w_i=1,
-\]
-with $\alpha=p_2<p_3=p_j$. The triangular centre has pressure $p_j$ and
-one of its neighbours has pressure $\alpha$, forcing a zero and a unit
-entry of $\vec w$. Finally, if $K$ contains all four labels, set $\alpha=p_1=p_2$ and recall that $p_3=p_j$. Then
-\[
- q_i=\alpha+(p_j-\alpha)w_i,
- \quad 0\le w_i\le1,\quad \sum_iw_i=2.
-\]
-A centre of pressure $p_j$ and two bounded neighbours of pressure $\alpha$
-force the four weights to be a permutation of $(1,1,0,0)$.
-This proves the claim in all cases. Relabel equal-area chambers so that
-$\vec q=\vec p$ and the component is one of the model's triangular chambers.
-
-Uniqueness of a circular triangle with its three curvatures makes
-the component congruent to the corresponding model triangle, with the
-three neighbouring labels identified. The outgoing edges at the vertices
-are uniquely determined as oriented circular germs by the $120^\circ$
-condition and the surviving pressure differences. In the model these
-three supporting circles meet at the two recovered double-bubble
-junctions, exactly one of which belongs to the interior of the triangle
-(see \cref{prop:sandwich-chart}). After the congruence, the same is true
-in $\vec E$. Hence the prolongations of \cref{triangle-removal} recover
-the identical triod inside the triangle: each prolonged arc follows its
-oriented germ until the interior junction. The recovered sector areas
-and the perimeter changes are therefore identical in $\vec E$ and in the
-model.
-
-Euler's stationary identity and equal-area permutation invariance give
-\[
- P(\vec E)=2\vec q\cdot\vec a=2\vec p\cdot\vec a=J(\vec a).
-\]
-After deleting the entire triangular chamber, the remaining three-cluster
-has the same labelled areas and perimeter as the standard triple obtained
-by the same deletion from the model. The planar triple-bubble theorem,
-including its equality statement, makes the two remaining clusters
-congruent. The standard triple has a unique exterior junction with the
-three prescribed neighbouring labels. Reinserting the congruent triangle
-at that junction reconstructs the ordered model.
-\end{proof}
-
-
-
-
 \section{Exclusion of disconnected quotient minimizers}
 \label{outcome}
 
@@ -2913,9 +2816,9 @@ minimizer for $\vec a^*$, as in the proof of \cref{quotient-attainment}.
 \[
  a_i^*\le (\nu^*)^2|T|\le(\nu^*)^2a_i^*.
 \]
-Thus no such component exists if $\nu^*<1$. If $\nu^*=1$ and such a
-component exists, \cref{equality} identifies $\vec E^*$ with the ordered
-sandwich up to isometry and permutations of the labels of equal-area chambers.
+Thus no such component exists if $\nu^*<1$. If $\nu^*=1$, every
+triangular component fills its chamber and has an exterior edge,
+by the strict inequality in \cref{alltriangles}.
 \end{enumerate}
 
 \paragraph{The ordered sandwich.}
@@ -3156,7 +3059,7 @@ Consequently
 Write $v_i=a_ix_i$. The matrix $\operatorname{diag}(\vec a)H^{-1}\operatorname{diag}(\vec a)$
 has nonnegative entries and row sums $a_ip_i/4$. Apply
 $2x_ix_j\le x_i^2+x_j^2$ to each off-diagonal term. Then use
-$D^2J=-2H^{-1}$ and $p_i\sqrt{a_i}<\sqrt\pi$.
+$D^2J=-2H^{-1}$ and $p_i\sqrt{a_i}<\sqrt\pi$ from \cref{saturation}.
 \end{proof}
 
 \begin{theorem}[Convexity across all recipient role walls]
@@ -3273,76 +3176,67 @@ opposite inequality. This contradiction proves that every bounded chamber is con
 
 \section{Completion of the proof}\label{sec:completion}
 
-\subsection{The topological endgame}\label{endgame}
-
-We invoke a precise weak-cluster structural result, rather than
-assuming a connected interface graph or simply connected faces.
-\begin{lemma}[A connected weak four-minimizer has a triangle]
-\label{triangle-topology}
-Let $\vec E$ be a planar weak perimeter minimizer with four positive
-bounded-area constraints, in the sense that it minimizes perimeter
-among clusters whose four bounded areas are at least the given ones.
-If each of the four bounded chambers is connected, then
-one of them has exactly three sides.
-\end{lemma}
-\begin{proof}
-% Verificato su arXiv:1612.00178v2: Prop. 2.5 e 2.8 sono enunciate per E in M^*(a), a in R^N_+ arbitrario.
-We use Paolini--Tamagnini \cite[Propositions~2.5 and~2.8, pp.~1306--1308]{PaoliniTamagnini2018}.
-The precise assertions needed, valid for every positive area vector,
-are: the exterior chamber is connected; every bounded connected
-component is simply connected; when $N>2$ every connected face,
-including the exterior, has at least three edges; a component in a
-chamber with $k$ components has at most $M+1-k$ edges; and the total
-number of edges is $3(M-1)$, where $M$ counts bounded connected
-components. These properties hold for weak minimizers, not only for
-fixed-area minimizers with equal areas.
-
-Here $M=4$ and every bounded chamber has $k=1$, so each bounded face
-is a simply connected Jordan region with between three and four sides.
-Indeed, the regular triple-junction structure gives a single boundary
-arc of the component through each incident vertex, and simple
-connectivity excludes additional boundary cycles. The exterior has at least three
-sides. The cited edge formula gives nine edges and hence eighteen total
-face--edge incidences, since each edge separates two distinct chambers.
-If all four bounded faces had at least four sides, the incidence
-count would be at least $4\cdot4+3=19$, a contradiction. Hence some
-bounded face has at most three sides, and the same structural
-proposition excludes one- or two-sided faces. It is therefore a
-triangle. No separate assumption of interface-graph connectedness is
-being made: the cited structural theorem supplies the edge count.
-\end{proof}
-
 \begin{proof}[Completion of Theorem~\ref{main}]
-Let $J$ denote the symmetric perimeter profile of the ordered
-stationary sandwich. Suppose first that $I_4(\vec a)<J(\vec a)$ for some
-positive $\vec a$. By the quotient-attainment result
-\cref{quotient-attainment} and the uniform boundary estimate
-\cref{boundary-lemma}, there is a positive-area global
-quotient minimizer $\vec E^*$ of value $\nu^*<1$.
+We first show that any global quotient minimizer $\vec E^*$ with
+positive areas $\vec a^*=\vec a(\vec E^*)$ has quotient $\nu^*=1$
+and is an ordered sandwich. Since the model has quotient one,
+$\nu^*\le1$. As observed in \cref{inputs}, monotonicity of $J$
+implies that $\vec E^*$ is a weak perimeter minimizer for $\vec a^*$.
+In particular it is regular and stationary. By \cref{exclusion},
+its four bounded chambers are connected.
 
-The last paragraph of the proof of \cref{quotient-attainment} applies
-to every global quotient minimizer, so $\vec E^*$ is a weak perimeter
-minimizer for its own area vector. The disconnectedness
-exclusion theorem \cref{exclusion} shows that all four bounded
-chambers are connected. Thus \cref{triangle-topology} gives a
-triangular component $T$ of some bounded chamber $E_i^*$.
-Set $\vec a^*=\vec a(\vec E^*)$. By \cref{quotient-first-variation},
-$\vec p(\nu^*\vec E^*)\in\mathcal P(\vec a^*)$.
-Applying \cref{alltriangles} to the component $\nu^* T$ of $\nu^* E_i^*$ gives
+Consider the adjacency graph with one vertex for each chamber,
+including the exterior, and one edge for each interface arc.
+By Paolini--Tamagnini
+\cite[Propositions~2.5 and~2.8]{PaoliniTamagnini2018}, the exterior
+is connected, the bounded chambers are simply connected, and no
+two chambers share more than one edge. The number of edges is
+$3(M-1)$, where $M=4$ is the number of bounded connected components.
+Thus the graph is simple, with five vertices and nine edges. It is
+$K_5$ with one edge removed. The two endpoints of the missing edge
+have degree three and the other three vertices have degree four.
+
+At least one endpoint represents a bounded triangular chamber
+$E_i^*$. By \cref{quotient-first-variation},
+$\vec p(\nu^*\vec E^*)\in\mathcal P(\vec a^*)$. Applying
+\cref{alltriangles} to $\nu^* E_i^*$ yields
 \[
- (\nu^*)^2a_i^*=|\nu^* E_i^*|\ge|\nu^* T|\ge a_i^*,
+ a_i^*\le|\nu^* E_i^*|=(\nu^*)^2a_i^*\le a_i^*.
 \]
-contrary to $\nu^*<1$.
-This contradiction establishes $I_4(\vec a)=J(\vec a)$ for all positive $\vec a$.
+Hence $\nu^*=1$, and the strict part of \cref{alltriangles} shows
+that $E_i^*$ has an exterior edge. The other endpoint of the missing
+edge therefore cannot be the exterior. Both triangular chambers are
+bounded, and the graph gives exactly the sandwich of
+\cref{fig:sandwich-4321}.
 
-For the equality case, every minimizing cluster $\vec E^*$ with a fixed positive
-area vector $\vec a^*=\vec a(\vec E^*)$ has quotient one, because $I_4=J$ globally. It is thus
-a global quotient minimizer, hence a weak minimizer as above, and the
-same disconnectedness exclusion
-and topological lemma produce a bounded triangular chamber. The first-variation proposition gives $\vec p(\vec E^*)\in\mathcal P(\vec a^*)$,
-and the equality-rigidity result \cref{equality} reconstructs the
-ordered sandwich, up to Euclidean isometries and permutations of the labels of
-equal-area chambers.
+It remains to show that this sandwich is ordered. Relabel so that
+$a_1^*\ge a_2^*\ge a_3^*\ge a_4^*$ and write
+$\vec q=\vec p(\vec E^*)$ and $\vec p=\vec p(\vec S(\vec a^*))$.
+For either triangular chamber, equality holds throughout the area
+comparison in the proof of \cref{alltriangles}.
+
+If $a_2^*>a_3^*$, Subcase~1a gives $|C_i|>a_i^*$ for $i=1,2$,
+so both of these chambers are quadrangular. Suppose instead that
+$a_2^*=a_3^*$. If $a_1^*>a_2^*$, the strict comparison in
+Subcase~2c again forces chamber $1$ to be quadrangular.
+If $a_4^*<a_3^*$, then $q_4=p_4>p_2$ by \eqref{pressure-hull}
+and \cref{thm:order}. Were chamber $4$ quadrangular, it would be
+adjacent to both triangular chambers. Both would then lie in the
+equal-area block containing labels $2,3$. In Subcase~2a equality
+in \cref{sorted-comparison} forces the three neighbour pressures
+of each such triangle to be exactly $(0,p_1,p_2)$, a contradiction.
+Thus every chamber strictly larger than the common middle area is
+quadrangular and every strictly smaller one is triangular. This
+proves the required ordering, allowing permutations within ties.
+
+Finally, if $I_4(\vec a)<J(\vec a)$ for some positive $\vec a$,
+\cref{boundary-lemma,quotient-attainment} would give a global
+quotient minimizer with $\nu^*<1$, which we have excluded.
+Since the model is admissible, $I_4=J$ for all positive areas.
+Every fixed-area minimizer is therefore a global quotient minimizer
+and hence an ordered stationary sandwich. Its uniqueness up to
+isometry and relabelling of equal-area chambers follows from
+\cref{ordered-unique}.
 \end{proof}
 
 \clearpage

@@ -224,15 +224,17 @@ ok("Reuleaux-mean |T| m^2 <= A0 (20000 samples)", worst <= A0 + 1e-12, "max %.6f
 # ---------------------------------------------------------------- pressure gap on the middle wall
 print("== Prop pressure-gap: (p3-p2) sqrt(a4) < 1/7 on the wall a2 = a3 ==")
 worst = 0
-for th in np.linspace(0, math.pi / 3 - 1e-3, 7):
+for th in np.linspace(0, math.pi / 3 - 1e-3, 13):
     L = L_th(th)
     B2 = B(2, th)
-    for frac in (0.02, 0.2, 0.5, 0.8, 0.99):
-        mu = frac * L
-        wall = lambda lam: B2 - m(2, th, lam) - m(2, th, mu) - fdec(th, lam)
-        if wall(mu) < 0:          # no wall point with lambda >= mu
-            continue
-        lam = brentq(wall, mu, L, xtol=1e-12)
+    def wall(lam, mu):
+        return B2 - m(2, th, lam) - m(2, th, mu) - fdec(th, lam)
+
+    # The largest admissible mu on this wall has lambda = mu.
+    end = brentq(lambda s: wall(s, s), 0, L, xtol=1e-12)
+    for frac in (0.02, 0.2, 0.5, 0.8, 0.95, 1):
+        mu = frac * end
+        lam = end if frac == 1 else brentq(wall, mu, L, args=(mu,), xtol=1e-12)
         gap = (r_th(th, lam) - (S3 * math.cos(th) + math.sin(th))) * math.sqrt(fdec(th, mu))
         worst = max(worst, gap)
         loss = m(2, th, lam)
