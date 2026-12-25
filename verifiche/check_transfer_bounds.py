@@ -20,8 +20,8 @@ def partial(n):
 
 
 pl, pu = F(157, 50), F(22, 7)
-l2, u2 = F(140, 99), F(99, 70)
-l3, u3, u5 = F(19, 11), F(26, 15), F(161, 72)
+l2, u2 = F("1.41421"), F("1.41422")
+l3, u3, u5 = F("1.732"), F("1.733"), F("2.23607")
 check("eq:elementary-bounds",
       pl < partial(6) < partial(7) < pu
       and l2**2 < 2 < u2**2 and l3**2 < 3 < u3**2 and 5 < u5**2)
@@ -47,21 +47,30 @@ check("eq:loss-constants", F(1, 48) + F(1, 21) == F(23, 336)
       and 6*F(23, 336) == F(23, 56) and 1-2*F(23, 56) == F(5, 28))
 check("eq:uniform-transfer-constants", max(pu, 4*cu) < 16*al)
 
+# Nine points determine the cleared polynomial of degree eight.
+coeff = [2, -7, 2, 6, 4, 2, 4, 2]
+def P(r):
+    return sum(c*r**k for k, c in enumerate(coeff))
+
+def identity(r):
+    a, b = (1-r+r*r)**2, (1+r)**4
+    return 2*a*b - a - b == r*P(r)
+
+x = F(3, 7)
+slope = sum(k*c*x**(k-1) for k, c in enumerate(coeff) if k)
+check("eq:sector-density",
+      all(identity(F(k, 16)) for k in range(9))
+      and min(coeff[2:]) >= 0 and slope > 0 and P(x) > x*slope)
+
+u = F(2, 15)
+g = u*(1-8*u/7)/(2+u)*((3+2*u)/(2*(1+u)**2))**2
 check("eq:pressure-gap-constants",
-      u3/2 - F(2, 3) == F(1, 5) and pu/2 + 1/l3 < F(9, 4))
+      3*u*(2+u) + 8*u/7 == F(176, 175) > 1
+      and 1/u - 8/(7-8*u) - F(1, 2) - 4 > 0
+      and au < F(71, 100) and F(71, 300)*g < F(1, 49))
 
-# The fourth-rank term at w=1 increases with sqrt(5).
-check("eq:drift-constants",
-      max(pu/16, 9*au/16, au*(1-1/(6*u5))**2) < cl/4
-      and cu/4 < al)
-
-c, a, p = F(35, 22), F(6, 7), F(16, 9)
-h1 = F(23, 396)
-check("eq:finite-transfer-factors",
-      cu < c*c and au < a*a and pu < p*p and 2*u5-3-l2 == h1)
-
-# Square the positive upper bounds for F(0) and F(1).
+a, p, h = F("0.84"), F("1.773"), F("0.058")
+bound = 8*a*(u2-1) + 6*p*h + F(1, 7)
 check("eq:finite-transfer-constants",
-      8*a*(u2-1) < F(20, 7) and (F(20, 7) + F(1, 4))**2 < 4*pl
-      and 4*c*(u2-1) == F(29, 11) and 6*p*h1 == F(184, 297)
-      and (F(29, 11) + F(184, 297) + F(1, 4))**2 < 4*pl)
+      au < a*a and pu < p*p and 2*u5-3-l2 < h
+      and bound**2 < 4*pl)

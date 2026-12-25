@@ -113,18 +113,29 @@ ok("r_theta(sqrt3/2) = (1+2cos)/sqrt3", sp.simplify((1/s + 2*sp.cos(th)/s3 - 2*s
 
 # --- pressure gap and finite transfer
 A0 = (sp.pi - s3)/2; C2 = 2*sp.pi/3 + s3/4; C3 = sp.pi/2 + 1/s3
-ok("pressure ratio bound", sp.simplify(
-    2/s3 - 1 + (1-s3/2)/3 - (s3/2 - sp.Rational(2, 3))) == 0)
-x = sp.symbols("x", positive=True)
-f = 4*sp.sqrt(1+x/4) - 3 - sp.sqrt(1+x)
-ok("Jensen correction vanishes at zero", f.subs(x, 0) == 0)
-ok("second derivative of the Jensen correction", sp.expand(
-    f.diff(x, 2) - 1/(4*(1+x)**sp.Rational(3, 2))
-    + 1/(16*(1+x/4)**sp.Rational(3, 2))) == 0)
-for w in (0, 1):
-    drift = sp.Max(sp.sqrt(C2)/2, sp.sqrt(A0)*(1-w/(6*sp.sqrt(5))))
-    endpoint = 8*(sp.sqrt(2)-1)*drift + 6*sp.sqrt(sp.pi)*f.subs(x, 1)*w + sp.Rational(1, 4)
-    print(f"     F({w}) =", sp.N(endpoint, 10))
+r, R, x, u = sp.symbols("r R x u", positive=True)
+D = lambda t: 1 - 2*t*x + t*t
+ok("opposite ray comparison", sp.expand(
+    D(r)*(1+R)**2-D(R)*(1+r)**2-2*(1+x)*(R-r)*(1-r*R)) == 0)
+primitive = R**2*(3+R)/(6*(1+R)**3)
+ok("opposite ray primitive", sp.simplify(sp.diff(primitive, R)-R/(1+R)**4) == 0
+   and primitive.subs(R, 0) == 0)
+ok("growth exponent", sp.simplify(primitive*(1+R)**4/R**2-(1+R)*(3+R)/6) == 0
+   and ((1+R)*(3+R)/6).subs(R, sp.Rational(1, 2)) == sp.Rational(7, 8))
+P = 2*r**7+4*r**6+2*r**5+4*r**4+6*r**3+2*r**2-7*r+2
+a, b = (1-r+r*r)**2, (1+r)**4
+ok("paired density", sp.expand(2*a*b-a-b-r*P) == 0)
+z = sp.Rational(3, 7)
+slope = P.diff(r).subs(r, z)
+ok("positive tangent", slope > 0 and P.subs(r, z)-z*slope > 0)
+g = u*(1-8*u/7)/(2+u)*((3+2*u)/(2*(1+u)**2))**2
+ok("pressure gap factor", sp.cancel(g-(1-8*u/7)/(u*(2+u))*
+   (u/(1+u)*(1+1/(2*(1+u))))**2) == 0)
+ok("logarithmic derivative", sp.cancel(g.diff(u)/g -
+   (1/u-8/(7-8*u)-1/(2+u)+4/(3+2*u)-4/(1+u))) == 0)
+ok("pressure gap at endpoint", sp.Rational(71, 300)*g.subs(u, sp.Rational(2, 15)) < sp.Rational(1, 49))
+total = 8*sp.sqrt(A0)*(sp.sqrt(2)-1)+6*sp.sqrt(sp.pi)*(2*sp.sqrt(5)-3-sp.sqrt(2))+sp.Rational(1,7)
+print("     uniform transfer bound", sp.N(total, 10), "vs", sp.N(2*sp.sqrt(sp.pi), 10))
 
 # --- K lemma constants
 print("     sqrt(pi)=%.4f 2sqrtC2=%.4f 3sqrtA0=%.4f 4sqrtA0=%.4f" % tuple(float(sp.N(e)) for e in (sp.sqrt(sp.pi), 2*sp.sqrt(C2), 3*sp.sqrt(A0), 4*sp.sqrt(A0))))
@@ -137,16 +148,10 @@ ok("segment of turning 4pi/3: (4pi/3 - sin(4pi/3))/2 = C2", sp.simplify((4*sp.pi
 
 # Rational certificates using the elementary bounds on pi in the paper.
 pl, pu = Fr(157, 50), Fr(22, 7)
-l2, u2 = Fr(140, 99), Fr(99, 70)
-l3, u3, u5 = Fr(19, 11), Fr(26, 15), Fr(161, 72)
+l2, u2 = Fr("1.41421"), Fr("1.41422")
+l3, u3, u5 = Fr("1.732"), Fr("1.733"), Fr("2.23607")
 ok("radical bounds", l2**2 < 2 < u2**2 and l3**2 < 3 < u3**2 and u5**2 > 5)
 ok("loss bound at r=1/2", Fr(1,48) + Fr(1,21) == Fr(23,336) == Fr(23,56)/6)
-ok("pressure gap constants", u3/2-Fr(2,3) == Fr(1,5) and pu/2+1/l3 < Fr(9,4))
-A_hi, C_lo, C_hi = (pu-l3)/2, 2*pl/3+l3/4, 2*pu/3+u3/4
-ok("drift comparisons", max(pu/16, 9*A_hi/16, A_hi*(1-1/(6*u5))**2) < C_lo/4
-   and C_hi/4 < (pl-u3)/2)
-ok("upper bounds for C2, A0 and pi", C_hi < Fr(35,22)**2
-   and A_hi < Fr(6,7)**2 and pu < Fr(16,9)**2)
-ok("F(0) < 2 sqrt(pi)", (8*Fr(6,7)*(u2-1) + Fr(1,4))**2 < 4*pl)
-ok("F(1) < 2 sqrt(pi)",
-   (4*Fr(35,22)*(u2-1) + 6*Fr(16,9)*(2*u5-3-l2) + Fr(1,4))**2 < 4*pl)
+ok("transfer factors", (pu-l3)/2 < Fr("0.84")**2 and pu < Fr("1.773")**2
+   and 2*u5-3-l2 < Fr("0.058"))
+ok("uniform transfer bound", (8*Fr("0.84")*(u2-1)+6*Fr("1.773")*Fr("0.058")+Fr(1,7))**2 < 4*pl)

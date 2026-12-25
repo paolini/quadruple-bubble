@@ -244,29 +244,23 @@ The first estimate controls the size of the pressure jump. In the
 normalized chart of \cref{sec:geometry}, a sandwich is described by an
 angle $\theta$ and by the sizes of the decorations of its two triangular
 chambers; let $t(\theta,s)$ be the area of the triangular chamber whose
-decoration has size $s$ (\cref{cor:areas}). This full decoration area
-satisfies $s\partial_s t(\theta,s)>2t(\theta,s)$ by \cref{decoration-dilation} in the range needed for
-ordered sandwiches, and this bounds the jump between the quadrangular and
-triangular pressures by $1/(4\sqrt{a_4})$ (\cref{pressure-gap}). Hence
-$J$, corrected by $\frac14(a_i/2)^{-1/2}$ times the smallest recipient area
-and by explicit square-root terms, becomes convex in the recipient areas
-(\cref{convex-barrier}), and Jensen's inequality bounds the second part
-of $D_i(\vec a)$. The price of the correction is an extra term
-$\frac14\sqrt{a_i/2}$.
+decoration has size $s$ (\cref{cor:areas}). The full decoration area grows at least quadratically in $s$, while the
+area taken from each sector grows at least as $s^{8/7}$
+(\cref{sector-growth,decoration-dilation}). Comparing these growth rates
+on the middle ordering wall bounds the jump between the quadrangular
+and triangular pressures by $1/(7\sqrt{a_4})$ (\cref{pressure-gap}).
+Hence $J$, corrected by $\frac17(a_i/2)^{-1/2}$ times the smallest recipient
+area and by explicit square-root terms, becomes convex in the recipient
+areas (\cref{convex-barrier}). Jensen's inequality then bounds the
+second part of $D_i(\vec a)$, with an extra term $\frac17\sqrt{a_i/2}$
+due to the pressure jump.
 
-The second estimate pays this price. It concerns the transfer drift $s_i(\vec p)$, the
-rate at which perimeter decreases when one chamber loses area and each of
-the other three gains a quarter of it. Along the path from $\vec a$ to $\bar{\vec a}$ this
-is exactly the rate of decrease of $J$, so integrating it bounds the
-first part of $D_i(\vec a)$. A uniform bound on the
-drift (\cref{K}) is not enough to absorb the extra $\frac14\sqrt{a_i/2}$.
-We therefore keep track of the smallest recipient area in both estimates.
-As this area increases, the drift bound weakens but the bound on the
-square-root terms improves. Their sum is bounded by a convex function of
-the square root of the ratio of the final donor area to the smallest
-initial recipient area. Checking the two endpoints gives a total below
-$\sqrt{2\pi a_i}$. Every estimate is proved analytically.
-
+The second estimate concerns the transfer drift $s_i(\vec p)$, the
+rate at which perimeter decreases when one chamber loses area and each
+of the other three gains a quarter of it. Integrating the uniform drift
+bound (\cref{K}) along the segment from $\vec a$ to $\bar{\vec a}$
+controls the first part of $D_i(\vec a)$. The two bounds together give
+$D_i(\vec a)<\sqrt{2\pi a_i}$.
 
 \section{Geometric preliminaries and the stationary model}\label{sec:geometry}
 \subsection{A sharp Reuleaux inequality for circular triangles}\label{sec:triangle-shape}
@@ -553,9 +547,42 @@ planar cluster.
 
 For $s>0$ let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$.  Its vertices lie at distance $s/\sqrt3$ from $0$, and each side is an arc of radius $s$ centred at the opposite vertex.  Two elementary facts will be used repeatedly.  At each vertex, the outward radial ray is the exterior angle bisector and forms an angle $2\pi/3$ with each of the two inward side tangents.  And $R_s$ is strictly star-shaped with respect to $0$: $z\cdot\nu>0$ on $\partial R_s$.
 
-The following area estimate uses only the threefold symmetry and
-star-shapedness of the Reuleaux triangle, together with a bound on
-its circumradius.
+We will need two area estimates under M\"obius transformations.
+The first applies to each sector of a decoration separately. The second
+uses the threefold symmetry of the whole decoration to improve the exponent.
+
+\begin{lemma}[Area growth along rays]\label{sector-growth}
+Let $\Omega\subset B_1(0)$ be a domain such that $tz\in\Omega$ for
+every $z\in\Omega$ and $0<t<1$. Let $M$ be a M\"obius transformation
+whose pole has modulus one. Then
+\[
+ s\longmapsto\frac{|M(s\Omega)|}{s^{8/7}}
+\]
+is nondecreasing for $0<s\le1/2$.
+\end{lemma}
+\begin{proof}
+On a ray making angle $\varphi$ with the direction of the pole, put
+\[
+ D(r)=1-2r\cos\varphi+r^2,\qquad
+ I(R)=\int_0^R\frac{r}{D(r)^2}\,dr.
+\]
+By the Jacobian formula, the area contributed per unit angle up to
+radius $R$ is $|M'(0)|^2 I(R)$. For $0\le r\le R\le1/2$,
+\[
+ \frac{D(R)}{D(r)}\le\frac{(1+R)^2}{(1+r)^2},
+\]
+since $D(r)/(1+r)^2=1-2(1+\cos\varphi)r/(1+r)^2$ is nonincreasing.
+Thus the slowest relative growth occurs on the ray opposite the pole.
+For $0<R\le1/2$ we obtain
+\[
+ \frac{I(R)}{RI'(R)}
+ \le\frac{(1+R)^4}{R^2}\int_0^R\frac{r}{(1+r)^4}\,dr
+ =\frac{(1+R)(3+R)}6\le\frac78.
+\]
+Hence $I(R)/R^{8/7}$ is nondecreasing. On each ray meeting $\Omega$,
+the outer radius of $s\Omega$ is proportional to $s$. Integrating
+the resulting monotonicity over the angles proves the claim.
+\end{proof}
 
 \begin{lemma}[Quadratic area growth under M\"obius transformations]
 \label{mobius-area-growth}
@@ -2239,7 +2266,7 @@ four inequalities without any radius-monotonicity assumption.
 \subsection{An analytic estimate at the middle ordering wall}
 \label{wall}
 
-Our goal is to prove that $(p_3-p_2)\sqrt{a_4}<1/4$ on the middle
+Our goal is to prove that $(p_3-p_2)\sqrt{a_4}<1/7$ on the middle
 ordering wall $a_1\ge a_2=a_3\ge a_4>0$, thereby controlling the jump
 of the gradient of $J$ when chambers $2$ and $3$ exchange roles.
 Recall from \cref{cor:areas} that the area of a decoration of width $s$ is
@@ -2251,7 +2278,7 @@ Recall from \cref{cor:areas} that the area of a decoration of width $s$ is
 \label{pressure-gap}
 On the middle ordering wall $a_1\ge a_2=a_3\ge a_4>0$,
 \[
- (p_3-p_2)\sqrt{a_4}<\frac14.
+ (p_3-p_2)\sqrt{a_4}<\frac17.
 \]
 \end{proposition}
 \begin{proof}
@@ -2294,53 +2321,87 @@ and then in the original sandwich, where $a_2=a_3$, gives
  A_2^0=t(\theta,L)+\Delta a_2(\theta,L)
      =t(\theta,\lambda)+\Delta a_2(\theta,\lambda)+\Delta a_2(\theta,\mu).
 \]
-Sector reflections imply
-\begin{equation}\label{least-sector}
- \Delta a_2(\theta,s)\le\min\{\Delta a_0(\theta,s),\Delta a_1(\theta,s)\},
- \qquad \Delta a_2(\theta,s)\le\frac13t(\theta,s).
+
+Write $t(s)=t(\theta,s)$ and $b(s)=\Delta a_2(\theta,s)$ for the
+rest of the proof. Subtracting the two expressions above gives
+\[
+ t(L)-t(\lambda)=b(\mu)-\bigl(b(L)-b(\lambda)\bigr).
+\]
+We estimate both increments. Put $q=L/\lambda>1$. Since
+$L/\sqrt3\le1/2$, \cref{decoration-dilation} gives
+\[
+ \frac{t(L)}{L^2}\ge\frac{t(\lambda)}{\lambda^2}
+ \ge\lim_{s\downarrow0}\frac{t(s)}{s^2}
+ =|\Psi_\theta'(0)|^2|R_1|=A_0,
+\]
+where $A_0=(\pi-\sqrt3)/2$.
+Applying \cref{sector-growth} to $\sqrt3(R_1\cap G_2)$ at scales
+$\lambda/\sqrt3$ and $L/\sqrt3$ gives $b(L)\ge q^{8/7}b(\lambda)$.
+Since $b(\mu)\le b(\lambda)$, we conclude that
+\begin{equation}\label{eq:wall-increments}
+ (q^2-1)t(\lambda)\le(2-q^{8/7})b(\lambda)
+ \le\left(1-\frac87(q-1)\right)b(\lambda),
 \end{equation}
-Indeed, conjugation maps the lower sector onto the upper one and brings
-its points closer to $e^{i\theta}$ when $\theta\ge0$. Reflection in the
-line of argument $-\pi/3$ maps the lower sector onto the exterior sector
-and has the same distance-decreasing property for
-$0\le\theta<\pi/3$.  These reflections preserve $R_s$, and the area
-density is $|z-e^{i\theta}|^{-4}$.
-Since $\Delta a_2$ is strictly increasing with $s$, the displayed wall relation
-and $\mu\le\lambda<L$ show
+where the last step uses convexity.
+
+We next show that the image of $R_\lambda\cap G_2$ has at most its original area,
 \[
- t(\theta,L)<t(\theta,\lambda)+\Delta a_2(\theta,\lambda)
- \le\frac43 t(\theta,\lambda).
+ b(\lambda)\le |R_\lambda\cap G_2|=\frac{A_0}3\lambda^2.
 \]
-Since $\lambda<L\le\sqrt3/2$ and the pole of $\Psi_\theta$ has
-modulus one, \cref{decoration-dilation} applied to $M=\Psi_\theta$ gives
+Pair points of radius $r\le1/2$ and arguments $-2\pi/3\pm\alpha$,
+$0\le\alpha\le\pi/3$, by reflection in the sector bisector.
+Their squared distances from the pole are $a\pm d$, where
 \[
- \left(\frac{\lambda}{L}\right)^2
- >\frac{t(\theta,\lambda)}{t(\theta,L)}>\frac34.
+ \beta=2\pi/3+\theta,\qquad
+ a=1+r^2-2r\cos\beta\cos\alpha,\qquad d=2r\sin\beta\sin\alpha.
 \]
-Thus $\lambda/L>\sqrt3/2$. By \cref{threshold-decoration},
-$p_2=\sqrt3\cos\theta+\sin\theta\ge\sqrt3$ and
-$(3-\sqrt3)/2\le L\le\sqrt3/2$, so $p_2L>1$ and $L/p_2\le1/2$.
-Subtracting $p_2=p(\theta,L)$ from $p_3=p(\theta,\lambda)$
-in \cref{lem:pressures} gives
+The mean of $(a+d)^{-2}$ and $(a-d)^{-2}$ decreases with $a$ and
+increases with $d$ for $a>d\ge0$. Both the smallest $a$ and the
+largest $d$ occur at $\theta=0$ and $\alpha=\pi/3$. Thus the mean
+area density is bounded by
+\begin{equation}\label{eq:sector-density}
+ \frac12\left(\frac1{(1-r+r^2)^2}+\frac1{(1+r)^4}\right)\le1.
+\end{equation}
+Indeed, after clearing denominators the last inequality reads
+$rP(r)\ge0$, where
 \[
- \frac{p_3-p_2}{p_2}
- =\frac{L/\lambda-1}{p_2L}+\frac{2L}{3p_2}(1-\lambda/L)
- <\frac2{\sqrt3}-1+\frac13\left(1-\frac{\sqrt3}2\right)
- =\frac{\sqrt3}2-\frac23.
+ P(r)=2r^7+4r^6+2r^5+4r^4+6r^3+2r^2-7r+2.
 \]
-We use the elementary bounds
+This polynomial is convex for $r\ge0$ and its tangent at $3/7$
+has positive slope and positive intercept (see Appendix~\ref{app:checks}
+for an independent verification). Integrating over the reflected
+pairs proves the claimed area bound.
+
+Put $u=q-1$ and $T=t(\lambda)/\lambda^2$. By \eqref{eq:wall-increments},
+\[
+ u(2+u)A_0\le u(2+u)T\le\frac{A_0}3(1-8u/7).
+\]
+In particular $0<u<2/15$, since $3u(2+u)+8u/7$ is increasing
+and equals $176/175$ at $2/15$.
+By \cref{lem:pressures}, $p_3-p_2=p(\theta,\lambda)-p(\theta,L)$.
+Using $a_4\le t(\lambda)$ and $L^2\le3/4$, we obtain
+\[
+ (p_3-p_2)\sqrt{a_4}
+ \le \sqrt T\,\frac{u}{1+u}\left(1+\frac{2L^2}{3(1+u)}\right)
+ \le\sqrt T\,\frac{u(3+2u)}{2(1+u)^2}.
+\]
+Squaring and inserting the bound on $T$ gives
+\[
+ (p_3-p_2)^2a_4\le\frac{A_0}3\,g(u),\qquad
+ g(u)=\frac{u(1-8u/7)}{2+u}\left(\frac{3+2u}{2(1+u)^2}\right)^2.
+\]
+On $0<u\le2/15$ its logarithmic derivative satisfies
+\[
+ \frac{g'(u)}{g(u)}
+ \ge\frac1u-\frac8{7-8u}-\frac1{2+u}-\frac4{1+u}
+ \ge\frac{15}2-\frac{120}{89}-\frac12-4>0.
+\]
+Since $A_0<71/100$, we conclude that
 \begin{equation}\label{eq:pressure-gap-constants}
- \frac{\sqrt3}2-\frac23<\frac15,\qquad
- C_3=\frac\pi2+\frac1{\sqrt3}<\frac94.
+ (p_3-p_2)^2a_4<\frac{71}{300}g(2/15)<\frac1{49}.
 \end{equation}
-For an independent verification of \eqref{eq:pressure-gap-constants},
+For an independent verification of the numerical bounds in this step,
 see Appendix~\ref{app:checks}.
-The first bound gives $p_3-p_2<p_3/6$. Since $a_4\le a_3$,
-\cref{saturation} and the second bound yield
-\[
- (p_3-p_2)\sqrt{a_4}<\frac{p_3\sqrt{a_3}}6
- <\frac{\sqrt{C_3}}6<\frac14.
-\]
 \end{proof}
 
 \subsection{A uniform lower-dimensional boundary estimate}\label{boundary}
@@ -2907,8 +2968,8 @@ At an ordering wall, \eqref{eq:directional-minimum} gives
 \[
  -J'(\vec a;\vec v)=\max_{\vec q\in\mathcal P(\vec a)}s_i(\vec q).
 \]
-The next lemma bounds the drift uniformly. In the proof of
-\cref{finite-transfer} we refine this bound along the transfer path.
+The next lemma bounds the drift uniformly along the transfer path
+used in \cref{finite-transfer}.
 
 \begin{lemma}[Uniform infinitesimal transfer bound]
 \label{K}
@@ -3082,7 +3143,7 @@ $D^2J=-2H^{-1}$ and $p_i\sqrt{a_i}<\sqrt\pi$.
 
 \begin{theorem}[Convexity across all recipient role walls]
 \label{convex-barrier}
-With $\delta=1/4$, the function
+With $\delta=1/7$, the function
 \begin{equation}\label{barrier}
  F_c(\vec y)=J_c(\vec y)-2\sqrt\pi\sum_{j=1}^3\sqrt{y_j}
                  -\frac{\delta}{\sqrt c}\min_j y_j
@@ -3143,58 +3204,13 @@ the donor area is $d(t)=2c-t\ge c$. By \eqref{eq:directional-minimum},
  =\max_{\vec q\in\mathcal P(\vec a(t))}s_1(\vec q)
  \quad\text{for almost every }t\in(0,c).
 \]
-Put $w=\sqrt{c/m}\in(0,1]$. We will bound both the drift and the
-Jensen deficit in terms of this same parameter.
-
-To estimate the drift, temporarily index the chambers by decreasing
-area along the path and write $i$ for the donor's rank and $d=d(t)$.
-For each compatible pressure vector, the estimates for $K_i$ in the
-proof of \cref{K} give
+By \eqref{linear-pressure-bound} the maximum is at most
+$\sqrt{A_0}/\sqrt{2c-t}$. Absolute continuity across ordering walls
+therefore gives
 \[
- s_i(\vec p)\sqrt d\le\frac{K_i(\vec p)\sqrt d}{4}
- \le\frac14\max\{\sqrt\pi,2\sqrt{C_2},3\sqrt{A_0}\}
- \qquad (i=1,2,3).
-\]
-For $i=4$, retain the term discarded in that proof. Since
-$p_1\le p_2\le p_3$, we have
-\[
- 4s_4(\vec p)=\frac43(3p_4-p_1-p_2)
- -\left(p_3-\frac{p_1+p_2}{3}\right)
- \le\frac{4\sqrt{A_0}}{\sqrt d}-\frac{p_3}{3}.
-\]
-The third chamber has area $m+t/4$ and side curvatures
-$p_3,p_3-p_1,p_3-p_2$. Setting all three equal to $p_3$ gives a
-Reuleaux triangle of area $A_0/p_3^2$ contained, up to a rigid
-motion, in that chamber by \cref{signed-monotonicity}. Thus
-\[
- s_4(\vec p)\sqrt d
- \le\sqrt{A_0}\left(1-\frac1{12}\sqrt{\frac{d}{m+t/4}}\right)
- \le\sqrt{A_0}\left(1-\frac{w}{6\sqrt5}\right),
-\]
-since $d\ge c$ and $m+t/4\le5m/4$.
-
-For the first three ranks and for the endpoint comparisons below we use
-\begin{equation}\label{eq:drift-constants}
- \max\left\{\frac{\sqrt\pi}4,\frac{3\sqrt{A_0}}4,
- \sqrt{A_0}\left(1-\frac1{6\sqrt5}\right)\right\}
- <\frac{\sqrt{C_2}}2<\sqrt{A_0}.
-\end{equation}
-For an independent verification of \eqref{eq:drift-constants},
-see Appendix~\ref{app:checks}.
-Returning to the labels of the transfer path, we obtain
-\[
- s_1(\vec q)\sqrt{d(t)}\le
- \max\left\{\frac{\sqrt{C_2}}2,\sqrt{A_0}\left(1-\frac{w}{6\sqrt5}\right)\right\}
- \qquad(\vec q\in\mathcal P(\vec a(t))).
-\]
-Indeed, the bound holds for every compatible ranking and extends to
-convex combinations by linearity. By absolute continuity we can
-integrate across ordering walls. Since
-$\int_0^c d(t)^{-1/2}\,dt=2(\sqrt2-1)\sqrt c$, this gives
-\[
- \frac{4J(\vec a)-4J(\bar{\vec a})}{\sqrt c}
- \le8(\sqrt2-1)
- \max\left\{\frac{\sqrt{C_2}}2,\sqrt{A_0}\left(1-\frac{w}{6\sqrt5}\right)\right\}.
+ 4J(\vec a)-4J(\bar{\vec a})
+ \le4\sqrt{A_0}\int_0^c\frac{dt}{\sqrt{2c-t}}
+ =8\sqrt{A_0}(\sqrt2-1)\sqrt c.
 \]
 
 For the Jensen deficit, put
@@ -3205,58 +3221,29 @@ Applying \cref{convex-barrier} to the four recipient vectors
 $\vec b,\vec b+c\vec e_j$ ($j=1,2,3$) gives
 \[
  4J(\bar{\vec a})-J(c,\vec b)-\sum_{j=1}^3J(c,\vec b+c\vec e_j)
- \le2\sqrt{\pi c}\sum_{j=1}^3h(b_j/c)+\frac14\sqrt c.
+ \le2\sqrt{\pi c}\sum_{j=1}^3h(b_j/c)+\frac17\sqrt c.
 \]
 Indeed, the deficit of the minimum function is at most
-$4(m+c/4)-4m=c$. To estimate the square-root terms, write
-$h(u)=\sqrt u\,f(1/u)$, where
+$4(m+c/4)-4m=c$. Also $h$ is decreasing, since convexity of
+$x\mapsto x^{-1/2}$ gives
 \[
- f(x)=4\sqrt{1+x/4}-3-\sqrt{1+x}.
+ 2h'(u)=4(u+1/4)^{-1/2}-3u^{-1/2}-(u+1)^{-1/2}\le0.
 \]
-On $[0,1]$ we have
-\[
- f''(x)=\frac1{4(1+x)^{3/2}}-\frac1{16(1+x/4)^{3/2}}>0,
-\]
-since $(1+x)^{3/2}\le2^{3/2}<4$. As $f(0)=0$, convexity gives
-$f(x)\le xf(1)$. Hence $h(u)\le h(1)/\sqrt u$ and
-$h(b_j/c)\le w h(1)$, since $h(1)>0$ by strict concavity of the square root.
-
-Adding the two estimates yields $D_1(\vec a)/\sqrt c\le F(w)$, where
-\[
- F(w)=8(\sqrt2-1)
- \max\left\{\frac{\sqrt{C_2}}2,\sqrt{A_0}\left(1-\frac{w}{6\sqrt5}\right)\right\}
- +6\sqrt\pi\,h(1)w+\frac14.
-\]
-As the maximum of two affine functions, $F$ is convex on $[0,1]$.
-It therefore suffices to bound $F(0)$ and $F(1)$.
-
-For a completely rational final comparison, the elementary inequalities
-\begin{equation}\label{eq:elementary-bounds}
- \frac{157}{50}<\pi<\frac{22}{7},\quad
- \frac{19}{11}<\sqrt3<\frac{26}{15},\quad
- \frac{140}{99}<\sqrt2<\frac{99}{70},\quad
- \sqrt5<\frac{161}{72}
-\end{equation}
-give
-\begin{equation}\label{eq:finite-transfer-factors}
- \sqrt{C_2}<\frac{35}{22},\quad \sqrt{A_0}<\frac67,\quad
- \sqrt\pi<\frac{16}{9},\quad h(1)<\frac{23}{396}.
-\end{equation}
-Using \eqref{eq:drift-constants} to evaluate the maximum at each endpoint,
-we obtain
+As $b_j\ge c$, adding the two bounds yields
 \begin{equation}\label{eq:finite-transfer-constants}
-\begin{aligned}
- F(0)&=8(\sqrt2-1)\sqrt{A_0}+\frac14
- <\frac{20}{7}+\frac14<2\sqrt\pi,\\
- F(1)&=4(\sqrt2-1)\sqrt{C_2}+6\sqrt\pi\,h(1)+\frac14
- <\frac{29}{11}+\frac{184}{297}+\frac14<2\sqrt\pi.
-\end{aligned}
+ \frac{D_1(\vec a)}{\sqrt c}
+ \le 8\sqrt{A_0}(\sqrt2-1)+6\sqrt\pi\,h(1)+\frac17<2\sqrt\pi.
 \end{equation}
-For the last inequality in each line, the square of the rational
-upper bound is less than $4\cdot157/50<4\pi$.
-For an independent verification of \eqref{eq:elementary-bounds}--\eqref{eq:finite-transfer-constants},
-see Appendix~\ref{app:checks}.
-Thus $D_1(\vec a)/\sqrt c\le F(w)\le\max\{F(0),F(1)\}<2\sqrt\pi$.
+For the last inequality, the elementary bounds
+\begin{equation}\label{eq:elementary-bounds}
+ 3.14<\pi<22/7,\quad 1.732<\sqrt3<1.733,\quad
+ 1.41421<\sqrt2<1.41422,\quad \sqrt5<2.23607
+\end{equation}
+give $\sqrt{A_0}<0.84$, $\sqrt\pi<1.773$ and
+$h(1)=2\sqrt5-3-\sqrt2<0.058$. Substituting these upper bounds
+gives a number whose square is less than $4\cdot3.14$.
+For an independent verification of \eqref{eq:finite-transfer-constants}
+and \eqref{eq:elementary-bounds}, see Appendix~\ref{app:checks}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{exclusion}]
@@ -3353,11 +3340,11 @@ raises an exception on failure.
 \item The area growth lemma uses \eqref{eq:radial-tangent} and
 \eqref{eq:radial-primitive}.
 \item The loss estimate uses \eqref{eq:loss-constants}.
-\item The pressure gap estimate uses \eqref{eq:pressure-gap-constants}.
-\item The uniform transfer bound uses \eqref{eq:uniform-transfer-constants}.
-The drift estimate along the transfer path uses \eqref{eq:drift-constants}.
-The final comparison uses \eqref{eq:elementary-bounds},
-\eqref{eq:finite-transfer-factors} and \eqref{eq:finite-transfer-constants}.
+\item The pressure gap estimate uses \eqref{eq:sector-density} and
+\eqref{eq:pressure-gap-constants}.
+\item The uniform drift and finite transfer estimates use
+\eqref{eq:uniform-transfer-constants}, \eqref{eq:finite-transfer-constants}
+and \eqref{eq:elementary-bounds}.
 \end{itemize}
 
 For \eqref{eq:elementary-bounds}, the addition formula gives
@@ -3368,7 +3355,9 @@ by squaring. For \eqref{eq:radial-tangent} and \eqref{eq:radial-primitive},
 clearing denominators and cancelling the common factor
 $4r^3/(1-r^2)^3$ in the derivative reduces each identity to a polynomial
 identity of degree at most three. Four distinct rational arguments therefore
-suffice to verify each identity exactly.
+suffice to verify each identity exactly. Similarly, the cleared identity
+in \eqref{eq:sector-density} has degree at most eight, so nine points
+suffice. The script also checks the tangent to $P$ at $3/7$.
 
 \lstinputlisting[language=Python,basicstyle=\small\ttfamily,
   columns=fullflexible,keepspaces=true,showstringspaces=false,

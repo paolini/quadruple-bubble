@@ -14,7 +14,7 @@ python3 verifiche/check_transfer_bounds.py
 ## Exact bounds in Appendix A
 
 The paper includes [check_transfer_bounds.py](check_transfer_bounds.py)
-directly in Appendix A. It checks 9 groups of estimates using exact
+directly in Appendix A. It checks 8 groups of estimates using exact
 fractions and requires only the Python 3 standard library. Each successful
 check prints the corresponding equation label from the LaTeX source.
 
@@ -27,6 +27,7 @@ to check the following calculations.
   `f1f2+f2f3+f3f1 = 3√3 f̄-2` and `2∏sin A_i = ½∑sin 2A_i`,
   the formula for `K''` in terms of `N(2a)`, the derivatives of `N`,
   and the value `K(π/6)=A0`.
+- The single-ray comparison and its radial primitive give the growth exponent `8/7`.
 - The quadratic growth estimate uses the radial derivative identity,
   the first two moments over three rotations, the tangent line bound,
   and the derivative of the radial primitive.
@@ -36,8 +37,8 @@ to check the following calculations.
   the equation of the third circle and the formula for `k3(ρ)`.
 - The pressure calculations cover the pressure formula, the threshold
   decoration, and the pressure domain.
-- The script also checks rational bounds for the pressure gap, the drift along
-  the transfer path, and both endpoints of the convex transfer bound.
+- The script also checks rational bounds for the pressure gap, the paired area
+  densities, and the finite transfer bound obtained from the uniform drift.
   The final estimates assume `157/50 < π < 22/7`, as in the paper.
 
 ## Numerical checks
@@ -61,5 +62,6 @@ These tests provide numerical evidence and do not replace the proofs.
 - Test pressure ordering, saturation bounds, `K_i`, and transfer drift
   on randomly generated ordered sandwiches.
 - Test the Reuleaux inequality on 20,000 random triangles.
+- Test the single-ray growth bound and the reflected pairs of area densities.
 - Check the pressure gap on the middle ordering wall. The largest
-  observed gap was about 0.05, below the bound `1/4 = 0.25`.
+  observed gap was about 0.05, below the bound `1/7 ≈ 0.143`.

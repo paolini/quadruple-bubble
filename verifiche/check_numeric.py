@@ -133,6 +133,20 @@ for R in np.linspace(0.05, 0.5, 10):
         if actual < lower:
             FAILS.append(("three-ray lower bound", R, phi))
 
+# Single rays and the angular pairs in the lower sector.
+for R in np.linspace(0.01, 0.5, 25):
+    for phi in np.linspace(0, math.pi, 31):
+        derivative = R / (1 + R**2 - 2*R*math.cos(phi))**2
+        if R*derivative + 1e-13 < (8/7)*radial(phi, 0, R):
+            FAILS.append(("single-ray growth", R, phi))
+    edge = ((1-R+R**2)**-2 + (1+R)**-4)/2
+    for theta in np.linspace(0, math.pi/3, 21):
+        for alpha in np.linspace(0, math.pi/3, 21):
+            pair = sum((1+R*R-2*R*math.cos(2*math.pi/3+theta+sign*alpha))**-2
+                       for sign in (-1, 1))/2
+            if pair > edge + 1e-13 or edge > 1:
+                FAILS.append(("sector pair", R, theta, alpha))
+
 # ---------------------------------------------------------------- inequalities on random sandwiches
 print("== Random ordered sandwiches (scale one): ordering, saturation, K-bounds, Reuleaux ==")
 
@@ -208,7 +222,7 @@ for _ in range(20000):
 ok("Reuleaux-mean |T| m^2 <= A0 (20000 samples)", worst <= A0 + 1e-12, "max %.6f, A0 %.6f" % (worst, A0))
 
 # ---------------------------------------------------------------- pressure gap on the middle wall
-print("== Prop pressure-gap: (p3-p2) sqrt(a4) < 1/4 on the wall a2 = a3 ==")
+print("== Prop pressure-gap: (p3-p2) sqrt(a4) < 1/7 on the wall a2 = a3 ==")
 worst = 0
 for th in np.linspace(0, math.pi / 3 - 1e-3, 7):
     L = L_th(th)
@@ -221,10 +235,11 @@ for th in np.linspace(0, math.pi / 3 - 1e-3, 7):
         lam = brentq(wall, mu, L, xtol=1e-12)
         gap = (r_th(th, lam) - (S3 * math.cos(th) + math.sin(th))) * math.sqrt(fdec(th, mu))
         worst = max(worst, gap)
-        ok_ = lam / L > S3 / 2
-        if not ok_:
-            FAILS.append("lambda/L > sqrt(3)/2")
-ok("max gap < 1/4", worst < 1 / 4, "max sampled gap %.4f (bound %.4f)" % (worst, 1 / 4))
+        loss = m(2, th, lam)
+        if not (L/lam < 17/15 and loss <= A0*lam**2/3
+                and m(2, th, L) + 1e-12 >= (L/lam)**(8/7)*loss):
+            FAILS.append(("wall estimates", th, lam, mu))
+ok("max gap < 1/7", worst < 1 / 7, "max sampled gap %.4f (bound %.4f)" % (worst, 1 / 7))
 
 print("\nTOTAL FAILURES:", len(FAILS), FAILS)
 
