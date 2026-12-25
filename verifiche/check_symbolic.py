@@ -43,28 +43,32 @@ A = [ai + sp.pi/6 for ai in (a1, a2, a3)]
 ok("eq:BsumK  2 prod sin A_i = 1/2 sum sin(2A_i)",
    sp.simplify(sp.expand_trig(2*sp.sin(A[0])*sp.sin(A[1])*sp.sin(A[2]) - sum(sp.sin(2*Ai) for Ai in A)/2)) == 0)
 
-# --- Lemma 4.? decoration dilation: orbit sum, H, N, factorization
-r, c, phi = sp.symbols('r c phi', real=True)
-D = 1 + r**6 - 2*c*r**3
-Apoly = 1 + 4*r**2 + 9*r**4 + 4*r**6 + r**8 + 4*c*r**3 + 4*c*r**5
-H = 3*Apoly/D**2
-# numeric check of orbit identity
-import math, random
-mx = 0
-for _ in range(200):
-    rv, ph = random.uniform(0, .5), random.uniform(-math.pi, math.pi)
-    lhs_ = sum(abs(1 - rv*complex(math.cos(ph + 2*math.pi*k/3), math.sin(ph + 2*math.pi*k/3)))**-4 for k in range(3))
-    rhs_ = float(H.subs({r: rv, c: math.cos(3*ph)}))
-    mx = max(mx, abs(lhs_ - rhs_)/rhs_)
-ok("orbit sum = H(r, cos 3phi)  (200 random pts)", mx < 1e-12)
-Npoly = sp.expand(sp.cancel(D**3*(H + 8*r*sp.diff(H, r))/3))
-dN = 2*r**3*(97 + 206*r**2 + 135*r**4 - 146*r**6 - 127*r**8 + 184*c*r**3 + 56*c*r**5)
-ok("d_c N formula", sp.expand(sp.diff(Npoly, c) - dN) == 0)
-Q = 1 + 2*r + 69*r**2 - 61*r**3 - 29*r**4 - 219*r**5 - 62*r**6 - 31*r**7
-ok("N(r,-1) = (1+r)(1-r+r^2)^3 Q(r)", sp.expand(Npoly.subs(c, -1) - (1 + r)*(1 - r + r**2)**3*Q) == 0)
-ok("97-184/8-56/32-146/64-127/256 = 17785/256", Fr(97) - Fr(184, 8) - Fr(56, 32) - Fr(146, 64) - Fr(127, 256) == Fr(17785, 256))
-# is N linear in c? (needed for N >= N(r,-1) argument only via d_c N > 0, fine either way)
-print("     deg_c N =", sp.degree(Npoly, c))
+# --- Quadratic growth of the decoration area
+r, x = sp.symbols("r x", real=True)
+a, d = 1-r**2, 1+r**2-2*r*x
+def weight(y):
+    return 1/y + a/y**2 + a**2/y**3
+
+ok("radial derivative identity", sp.cancel(sp.diff(d**-2, r)
+   - 4*(x-r+2*r*(x-r)**2*weight(d))/a**3) == 0)
+ok("orbit weight at maximal distance",
+   sp.cancel(weight((1+r)**2) - (3+r**2)/(1+r)**4) == 0)
+xs = [x, (-x+s3*sp.sqrt(1-x**2))/2, (-x-s3*sp.sqrt(1-x**2))/2]
+ok("threefold rotation moments", sum(xs) == 0 and
+   sp.expand(sum((v-r)**2 for v in xs)/3 - r**2) == sp.Rational(1,2))
+ok("quadratic orbit bound", sp.expand(3*(1+2*r**2)-2*(1+r)**2) == sp.expand((1-2*r)**2))
+scale = sp.Symbol("scale", positive=True)
+G_rad = 2*(3+r**2)/(3*(1+r)**2)-1
+rho_p = sp.Symbol("rho_p", positive=True)
+kernel = sp.Function("kernel")
+polar = sp.diff(rho_p*kernel(scale*rho_p), scale).subs(rho_p, r/scale)/scale
+ok("polar derivative weight", sp.simplify(polar - r**2*kernel(r).diff(r)/scale**3) == 0)
+line = sp.Rational(2,3) - sp.Rational(3,2)*r
+Phi_rad = sp.Rational(2,3)*r**4*(1-2*r)/(1-r**2)**2
+ok("radial tangent", sp.cancel(G_rad-line-(3*r-1)**2*(r+2)/(6*(1+r)**2)) == 0)
+ok("radial primitive", sp.cancel(Phi_rad.diff(r)
+   - 4*r**3/(1-r**2)**3*(line-r*(1-2*r**2)/6)) == 0)
+ok("primitive endpoints", Phi_rad.subs(r,0) == Phi_rad.subs(r,sp.Rational(1,2)) == 0)
 
 # --- lossbound: derivative numerator of 6r^3/((1+r+r^2)(1+2r^2))
 R6 = 6*r**3/((1 + r + r**2)*(1 + 2*r**2))
@@ -110,9 +114,7 @@ ok("r_theta(sqrt3/2) = (1+2cos)/sqrt3", sp.simplify((1/s + 2*sp.cos(th)/s3 - 2*s
 # --- pressure gap arithmetic
 q = Fr(6, 7)
 ok("(1/q-1)+(2/3)(1-q)(3/4) = 5/21", (1/q - 1) + Fr(2, 3)*(1 - q)*Fr(3, 4) == Fr(5, 21))
-ok("7^15 > 2^31 3^7", 7**15 > 2**31*3**7)
-print("     7^15/(2^31 3^7) =", 7**15/(2**31*3**7))
-ok("(3/4)^(8/15) > 6/7 numerically", (3/4)**(8/15) > 6/7)
+ok("sqrt(3)/2 > 6/7", Fr(3, 4) > Fr(6, 7)**2)
 expr = sp.sqrt(sp.pi/2 + 1/s3)*5*(s3 + 1)/(68 + 5*s3)
 print("     sqrt(C3)*5(sqrt3+1)/(68+5sqrt3) =", sp.N(expr), " vs 4/15 =", 4/15)
 ok("286/133 < 484/225", Fr(286, 133) < Fr(484, 225))
@@ -156,8 +158,6 @@ l2, u2 = Fr(140, 99), Fr(99, 70)
 l3, u3, u5 = Fr(19, 11), Fr(26, 15), Fr(161, 72)
 ok("radical bounds", l2**2 < 2 < u2**2 and l3**2 < 3 < u3**2 and u5**2 > 5)
 ok("loss bound at r=1/2", Fr(1,48) + Fr(1,21) == Fr(23,336) == Fr(23,56)/6)
-ok("Q lower bound on [0,1/2]", 69 - sum(Fr(v, 2**k) for k,v in
-   enumerate([61,29,219,62,31], 1)) == -Fr(31,32) and 2-Fr(31,32) > 0)
 ok("pressure gap factors", pu/2 + 1/l3 == Fr(286,133) < Fr(22,15)**2
    and u3 < Fr(7,4) and 5*(Fr(7,4)+1)/(68+5*Fr(7,4)) == Fr(55,307))
 A_hi, C_lo, C_hi = (pu-l3)/2, 2*pl/3+l3/4, 2*pu/3+u3/4

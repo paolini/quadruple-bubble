@@ -27,8 +27,9 @@ to check the following calculations.
   `f1f2+f2f3+f3f1 = 3√3 f̄-2` and `2∏sin A_i = ½∑sin 2A_i`,
   the formula for `K''` in terms of `N(2a)`, the derivatives of `N`,
   and the value `K(π/6)=A0`.
-- The decoration dilation estimate uses the orbit sum `H(r, cos 3φ)`,
-  the formula for `∂_c N`, and the factorization of `N(r,-1)`.
+- The quadratic growth estimate uses the radial derivative identity,
+  the first two moments over three rotations, the tangent line bound,
+  and the derivative of the radial primitive.
 - The area loss bound uses the numerator of the derivative, the constants
   `2/7`, `23/56`, and `5/28`, and the formula for `G'`.
 - The triangular cut construction and signed curvature monotonicity use
@@ -52,7 +53,9 @@ These tests provide numerical evidence and do not replace the proofs.
   compared with the theoretical upper bound `23/56 ≈ 0.41`.
 - Check the threshold identity `B2 = f(L) + m2(L)`.
 - Check the decoration dilation estimate. The smallest observed value of
-  `s f'/f` was about 2.00, above the lower bound `15/8`.
+  `s f'/f` was about 2.0023, above the lower bound `2`.
+  The script also tests the radial primitive estimate and the integrated
+  three-ray bound for 10 radii and 21 angles.
 - Reconstruct the sandwich with areas `(4,3,2,1)` and check the rounded
   values in the figure caption.
 - Test pressure ordering, saturation bounds, `K_i`, and transfer drift

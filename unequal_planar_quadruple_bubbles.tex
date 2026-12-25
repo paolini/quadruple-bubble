@@ -245,7 +245,7 @@ normalized chart of \cref{sec:geometry}, a sandwich is described by an
 angle $\theta$ and by the sizes of the decorations of its two triangular
 chambers; let $t(\theta,s)$ be the area of the triangular chamber whose
 decoration has size $s$ (\cref{cor:areas}). This full decoration area
-satisfies $s\partial_s t(\theta,s)>(15/8)t(\theta,s)$ in the range needed for
+satisfies $s\partial_s t(\theta,s)>2t(\theta,s)$ by \cref{decoration-dilation} in the range needed for
 ordered sandwiches, and this bounds the jump between the quadrangular and
 triangular pressures by $(4/15)/\sqrt{a_4}$ (\cref{pressure-gap}). Hence
 $J$, corrected by $\frac{4}{15}(a_i/2)^{-1/2}$ times the smallest recipient area
@@ -551,6 +551,133 @@ setting described at the beginning of this subsection it is a stationary
 planar cluster.
 
 For $s>0$ let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$.  Its vertices lie at distance $s/\sqrt3$ from $0$, and each side is an arc of radius $s$ centred at the opposite vertex.  Two elementary facts will be used repeatedly.  At each vertex, the outward radial ray is the exterior angle bisector and forms an angle $2\pi/3$ with each of the two inward side tangents.  And $R_s$ is strictly star-shaped with respect to $0$: $z\cdot\nu>0$ on $\partial R_s$.
+
+The following area estimate uses only the threefold symmetry and
+star-shapedness of the Reuleaux triangle, together with a bound on
+its circumradius.
+
+\begin{lemma}[Quadratic area growth under M\"obius transformations]
+\label{mobius-area-growth}
+Let $\Omega\subset B_1(0)$ be a domain star-shaped with respect to the
+origin and invariant under rotation by $2\pi/3$. Let $M$ be a
+M\"obius transformation whose pole has modulus one. Then
+\[
+ s\longmapsto\frac{|M(s\Omega)|}{s^2}
+\]
+has strictly positive derivative for $0<s\le1/2$.
+\end{lemma}
+\begin{proof}
+Write the pole as $e^{i\theta}$. By the Jacobian formula above,
+$|M'(z)|^2=|M'(0)|^2|1-e^{-i\theta}z|^{-4}$. Writing $z=x+iy$, we obtain
+\[
+ F(s):=\frac{|M(s\Omega)|}{s^2|M'(0)|^2}
+ =\iint_\Omega |1-se^{-i\theta}z|^{-4}\,dx\,dy.
+\]
+In the proof of \cite[Lemma~3.7]{PaoliniTortorelli2020}, Paolini and
+Tortorelli compare the area distortion at pairs of points related by
+reflection. Here we use the same idea with rotations, averaging the
+normalized area distortion over triples of points on rays separated
+by angles of $2\pi/3$. In our case, the contribution of each triple
+of rays to $F'(s)$ becomes strictly positive after radial integration.
+Write $z=\rho e^{i\alpha}$, $r=s\rho$ and
+$\varphi=\alpha-\theta$. In polar coordinates the normalized area
+element in the integral for $F(s)$ is
+\[
+ |1-se^{-i\theta}z|^{-4}\,dx\,dy
+ =|1-re^{i\varphi}|^{-4}\,\rho\,d\rho\,d\alpha.
+\]
+Let $\omega=e^{2\pi i/3}$. At $\omega^k z$ the distortion factor is
+$d_k^{-2}$, where
+\[
+ d_k=|1-\omega^k r e^{i\varphi}|^2=1+r^2-2rx_k,\qquad
+ x_k=\cos(\varphi+2\pi k/3),\quad k=0,1,2.
+\]
+The rotations preserve both $\Omega$ and $\rho\,d\rho\,d\alpha$.
+Thus each of the three factors gives the same integral over $\Omega$,
+so we may replace the normalized area element by its average
+\[
+ H(r,\varphi)\,\rho\,d\rho\,d\alpha,\qquad
+ H(r,\varphi):=\frac13\sum_{k=0}^2 d_k^{-2}.
+\]
+Since $\Omega$ is star-shaped,
+its intersection with the ray of angle $\alpha$ is given by
+$0\le\rho<g(\alpha)$ for some $0<g(\alpha)\le1$. Thus
+\[
+ F(s)=\int_0^{2\pi}\int_0^{g(\alpha)}
+ H(s\rho,\alpha-\theta)\,\rho\,d\rho\,d\alpha.
+\]
+We have $r\le s\le1/2$, so $d_k\ge(1-r)^2\ge1/4$.
+Differentiating under the integral and then substituting $r=s\rho$ gives
+\[
+ F'(s)=\frac1{s^3}\int_0^{2\pi}\int_0^{s g(\alpha)}
+ r^2\partial_r H(r,\alpha-\theta)\,dr\,d\alpha.
+\]
+
+To bound the radial derivative, put $a=1-r^2$ and
+$W(d)=d^{-1}+ad^{-2}+a^2d^{-3}$.
+Since $a-d_k=2r(x_k-r)$, factoring $a^3-d_k^3$ gives
+\[
+ \partial_r(d_k^{-2})=\frac{4(x_k-r)}{d_k^3}
+ =\frac4{a^3}\bigl[x_k-r+2r(x_k-r)^2W(d_k)\bigr].
+\]
+The coefficient of $W(d_k)$ is nonnegative, and
+\[
+ W(d_k)\ge W((1+r)^2)=\frac{3+r^2}{(1+r)^4}.
+\]
+Averaging over the three directions and using
+$\sum_k x_k=0$ and $\sum_k x_k^2=3/2$, we obtain
+\[
+ \partial_r H(r,\varphi)
+ \ge\frac{4r}{(1-r^2)^3}
+ \left(\frac{(1+2r^2)(3+r^2)}{(1+r)^4}-1\right)
+ \ge\frac{4r}{(1-r^2)^3}G(r),
+\]
+where
+\[
+ G(r)=\frac{2(3+r^2)}{3(1+r)^2}-1.
+\]
+The last inequality follows from $3(1+2r^2)-2(1+r)^2=(1-2r)^2$.
+
+Although $G$ changes sign, we can integrate a linear lower bound.
+Indeed, the tangent line to $G$ at $r=1/3$ satisfies
+\begin{equation}\label{eq:radial-tangent}
+ G(r)-\left(\frac23-\frac32r\right)
+ =\frac{(3r-1)^2(r+2)}{6(1+r)^2}\ge0.
+\end{equation}
+To obtain a lower bound with a nonnegative primitive on $[0,1/2]$,
+put
+\[
+ \Phi(r)=\frac23\frac{r^4(1-2r)}{(1-r^2)^2}.
+\]
+Differentiation gives
+\begin{equation}\label{eq:radial-primitive}
+ \Phi'(r)=\frac{4r^3}{(1-r^2)^3}
+ \left(\frac23-\frac32r-\frac{r(1-2r^2)}6\right).
+\end{equation}
+Since $1-2r^2\ge1/2$, we have $r^2\partial_r H(r,\varphi)>\Phi'(r)$
+for $0<r\le1/2$. Consequently, for every $0<b\le1/2$,
+\[
+ \int_0^b r^2\partial_r H(r,\varphi)\,dr>\Phi(b)-\Phi(0)=\Phi(b)\ge0.
+\]
+Taking $b=s g(\alpha)$ proves that $F'(s)>0$.
+\end{proof}
+
+\begin{corollary}[Quadratic growth of the decoration area]
+\label{decoration-dilation}
+Let $R_s=sR_1$ be the Reuleaux triangle of width $s$ centred at the
+origin, and let $M$ be a M\"obius transformation whose pole has
+modulus one. Then $s\mapsto |M(R_s)|/s^2$ has strictly positive
+derivative for $0<s\le\sqrt3/2$.
+\end{corollary}
+\begin{proof}
+The interior $\Omega$ of $\sqrt3 R_1$ lies in $B_1(0)$, is star-shaped
+with respect to the origin and is invariant under rotation by $2\pi/3$.
+Putting $u=s/\sqrt3$ and ignoring boundaries of zero area, we have
+\[
+ \frac{|M(R_s)|}{s^2}=\frac13\frac{|M(u\Omega)|}{u^2}.
+\]
+Apply \cref{mobius-area-growth} with $0<u\le1/2$.
+\end{proof}
 
 \begin{lemma}[Reuleaux normalization of a circular triangle]\label{lem:reuleaux-normalization}
 Let $T$ be a circular triangle.
@@ -2106,6 +2233,124 @@ The first-rank assertion follows from the disk bound. This proves all
 four inequalities without any radius-monotonicity assumption.
 \end{proof}
 
+\subsection{An analytic estimate at the middle ordering wall}
+\label{wall}
+
+Our goal is to prove that $(p_3-p_2)\sqrt{a_4}<4/15$ on the middle
+ordering wall $a_1\ge a_2=a_3\ge a_4>0$, thereby controlling the jump
+of the gradient of $J$ when chambers $2$ and $3$ exchange roles.
+Recall from \cref{cor:areas} that the area of a decoration of width $s$ is
+\[
+ t(\theta,s):=|\Psi_\theta(R_s)|,\qquad \Psi_\theta(z)=\frac{1}{z-e^{i\theta}}.
+\]
+
+\begin{proposition}[An analytic bound on the middle-wall pressure gap]
+\label{pressure-gap}
+On the middle ordering wall $a_1\ge a_2=a_3\ge a_4>0$,
+\[
+ (p_3-p_2)\sqrt{a_4}<\frac{4}{15}.
+\]
+\end{proposition}
+\begin{proof}
+The product $(p_3-p_2)\sqrt{a_4}$ is invariant under dilations,
+so we may take $k=1$ in the parametrization of \cref{prop:sandwich-chart}
+and write
+\[
+ \vec S(\vec a)=\Psi_\theta(\vec F(\lambda,\mu)).
+\]
+Here $e^{i\theta}$ is the pole of the map, and $\lambda$ and $\mu$ are
+the widths of the Reuleaux triangles used to decorate the two junctions
+of the underlying double bubble, giving chambers $3$ and $4$, respectively.
+By \cref{lem:chart-order}, $0\le\theta<\pi/3$ and $0<\mu\le\lambda$.
+
+Recall that a decoration of width $s$ takes
+area $\Delta a_j(\theta,s)$ from chamber $j$ of the double bubble,
+including the exterior for $j=0$. The resulting triangular chamber has area
+\[
+ t(\theta,s)=\sum_{j=0}^2\Delta a_j(\theta,s).
+\]
+As shown in the proof of \cref{cor:areas}, the isometry
+$\Psi_\theta\circ\iota\circ\Psi_\theta^{-1}$ exchanges the two junctions
+of the double bubble. Thus the same function $t$ gives both areas:
+\[
+ a_3=|\Psi_\theta(R_\lambda)|=t(\theta,\lambda),\qquad
+ a_4=|\Psi_\theta(\iota(R_\mu))|=t(\theta,\mu).
+\]
+
+For fixed $\theta$, let $s_\theta$ be the unique value of $\lambda$
+for which $p_3=p_2$, that is, $p(\theta,s_\theta)=p_2$.
+By \cref{threshold-decoration}, the original width satisfies
+$\lambda<s_\theta\le\sqrt3/2$. Remove chamber $4$ and increase
+the width of the other decoration from $\lambda$ to $s_\theta$.
+In the resulting standard triple bubble, chambers $2$ and $3$ have
+equal pressures and hence equal areas by \cref{lem:triple-order}.
+Write $L=s_\theta$ and let $A_2^0$ denote the area of chamber $2$
+before either decoration. Expressing $A_2^0$ first in the triple bubble
+and then in the original sandwich, where $a_2=a_3$, gives
+\[
+ A_2^0=t(\theta,L)+\Delta a_2(\theta,L)
+     =t(\theta,\lambda)+\Delta a_2(\theta,\lambda)+\Delta a_2(\theta,\mu).
+\]
+Sector reflections imply
+\begin{equation}\label{least-sector}
+ \Delta a_2(\theta,s)\le\min\{\Delta a_0(\theta,s),\Delta a_1(\theta,s)\},
+ \qquad \Delta a_2(\theta,s)\le\frac13t(\theta,s).
+\end{equation}
+Indeed, conjugation maps the lower sector onto the upper one and brings
+its points closer to $e^{i\theta}$ when $\theta\ge0$. Reflection in the
+line of argument $-\pi/3$ maps the lower sector onto the exterior sector
+and has the same distance-decreasing property for
+$0\le\theta<\pi/3$.  These reflections preserve $R_s$, and the area
+density is $|z-e^{i\theta}|^{-4}$.
+Since $\Delta a_2$ is strictly increasing with $s$, the displayed wall relation
+and $\mu\le\lambda<L$ show
+\[
+ t(\theta,L)<t(\theta,\lambda)+\Delta a_2(\theta,\lambda)
+ \le\frac43 t(\theta,\lambda).
+\]
+Since $\lambda<L\le\sqrt3/2$ and the pole of $\Psi_\theta$ has
+modulus one, \cref{decoration-dilation} applied to $M=\Psi_\theta$ gives
+\[
+ \left(\frac{\lambda}{L}\right)^2
+ >\frac{t(\theta,\lambda)}{t(\theta,L)}>\frac34.
+\]
+Thus $\lambda/L>\sqrt3/2$, and we may use the simpler rational bound
+$\lambda/L>6/7$ because
+\begin{equation}\label{eq:threshold-ratio}
+ \frac34>\left(\frac67\right)^2.
+\end{equation}
+
+Put $q=6/7$. Since
+$p(\theta,s)=s^{-1}+2\cos\theta/\sqrt3-2s/3$ is decreasing,
+\[
+ \frac{p_3}{p_2}
+ <1+\frac{(1/q-1)+(2/3)(1-q)L^2}{p_2L}
+ \le1+\frac{5/21}{(3\sqrt3-3)/2}
+ =1+\frac{5(\sqrt3+1)}{63}=:\rho.
+\]
+Here $L^2\le3/4$, $p_2\ge\sqrt3$, and
+$L\ge(3-\sqrt3)/2$ were used.  The rank estimate in \cref{saturation} gives
+\[
+ a_4\le a_3<\frac{C_3}{p_3^2},\qquad
+ C_3=\frac\pi2+\frac1{\sqrt3}.
+\]
+Consequently
+\[
+ (p_3-p_2)\sqrt{a_4}
+ <\sqrt{C_3}\,\frac{5(\sqrt3+1)}{68+5\sqrt3}.
+\]
+For an explicit rational comparison, use
+$\pi<22/7$ and $19/11<\sqrt3<7/4$ to obtain
+\begin{equation}\label{eq:pressure-gap-factors}
+ C_3<\frac{286}{133}<\frac{484}{225},\qquad
+ \frac{5(\sqrt3+1)}{68+5\sqrt3}<\frac{55}{307}.
+\end{equation}
+Thus the last bound is smaller than
+\begin{equation}\label{eq:pressure-gap-constants}
+ \frac{22}{15}\frac{55}{307}=\frac{242}{921}<\frac4{15}.
+\end{equation}
+\end{proof}
+
 \subsection{A uniform lower-dimensional boundary estimate}\label{boundary}
 \begin{lemma}[Uniform triple-bubble boundary estimate]\label{boundary-lemma}
 For an ordered positive area vector $a_1\ge a_2\ge a_3\ge a_4$, one has
@@ -2771,28 +3016,31 @@ Sum over $j=0,\ldots,4$ and apply the planar
 isoperimetric inequality to $C$.
 \end{proof}
 
-Under the hypotheses of \cref{interfaces}, all deficits
-$\Delta_i^j(\vec a^*,x)$ are nonnegative. Fix $j\in\{1,2,3,4\}$. If $a_i^*>a_j^*$ and
-$0<x<a_i^*-a_j^*$, the transferred pair is a strict convex combination of
-$(a_i^*,a_j^*)$ and $(a_j^*,a_i^*)$, so symmetry and strict concavity of $J$
-give $\Delta_i^j(\vec a^*,x)<0$. Thus
+For $\vec a\in(0,\infty)^4$ and $i\in\{1,2,3,4\}$, set
 \[
- x\ge(a_i^*-a_j^*)_+,\qquad a_j^*\ge a_i^*-x\ge a_i^*/2\quad(j\ne i).
+ D_i(\vec a)=\sum_{j=0}^4\Delta_i^j(\vec a,a_i/2).
 \]
 
 \begin{proposition}[Necessary half-component inequality]
 \label{half}
-Set
-\[
- D_i(\vec a)=\sum_{j=0}^4\Delta_i^j(\vec a,a_i/2).
-\]
-For every disconnected chamber $E_i^*$, we have
+Suppose that $E_i^*$ is disconnected for some $i\in\{1,2,3,4\}$. Then
 \begin{equation}\label{necessary-half}
- D_i(\vec a^*)\ge\frac{\sqrt{2\pi a_i^*}}{\nu^*},
- \qquad a_j^*\ge a_i^*/2\quad(j\ne i).
+ D_i(\vec a^*)\ge\frac{\sqrt{2\pi a_i^*}}{\nu^*}
+ \qquad\text{and}\qquad a_j^*\ge a_i^*/2
+ \quad\text{for every }j\in\{1,2,3,4\}\setminus\{i\}.
 \end{equation}
 \end{proposition}
 \begin{proof}
+Choose a connected component $C$ of $E_i^*$ with $0<x=|C|\le a_i^*/2$.
+By \cref{interfaces}, all deficits $\Delta_i^j(\vec a^*,x)$ are nonnegative.
+Fix $j\in\{1,2,3,4\}\setminus\{i\}$. If $x<a_i^*-a_j^*$, then
+$(a_i^*-x,a_j^*+x)$ is a strict convex combination of $(a_i^*,a_j^*)$
+and $(a_j^*,a_i^*)$. By symmetry and strict concavity of $J$, this
+would give $\Delta_i^j(\vec a^*,x)<0$. Hence
+\[
+ a_j^*\ge a_i^*-x\ge a_i^*/2.
+\]
+
 Global concavity of $J$ makes every function $t\mapsto\Delta_i^j(\vec a^*,t)$ convex,
 and $\Delta_i^j(\vec a^*,0)=0$. Hence
 \[
@@ -2807,170 +3055,19 @@ Substitute in \eqref{summed} to obtain
 No differentiability at ordering walls is used here.
 \end{proof}
 
-\subsection{An analytic estimate at the middle ordering wall}
-\label{wall}
-
-The estimate in this subsection controls the jump of the gradient of $J$
-when a quadrangular and a triangular chamber exchange their roles.
-Work at scale one in the decoration chart. Write $0\le\theta<\pi/3$,
-$0<\mu\le\lambda$, and recall that $t(\theta,s)=\sum_{k=0}^2\Delta a_k(\theta,s)$.
-The threshold size and identity from \cref{threshold-decoration}
-will be used throughout the argument below.
-
-\begin{lemma}[A dilation bound for the full decoration]
-\label{decoration-dilation}
-For each $|\theta|<\pi/3$, the function
-\[
- s\longmapsto s^{-15/8}t(\theta,s)
-\]
-is strictly increasing on $0<s\le\sqrt3/2$.
-\end{lemma}
-\begin{proof}
-Put $\omega=e^{2\pi i/3}$.  The source Reuleaux triangle $R_1$ is
-invariant under multiplication by $\omega$ and is contained in the disk
-of radius $1/\sqrt3$.  For $0\le r\le1/2$ and $-1\le c\le1$, set
-\[
- D=1+r^6-2cr^3,\qquad
- A=1+4r^2+9r^4+4r^6+r^8+4cr^3+4cr^5,
- \qquad H(r,c)=\frac{3A}{D^2}.
-\]
-For $d_k=|1-r e^{i(\varphi+2\pi k/3)}|^2$, the elementary
-symmetric polynomials are
-\[
- e_1=3(1+r^2),\qquad e_2=3(1+r^2+r^4),\qquad e_3=D.
-\]
-Thus $\sum d_k^{-2}=(e_2^2-2e_1e_3)/e_3^2$, which gives
-\[
- \sum_{k=0}^2|1-r e^{i(\varphi+2\pi k/3)}|^{-4}
- =H(r,\cos3\varphi).
-\]
-We shall show
-\begin{equation}\label{orbit-dilation}
- H+8r\partial_rH>0\qquad(0\le r\le1/2,\ -1\le c\le1).
-\end{equation}
-Write $N=D^3(H+8r\partial_rH)/3$.  Differentiation gives
-\[
- \partial_cN=2r^3\bigl(
- 97+206r^2+135r^4-146r^6-127r^8
-       +184cr^3+56cr^5\bigr).
-\]
-The expression in parentheses is at least
-\begin{equation}\label{eq:orbit-constant}
- 97-\frac{184}{8}-\frac{56}{32}
-       -\frac{146}{64}-\frac{127}{256}
- =\frac{17785}{256}>0.
-\end{equation}
-Since $N$ is a polynomial in $c$ (of degree two) with $\partial_cN>0$ on
-$[-1,1]$, we get $N(r,c)\ge N(r,-1)$, and direct factorization gives
-\begin{align*}
- N(r,-1)&=(1+r)(1-r+r^2)^3Q(r),\\
- Q(r)&=1+2r+69r^2-61r^3-29r^4-219r^5-62r^6-31r^7.
-\end{align*}
-Since $r\le1/2$,
-\begin{equation}\label{eq:orbit-quadratic}
- Q(r)\ge1+2r-\frac{31}{32}r^2\ge1>0,
-\end{equation}
-the middle quadratic being increasing on $[0,1/2]$. Also $D\ge(1-r^3)^2>0$.  This proves
-\eqref{orbit-dilation}.
-
-Area transformation and the threefold symmetry yield
-\[
- t(\theta,s)=\frac{s^2}{3}\iint_{R_1}
- H\bigl(s|z|,\cos(3(\arg z-\theta))\bigr)\,dx\,dy.
-\]
-For $s\le\sqrt3/2$ all radii in this integral are at most $1/2$.
-Differentiating under the integral sign therefore gives
-\[
- s \partial_s t(\theta,s)-\frac{15}{8}t(\theta,s)
- =\frac{s^2}{24}\iint_{R_1}(H+8r\partial_rH)\,dx\,dy>0.
-\]
-This is the asserted strict monotonicity.
-\end{proof}
-
-\begin{proposition}[An analytic bound on the middle-wall pressure gap]
-\label{pressure-gap}
-On the middle ordering wall $a_1\ge a_2=a_3\ge a_4>0$,
-\[
- (p_3-p_2)\sqrt{a_4}<\frac{4}{15}.
-\]
-\end{proposition}
-\begin{proof}
-Use the scale-one decoration chart, with $0\le\theta<\pi/3$,
-$0<\mu\le\lambda<s_\theta\le\sqrt3/2$, and write $L=s_\theta$.
-The threshold triple and the wall relation give
-\[
- A_2^0=t(\theta,L)+\Delta a_2(\theta,L)
-     =t(\theta,\lambda)+\Delta a_2(\theta,\lambda)+\Delta a_2(\theta,\mu).
-\]
-Sector reflections imply
-\begin{equation}\label{least-sector}
- \Delta a_2(\theta,s)\le\min\{\Delta a_0(\theta,s),\Delta a_1(\theta,s)\},
- \qquad \Delta a_2(\theta,s)\le\frac13t(\theta,s).
-\end{equation}
-Indeed, conjugation maps the lower sector onto the upper one and brings
-its points closer to $e^{i\theta}$ when $\theta\ge0$. Reflection in the
-line of argument $-\pi/3$ maps the lower sector onto the exterior sector
-and has the same distance-decreasing property for
-$0\le\theta<\pi/3$.  These reflections preserve $R_s$, and the area
-density is $|z-e^{i\theta}|^{-4}$.
-Since $\Delta a_2$ is strictly increasing with $s$, the displayed wall relation
-and $\mu\le\lambda<L$ show
-\[
- t(\theta,L)<t(\theta,\lambda)+\Delta a_2(\theta,\lambda)
- \le\frac43 t(\theta,\lambda).
-\]
-The dilation bound gives
-\[
- \left(\frac\lambda L\right)^{15/8}
- >\frac{t(\theta,\lambda)}{t(\theta,L)}>\frac34,
- \qquad
- \frac\lambda L>\left(\frac34\right)^{8/15}>\frac67.
-\]
-The last strict inequality is the exact integer comparison
-\begin{equation}\label{eq:threshold-power}
- 7^{15}>2^{31}3^7.
-\end{equation}
-
-Put $q=6/7$. Since
-$p(\theta,s)=s^{-1}+2\cos\theta/\sqrt3-2s/3$ is decreasing,
-\[
- \frac{p_3}{p_2}
- <1+\frac{(1/q-1)+(2/3)(1-q)L^2}{p_2L}
- \le1+\frac{5/21}{(3\sqrt3-3)/2}
- =1+\frac{5(\sqrt3+1)}{63}=:\rho.
-\]
-Here $L^2\le3/4$, $p_2\ge\sqrt3$, and
-$L\ge(3-\sqrt3)/2$ were used.  The rank estimate in \cref{saturation} gives
-\[
- a_4\le a_3<\frac{C_3}{p_3^2},\qquad
- C_3=\frac\pi2+\frac1{\sqrt3}.
-\]
-Consequently
-\[
- (p_3-p_2)\sqrt{a_4}
- <\sqrt{C_3}\,\frac{5(\sqrt3+1)}{68+5\sqrt3}.
-\]
-For an explicit rational comparison, use
-$\pi<22/7$ and $19/11<\sqrt3<7/4$ to obtain
-\begin{equation}\label{eq:pressure-gap-factors}
- C_3<\frac{286}{133}<\frac{484}{225},\qquad
- \frac{5(\sqrt3+1)}{68+5\sqrt3}<\frac{55}{307}.
-\end{equation}
-Thus the last bound is smaller than
-\begin{equation}\label{eq:pressure-gap-constants}
- \frac{22}{15}\frac{55}{307}=\frac{242}{921}<\frac4{15}.
-\end{equation}
-\end{proof}
-
 \subsection{A globally convex correction of the sorted profile}
 \label{convexity}
 
-Fix a donor area $c>0$ and regard
+To contradict \eqref{necessary-half}, we seek an upper bound for
+$D_i(\vec a)$ when $a_i=2c$ and all other areas are at least $c$.
+After transferring half the area of chamber $i$, its area is $c$.
+We therefore fix $c>0$ and consider
 \[
  J_c(\vec y)=J(c,y_1,y_2,y_3),\qquad y_j\ge c.
 \]
-The donor is a smallest triangular chamber. Although the sorted profile is
-not globally submodular, its middle-wall defect is now quantitatively bounded.
+The donor is now a smallest chamber. We use the pressure gap estimate
+of \cref{pressure-gap} to control the jump of the gradient when two
+recipient chambers exchange their triangular and quadrangular roles.
 
 \begin{lemma}[Weighted Hessian domination]
 \label{Hbound}
@@ -3271,13 +3368,14 @@ Each check prints the corresponding \LaTeX{} label on success and
 raises an exception on failure.
 
 \begin{itemize}
-\item The loss estimate and the uniform transfer bound use
-\eqref{eq:loss-constants} and \eqref{eq:uniform-transfer-constants}.
-\item The decoration estimate uses \eqref{eq:orbit-constant} and
-\eqref{eq:orbit-quadratic}. The pressure gap estimate uses
-\eqref{eq:threshold-power}, \eqref{eq:pressure-gap-factors} and
+\item The area growth lemma uses \eqref{eq:radial-tangent} and
+\eqref{eq:radial-primitive}.
+\item The loss estimate uses \eqref{eq:loss-constants}.
+The pressure gap estimate uses
+\eqref{eq:threshold-ratio}, \eqref{eq:pressure-gap-factors} and
 \eqref{eq:pressure-gap-constants}.
-\item The sharper transfer bound uses \eqref{eq:comparable-drift-constants}.
+\item The uniform transfer bound uses \eqref{eq:uniform-transfer-constants}
+and the sharper bound uses \eqref{eq:comparable-drift-constants}.
 The final comparison uses \eqref{eq:elementary-bounds},
 \eqref{eq:finite-transfer-factors}, \eqref{eq:finite-transfer-constants}
 and \eqref{eq:final-margin}.
@@ -3287,9 +3385,11 @@ For \eqref{eq:elementary-bounds}, the addition formula gives
 $\pi/4=\arctan(1/2)+\arctan(1/3)$. Truncating each alternating
 series after six and seven terms gives lower and upper bounds,
 respectively. The script checks bounds on positive square roots
-by squaring. For \eqref{eq:orbit-quadratic} it checks the coefficient
-obtained by bounding the negative terms at $r=1/2$ after factoring
-out $r^2$, and the minimum derivative of the resulting quadratic.
+by squaring. For \eqref{eq:radial-tangent} and \eqref{eq:radial-primitive},
+clearing denominators and cancelling the common factor
+$4r^3/(1-r^2)^3$ in the derivative reduces each identity to a polynomial
+identity of degree at most three. Four distinct rational arguments therefore
+suffice to verify each identity exactly.
 
 \lstinputlisting[language=Python,basicstyle=\small\ttfamily,
   columns=fullflexible,keepspaces=true,showstringspaces=false,

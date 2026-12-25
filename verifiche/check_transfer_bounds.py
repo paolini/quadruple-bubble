@@ -26,6 +26,20 @@ check("eq:elementary-bounds",
       pl < partial(6) < partial(7) < pu
       and l2**2 < 2 < u2**2 and l3**2 < 3 < u3**2 and 5 < u5**2)
 
+# Cubic identities after clearing denominators.
+points = [F(k, 6) for k in range(4)]
+def line(r):
+    return F(2, 3) - F(3, 2)*r
+
+check("eq:radial-tangent", all(
+    4*(3+r*r) - 6*(1+r)**2*(1+line(r)) == (3*r-1)**2*(r+2)
+    for r in points))
+
+# Differentiate Phi by the product rule and divide by 4r^3/(1-r^2)^3.
+check("eq:radial-primitive", all(
+    F(2, 3)*(1-2*r-r*(1-r*r)/2) == line(r)-r*(1-2*r*r)/6
+    for r in points))
+
 # Lower and upper bounds for A0 and C2.
 al, au = (pl-u3)/2, (pu-l3)/2
 cl, cu = 2*pl/3 + l3/4, 2*pu/3 + u3/4
@@ -33,14 +47,7 @@ check("eq:loss-constants", F(1, 48) + F(1, 21) == F(23, 336)
       and 6*F(23, 336) == F(23, 56) and 1-2*F(23, 56) == F(5, 28))
 check("eq:uniform-transfer-constants", max(pu, 4*cu) < 16*al)
 
-check("eq:orbit-constant",
-      97-F(184, 8)-F(56, 32)-F(146, 64)-F(127, 256)
-      == F(17785, 256) > 0)
-# Bound each negative term of (Q-1-2r)/r^2 at r = 1/2.
-coeff = [61, 29, 219, 62, 31]
-b = 69 - sum(F(v, 2**k) for k, v in enumerate(coeff, 1))
-check("eq:orbit-quadratic", b == -F(31, 32) and 2+b > 0)
-check("eq:threshold-power", 7**15 > 2**31 * 3**7)
+check("eq:threshold-ratio", F(3, 4) > F(6, 7)**2)
 
 # The rational function 5(x+1)/(68+5x) is increasing.
 x = F(7, 4)

@@ -105,14 +105,33 @@ err = max(abs(B(2, th) - fdec(th, L_th(th)) - m(2, th, L_th(th))) for th in (0.0
 ok("threshold identity at 5 angles", err < 1e-8, "max err %.2e" % err)
 
 # ---------------------------------------------------------------- dilation bound
-print("== Lemma decoration-dilation: s f' > (15/8) f on (0, sqrt3/2] ==")
+print("== Lemma decoration-dilation: s f' > 2 f on (0, sqrt3/2] ==")
 worst = math.inf
 for th in (-1.0, -0.5, 0.0, 0.4, 0.8, 1.04):
     for s in np.linspace(0.05, S3 / 2, 8):
         hs = 1e-5
         fp = (fdec(th, s + hs) - fdec(th, s - hs)) / (2 * hs)
         worst = min(worst, s * fp / fdec(th, s))
-ok("min s f'/f > 15/8", worst > 15 / 8, "min = %.4f" % worst)
+ok("min s f'/f > 2", worst > 2, "min = %.4f" % worst)
+
+# Test the integrated three-ray bound independently of the shape of R_1.
+def ray_derivative(r, cosines):
+    return sum(4*(x-r)/(1+r*r-2*r*x)**3 for x in cosines)/3
+
+def radial_bound(r):
+    G = 2*(3+r*r)/(3*(1+r)**2) - 1
+    return 4*r**3*G/(1-r*r)**3
+
+for R in np.linspace(0.05, 0.5, 10):
+    primitive = (2/3)*R**4*(1-2*R)/(1-R*R)**2
+    lower = quad(radial_bound, 0, R, **TOL)[0]
+    if not lower > primitive >= 0:
+        FAILS.append(("radial primitive estimate", R))
+    for phi in np.linspace(0, math.pi/3, 21):
+        xs = [math.cos(phi + k*2*math.pi/3) for k in range(3)]
+        actual = quad(lambda r: r*r*ray_derivative(r, xs), 0, R, **TOL)[0]
+        if actual < lower:
+            FAILS.append(("three-ray lower bound", R, phi))
 
 # ---------------------------------------------------------------- inequalities on random sandwiches
 print("== Random ordered sandwiches (scale one): ordering, saturation, K-bounds, Reuleaux ==")
@@ -202,9 +221,9 @@ for th in np.linspace(0, math.pi / 3 - 1e-3, 7):
         lam = brentq(wall, mu, L, xtol=1e-12)
         gap = (r_th(th, lam) - (S3 * math.cos(th) + math.sin(th))) * math.sqrt(fdec(th, mu))
         worst = max(worst, gap)
-        ok_ = lam / L > 6 / 7
+        ok_ = lam / L > S3 / 2
         if not ok_:
-            FAILS.append("lambda/L > 6/7")
+            FAILS.append("lambda/L > sqrt(3)/2")
 ok("max gap < 4/15", worst < 4 / 15, "max sampled gap %.4f (bound %.4f)" % (worst, 4 / 15))
 
 print("\nTOTAL FAILURES:", len(FAILS), FAILS)
