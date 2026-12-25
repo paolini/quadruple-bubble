@@ -20,6 +20,9 @@ check prints the corresponding equation label from the LaTeX source.
 
 ## Symbolic checks
 
+The symbolic checks include the Gram determinant and projected disk radius
+for the spherical models, as well as both transfer bounds for two and three areas.
+
 [check_symbolic.py](check_symbolic.py) uses SymPy and rational arithmetic
 to check the following calculations.
 

@@ -9,7 +9,19 @@ def ok(name, cond):
 
 s3 = sp.sqrt(3)
 
-# --- Thm 2.1 (Reuleaux): f_i = 2t/(1+sqrt3 t), t1t2+t2t3+t3t1=1  =>  e2(f) = 3 sqrt3 fbar - 2
+# Spherical models and finite transfers for two and three chambers.
+for N in (2, 3):
+    gram = (sp.eye(N) + sp.ones(N)) / 2
+    ok(f"simplex normals N={N}", gram.det() == sp.Rational(N+1, 2**N))
+u, v, d = sp.symbols("u v d", positive=True)
+ok("projected hemisphere radius", sp.simplify(
+    d*((u+sp.sqrt(1-d**2)/d)**2 + v**2 - 1/d**2)
+    - (d*(u**2+v**2-1)+2*u*sp.sqrt(1-d**2))) == 0)
+ok("double transfer", 4*(sp.sqrt(2)-1) < 2)
+h3 = 3*sp.sqrt(sp.Rational(4,3))-2-sp.sqrt(2)
+ok("triple transfer", sp.simplify(4*(sp.sqrt(2)-1+h3)) == 8*s3-12 < 2)
+
+# --- Reuleaux: f_i = 2t/(1+sqrt3 t), t1t2+t2t3+t3t1=1  =>  e2(f) = 3 sqrt3 fbar - 2
 t1, t2 = sp.symbols('t1 t2', positive=True)
 t3 = (1 - t1*t2)/(t1 + t2)
 f = [2*t/(1 + s3*t) for t in (t1, t2, t3)]

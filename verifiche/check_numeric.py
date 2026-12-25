@@ -1,8 +1,8 @@
 """Numerical checks of the chart-integral claims in unequal_planar_quadruple_bubbles.tex.
 
-Chart conventions (Sec. 2.3): sectors Sigma_0=(-pi/3,pi/3), Sigma_1=(pi/3,pi), Sigma_2=(-pi,-pi/3);
+Chart conventions (eq:chart-sectors): sectors G_0=(-pi/3,pi/3), G_1=(pi/3,pi), G_2=(-pi,-pi/3);
 R_s = Reuleaux triangle of width s centred at 0 with vertices on the rays pi/3, pi, -pi/3;
-area density |z - e^{i theta}|^{-4} (physical map Psi_theta(z) = 1/(z - e^{i theta}), scale kappa = 1).
+area density |z - e^{i theta}|^{-4} (physical map Psi_theta(z) = 1/(z - e^{i theta}), scale k = 1).
 """
 import math
 import random
@@ -74,7 +74,7 @@ def G(t):
     return 1 / 6 if t == 0 else (2 * t - math.sin(2 * t)) / (8 * math.sin(t) ** 3)
 
 
-# ---------------------------------------------------------------- Lemma 3.3 (lossderivative)
+# ---------------------------------------------------------------- lossderivative
 print("== Lemma lossderivative / lossbound: d/dp2 of B_1 and M_1 at fixed p1, p3 ==")
 worst_rel, worst_ratio = 0, 0
 for theta in (0.05, 0.3, 0.6, 0.9, 1.0):
