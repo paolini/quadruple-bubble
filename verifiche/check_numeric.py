@@ -208,7 +208,7 @@ for _ in range(20000):
 ok("Reuleaux-mean |T| m^2 <= A0 (20000 samples)", worst <= A0 + 1e-12, "max %.6f, A0 %.6f" % (worst, A0))
 
 # ---------------------------------------------------------------- pressure gap on the middle wall
-print("== Prop pressure-gap: (p3-p2) sqrt(a4) < 4/15 on the wall a2 = a3 ==")
+print("== Prop pressure-gap: (p3-p2) sqrt(a4) < 1/4 on the wall a2 = a3 ==")
 worst = 0
 for th in np.linspace(0, math.pi / 3 - 1e-3, 7):
     L = L_th(th)
@@ -224,7 +224,7 @@ for th in np.linspace(0, math.pi / 3 - 1e-3, 7):
         ok_ = lam / L > S3 / 2
         if not ok_:
             FAILS.append("lambda/L > sqrt(3)/2")
-ok("max gap < 4/15", worst < 4 / 15, "max sampled gap %.4f (bound %.4f)" % (worst, 4 / 15))
+ok("max gap < 1/4", worst < 1 / 4, "max sampled gap %.4f (bound %.4f)" % (worst, 1 / 4))
 
 print("\nTOTAL FAILURES:", len(FAILS), FAILS)
 

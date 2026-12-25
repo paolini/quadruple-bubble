@@ -204,8 +204,8 @@ where $\vec e_1,\dots,\vec e_4$ is the standard basis of $\mathbb R^4$, $j$ rang
 over the other three chambers and the exterior, and $\vec e_0=\mathbf 0$
 (\cref{half}). Thus $D_i(\vec a)$ is the total decrease of the profile
 under the four relabelings. The finite-transfer inequality
-(\cref{finite-transfer}) shows instead that $D_i(\vec a)<\frac{53}{15}\sqrt{a_i/2}$,
-and $53/15<2\sqrt\pi\approx3.545$ gives the contradiction.
+(\cref{finite-transfer}) gives $D_i(\vec a)<\sqrt{2\pi a_i}$,
+a contradiction.
 
 The difficulty in proving the finite-transfer inequality is that $J$ is
 not smooth where two areas cross. We call each hyperplane $a_j=a_k$
@@ -247,24 +247,25 @@ chambers; let $t(\theta,s)$ be the area of the triangular chamber whose
 decoration has size $s$ (\cref{cor:areas}). This full decoration area
 satisfies $s\partial_s t(\theta,s)>2t(\theta,s)$ by \cref{decoration-dilation} in the range needed for
 ordered sandwiches, and this bounds the jump between the quadrangular and
-triangular pressures by $(4/15)/\sqrt{a_4}$ (\cref{pressure-gap}). Hence
-$J$, corrected by $\frac{4}{15}(a_i/2)^{-1/2}$ times the smallest recipient area
+triangular pressures by $1/(4\sqrt{a_4})$ (\cref{pressure-gap}). Hence
+$J$, corrected by $\frac14(a_i/2)^{-1/2}$ times the smallest recipient area
 and by explicit square-root terms, becomes convex in the recipient areas
 (\cref{convex-barrier}), and Jensen's inequality bounds the second part
 of $D_i(\vec a)$. The price of the correction is an extra term
-$\frac{4}{15}\sqrt{a_i/2}$.
+$\frac14\sqrt{a_i/2}$.
 
 The second estimate pays this price. It concerns the transfer drift $s_i(\vec p)$, the
 rate at which perimeter decreases when one chamber loses area and each of
 the other three gains a quarter of it. Along the path from $\vec a$ to $\bar{\vec a}$ this
 is exactly the rate of decrease of $J$, so integrating it bounds the
 first part of $D_i(\vec a)$. A uniform bound on the
-drift (\cref{K}) is not enough to absorb the extra $\frac{4}{15}\sqrt{a_i/2}$.
-When a recipient has area comparable to the donor, a sharper bound holds
-(\cref{comparabledrift}), and when no recipient is comparable the
-square-root terms are small. In both cases the total is less than
-$\frac{53}{15}\sqrt{a_i/2}$. The margin is small, since
-$2\sqrt\pi-53/15>1/150$. Every estimate is proved analytically.
+drift (\cref{K}) is not enough to absorb the extra $\frac14\sqrt{a_i/2}$.
+We therefore keep track of the smallest recipient area in both estimates.
+As this area increases, the drift bound weakens but the bound on the
+square-root terms improves. Their sum is bounded by a convex function of
+the square root of the ratio of the final donor area to the smallest
+initial recipient area. Checking the two endpoints gives a total below
+$\sqrt{2\pi a_i}$. Every estimate is proved analytically.
 
 
 \section{Geometric preliminaries and the stationary model}\label{sec:geometry}
@@ -2238,7 +2239,7 @@ four inequalities without any radius-monotonicity assumption.
 \subsection{An analytic estimate at the middle ordering wall}
 \label{wall}
 
-Our goal is to prove that $(p_3-p_2)\sqrt{a_4}<4/15$ on the middle
+Our goal is to prove that $(p_3-p_2)\sqrt{a_4}<1/4$ on the middle
 ordering wall $a_1\ge a_2=a_3\ge a_4>0$, thereby controlling the jump
 of the gradient of $J$ when chambers $2$ and $3$ exchange roles.
 Recall from \cref{cor:areas} that the area of a decoration of width $s$ is
@@ -2250,7 +2251,7 @@ Recall from \cref{cor:areas} that the area of a decoration of width $s$ is
 \label{pressure-gap}
 On the middle ordering wall $a_1\ge a_2=a_3\ge a_4>0$,
 \[
- (p_3-p_2)\sqrt{a_4}<\frac{4}{15}.
+ (p_3-p_2)\sqrt{a_4}<\frac14.
 \]
 \end{proposition}
 \begin{proof}
@@ -2316,45 +2317,30 @@ modulus one, \cref{decoration-dilation} applied to $M=\Psi_\theta$ gives
  \left(\frac{\lambda}{L}\right)^2
  >\frac{t(\theta,\lambda)}{t(\theta,L)}>\frac34.
 \]
-Thus $\lambda/L>\sqrt3/2$, and we may use the simpler rational bound
-$\lambda/L>6/7$ because
-\begin{equation}\label{eq:threshold-ratio}
- \frac34>\left(\frac67\right)^2.
-\end{equation}
-For an independent verification of \eqref{eq:threshold-ratio},
-see Appendix~\ref{app:checks}.
-
-Put $q=6/7$. Since
-$p(\theta,s)=s^{-1}+2\cos\theta/\sqrt3-2s/3$ is decreasing,
+Thus $\lambda/L>\sqrt3/2$. By \cref{threshold-decoration},
+$p_2=\sqrt3\cos\theta+\sin\theta\ge\sqrt3$ and
+$(3-\sqrt3)/2\le L\le\sqrt3/2$, so $p_2L>1$ and $L/p_2\le1/2$.
+Subtracting $p_2=p(\theta,L)$ from $p_3=p(\theta,\lambda)$
+in \cref{lem:pressures} gives
 \[
- \frac{p_3}{p_2}
- <1+\frac{(1/q-1)+(2/3)(1-q)L^2}{p_2L}
- \le1+\frac{5/21}{(3\sqrt3-3)/2}
- =1+\frac{5(\sqrt3+1)}{63}=:\rho.
+ \frac{p_3-p_2}{p_2}
+ =\frac{L/\lambda-1}{p_2L}+\frac{2L}{3p_2}(1-\lambda/L)
+ <\frac2{\sqrt3}-1+\frac13\left(1-\frac{\sqrt3}2\right)
+ =\frac{\sqrt3}2-\frac23.
 \]
-Here $L^2\le3/4$, $p_2\ge\sqrt3$, and
-$L\ge(3-\sqrt3)/2$ were used.  The rank estimate in \cref{saturation} gives
-\[
- a_4\le a_3<\frac{C_3}{p_3^2},\qquad
- C_3=\frac\pi2+\frac1{\sqrt3}.
-\]
-Consequently
-\[
- (p_3-p_2)\sqrt{a_4}
- <\sqrt{C_3}\,\frac{5(\sqrt3+1)}{68+5\sqrt3}.
-\]
-For an explicit rational comparison, use
-$\pi<22/7$ and $19/11<\sqrt3<7/4$ to obtain
-\begin{equation}\label{eq:pressure-gap-factors}
- C_3<\frac{286}{133}<\frac{484}{225},\qquad
- \frac{5(\sqrt3+1)}{68+5\sqrt3}<\frac{55}{307}.
-\end{equation}
-Thus the last bound is smaller than
+We use the elementary bounds
 \begin{equation}\label{eq:pressure-gap-constants}
- \frac{22}{15}\frac{55}{307}=\frac{242}{921}<\frac4{15}.
+ \frac{\sqrt3}2-\frac23<\frac15,\qquad
+ C_3=\frac\pi2+\frac1{\sqrt3}<\frac94.
 \end{equation}
-For an independent verification of \eqref{eq:pressure-gap-factors}--\eqref{eq:pressure-gap-constants},
+For an independent verification of \eqref{eq:pressure-gap-constants},
 see Appendix~\ref{app:checks}.
+The first bound gives $p_3-p_2<p_3/6$. Since $a_4\le a_3$,
+\cref{saturation} and the second bound yield
+\[
+ (p_3-p_2)\sqrt{a_4}<\frac{p_3\sqrt{a_3}}6
+ <\frac{\sqrt{C_3}}6<\frac14.
+\]
 \end{proof}
 
 \subsection{A uniform lower-dimensional boundary estimate}\label{boundary}
@@ -2921,9 +2907,8 @@ At an ordering wall, \eqref{eq:directional-minimum} gives
 \[
  -J'(\vec a;\vec v)=\max_{\vec q\in\mathcal P(\vec a)}s_i(\vec q).
 \]
-The next lemma bounds the drift uniformly, and \cref{comparabledrift}
-improves the bound when some recipient has area comparable to that of
-the donor.
+The next lemma bounds the drift uniformly. In the proof of
+\cref{finite-transfer} we refine this bound along the transfer path.
 
 \begin{lemma}[Uniform infinitesimal transfer bound]
 \label{K}
@@ -3097,7 +3082,7 @@ $D^2J=-2H^{-1}$ and $p_i\sqrt{a_i}<\sqrt\pi$.
 
 \begin{theorem}[Convexity across all recipient role walls]
 \label{convex-barrier}
-With $\delta=4/15$, the function
+With $\delta=1/4$, the function
 \begin{equation}\label{barrier}
  F_c(\vec y)=J_c(\vec y)-2\sqrt\pi\sum_{j=1}^3\sqrt{y_j}
                  -\frac{\delta}{\sqrt c}\min_j y_j
@@ -3132,87 +3117,20 @@ to the closed domain $[c,\infty)^3$.
 \subsection{The uniform finite-transfer inequality}
 \label{finite}
 
-Put
-\[
- h(u)=4\sqrt{u+\tfrac14}-3\sqrt u-\sqrt{u+1},\qquad u\ge1,
-\]
-and define
-\begin{align}
- C_{\rm near}&=4\sqrt{C_2}(\sqrt2-1)+6\sqrt\pi\,h(1)+\tfrac4{15},
- \label{Cnear}\\
- C_{\rm far}&=8\sqrt{A_0}(\sqrt2-1)+6\sqrt\pi\,h(2)+\tfrac4{15}.
- \label{Cfar}
-\end{align}
-Both constants are strictly less than $2\sqrt\pi$. An elementary rational
-verification is given below.
-
-\begin{lemma}[A sharper drift bound when a recipient is comparable]
-\label{comparabledrift}
-Let $a_i=d>0$, and suppose that $\min_{j\ne i}a_j\le9d/4$.
-Then every compatible model pressure vector satisfies
-\begin{equation}\label{improveddrift}
- s_i(\vec p)\le\frac{\sqrt{C_2}}{2\sqrt d}.
-\end{equation}
-The estimate also holds for every convex combination of compatible
-pressures at an ordering wall.
-\end{lemma}
-\begin{proof}
-Assume the areas are sorted in decreasing order.
-The pressure ordering, the disk and
-second-rank bounds, and the average-curvature Reuleaux inequality give
-\[
- s_1(\vec p)\sqrt{a_1}\le\frac{\sqrt\pi}{4},\qquad
- s_2(\vec p)\sqrt{a_2}\le\frac{\sqrt{C_2}}2,\qquad
- s_3(\vec p)\sqrt{a_3}\le\frac{3\sqrt{A_0}}4.
-\]
-For the fourth rank, retain the term discarded in the uniform estimate:
-\begin{align*}
- 4s_4(\vec p)
- &=\frac43(3p_4-p_1-p_2)
-       -\left(p_3-\frac{p_1+p_2}{3}\right)\\
- &\le\frac{4\sqrt{A_0}}{\sqrt{a_4}}-\frac{p_3}{3}.
-\end{align*}
-The third triangular chamber has side curvatures
-$(p_3,p_3-p_1,p_3-p_2)\le(p_3,p_3,p_3)$, so signed coordinate
-monotonicity gives $a_3\ge A_0/p_3^2$. If the donor has fourth rank,
-the hypothesis is $a_3\le9a_4/4$, and therefore
-\[
- s_4(\vec p)\le\frac{\sqrt{A_0}}{\sqrt{a_4}}
-            -\frac{\sqrt{A_0}}{12\sqrt{a_3}}
- \le\frac{17\sqrt{A_0}}{18\sqrt{a_4}}.
-\]
-The required numerical comparison is
-\begin{equation}\label{eq:comparable-drift-constants}
- \max\left\{\frac{\sqrt\pi}{4},\frac{3\sqrt{A_0}}4,
- \frac{17\sqrt{A_0}}{18}\right\}<\frac{\sqrt{C_2}}2.
-\end{equation}
-For an independent verification of \eqref{eq:comparable-drift-constants},
-see Appendix~\ref{app:checks}.
-For the last and closest comparison, squaring reduces it to
-\[
- 659\sqrt3>362\pi.
-\]
-This follows from $\sqrt3>19/11$ and $\pi<22/7$, since
-$659\cdot19\cdot7=87647>87604=362\cdot22\cdot11$.
-The other two comparisons follow directly from the definitions.
-The estimate is linear in the pressure vector and hence extends to
-the generalized-gradient convex hull.
-\end{proof}
-
 \begin{theorem}[Uniform half-component inequality]
 \label{finite-transfer}
 For $a_i=2c$ and $a_j\ge c$ for every $j\ne i$,
 \begin{equation}\label{finite-bound}
  D_i(\vec a)=\sum_{j=0}^4\Delta_i^j(\vec a,c)
- <\frac{53}{15}\sqrt c<2\sqrt{\pi c}.
+ <2\sqrt{\pi c}.
 \end{equation}
 \end{theorem}
 \begin{proof}
-Relabel so that $\vec a=(2c,b_1,b_2,b_3)$, put $m=\min_jb_j$, and let
+Relabel so that $i=1$ and $\vec a=(2c,b_1,b_2,b_3)$, put $m=\min_jb_j$, and let
 \[
  \bar{\vec a}=(c,\vec b+c\mathbf 1/4).
 \]
-Since $\Delta_i^i(\vec a,c)=0$, only four transfers contribute to $D_i(\vec a)$. Their area vectors are $(c,\vec b)$ and
+Since $\Delta_1^1(\vec a,c)=0$, only four transfers contribute to $D_1(\vec a)$. Their area vectors are $(c,\vec b)$ and
 $(c,\vec b+c\vec e_j)$, $j=1,2,3$, whose mean is $\bar{\vec a}$.
 
 Along the path
@@ -3225,35 +3143,92 @@ the donor area is $d(t)=2c-t\ge c$. By \eqref{eq:directional-minimum},
  =\max_{\vec q\in\mathcal P(\vec a(t))}s_1(\vec q)
  \quad\text{for almost every }t\in(0,c).
 \]
-Suppose first that $m\le2c$. The smallest recipient area is
-$m+t/4\le9c/4\le9d(t)/4$. Lemma~\ref{comparabledrift} therefore gives
-\[
- 4J(\vec a)-4J(\bar{\vec a})
- \le4\sqrt{C_2}(\sqrt2-1)\sqrt c.
-\]
-If $m>2c$, the uniform drift bound \eqref{linear-pressure-bound} instead gives
-\[
- 4J(\vec a)-4J(\bar{\vec a})
- \le8\sqrt{A_0}(\sqrt2-1)\sqrt c.
-\]
-Both integrations are valid across ordering walls by absolute continuity.
+Put $w=\sqrt{c/m}\in(0,1]$. We will bound both the drift and the
+Jensen deficit in terms of this same parameter.
 
-Apply the convex-barrier theorem with $\delta=4/15$ to the four recipient
-vectors $\vec b,\vec b+c\vec e_1,\vec b+c\vec e_2,\vec b+c\vec e_3$. Its Jensen deficit gives
+To estimate the drift, temporarily index the chambers by decreasing
+area along the path and write $i$ for the donor's rank and $d=d(t)$.
+For each compatible pressure vector, the estimates for $K_i$ in the
+proof of \cref{K} give
+\[
+ s_i(\vec p)\sqrt d\le\frac{K_i(\vec p)\sqrt d}{4}
+ \le\frac14\max\{\sqrt\pi,2\sqrt{C_2},3\sqrt{A_0}\}
+ \qquad (i=1,2,3).
+\]
+For $i=4$, retain the term discarded in that proof. Since
+$p_1\le p_2\le p_3$, we have
+\[
+ 4s_4(\vec p)=\frac43(3p_4-p_1-p_2)
+ -\left(p_3-\frac{p_1+p_2}{3}\right)
+ \le\frac{4\sqrt{A_0}}{\sqrt d}-\frac{p_3}{3}.
+\]
+The third chamber has area $m+t/4$ and side curvatures
+$p_3,p_3-p_1,p_3-p_2$. Setting all three equal to $p_3$ gives a
+Reuleaux triangle of area $A_0/p_3^2$ contained, up to a rigid
+motion, in that chamber by \cref{signed-monotonicity}. Thus
+\[
+ s_4(\vec p)\sqrt d
+ \le\sqrt{A_0}\left(1-\frac1{12}\sqrt{\frac{d}{m+t/4}}\right)
+ \le\sqrt{A_0}\left(1-\frac{w}{6\sqrt5}\right),
+\]
+since $d\ge c$ and $m+t/4\le5m/4$.
+
+For the first three ranks and for the endpoint comparisons below we use
+\begin{equation}\label{eq:drift-constants}
+ \max\left\{\frac{\sqrt\pi}4,\frac{3\sqrt{A_0}}4,
+ \sqrt{A_0}\left(1-\frac1{6\sqrt5}\right)\right\}
+ <\frac{\sqrt{C_2}}2<\sqrt{A_0}.
+\end{equation}
+For an independent verification of \eqref{eq:drift-constants},
+see Appendix~\ref{app:checks}.
+Returning to the labels of the transfer path, we obtain
+\[
+ s_1(\vec q)\sqrt{d(t)}\le
+ \max\left\{\frac{\sqrt{C_2}}2,\sqrt{A_0}\left(1-\frac{w}{6\sqrt5}\right)\right\}
+ \qquad(\vec q\in\mathcal P(\vec a(t))).
+\]
+Indeed, the bound holds for every compatible ranking and extends to
+convex combinations by linearity. By absolute continuity we can
+integrate across ordering walls. Since
+$\int_0^c d(t)^{-1/2}\,dt=2(\sqrt2-1)\sqrt c$, this gives
+\[
+ \frac{4J(\vec a)-4J(\bar{\vec a})}{\sqrt c}
+ \le8(\sqrt2-1)
+ \max\left\{\frac{\sqrt{C_2}}2,\sqrt{A_0}\left(1-\frac{w}{6\sqrt5}\right)\right\}.
+\]
+
+For the Jensen deficit, put
+\[
+ h(u)=4\sqrt{u+\tfrac14}-3\sqrt u-\sqrt{u+1},\qquad u\ge1.
+\]
+Applying \cref{convex-barrier} to the four recipient vectors
+$\vec b,\vec b+c\vec e_j$ ($j=1,2,3$) gives
 \[
  4J(\bar{\vec a})-J(c,\vec b)-\sum_{j=1}^3J(c,\vec b+c\vec e_j)
- \le2\sqrt{\pi c}\sum_{j=1}^3h(b_j/c)+\frac4{15}\sqrt c.
+ \le2\sqrt{\pi c}\sum_{j=1}^3h(b_j/c)+\frac14\sqrt c.
 \]
-Indeed, $\min(\vec b+c\mathbf 1/4)=m+c/4$, while
-$\min(\vec b+c\vec e_j)\ge m$ for each $j$. Hence the deficit of the minimum
-function is at most $4(m+c/4)-4m=c$.
-The function $h$ is decreasing, since convexity of $x\mapsto x^{-1/2}$
-implies
+Indeed, the deficit of the minimum function is at most
+$4(m+c/4)-4m=c$. To estimate the square-root terms, write
+$h(u)=\sqrt u\,f(1/u)$, where
 \[
- 4(u+1/4)^{-1/2}\le3u^{-1/2}+(u+1)^{-1/2}.
+ f(x)=4\sqrt{1+x/4}-3-\sqrt{1+x}.
 \]
-Thus the total is at most $C_{\rm near}\sqrt c$ when $m\le2c$,
-and at most $C_{\rm far}\sqrt c$ when $m>2c$.
+On $[0,1]$ we have
+\[
+ f''(x)=\frac1{4(1+x)^{3/2}}-\frac1{16(1+x/4)^{3/2}}>0,
+\]
+since $(1+x)^{3/2}\le2^{3/2}<4$. As $f(0)=0$, convexity gives
+$f(x)\le xf(1)$. Hence $h(u)\le h(1)/\sqrt u$ and
+$h(b_j/c)\le w h(1)$, since $h(1)>0$ by strict concavity of the square root.
+
+Adding the two estimates yields $D_1(\vec a)/\sqrt c\le F(w)$, where
+\[
+ F(w)=8(\sqrt2-1)
+ \max\left\{\frac{\sqrt{C_2}}2,\sqrt{A_0}\left(1-\frac{w}{6\sqrt5}\right)\right\}
+ +6\sqrt\pi\,h(1)w+\frac14.
+\]
+As the maximum of two affine functions, $F$ is convex on $[0,1]$.
+It therefore suffices to bound $F(0)$ and $F(1)$.
 
 For a completely rational final comparison, the elementary inequalities
 \begin{equation}\label{eq:elementary-bounds}
@@ -3265,28 +3240,23 @@ For a completely rational final comparison, the elementary inequalities
 give
 \begin{equation}\label{eq:finite-transfer-factors}
  \sqrt{C_2}<\frac{35}{22},\quad \sqrt{A_0}<\frac67,\quad
- \sqrt\pi<\frac{16}{9},\quad h(1)<\frac{23}{396},\quad h(2)<\frac1{32}.
+ \sqrt\pi<\frac{16}{9},\quad h(1)<\frac{23}{396}.
 \end{equation}
-Consequently
+Using \eqref{eq:drift-constants} to evaluate the maximum at each endpoint,
+we obtain
 \begin{equation}\label{eq:finite-transfer-constants}
 \begin{aligned}
- C_{\rm near}&<\frac{29}{11}+\frac{184}{297}+\frac4{15}
- =\frac{5231}{1485}<\frac{53}{15},\\
- C_{\rm far}&<\frac{20}{7}+\frac13+\frac4{15}
- =\frac{121}{35}<\frac{53}{15}.
+ F(0)&=8(\sqrt2-1)\sqrt{A_0}+\frac14
+ <\frac{20}{7}+\frac14<2\sqrt\pi,\\
+ F(1)&=4(\sqrt2-1)\sqrt{C_2}+6\sqrt\pi\,h(1)+\frac14
+ <\frac{29}{11}+\frac{184}{297}+\frac14<2\sqrt\pi.
 \end{aligned}
 \end{equation}
-Finally $\sqrt\pi>177/100$, so
-\[
- \frac{53}{15}<\frac{177}{50}<2\sqrt\pi.
-\]
-In particular,
-\begin{equation}\label{eq:final-margin}
- 2\sqrt\pi-\frac{53}{15}>\frac1{150}.
-\end{equation}
-For an independent verification of \eqref{eq:elementary-bounds}--\eqref{eq:final-margin},
+For the last inequality in each line, the square of the rational
+upper bound is less than $4\cdot157/50<4\pi$.
+For an independent verification of \eqref{eq:elementary-bounds}--\eqref{eq:finite-transfer-constants},
 see Appendix~\ref{app:checks}.
-This proves the claim.
+Thus $D_1(\vec a)/\sqrt c\le F(w)\le\max\{F(0),F(1)\}<2\sqrt\pi$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{exclusion}]
@@ -3383,14 +3353,11 @@ raises an exception on failure.
 \item The area growth lemma uses \eqref{eq:radial-tangent} and
 \eqref{eq:radial-primitive}.
 \item The loss estimate uses \eqref{eq:loss-constants}.
-The pressure gap estimate uses
-\eqref{eq:threshold-ratio}, \eqref{eq:pressure-gap-factors} and
-\eqref{eq:pressure-gap-constants}.
-\item The uniform transfer bound uses \eqref{eq:uniform-transfer-constants}
-and the sharper bound uses \eqref{eq:comparable-drift-constants}.
+\item The pressure gap estimate uses \eqref{eq:pressure-gap-constants}.
+\item The uniform transfer bound uses \eqref{eq:uniform-transfer-constants}.
+The drift estimate along the transfer path uses \eqref{eq:drift-constants}.
 The final comparison uses \eqref{eq:elementary-bounds},
-\eqref{eq:finite-transfer-factors}, \eqref{eq:finite-transfer-constants}
-and \eqref{eq:final-margin}.
+\eqref{eq:finite-transfer-factors} and \eqref{eq:finite-transfer-constants}.
 \end{itemize}
 
 For \eqref{eq:elementary-bounds}, the addition formula gives

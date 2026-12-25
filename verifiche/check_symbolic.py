@@ -111,37 +111,20 @@ p1 = s3*sp.cos(th) - sp.sin(th); p2 = s3*sp.cos(th) + sp.sin(th)
 ok("kappa^2(p1^2-p1p2+p2^2)=3", sp.simplify(p1**2 - p1*p2 + p2**2 - 3) == 0)
 ok("r_theta(sqrt3/2) = (1+2cos)/sqrt3", sp.simplify((1/s + 2*sp.cos(th)/s3 - 2*s/3).subs(s, s3/2) - (1 + 2*sp.cos(th))/s3) == 0)
 
-# --- pressure gap arithmetic
-q = Fr(6, 7)
-ok("(1/q-1)+(2/3)(1-q)(3/4) = 5/21", (1/q - 1) + Fr(2, 3)*(1 - q)*Fr(3, 4) == Fr(5, 21))
-ok("sqrt(3)/2 > 6/7", Fr(3, 4) > Fr(6, 7)**2)
-expr = sp.sqrt(sp.pi/2 + 1/s3)*5*(s3 + 1)/(68 + 5*s3)
-print("     sqrt(C3)*5(sqrt3+1)/(68+5sqrt3) =", sp.N(expr), " vs 4/15 =", 4/15)
-ok("286/133 < 484/225", Fr(286, 133) < Fr(484, 225))
-ok("22/15*55/307 = 242/921 < 4/15", Fr(22, 15)*Fr(55, 307) == Fr(242, 921) and Fr(242, 921) < Fr(4, 15))
-ok("rho-1 = 5(sqrt3+1)/63 from 5/21 / ((3sqrt3-3)/2)", sp.simplify(sp.Rational(5, 21)/((3*s3 - 3)/2) - 5*(s3 + 1)/63) == 0)
-
-# --- comparable drift: 659 sqrt3 > 362 pi, and derivation
+# --- pressure gap and finite transfer
 A0 = (sp.pi - s3)/2; C2 = 2*sp.pi/3 + s3/4; C3 = sp.pi/2 + 1/s3
-ok("(17/18)^2 A0 < C2/4  <=>  659 sqrt3 > 362 pi",
-   sp.simplify(((C2/4 - sp.Rational(289, 324)*A0)*1296).expand() - (659*s3 - 362*sp.pi)) == 0)
-print("     659 sqrt3 - 362 pi =", sp.N(659*s3 - 362*sp.pi), ";  C2/4 - (17/18)^2 A0 =", sp.N(C2/4 - sp.Rational(289, 324)*A0))
-ok("659*19*7 > 362*22*11", 659*19*7 == 87647 and 362*22*11 == 87604)
-
-# --- finite transfer constants
-h = lambda u: 4*sp.sqrt(u + sp.Rational(1, 4)) - 3*sp.sqrt(u) - sp.sqrt(u + 1)
-Cn = 4*sp.sqrt(C2)*(sp.sqrt(2) - 1) + 6*sp.sqrt(sp.pi)*h(1) + sp.Rational(4, 15)
-Cf = 8*sp.sqrt(A0)*(sp.sqrt(2) - 1) + 6*sp.sqrt(sp.pi)*h(2) + sp.Rational(4, 15)
-print("     C_near =", sp.N(Cn, 8), " C_far =", sp.N(Cf, 8), " 53/15 =", 53/15, " 2sqrt(pi) =", sp.N(2*sp.sqrt(sp.pi), 8))
-ok("rational bounds sqrt(C2)<35/22, sqrt(A0)<6/7, sqrt(pi)<16/9, h(1)<23/396, h(2)<1/32",
-   all(sp.N(e) > 0 for e in (sp.Rational(35, 22) - sp.sqrt(C2), sp.Rational(6, 7) - sp.sqrt(A0), sp.Rational(16, 9) - sp.sqrt(sp.pi),
-                             sp.Rational(23, 396) - h(1), sp.Rational(1, 32) - h(2))))
-ok("29/11+184/297+4/15 = 5231/1485 < 53/15", Fr(29, 11) + Fr(184, 297) + Fr(4, 15) == Fr(5231, 1485) < Fr(53, 15))
-ok("20/7+1/3+4/15 = 121/35 < 53/15", Fr(20, 7) + Fr(1, 3) + Fr(4, 15) == Fr(121, 35) < Fr(53, 15))
-ok("4*35/22*(99/70-1) = 29/11", 4*Fr(35, 22)*(Fr(99, 70) - 1) == Fr(29, 11))
-ok("8*6/7*(29/70) < 20/7", 8*Fr(6, 7)*Fr(29, 70) < Fr(20, 7))
-ok("2*161/72-3-140/99 = 23/396", 2*Fr(161, 72) - 3 - Fr(140, 99) == Fr(23, 396))
-ok("(161/72)^2 > 5", Fr(161, 72)**2 > 5)
+ok("pressure ratio bound", sp.simplify(
+    2/s3 - 1 + (1-s3/2)/3 - (s3/2 - sp.Rational(2, 3))) == 0)
+x = sp.symbols("x", positive=True)
+f = 4*sp.sqrt(1+x/4) - 3 - sp.sqrt(1+x)
+ok("Jensen correction vanishes at zero", f.subs(x, 0) == 0)
+ok("second derivative of the Jensen correction", sp.expand(
+    f.diff(x, 2) - 1/(4*(1+x)**sp.Rational(3, 2))
+    + 1/(16*(1+x/4)**sp.Rational(3, 2))) == 0)
+for w in (0, 1):
+    drift = sp.Max(sp.sqrt(C2)/2, sp.sqrt(A0)*(1-w/(6*sp.sqrt(5))))
+    endpoint = 8*(sp.sqrt(2)-1)*drift + 6*sp.sqrt(sp.pi)*f.subs(x, 1)*w + sp.Rational(1, 4)
+    print(f"     F({w}) =", sp.N(endpoint, 10))
 
 # --- K lemma constants
 print("     sqrt(pi)=%.4f 2sqrtC2=%.4f 3sqrtA0=%.4f 4sqrtA0=%.4f" % tuple(float(sp.N(e)) for e in (sp.sqrt(sp.pi), 2*sp.sqrt(C2), 3*sp.sqrt(A0), 4*sp.sqrt(A0))))
@@ -158,14 +141,12 @@ l2, u2 = Fr(140, 99), Fr(99, 70)
 l3, u3, u5 = Fr(19, 11), Fr(26, 15), Fr(161, 72)
 ok("radical bounds", l2**2 < 2 < u2**2 and l3**2 < 3 < u3**2 and u5**2 > 5)
 ok("loss bound at r=1/2", Fr(1,48) + Fr(1,21) == Fr(23,336) == Fr(23,56)/6)
-ok("pressure gap factors", pu/2 + 1/l3 == Fr(286,133) < Fr(22,15)**2
-   and u3 < Fr(7,4) and 5*(Fr(7,4)+1)/(68+5*Fr(7,4)) == Fr(55,307))
+ok("pressure gap constants", u3/2-Fr(2,3) == Fr(1,5) and pu/2+1/l3 < Fr(9,4))
 A_hi, C_lo, C_hi = (pu-l3)/2, 2*pl/3+l3/4, 2*pu/3+u3/4
-ok("first two comparable drift comparisons", max(pu/16, 9*A_hi/16) < C_lo/4)
-ok("last comparable drift comparison", 659*l3 > 362*pu)
+ok("drift comparisons", max(pu/16, 9*A_hi/16, A_hi*(1-1/(6*u5))**2) < C_lo/4
+   and C_hi/4 < (pl-u3)/2)
 ok("upper bounds for C2, A0 and pi", C_hi < Fr(35,22)**2
    and A_hi < Fr(6,7)**2 and pu < Fr(16,9)**2)
-ok("h(1) and h(2)", 2*u5-3-l2 == Fr(23,396) and 6-3*l2-l3 < Fr(1,32))
-ok("near and far contributions", 6*Fr(16,9)*Fr(23,396) == Fr(184,297)
-   and 6*Fr(16,9)*Fr(1,32) == Fr(1,3))
-ok("strict final margin > 1/150", (Fr(53,15)+Fr(1,150))**2 < 4*pl)
+ok("F(0) < 2 sqrt(pi)", (8*Fr(6,7)*(u2-1) + Fr(1,4))**2 < 4*pl)
+ok("F(1) < 2 sqrt(pi)",
+   (4*Fr(35,22)*(u2-1) + 6*Fr(16,9)*(2*u5-3-l2) + Fr(1,4))**2 < 4*pl)
