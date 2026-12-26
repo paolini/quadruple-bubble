@@ -138,13 +138,11 @@ of sandwiches concern the nondegenerate case.
 We always use regular representatives when
 referring to connected components or counting edges.
 
-\begin{theorem}[Planar bubbles with up to four prescribed areas]\label{main}
-Let $1\le N\le4$ and $\vec a\in(0,\infty)^N$. Among all planar
-$N$-clusters with area vector $\vec a$, the perimeter minimizer is
-unique up to Euclidean isometry, modification on null sets and
-permutation of equal-area labels. For $N=1,2,3,4$ it is respectively
-a disk, a standard double bubble, a standard triple bubble or an
-ordered stationary sandwich.
+\begin{theorem}[Four prescribed areas in the plane]\label{main}
+Let $\vec a\in[0,\infty)^4$. Among all planar four-clusters with
+area vector $\vec a$, the perimeter minimizer is an ordered
+sandwich and is unique up to Euclidean isometry, modification on null
+sets and permutation of equal-area labels.
 \end{theorem}
 
 \paragraph{Connected chambers and standard bubbles.}
@@ -176,7 +174,7 @@ one edge missing. The proof below treats the three planar problems
 together and does not rely on these recent results.
 
 \paragraph{The planar models.}
-Write $J_N(\vec a)$ for the perimeter of the corresponding stationary
+For $1\le N\le4$, write $J_N(\vec a)$ for the perimeter of the corresponding stationary
 model. We shall construct it independently of minimization and prove
 $I_N=J_N$ by induction, starting with the isoperimetric inequality
 $J_1(a)=I_1(a)=2\sqrt{\pi a}$. We abbreviate $J_4$ to $J$ when
@@ -249,10 +247,10 @@ corresponding decrease of $J$. Summing over the four possible targets, and
 using the concavity of $J$ to replace $x$ by $a_i/2$, we find that a
 disconnected chamber can exist only if
 \[
- D_i(\vec a)=\sum_{j\ne i}\Bigl[J(\vec a)-J\Bigl(\vec a-\frac{a_i}{2}(\vec e_i-\vec e_j)\Bigr)\Bigr]\ge\sqrt{2\pi a_i},
+ D_i(\vec a)=\sum_{j=0}^4\Bigl[J(\vec a)-J\Bigl(\vec a-\frac{a_i}{2}(\vec e_i-\vec e_j)\Bigr)\Bigr]\ge\sqrt{2\pi a_i},
 \]
-where $\vec e_1,\dots,\vec e_4$ is the standard basis of $\mathbb R^4$, $j$ ranges
-over the other three chambers and the exterior, and $\vec e_0=\mathbf 0$
+where $\vec e_1,\dots,\vec e_4$ is the standard basis of $\mathbb R^4$ and
+$\vec e_0=\mathbf 0$
 (\cref{half}). Thus $D_i(\vec a)$ is the total decrease of the profile
 under the four relabelings. The finite-transfer inequality
 (\cref{finite-transfer}) gives $D_i(\vec a)<\sqrt{2\pi a_i}$,
@@ -523,13 +521,17 @@ $2x_ix_j\le x_i^2+x_j^2$ to each off-diagonal term. Then use
 $D^2J=-2H^{-1}$ and $p_i\sqrt{a_i}\le\sqrt\pi$.
 \end{proof}
 
-\subsection{Passing to one fewer chamber}\label{boundary}
-For the rest of this section let $N\ge2$ and let $J=J_N$ be the
-perimeter of an admissible model for every positive area vector.
-Assume $J$ is symmetric, strictly concave, strictly increasing in
-each coordinate and homogeneous of degree $1/2$. In particular $J$
-is continuous and locally Lipschitz in the positive orthant.
-We shall verify these hypotheses separately for each model.
+\subsection{Assumptions on the model profile}\label{boundary}
+For the rest of this section let $N\ge2$ and write $J=J_N$ for the
+perimeter of an admissible model with prescribed areas. We assume
+that $J$ is symmetric, homogeneous of degree $1/2$ and continuous
+on the closed simplex
+\[
+ \Sigma_N=\left\{\vec a\in[0,\infty)^N:\sum_{i=1}^N a_i=1\right\}.
+\]
+On the positive orthant we also assume that $J$ is strictly concave
+and strictly increasing in each coordinate. We shall verify these
+hypotheses separately for each model.
 
 We extend the model to zero areas by omitting the empty chambers.
 Thus, if $\vec a_+$ lists the $m$ positive entries of $\vec a$, then
@@ -538,46 +540,7 @@ Thus, if $\vec a_+$ lists the $m$ positive entries of $\vec a$, then
  \quad(1\le m<N).
 \]
 The second identity follows by inserting or removing empty chambers.
-We set $J_N(\vec 0)=I_N(\vec 0)=0$. In particular, the induction
-hypothesis $I_{N-1}=J_{N-1}$ on the closed orthant gives
-$I_N=J_N$ on the boundary of $[0,\infty)^N$.
-
-\begin{lemma}[Uniform boundary estimate]\label{boundary-lemma}
-Suppose $J_{N-1}=I_{N-1}$ on $[0,\infty)^{N-1}$. For a positive
-area vector let $a_N=\min_i a_i$ after relabelling and put
-$\vec a'=(a_1,\ldots,a_{N-1})$. Suppose that deleting chamber $N$
-from the stationary model gives the stationary model with one fewer
-chamber, preserving the remaining pressures. Assume the new areas
-$\vec b$ satisfy $b_i\ge a_i$ and $\sum_{i<N}(b_i-a_i)\le a_N$.
-If all pressures are positive and $p_N\sqrt{a_N}\le\sqrt\pi$, then
-\[
- 0\le J_N(\vec a)-I_{N-1}(\vec a')
- \le 2\sqrt\pi(1+\sqrt{N-1})\sqrt{a_N}.
-\]
-Consequently $I_N/J_N$ tends uniformly to one as $\min_i a_i\to0$
-on the simplex $\sum_i a_i=1$.
-\end{lemma}
-\begin{proof}
-Relabelling chamber $N$ as exterior in any competitor gives
-$I_{N-1}(\vec a')\le I_N(\vec a)\le J_N(\vec a)$.
-For the upper bound we use the prescribed deletion in the model.
-Applying $P=2\vec p\cdot\vec a$ before and after deletion gives
-\[
- J_N(\vec a)-J_{N-1}(\vec b)
- =2p_Na_N-2\sum_{i<N}p_i(b_i-a_i)\le2\sqrt{\pi a_N}.
-\]
-Add disjoint disks of areas $b_i-a_i$ far from a minimizer for
-$\vec a'$. By the induction hypothesis and Cauchy--Schwarz,
-\[
- J_{N-1}(\vec b)=I_{N-1}(\vec b)
- \le I_{N-1}(\vec a')+2\sqrt\pi\sum_{i<N}\sqrt{b_i-a_i}
- \le I_{N-1}(\vec a')+2\sqrt{\pi(N-1)a_N}.
-\]
-The isoperimetric inequality for the union of the remaining chambers
-gives $I_{N-1}(\vec a')\ge2\sqrt{\pi(1-a_N)}$ on the simplex.
-This lower bound proves the uniform assertion even when several
-areas tend to zero.
-\end{proof}
+We set $J_N(\vec 0)=I_N(\vec 0)=0$.
 
 \subsection{The unified quotient}\label{sec:quotient-attainment}
 Following Lawlor \cite{Lawlor2019}, we compare clusters with different
@@ -588,22 +551,17 @@ We write
  \qquad \nu^*=\inf_{\vec a(\vec E)\ne\vec 0}\nu(\vec E)\le1.
 \]
 A cluster attaining this infimum is called a \emph{global quotient minimizer}.
-Since the quotient is invariant under dilation, we may normalize the
-total area to one and work on the closed simplex
-\[
- \Sigma_N=\left\{\vec a\in[0,\infty)^N:\sum_{i=1}^N a_i=1\right\}.
-\]
+To prove existence, we use dilation invariance to restrict the area
+vector to $\Sigma_N$.
 
 \begin{proposition}[Attainment and weak minimality]\label{quotient-attainment}
-Suppose $I_{N-1}=J_{N-1}$ on the closed orthant and the estimate
-of \cref{boundary-lemma} holds for all positive area vectors.
-Then a global quotient minimizer exists and
+Under the assumptions of \cref{boundary}, a global quotient minimizer
+exists and
 \[
  \nu^*=\min_{\vec a\in\Sigma_N}\frac{I_N(\vec a)}{J_N(\vec a)}.
 \]
 Every global quotient minimizer is a weak perimeter minimizer for
-its own area vector. If $\nu^*<1$, every global quotient minimizer
-is nondegenerate.
+its own area vector.
 \end{proposition}
 \begin{proof}
 First, $I_N$ is continuous when the set of positive coordinates is fixed. Indeed, for $\vec a,\vec b$ with the same
@@ -631,19 +589,10 @@ chambers as exterior and, conversely, adding disjoint disks gives
 By the preceding comparison,
 $I_N(\vec b_S)\to I_N(\vec a)$. Hence $I_N$ is continuous on $\Sigma_N$.
 
-On the boundary $J_N=I_N$ by induction. In the interior,
-\cref{boundary-lemma} gives
-\[
- 0\le J_N(\vec a)-I_N(\vec a)
- \le 2\sqrt\pi(1+\sqrt{N-1})\sqrt{\min_i a_i}.
-\]
-Thus $J_N$ is continuous up to the boundary. Since
-$J_N\ge I_N\ge2\sqrt\pi$ on $\Sigma_N$, the ratio is continuous
-on this compact simplex and equals one on its boundary.
-For each area vector the least quotient is attained by a perimeter
-minimizer for those areas. This proves the minimum formula and
-existence, and forces every minimizing vector into the interior
-if $\nu^*<1$.
+By the isoperimetric inequality for the union of the bounded chambers,
+$J_N\ge I_N\ge2\sqrt\pi$ on $\Sigma_N$. Thus $I_N/J_N$ is continuous
+on the compact simplex and attains its minimum there. A perimeter
+minimizer for the minimizing area vector attains this quotient.
 
 Finally, continuity and homogeneity extend coordinatewise monotonicity
 of $J_N$ to the closed orthant. For any global quotient minimizer
@@ -655,9 +604,13 @@ then
 \]
 \end{proof}
 
-It thus suffices to identify the nondegenerate global quotient
-minimizers. If they all belong to the model family, then $\nu^*<1$
-is impossible. Hence $I_N=J_N$ and every fixed-area minimizer with
+\paragraph{The induction step.}
+We now use the hypothesis $I_{N-1}=J_{N-1}$ on the closed orthant.
+Omitting an empty chamber gives $I_N=J_N$ on the boundary of
+$\Sigma_N$. Thus if $\nu^*<1$, every global quotient minimizer is
+nondegenerate. It therefore suffices to identify the nondegenerate
+global quotient minimizers. If they all belong to the model family,
+then $\nu^*=1$, so $I_N=J_N$ and every fixed-area minimizer with
 positive areas is itself a nondegenerate global quotient minimizer.
 
 \subsection{Keeping every relabeling cost}
@@ -859,6 +812,59 @@ the three sites are equidistant from each other. Their images therefore
 form a stationary double bubble.
 \end{proof}
 
+\subsection{Continuity of the model profile}
+The preceding deletion preserves the pressures of the remaining
+chambers. We now show how this property gives continuity at zero
+areas. The same argument will apply to the sandwich in \cref{four-boundary}.
+
+\begin{lemma}[Continuity under deletion]\label{boundary-lemma}
+Let $N\ge2$ and let $J_N$ be a symmetric model profile, continuous
+on $(0,\infty)^N$ and defined on the boundary by omitting empty
+chambers as in \cref{boundary}. Suppose $J_{N-1}$ is continuous
+on $[0,\infty)^{N-1}$.
+For every positive area vector, relabel so that $a_N=\min_i a_i$.
+Suppose that deleting chamber $N$ from the stationary model gives
+the stationary model with one fewer chamber, preserving the remaining
+pressures. Assume the new areas $\vec b$ and the pressures satisfy
+\[
+ b_i\ge a_i,\qquad \sum_{i<N}(b_i-a_i)\le a_N,\qquad
+ 0<p_i\sqrt{b_i}\le\sqrt\pi\quad(i<N),\qquad
+ 0<p_N\sqrt{a_N}\le\sqrt\pi.
+\]
+Then $J_N$ is continuous on $[0,\infty)^N$.
+\end{lemma}
+\begin{proof}
+Put $d_i=b_i-a_i$ for $i<N$. Applying the identity
+$P=2\vec p\cdot\vec a$ before and after deletion gives
+\[
+ J_N(\vec a)-J_{N-1}(\vec b)
+ =2p_Na_N-2\sum_{i<N}p_i d_i.
+\]
+The first term belongs to $[0,2\sqrt{\pi a_N}]$. Since $0\le d_i\le b_i$,
+\[
+ 0\le\sum_{i<N}p_i d_i
+ \le\sqrt\pi\sum_{i<N}\sqrt{d_i}
+ \le\sqrt{\pi(N-1)a_N}.
+\]
+Taking the difference of these two nonnegative terms yields
+\[
+ |J_N(\vec a)-J_{N-1}(\vec b)|
+ \le 2\sqrt{\pi(N-1)a_N}.
+\]
+
+By symmetry we may sort the areas in decreasing order. As $\vec a$
+approaches a boundary vector $\bar{\vec a}$ from the interior,
+$a_N\to0$ and $0\le d_i\le a_N$, so
+$\vec b\to(\bar a_1,\ldots,\bar a_{N-1})$. Hence
+\[
+ J_N(\vec a)\longrightarrow J_{N-1}(\bar a_1,\ldots,\bar a_{N-1})
+ =J_N(\bar{\vec a}).
+\]
+On the boundary itself the same conclusion follows directly from
+$J_N(\vec a)=J_{N-1}(a_1,\ldots,a_{N-1})$ for sorted vectors with
+$a_N=0$. This also covers simultaneous vanishing of several areas.
+\end{proof}
+
 \subsection{The standard double bubble in area coordinates}
 \begin{proposition}\label{double-model}
 For every pair of positive areas there is a unique standard double
@@ -897,16 +903,22 @@ Together with \eqref{eq:simplex-disk}, these facts verify the hypotheses
 of \cref{global-coordinates}.
 \end{proof}
 
+The profile $J_2$ extends continuously to the closed quadrant by
+\cref{boundary-lemma,delete-site}. Indeed, \eqref{eq:simplex-disk}
+bounds the pressure of the deleted chamber. The remaining disk of
+area $b$ has pressure $\sqrt{\pi/b}$, and $J_1(b)=2\sqrt{\pi b}$
+is continuous down to $b=0$.
+
 \subsection{Two possible relabellings}
 \begin{theorem}[Double bubble]\label{double-minimum}
 For all positive pairs of areas, $I_2=J_2$ and every minimizer is
 a standard double bubble.
 \end{theorem}
 \begin{proof}
-The disk solves the one-area problem. By \cref{delete-site} and
-\eqref{eq:simplex-disk}, the boundary estimate \cref{boundary-lemma}
-applies. By \cref{quotient-attainment} it suffices to identify any
-nondegenerate global quotient minimizer.
+By \cref{quotient-attainment} a global quotient minimizer exists.
+Since $I_1=J_1$ by the isoperimetric inequality, the quotient of
+the two profiles equals one on the boundary of $\Sigma_2$.
+It suffices to identify the nondegenerate global quotient minimizers.
 
 Suppose chamber $i$ were disconnected, and put $a_i^*=2c$.
 There are only two targets for relabelling a component. The transfer
@@ -1585,6 +1597,12 @@ original chamber. Hence $A_0\le p_i^2a_i<\pi$ by
 \eqref{eq:simplex-disk}. Apply \cref{global-coordinates}.
 \end{proof}
 
+The profile $J_3$ is continuous on the closed orthant by
+\cref{boundary-lemma}. Indeed, $J_2$ is continuous on $[0,\infty)^2$,
+and \eqref{eq:simplex-disk} gives the required pressure
+bounds both for the triple bubble and for the double bubble obtained
+by \cref{delete-site}.
+
 The four spherical cells are congruent, but stereographic projection
 magnifies areas more strongly near the pole $p$. Recall that on the
 unit sphere
@@ -1694,9 +1712,10 @@ For every triple of positive areas, $I_3=J_3$ and every minimizer is
 a standard triple bubble.
 \end{theorem}
 \begin{proof}
-By \cref{double-minimum,delete-site} and \eqref{eq:simplex-disk},
-\cref{boundary-lemma} applies. As in the double bubble, we need only
-identify nondegenerate global quotient minimizers.
+By \cref{quotient-attainment} a global quotient minimizer exists.
+By \cref{double-minimum}, $I_3=J_3$ on the boundary of $\Sigma_3$.
+As in the double bubble, we need only identify the nondegenerate
+global quotient minimizers.
 
 We verify \cref{mean-transfer} with $B=2\sqrt\pi/3$ and $\delta=0$.
 For any donor $i$ and the other two labels $j,k$,
@@ -1729,8 +1748,8 @@ But \eqref{eq:common-transfer} yields
 contradicting the same proposition. The last inequality uses only
 $\sqrt3<7/4$. Thus all three bounded chambers are connected.
 By \cref{graph-count,triple-model}, the cluster is the unique standard
-triple bubble for its areas. The conclusion follows from
-\cref{quotient-attainment}.
+triple bubble for its areas. Thus $\nu^*=1$, and every minimizer
+for three positive areas is a standard triple bubble.
 \end{proof}
 
 \section{Construction of the ordered four-bubble model}\label{sec:geometry}
@@ -3038,22 +3057,17 @@ orthant, and $C^2$ on each open ordering cone. Within each cone its
 partial derivatives are the positive model pressures.
 
 \begin{corollary}\label{four-boundary}
-If $a_1\ge a_2\ge a_3\ge a_4>0$, then
-\[
- 0\le J(\vec a)-I_3(a_1,a_2,a_3)
- \le2\sqrt\pi(1+\sqrt2)\sqrt{a_4}.
-\]
-In particular $I_4/J$ tends uniformly to one at the boundary of
-the normalized simplex.
+The sandwich profile $J$ is continuous on $[0,\infty)^4$.
 \end{corollary}
 \begin{proof}
+Order the positive areas so that $a_1\ge a_2\ge a_3\ge a_4$.
 Remove chamber $4$ by \cref{triangle-removal}. The remaining cluster
 is a standard triple bubble with unchanged pressures and areas
 $(a_1+\Delta a_1,a_2+\Delta a_2,a_3)$, where the two gains are positive
-and sum to less than $a_4$. By \cref{triple-minimum} and
-\cref{saturation}, we can apply \cref{boundary-lemma} with $N=4$.
-Using that only two chambers gain area replaces $\sqrt3$ by $\sqrt2$
-in its Cauchy--Schwarz estimate.
+and sum to less than $a_4$. The pressure bounds in \cref{boundary-lemma}
+follow from \cref{saturation} for chamber $4$ and from
+\eqref{eq:simplex-disk} for the three remaining chambers.
+Since $J_3$ is continuous on $[0,\infty)^3$, the lemma applies.
 \end{proof}
 
 \subsection{Triangle comparison across an ordering wall}
@@ -3575,7 +3589,13 @@ which contradicts the second.
 
 \section{Completion of the proof}\label{sec:completion}
 
-\begin{proof}[Completion of Theorem~\ref{main} for four areas]
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+If all four areas vanish, the empty cluster is the only competitor
+up to null sets. If one, two or three areas are positive, omitting
+the empty chambers reduces the claim to the isoperimetric inequality,
+\cref{double-minimum} or \cref{triple-minimum}, respectively.
+It remains to consider four positive areas.
+
 We first show that any global quotient minimizer $\vec E^*$ with
 positive areas $\vec a^*=\vec a(\vec E^*)$ has quotient $\nu^*=1$
 and is an ordered sandwich. Since the model has quotient one,
@@ -3621,8 +3641,10 @@ quadrangular and every strictly smaller one is triangular. This
 proves the required ordering, allowing permutations within ties.
 
 Finally, if $I_4(\vec a)<J(\vec a)$ for some positive $\vec a$,
-\cref{four-boundary,quotient-attainment} would give a nondegenerate global
-quotient minimizer with $\nu^*<1$, which we have excluded.
+\cref{four-boundary,quotient-attainment} would give a global quotient
+minimizer with $\nu^*<1$. By \cref{triple-minimum}, $I_4=J$ on the
+boundary of $\Sigma_4$, so this minimizer would be nondegenerate,
+which we have excluded.
 Since the model is admissible, $I_4=J$ for all positive areas.
 Every minimizer for four positive areas is therefore a nondegenerate
 global quotient minimizer and hence an ordered stationary sandwich. Its uniqueness up to
