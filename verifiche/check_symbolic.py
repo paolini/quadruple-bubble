@@ -10,9 +10,9 @@ def ok(name, cond):
 s3 = sp.sqrt(3)
 
 # Spherical models and finite transfers for two and three chambers.
-for N in (2, 3):
-    gram = (sp.eye(N) + sp.ones(N)) / 2
-    ok(f"simplex normals N={N}", gram.det() == sp.Rational(N+1, 2**N))
+for m in (2, 3):
+    gram = (sp.eye(m) + sp.ones(m)) / 2
+    ok(f"simplex normals m={m}", gram.det() == sp.Rational(m+1, 2**m))
 u, v, d = sp.symbols("u v d", positive=True)
 ok("projected hemisphere radius", sp.simplify(
     d*((u+sp.sqrt(1-d**2)/d)**2 + v**2 - 1/d**2)
@@ -20,6 +20,16 @@ ok("projected hemisphere radius", sp.simplify(
 ok("double transfer", 4*(sp.sqrt(2)-1) < 2)
 h3 = 3*sp.sqrt(sp.Rational(4,3))-2-sp.sqrt(2)
 ok("triple transfer", sp.simplify(4*(sp.sqrt(2)-1+h3)) == 8*s3-12 < 2)
+
+# Empty labels stay fixed when averaging transfers (the exterior has vector zero).
+for m in (2, 3, 4):
+    targets = [sp.zeros(4, 1)] + [sp.eye(4)[:, j] for j in range(m)]
+    for i, donor in enumerate(targets[1:], 1):
+        mean = sum((v - donor for j, v in enumerate(targets) if j != i),
+                   sp.zeros(4, 1)) / m
+        expected = sp.Matrix([-1 if j == i else sp.Rational(1, m) if j <= m else 0
+                              for j in range(1, 5)])
+        ok(f"mean transfer m={m}, donor={i}", mean == expected)
 
 # --- Reuleaux: f_i = 2t/(1+sqrt3 t), t1t2+t2t3+t3t1=1  =>  e2(f) = 3 sqrt3 fbar - 2
 t1, t2 = sp.symbols('t1 t2', positive=True)
