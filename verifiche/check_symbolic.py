@@ -9,14 +9,15 @@ def ok(name, cond):
 
 s3 = sp.sqrt(3)
 
-# Spherical models and finite transfers for two and three chambers.
-for m in (2, 3):
-    gram = (sp.eye(m) + sp.ones(m)) / 2
-    ok(f"simplex normals m={m}", gram.det() == sp.Rational(m+1, 2**m))
-u, v, d = sp.symbols("u v d", positive=True)
-ok("projected hemisphere radius", sp.simplify(
-    d*((u+sp.sqrt(1-d**2)/d)**2 + v**2 - 1/d**2)
-    - (d*(u**2+v**2-1)+2*u*sp.sqrt(1-d**2))) == 0)
+# Boundaries of the planar decoration chart.
+cosine = sp.symbols("cosine", positive=True)
+g = (sp.sqrt(cosine**2 + 2) - cosine) / s3
+ok("eq:pole-pressure: g*p(theta,1/g) = 0",
+   sp.simplify(g**2 + 2*cosine*g/s3 - sp.Rational(2, 3)) == 0)
+offset = sp.symbols("offset", real=True)
+width = 2/(offset + sp.sqrt(offset**2 + sp.Rational(8, 3)))
+ok("eq:inverse-widths", sp.simplify(1/width - 2*width/3 - offset) == 0)
+
 ok("double transfer", 4*(sp.sqrt(2)-1) < 2)
 h3 = 3*sp.sqrt(sp.Rational(4,3))-2-sp.sqrt(2)
 ok("triple transfer", sp.simplify(4*(sp.sqrt(2)-1+h3)) == 8*s3-12 < 2)
@@ -120,7 +121,7 @@ ok("k3(rho) formula", sp.simplify(k3 - (2/(s3*rho) + 2*aa/s3 - (aa**2 + bb**2)*r
 
 # --- pressure formula r_theta(s) and threshold L_theta
 th = sp.symbols('theta', real=True)
-cc = -s/s3   # centre of side circle facing Sigma_0
+cc = -s/s3   # centre of side circle facing G_0
 curv = ((cc - sp.cos(th))**2 + sp.sin(th)**2 - s**2)/s
 ok("r_theta(s) = 1/s + 2cos/sqrt3 - 2s/3", sp.simplify(curv - (1/s + 2*sp.cos(th)/s3 - 2*s/3)) == 0)
 b = sp.cos(th)/s3 + sp.sin(th)

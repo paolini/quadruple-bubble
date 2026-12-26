@@ -20,8 +20,8 @@ check prints the corresponding equation label from the LaTeX source.
 
 ## Symbolic checks
 
-The symbolic checks include the Gram determinant and projected disk radius
-for the spherical models, as well as both transfer bounds for two and three areas.
+The symbolic checks include the pressure at the limiting decoration width
+and the inverse formula for the width, as well as both transfer bounds for two and three areas.
 
 [check_symbolic.py](check_symbolic.py) uses SymPy and rational arithmetic
 to check the following calculations.
@@ -39,7 +39,7 @@ to check the following calculations.
 - The triangular cut construction and signed curvature monotonicity use
   the equation of the third circle and the formula for `k3(ρ)`.
 - The pressure calculations cover the pressure formula, the threshold
-  decoration, and the pressure domain.
+  decoration, and the admissibility condition for each width.
 - The script also checks rational bounds for the pressure gap, the areas along
   reflected rays, and the finite transfer bound obtained from the uniform drift.
   The final estimates assume `157/50 < π < 22/7`, as in the paper.
@@ -60,6 +60,8 @@ These tests provide numerical evidence and do not replace the proofs.
   `s f'/f` was about 2.0023, above the lower bound `2`.
   The script also tests the radial primitive estimate and the integrated
   three-ray bound for 10 radii and 21 angles.
+- Test the two intermediate-value steps on six area vectors, including
+  double and triple bubbles, equal areas and unequal areas.
 - Reconstruct the sandwich with areas `(4,3,2,1)` and check the rounded
   values in the figure caption.
 - Test pressure ordering, saturation bounds, `K_i`, and transfer drift

@@ -151,12 +151,58 @@ for R in np.linspace(0.01, 0.5, 25):
 print("== Random ordered sandwiches (scale one): ordering, saturation, K-bounds, Reuleaux ==")
 
 
-def sandwich(theta, lam, mu):
+def chart_areas(theta, lam, mu):
     a = [B(1, theta) - m(1, theta, lam) - m(1, theta, mu),
          B(2, theta) - m(2, theta, lam) - m(2, theta, mu),
          fdec(theta, lam), fdec(theta, mu)]
+    return np.array(a)
+
+
+def sandwich(theta, lam, mu):
+    a = chart_areas(theta, lam, mu)
     p = [S3 * math.cos(theta) - math.sin(theta), S3 * math.cos(theta) + math.sin(theta), r_th(theta, lam), r_th(theta, mu)]
     return a, p
+
+
+# Test the two intermediate-value steps on sorted targets with a2 > 0.
+def prescribe(target):
+    a1, a2, a3, a4 = target
+
+    def widths(theta):
+        if not a3:
+            return 0., 0.
+        def second(lam):
+            if a4 == a3:
+                return lam
+            if not a4 or not lam:
+                return 0.
+            wanted = (a4/a3)*fdec(theta, lam)
+            return brentq(lambda mu: fdec(theta, mu) - wanted, 0, lam)
+
+        base = B(2, theta)
+        def residual(lam):
+            area2 = base - m(2, theta, lam) - m(2, theta, second(lam))
+            return fdec(theta, lam) - (a3/a2)*area2
+
+        # The threshold itself is the root in the tied triple case.
+        end = L_th(theta)
+        lam = end if a2 == a3 and not a4 else brentq(residual, 0, end)
+        return lam, second(lam)
+
+    def ratio_error(theta):
+        areas = chart_areas(theta, *widths(theta))
+        return areas[0]/areas[1] - a1/a2
+
+    # This bracket suffices for the finite test set.
+    theta = 0. if a1 == a2 else brentq(ratio_error, 0, math.pi/4)
+    areas = chart_areas(theta, *widths(theta))
+    return areas*(a2/areas[1])
+
+
+for prescribed in [(3, 1, 0, 0), (3, 2, 1, 0), (1, 1, 1, 0),
+                   (4, 3, 2, 1), (2, 1, 1, 1), (1, 1, 1, 1)]:
+    error = max(abs(prescribe(prescribed) - prescribed))
+    ok(f"prescribed areas {prescribed}", error < 1e-9, f"error {error:.2e}")
 
 
 # Recover the example in the figure from its areas at an unknown scale.
