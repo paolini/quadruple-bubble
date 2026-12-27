@@ -522,8 +522,9 @@ still satisfies all interface equations. This proves the pressure claim.
 
 The comparison method follows the continuous and discrete unification
 approach of Lawlor \cite{Lawlor2019}. We require a coordinatewise
-area comparison for circular triangles. The following normal form establishes the full
-admissible range, including straight-side limits.
+area comparison for circular triangles. The key observation is that we can increase
+one inward curvature while keeping the other two sides on their
+supporting circles and shrinking the triangle.
 
 \begin{definition}[Circular digon]\label{def:circular-digon}
 A \emph{circular digon} is a Jordan domain $B$ in $\hCC$ bounded by two
@@ -552,10 +553,9 @@ sides of $B$ is a triangular cut of $B$ at $v$. All such cuts are
 given by
 \[
  \overline{T_\rho}=M^{-1}(D_\rho),\qquad
- 0<\rho<\rho_{\max},\qquad
- \rho_{\max}=\inf\{\rho>0:M(\infty)\in D_\rho\},
+ \rho>0,\quad M(\infty)\notin D_\rho.
 \]
-with $\inf\varnothing=+\infty$. In particular, they are strictly
+In particular, these cuts are strictly
 nested by inclusion. The parameter $\rho$ is the common length of
 the two straight sides of $M(T_\rho)$.
 \end{lemma}
@@ -580,9 +580,8 @@ inside $W$ except at its endpoints, so $T$ is a cut of $B$ at $v$.
 Conversely, each $D_\rho$ has three angles of $120^\circ$ and cuts
 off the vertex of $W$. Its inverse image is the closure of a bounded
 circular triangle exactly when $M(\infty)\notin D_\rho$. Since
-$D_1$ is convex and contains $0$, its dilates are nested, and any
-finite first contact with the pole is attained. This gives the stated
-interval and strict inclusion for distinct values of $\rho$.
+$D_1$ is convex and contains $0$, decreasing $\rho$ preserves this
+condition and gives strictly nested cuts.
 \end{proof}
 
 \begin{figure}
@@ -596,31 +595,16 @@ interval and strict inclusion for distinct values of $\rho$.
 \input{figures/digon-unbounded.tikz}
 \end{minipage}
 \caption{Triangular cuts of a circular digon $B$ at its vertex $v$
-(\cref{two-side}); one cut $T_\rho$ is shaded. Left: $B$ is bounded,
-so $\rho_{\max}=+\infty$ and the cuts exhaust $B$; the third side of
-the largest cut drawn is concave. Right: $B$ is unbounded (the
-complement of the union of two disks); the third sides stay convex,
-and as $\rho\to\rho_{\max}<+\infty$ they flatten to the two dashed
-half-lines, where the third side passes through $\infty$.}
+(\cref{two-side}); one cut $T_\rho$ is shaded. The left digon is bounded and the right one is unbounded.
+In both examples the cuts shrink towards $v$ as the inward curvature
+of the third side increases. The dashed half-lines on the right
+show the limiting position of the third side when it passes through
+$\infty$.}
 \label{fig:digon-cuts}
 \end{figure}
 
 \begin{theorem}[Signed coordinate monotonicity]\label{signed-monotonicity}
-Fix two inward signed curvatures $k_1,k_2\in\mathbb R$ and let $B$
-be the circular digon determined by the corresponding sides meeting
-at an angle of $120^\circ$. A circular triangle with curvatures
-$k_1,k_2,k_3$ exists if and only if
-\[
- k_3\in
- \begin{cases}
- \mathbb R & \text{if $B$ is bounded},\\
- (0,+\infty) & \text{if $B$ is unbounded}.
- \end{cases}
-\]
-For each admissible $k_3$ the triangle is unique up to isometry,
-and its area is a continuous, strictly decreasing function of $k_3$.
-
-More generally, let $T$ and $T'$ be circular triangles with respective
+Let $T$ and $T'$ be circular triangles with respective
 inward curvatures $k_i$ and $k'_i$, $i=1,2,3$. If $k_i\le k'_i$ for
 every $i$, there exists a Euclidean isometry $I$ such that
 \[
@@ -630,103 +614,40 @@ Consequently $|T'|\le |T|$. If at least one $k_i<k'_i$, the inclusion
 is proper and $|T'|<|T|$.
 \end{theorem}
 \begin{proof}
-To apply \cref{two-side} with prescribed inward curvatures $k_1,k_2$,
-place $v$ at $0$ and take the outgoing tangents to be $e^{\mp i\pi/3}$,
-respectively. The normalizing map with $M'(0)=1$ is
-\[
- a=\frac{k_1+k_2}{2\sqrt3},\qquad b=\frac{k_1-k_2}{2},\qquad
- \eta=a+ib,\qquad M(z)=\frac{z}{1-\bar\eta z}.
-\]
-Indeed, the inward normals are $n_1=(\sqrt3/2,1/2)$ and
-$n_2=(\sqrt3/2,-1/2)$. The supporting circles have equations
-$k_i|z|^2=2n_i\cdot z$. Since $2n_i\cdot\eta=k_i$, their second
-intersection is $v'=1/\bar\eta$, the pole of $M$. If $\eta=0$,
-both sides are straight, $v'=\infty$ and $M$ is the identity.
-Thus $B=M^{-1}(W)$ depends only on $k_1,k_2$.
-
-Up to isometry, the
-two curvatures and the angle at $0$ determine the two initial arcs.
-By \cref{two-side}, the circular triangles with these curvatures
-are therefore precisely the cuts $T_\rho$ of $B$ at $0$, for
-$0<\rho<\rho_{\max}$. Their areas increase strictly and continuously
-with $\rho$, since the sets $D_\rho$ grow by dilation and avoid
-the pole of $M^{-1}$.
+First fix two sides at their common vertex $v$, in the sense that
+we fix their supporting circles and outgoing tangents. The two
+circles meet again at $v'$, possibly at infinity. They determine
+a digon $B$ by following the prescribed tangents from $v$ to $v'$
+and choosing the interior angle of $120^\circ$ at $v$.
+By \cref{two-side}, in the coordinates given by $M$ every such
+triangle is a cut $T_\rho$.
 
 The disk $B_\rho=B(\rho/2,\sqrt3\rho/2)$ supporting the third side
-contains $0$ and scales with $\rho$. Its images under $M^{-1}$ are
-therefore strictly nested, so their inward curvature $k_3(\rho)$
-strictly decreases, even as the supporting circle passes through the
-pole. We also need its derivative below. For $\eta\ne0$, write
-\[
- M^{-1}(w)=\frac1{\bar\eta}
- -\frac1{\bar\eta^2}\frac1{w+1/\bar\eta}.
-\]
-Applying \eqref{eq:circle-image-curvature} and accounting for the
-scale factor $1/|\eta|^2$ gives
-\[
- k_3(\rho)=|\eta|^2
- \frac{|1/\bar\eta+\rho/2|^2-3\rho^2/4}{\sqrt3\rho/2}.
-\]
-Expanding yields the following formulas, which also hold for
-$\eta=0$ since then $M$ is the identity:
-\begin{equation}\label{explicit-k3}
- k_3(\rho)=\frac{2}{\sqrt3\rho}+\frac{2a}{\sqrt3}
-                  -\frac{|\eta|^2\rho}{\sqrt3},
- \qquad
- k_3'(\rho)=-\frac{2}{\sqrt3\rho^2}-\frac{|\eta|^2}{\sqrt3}<0.
-\end{equation}
-Thus $k_3(\rho)$ decreases continuously from $+\infty$ as $\rho$
-increases from zero. To determine its other limit, recall that
-$M(B)=W$ and write $q=M(\infty)$ for the pole of $M^{-1}$. Then
-\[
- B\text{ is unbounded}\quad\Longleftrightarrow\quad
- \infty\in\overline B\quad\Longleftrightarrow\quad q\in\overline W,
-\]
-where closures are taken in $\hCC$. We distinguish three cases,
-according to whether $B$ is bounded and, if not, whether its second
-vertex is finite.
+contains $0$ and scales with $\rho$. For $\rho<\rho'$ we have
+$\overline{B_\rho}\subset B_{\rho'}$. Hence the inward curvature
+of $M^{-1}(B_\rho)$ decreases strictly with $\rho$ by the disk
+comparison following \cref{lem:circle-image}. It varies continuously,
+including when the supporting circle maps to a line, by
+\eqref{eq:circle-image-curvature} since a non-affine M\"obius map is
+a reciprocal map with a translated pole followed by a similarity.
+For a similarity the assertion is immediate.
+As $\rho\downarrow0$, the images are eventually disks shrinking to
+$v=M^{-1}(0)$, so their inward curvatures tend to $+\infty$.
 
-\emph{(a)} If $B$ is bounded, then $q\notin\overline W$, so no
-$D_\rho$ meets $q$. As $\rho\to+\infty$, the cuts exhaust $B$
-and their third sides shrink to $v'=M^{-1}(\infty)$.
-Since $\eta\ne0$, \eqref{explicit-k3} gives $k_3(\rho)\to-\infty$.
+Thus we can increase the third curvature to any larger value by
+decreasing $\rho$. Each such change removes a set of positive area.
+Moreover, the three curvatures determine the triangle up to isometry.
+Indeed, the first two curvatures and the angle at $v$ determine the
+two initial sides up to isometry, and strict monotonicity fixes $\rho$.
 
-\emph{(b)} If $B$ is unbounded and $v'$ is finite, then $q$ is a
-finite nonzero point of $\overline W$. Along the ray from $0$ through
-$q$, the endpoint of $D_\rho$ moves from $0$ to infinity as $\rho$
-increases. It reaches $q$ at a finite $\rho_{\max}$. This endpoint
-lies on the semicircle $\partial B_\rho\cap\overline W$, even if
-the ray is a boundary ray of $W$. At contact the supporting circle
-therefore maps to a line under $M^{-1}$, so $k_3(\rho)\to0$ as
-$\rho\uparrow\rho_{\max}$. The limiting cut is unbounded and hence
-excluded.
-
-\emph{(c)} If $v'=\infty$, both sides are straight, $\eta=0$ and
-$M$ is the identity. All $\rho>0$ are admissible and the third side
-is a semicircle of radius $\sqrt3\rho/2$. Thus
-$k_3(\rho)=2/(\sqrt3\rho)\to0$ as $\rho\to+\infty$.
-
-In all three cases the area increases continuously and strictly with
-$\rho$ while $k_3$ decreases continuously and strictly. Each admissible
-$k_3$ therefore determines a unique $\rho$ and hence a unique triangle
-up to isometry.
-
-For the inclusion, start with $T$ and increase the curvatures one at
-a time to $k'_1,k'_2,k'_3$. At each step the admissible interval is
-unbounded above. Keep the two unchanged sides on their current
-supporting circles and use their common vertex as the vertex of the
-digon. Increasing the remaining curvature decreases $\rho$, so
-\cref{two-side} places the new triangle inside the current one.
-A strict increase removes a set of positive area. We thus obtain
-\[
- T=T^{(0)}\supseteq T^{(1)}\supseteq T^{(2)}\supseteq T^{(3)}.
-\]
-By uniqueness, $T^{(3)}=I(T')$ for some Euclidean isometry $I$,
-which proves both assertions.
+Starting from $T$, increase the curvatures one at a time to
+$k'_1,k'_2,k'_3$, each time fixing the two unchanged sides as above.
+The resulting triangles are nested, and by uniqueness the last one
+is congruent to $T'$. This proves both assertions.
 \end{proof}
 
-All triangle comparisons below are made through the following form, in
-which the cyclic order of the sides plays no role.
+For triangular components we can compare curvatures by sorting the
+neighbour pressures, independently of the cyclic order of the sides.
 \begin{corollary}[Sorted pressure comparison]\label{sorted-comparison}
 Let $T$ and $T'$ be bounded triangular components of two possibly distinct
 regular stationary planar clusters. Denote their respective pressures
@@ -843,26 +764,21 @@ where, for $0<s<\pi$,
 \begin{equation}\label{eq:Ndef}
  N(s)=s(2+\cos s+\sqrt3\sin s)-3\sin s+2\sqrt3(\cos s-1).
 \end{equation}
-We prove $N(s)<0$.  One has $N(0)=N'(0)=N''(0)=0$ and
-\begin{align}
- N'(s)&=2s\cos(s+\pi/6)-\sqrt3\sin s-2\cos s+2,\label{eq:Nprime}\\
- N''(s)&=\sin s-2s\sin(s+\pi/6),\label{eq:Nsecond}\\
- N'''(s)&=-2s\cos(s+\pi/6)-\sqrt3\sin s.\label{eq:Nthird}
-\end{align}
-The sign of $N'''$ is the sign of
+To see that $N(s)<0$, put
 \[
- R(s)=s-\sqrt3(1+s\cot s),\qquad
- R'(s)=1+\sqrt3\frac{s-\sin s\cos s}{\sin^2s}>0.
+ b(s)=2(1-\cos s)-s\sin s.
 \]
-Here $s-\sin s\cos s>0$ follows by differentiation.
-Since $R(0^+)=-2\sqrt3$ and $R(\pi^-)=+\infty$, $N'''$ changes
-sign exactly once, from negative to positive. Thus $N''$ first
-strictly decreases and then strictly increases. Its endpoint values
-$N''(0)=0$ and $N''(\pi)=\pi$ show that it also changes sign once,
-from negative to positive. Hence $N'$ first decreases and then
-increases; because $N'(0)=0$ and $N'(\pi)=4-\sqrt3\pi<0$, it is
-strictly negative on $(0,\pi)$. Consequently $N<0$ there, proving
-$K''<0$.
+Since $b(0)=b'(0)=0$ and $b''(s)=s\sin s>0$ on $(0,\pi)$,
+$b$ is strictly convex and positive there. Moreover,
+\[
+ \frac{d}{ds}\bigl[s(2+\cos s)-3\sin s\bigr]=b(s).
+\]
+Bounding $b$ on $[0,s]$ by the chord joining its endpoint values gives
+\[
+ N(s)=\int_0^s b(t)\,dt-\sqrt3\,b(s)
+ \le \left(\frac{s}{2}-\sqrt3\right)b(s)<0,
+\]
+since $\pi/2<\sqrt3$. This proves strict concavity of $K$.
 
 Jensen's inequality and \eqref{eq:BsumK} now give
 \begin{equation}\label{eq:Bbound}
@@ -1721,23 +1637,15 @@ The second integral in \cref{lossderivative} therefore satisfies
 \label{stieltjes}
 For every $\vec p\in C=\{\vec p:0<p_1\le p_2<p_3\le p_4\}$,
 the pressure Hessian $H=-2D_{\vec p}\vec a$ is positive definite
-and has nonpositive off-diagonal entries. More precisely,
-\[
- H_{34}=0,\qquad
- H_{12},H_{13},H_{23},H_{14},H_{24}<0.
-\]
-Consequently $H^{-1}$ is entrywise strictly positive. Let $\vec E(\vec a)$ be the
-local family through this sandwich obtained by varying the areas while
-keeping chambers $1,2$ quadrangular and $3,4$ triangular. At the area
-vector of the given sandwich,
-\[
- \partial_{a_i}\partial_{a_j}P(\vec E(\vec a))=-2(H^{-1})_{ij}<0
- \qquad(i\ne j).
-\]
+and has nonpositive off-diagonal entries. In particular, $H$ is a
+Stieltjes matrix and $H^{-1}$ has nonnegative entries.
 \end{theorem}
 \begin{proof}
-The two decorations satisfy $r=\lambda/\sqrt3\le1/2$ and
-$r=\mu/\sqrt3\le1/2$. At fixed $p_1,p_3,p_4$, applying \cref{lossbound} twice gives
+As observed above, the triangular chambers give $H_{34}=0$ and
+$H_{ij}\le0$ for $i=3,4$ and $j=1,2$ by \cref{signed-monotonicity}.
+By symmetry it remains to consider $H_{12}$.
+At unit scale both $\lambda/\sqrt3$ and $\mu/\sqrt3$ are at most $1/2$.
+At fixed $p_1,p_3,p_4$, applying \cref{lossbound} twice gives
 \[
  \partial_{p_2}a_1
  =\partial_{p_2}\mathcal B_1-
@@ -1746,33 +1654,9 @@ $r=\mu/\sqrt3\le1/2$. At fixed $p_1,p_3,p_4$, applying \cref{lossbound} twice gi
 \]
 This proves $H_{12}<0$.
 At scale $k$ each area derivative is multiplied by $k^3$, so the bound is scale invariant.
-The triangular area $a_3$ is independent of $p_4$, and conversely,
-so $H_{34}=0$. We justify the strict derivative signs using the normal
-form in \cref{signed-monotonicity}. On the free circular arc of
-$D_\rho$, write $w=\rho/2+(\sqrt3\rho/2)e^{it}$. Its outward normal
-is $e^{it}$ and its normal speed as $\rho$ varies is
-$(\sqrt3+\cos t)/2>0$. Keeping the first two curvatures fixed keeps
-the M\"obius map $M$ fixed, so shape differentiation gives
-\[
- \frac{d}{d\rho}|M^{-1}(D_\rho)|
- =\int_{\text{free arc}}|(M^{-1})'(w)|^2
-       \frac{\sqrt3+\cos t}{2}\,ds>0.
-\]
-Since $k_3'(\rho)<0$, the triangle area has a strictly negative
-derivative with respect to each individual curvature at every point.
-Increasing a neighbouring quadrangular pressure reduces exactly one
-triangular curvature and hence strictly increases its area. This gives
-the four strict cross signs.
-
-We have proved that all off-diagonal entries of $H$ are nonpositive.
-Since $\vec p>0$ and $H\vec p=4\vec a>0$, \cref{lem:diagonal-scaling}
-gives positive definiteness, and $H^{-1}\ge0$ entrywise by the
-argument following that lemma. The graph of the strictly negative
-entries of $H$ is connected. If a column $\vec x=H^{-1}\vec e_j\ge0$
-had $x_k=0$, then $k\ne j$ and $0=(H\vec x)_k$ would force all
-neighbours of $k$ in this graph to vanish. Propagation would give
-$x_j=0$, contradicting $(H\vec x)_j=1$. Thus $H^{-1}>0$ entrywise.
-The area-Hessian identity proves the last assertion.
+Since $\vec p>0$ and $H\vec p=4\vec a>0$,
+\cref{lem:diagonal-scaling} gives positive definiteness, and the
+argument following that lemma gives the assertion about $H^{-1}$.
 \end{proof}
 
 \subsection{Uniqueness by convexity in pressure coordinates}\label{uniqueness}
@@ -1851,9 +1735,8 @@ The sorted profile ${J}$ is strictly concave on the positive
 orthant.
 \end{theorem}
 \begin{proof}
-Within each open ordering cone, strict concavity of ${J}$ follows
-from Theorem~\ref{stieltjes}. Consider a line in the positive
-orthant crossing an ordering wall, and write $\vec v$ for its direction.
+Consider a line $\vec a+t\vec v$ in the positive orthant,
+with $\vec v\ne0$. Suppose it crosses an ordering wall.
 At the crossing, labels of equal-area chambers form disjoint blocks. In each
 block the right-hand ordering assigns smaller pressures to larger
 components of $\vec v$, while the left-hand ordering assigns smaller
@@ -1861,12 +1744,19 @@ pressures to smaller components of $\vec v$. By the rearrangement inequality,
 \[
  {J}'_+\le{J}'_-.
 \]
-This also handles simultaneous ties. A line contained in a wall is
-handled by any compatible fixed ordering, because its tangent direction
-has equal entries on the persistent tied labels. Every line meets only
-finitely many ordering walls unless it lies in them. Combining the
-negative second derivative within cones with the downward derivative
-jumps proves global strict concavity.
+This also handles simultaneous ties. On any interval with a fixed
+compatible ordering, including an interval contained in a wall, use
+the local family with these chamber roles. In this labelling the
+second derivative along the line is
+\[
+ \frac{d^2}{dt^2}P(\vec E(\vec a+t\vec v))
+ =-2\vec v^T H^{-1}\vec v<0\qquad(\vec v\ne0)
+\]
+by \cref{global-coordinates,stieltjes}. Persistent ties have equal
+velocity components, so their internal order is immaterial.
+There are only finitely many changes of ordering. Strict concavity on
+the intervening intervals and the downward derivative jumps prove
+global strict concavity.
 \end{proof}
 
 
@@ -1903,27 +1793,30 @@ Since $\sigma^{-1}\vec a=\vec a$ and $\sigma$ is orthogonal, the chain rule give
  \left.\nabla_{\vec x} P(\vec E(\sigma^{-1}\vec x))\right|_{\vec x=\vec a}
  =(\sigma^{-1})^T\vec p=\sigma\vec p.
 \]
-Since $J$ is concave, its superdifferential is
+For $\vec v\in\mathbb R^4$ and sufficiently small $t>0$, sorting
+$\vec a+t\vec v$ amounts to sorting the components of $\vec v$ in
+decreasing order within each equal-area block. The resulting gradient
+pairs the smallest pressures with the largest components of $\vec v$.
+By the rearrangement inequality this minimizes the scalar product
+over the permutations in \eqref{pressure-hull}, hence also over their
+convex hull. Thus the right directional derivative is
+\begin{equation}\label{eq:directional-minimum}
+ J'(\vec a;\vec v):=\lim_{t\downarrow0}
+ \frac{J(\vec a+t\vec v)-J(\vec a)}{t}
+ =\min_{\vec q\in\mathcal P(\vec a)}\vec q\cdot\vec v.
+\end{equation}
+
+The superdifferential $\partial^+J(\vec a)$ consists of the vectors
+$\vec q$ satisfying $J(\vec b)\le J(\vec a)+\vec q\cdot(\vec b-\vec a)$
+for every positive $\vec b$. By concavity, the secant slopes along
+each ray decrease, so this condition is equivalent to
+$\vec q\cdot\vec v\ge J'(\vec a;\vec v)$ for every $\vec v$.
+By \eqref{eq:directional-minimum} every member of $\mathcal P(\vec a)$
+satisfies these inequalities. Any point outside this compact convex
+set violates one of them by strict separation. Hence
 \[
  \partial^+J(\vec a)=\mathcal P(\vec a).
 \]
-Here $\partial^+J(\vec a)$ is the set of vectors $\vec q$ such that
-$J(\vec b)\le J(\vec a)+\vec q\cdot(\vec b-\vec a)$ for all positive $\vec b$.
-We write $J'(\vec a;\vec v)$ for the right directional derivative
-\[
- J'(\vec a;\vec v)=\lim_{t\to 0^+}
- \frac{J(\vec a+t\vec v)-J(\vec a)}{t}.
-\]
-It follows from the superdifferential formula that
-\begin{equation}\label{eq:directional-minimum}
- J'(\vec a;\vec v)=\min_{\vec q\in\mathcal P(\vec a)}\vec q\cdot\vec v.
-\end{equation}
-We can also derive \eqref{eq:directional-minimum} by restricting $J$ to a line.
-Within each equal-area block, sorting $\vec a+t\vec v$ in decreasing
-order for small $t>0$ amounts to sorting the corresponding components
-of $\vec v$ in decreasing order. Thus the smallest pressures are paired
-with the largest components of $\vec v$, realizing the minimum in
-\eqref{eq:directional-minimum}.
 
 \subsection{Continuity at the boundary of the positive orthant}\label{boundary}
 For sorted areas we extend $\vec S(\vec a)$ to the boundary by taking
@@ -1998,18 +1891,11 @@ The following pointwise estimates will be used in the finite-transfer inequality
 \begin{lemma}[Pressure saturation by sorted rank]\label{saturation}
 Let $a_1\ge a_2\ge a_3\ge a_4>0$ and let $\vec p$ be the pressure
 vector of $\vec S(\vec a)$, with chambers $1,2$ quadrangular and
-$3,4$ triangular even at ties. Put
+$3,4$ triangular even at ties. Then
 \[
- C_2=\frac{2\pi}{3}+\frac{\sqrt3}{4},\qquad
- C_3=\frac\pi2+\frac1{\sqrt3}.
+ 0<p_i\sqrt{a_i}<\sqrt\pi\quad(i=1,\ldots,4),\qquad
+ p_2^2a_2<C_2:=\frac{2\pi}{3}+\frac{\sqrt3}{4}<\pi.
 \]
-Then
-\[
- p_1^2a_1<\pi,\qquad p_2^2a_2<C_2,\qquad
- p_3^2a_3<C_3,\qquad p_4^2a_4<C_3.
-\]
-Since $C_2,C_3<\pi$, every compatible ordering gives
-$0<p_i\sqrt{a_i}<\sqrt\pi$ for $i=1,\ldots,4$.
 \end{lemma}
 \begin{proof}
 By \cref{thm:order}, $0<p_1\le p_2<p_3\le p_4$.
@@ -2027,17 +1913,10 @@ At equal pressures the internal interface is straight and the exterior
 arc has radius $1/p_2$ and turning angle $4\pi/3$. Its circular segment
 has area $(4\pi/3-\sin(4\pi/3))/(2p_2^2)=C_2/p_2^2$.
 
-For $i=3,4$, the triangular chamber has curvature triple
-$(p_i,p_i-p_1,p_i-p_2)$, with the last two entries strictly positive.
-By \cref{signed-monotonicity}, its area is strictly less than that
-of the triangle with curvatures $(p_i,0,0)$. The closure of the latter is
-$D_\rho$ in \cref{two-side}, with the two straight sides adjacent
-at the origin and $\rho=2/(\sqrt3p_i)$ by \eqref{explicit-k3}.
-It consists of a chord triangle and a semicircle, so its area is
-\[
- \left(\frac{\sqrt3}{4}+\frac{3\pi}{8}\right)\rho^2
- =\frac{C_3}{p_i^2}.
-\]
+For $i=3,4$, remove the other triangular chamber.
+By \cref{lem:model-removal}, chamber $i$ retains both its pressure
+and its area, so \eqref{eq:disk-bound} for the resulting triple bubble
+gives $p_i^2a_i<\pi$.
 \end{proof}
 
 \subsection{Bounds on the transfer drift}
@@ -2072,56 +1951,43 @@ where the last inequality reduces to $\pi<9\sqrt3$.
 For $m=4$ we must also account for ties in the ordering of the areas.
 
 \begin{lemma}[Transfer drift for four chambers]
-\label{K}
+\label{four-drift}
 Let $\vec p$ be the pressure vector of the ordered sandwich with
 areas $a_1\ge a_2\ge a_3\ge a_4>0$.
 Let $A_0=(\pi-\sqrt3)/2$ be the area of the Reuleaux triangle
-of unit width. For $i=1,\ldots,4$, define
-\[
- K_i(\vec p)=\sum_{j=0}^4(p_i-p_j)_+,
-\]
-where $p_0=0$ is the exterior pressure and $x_+=\max\{x,0\}$. Then
-\[
- K_i(\vec p)\sqrt{a_i}\le4\sqrt{A_0}.
-\]
-The same estimate holds for every $\vec p\in\mathcal P(\vec a)$ at an ordering wall. Consequently,
+of unit width. For each $i=1,\ldots,4$,
 \begin{equation}\label{linear-pressure-bound}
- s_i(\vec p)
- \le\frac{\sqrt{A_0}}{\sqrt{a_i}}.
+ s_i(\vec p)\sqrt{a_i}\le\sqrt{A_0}.
 \end{equation}
+The same bound holds for every $\vec q\in\mathcal P(\vec a)$.
 \end{lemma}
 \begin{proof}
-Use the ordered pressure vector. For $i=1,2$, the pressure bounds of
-\cref{saturation} give
+For the quadrangular chambers, pressure ordering gives
+$4s_1(\vec p)\le p_1$ and $4s_2(\vec p)\le2p_2-p_1$.
+By \cref{saturation},
 \[
- K_1\sqrt{a_1}<\sqrt\pi,\qquad
- K_2\sqrt{a_2}=(2p_2-p_1)\sqrt{a_2}<2\sqrt{C_2}.
+ 4s_1(\vec p)\sqrt{a_1}<\sqrt\pi,\qquad
+ 4s_2(\vec p)\sqrt{a_2}<2\sqrt{C_2}.
 \]
-Both bounds are less than $4\sqrt{A_0}$: indeed,
+Both bounds are less than $4\sqrt{A_0}$. Indeed,
 $C_2<4A_0$ is equivalent to $27\sqrt3<16\pi$, which follows
-from $\sqrt3<7/4$ and $\pi>3$; also $\pi<16A_0$.
-By \cref{thm:order}, the triangular chambers $S_3$ and $S_4$ are
-strictly convex. For $j=3,4$, the inward side curvatures of $S_j$ are
-$p_j,p_j-p_1,p_j-p_2$. The average-curvature Reuleaux inequality
-(\cref{thm:reuleaux-mean}) therefore gives
+from $\sqrt3<7/4$ and $\pi>3$, and $\pi<16A_0$.
+
+For a triangular chamber $i$, let $j$ be the other triangular label.
+By \cref{thm:order}, the inward curvatures $p_i,p_i-p_1,p_i-p_2$
+are positive. Their mean $\bar k_i$ bounds the drift because
 \[
- (3p_j-p_1-p_2)\sqrt{a_j}\le 3\sqrt{A_0}.
+ \bar k_i-s_i(\vec p)
+ =\left(p_i-\frac{p_1+p_2}{3}\right)
+  -\left(p_i-\frac{p_1+p_2+p_j}{4}\right)
+ =\frac{3p_j-p_1-p_2}{12}\ge0.
 \]
-For $j=3$ the left-hand side is $K_3\sqrt{a_3}$. For $j=4$, since
-$3p_3\ge p_1+p_2$, we obtain
-\[
- K_4\sqrt{a_4}=(4p_4-p_1-p_2-p_3)\sqrt{a_4}
- \le\tfrac43(3p_4-p_1-p_2)\sqrt{a_4}\le4\sqrt{A_0}.
-\]
-At ties, $K_i$ is convex in $\vec p$, and all compatible
-pressure permutations satisfy the same estimate with the same area $a_i$.
-Finally, since $p_0=0$,
-\[
- 4s_i(\vec p)
- =\sum_{j=0}^4(p_i-p_j)
- \le K_i(\vec p),
-\]
-which proves \eqref{linear-pressure-bound}.
+Thus \cref{thm:reuleaux-mean} gives
+$s_i(\vec p)\sqrt{a_i}\le\bar k_i\sqrt{a_i}\le\sqrt{A_0}$.
+
+Permuting labels within equal-area blocks preserves these bounds.
+Since $s_i$ is linear, they hold on the entire convex hull
+$\mathcal P(\vec a)$.
 \end{proof}
 
 \subsection{A comparison triangle on the middle ordering wall}
@@ -2594,7 +2460,7 @@ If $a_2>a_3$, then $\nabla J(\vec a)=\vec p$.
 The local parametrization in \cref{sec:sorted-profile} gives $C^2$
 regularity off $\mathcal W$. By \cref{sec:walls}, (b) holds and the
 superdifferential contains distinct vectors at every point of $\mathcal W$,
-which proves nondifferentiability there. Part (c) follows from \cref{K}
+which proves nondifferentiability there. Part (c) follows from \cref{four-drift}
 by symmetry. For (d) use \cref{thm:order,sec:walls}. In particular,
 if $a_2>a_3$, every permutation preserving the areas fixes $\vec p$,
 so $\mathcal P(\vec a)=\{\vec p\}$. Part (e) is \cref{pressure-gap}.
