@@ -226,22 +226,19 @@ $\lambda\approx0.6922$ and $\mu\approx0.5114$.}
 \end{figure}
 
 \paragraph{Plan of the proof.}
-We first study stationary models. After the variational identities
-in \cref{sec:principles}, we compare circular triangles by their
-curvatures in \cref{sec:triangles}. In \cref{sec:geometry} we decorate
-the two junctions of a double bubble, allowing either decoration to
-have zero width. Two applications of the intermediate value theorem
-give all prescribed areas. In \cref{sec:profile} we prove uniqueness
-in pressure coordinates and study the profile, including continuity
-as chambers disappear.
+We first construct the stationary models. In \cref{sec:triangles}
+we normalize circular triangles and compare their areas by nesting.
+In \cref{sec:geometry} we decorate the two junctions of a double bubble
+and prescribe the areas, allowing either decoration to vanish.
+We prove uniqueness in pressure coordinates in \cref{sec:principles}
+and study the perimeter profile on the closed orthant $[0,\infty)^4$ in \cref{sec:profile}.
 
-We then turn to minimality. In \cref{sec:quotient} we minimize the
-perimeter quotient on the closed simplex and derive a necessary
-inequality for a disconnected chamber. We exclude such chambers
-for $m=2,3$ in \cref{sec:few} and for $m=4$ in \cref{outcome}.
-The latter case also requires the triangle comparisons of
-\cref{sec:comparison} to identify the minimizing topology in
-\cref{sec:completion}.
+We then prove minimality. In \cref{sec:quotient} we minimize a single
+quotient over all nonempty clusters and derive a necessary inequality
+for a disconnected chamber. The pressure estimates of \cref{sec:estimates}
+give the opposite strict inequality in \cref{outcome}.
+Finally, in \cref{sec:completion} we classify the connected minimizers
+and prove \cref{main}.
 
 The heart of the argument is the exclusion of disconnected chambers in
 \cref{outcome}. Let $\vec E$ be a nondegenerate minimizer of the quotient $\nu(\vec E)=P(\vec E)/J(\vec a(\vec E))$, with minimum value
@@ -319,218 +316,7 @@ bound (\cref{K}) along the segment from $\vec a$ to $\bar{\vec a}$
 controls the first part of $D_i(\vec a)$. The two bounds together give
 $D_i(\vec a)<\sqrt{2\pi a_i}$.
 
-\section{Area and pressure coordinates for stationary models}\label{sec:principles}
-We first work on a fixed face with $1\le m\le4$ nonempty bounded
-chambers. All variations in this section keep empty chambers empty.
-Thus area and pressure vectors have $m$ entries, even though the
-underlying clusters retain all four labels.
-
-\subsection{Variational identities in pressure variables}
-
-\begin{lemma}[Almgren's lemma]\label{lem:almgren}
-Let $\vec E$ be a regular stationary four-cluster with $m$ nonempty
-bounded chambers. Every smooth variation $\vec E_t$ with $\vec E_0=\vec E$
-satisfies
-\[
- \left.\frac{d}{dt}P(\vec E_t)\right|_{t=0}
- =\vec p(\vec E)\cdot
- \left.\frac{d}{dt}\vec a(\vec E_t)\right|_{t=0}.
-\]
-Moreover, for every $\vec v\in\mathbb R^m$ there is such a variation,
-induced by compactly supported diffeomorphisms of the plane, with
-\[
- \left.\frac{d}{dt}\vec a(\vec E_t)\right|_{t=0}=\vec v.
-\]
-\end{lemma}
-\begin{proof}
-On an interface between chambers $i$ and $j$, let $u$ be the normal
-velocity pointing out of $E_i$. The first variation of arc length
-contributes $(p_i-p_j)\int u\,ds$ to the perimeter derivative, apart
-from endpoint terms, since the inward curvature is $p_i-p_j$.
-At each triple junction the endpoint terms cancel because the three
-outgoing unit tangents sum to zero. The same interface contributes
-$\int u\,ds$ to the area derivative of $E_i$ and its negative to that
-of $E_j$. Summing over all interfaces and using $p_0=0$ gives the
-first identity. Only the initial cluster needs to be stationary.
-
-To prescribe the area derivatives, we use Almgren's volume-fixing
-argument. The adjacency graph of the $m+1$ nonempty chambers is connected, since
-a generic path from any chamber to the exterior crosses only regular
-interfaces. Choose a spanning tree and, for each edge $ij$, a small
-disc meeting only the interior of a corresponding interface, with all
-$m$ discs disjoint. In that disc choose a smooth vector field whose
-outward flux from $E_i$ across the interface is one. Its flow gives
-the area derivative $\vec e_i-\vec e_j$, where $\vec e_1,\ldots,\vec e_m$
-are the standard basis vectors and $\vec e_0=0$. These $m$ differences
-span $\mathbb R^m$, since summing them with appropriate signs along
-the tree path from $0$ to $i$ gives $\vec e_i$. The flow of a suitable
-linear combination of the fields therefore realizes $\vec v$.
-\end{proof}
-
-Let $V\subset\mathbb R^m$ be an open neighbourhood of $\vec{\bar p}$.
-Let $(\vec E(\vec p))_{\vec p\in V}$ be a smooth family of regular
-stationary four-clusters of fixed topology, with pressure vector
-$\vec p=(p_1,\ldots,p_m)$ and exterior pressure $p_0=0$.
-Denote the area vector and perimeter of $\vec E(\vec p)$ by
-$\vec a(\vec p)$ and $P(\vec p)$, respectively.
-
-\begin{proposition}[Pressure--area reciprocity]\label{prop:reciprocity}
-For every such family,
-\[
- dP=\sum_{i=1}^mp_i\,da_i,
- \qquad
- P=2\sum_{i=1}^mp_ia_i,
-\]
-and consequently
-\[
- \nabla_{\vec p}P=-2\vec a,
- \qquad
- D_{\vec p}\vec a=-\frac12D_{\vec p}^2P.
-\]
-In particular $D_{\vec p}\vec a$ is symmetric.  If $H=D_{\vec p}^2P$, then
-\[
- H\vec p=4\vec a.
-\]
-\end{proposition}
-
-\begin{proof}
-Fix $\vec p\in V$ and apply \cref{lem:almgren} to the dilation
-$\vec E_t=(1+t)\vec E(\vec p)$. Its perimeter is $(1+t)P$ and its
-area vector is $(1+t)^2\vec a$.
-Taking derivatives at zero gives the Minkowski identity
-$P=2\vec p\cdot\vec a$.
-
-We now vary $\vec p$ in $V$. Since every cluster in the family is
-stationary, the Minkowski identity holds throughout $V$, and the
-first variation along any curve in $V$ gives $dP=\vec p\cdot d\vec a$.
-Differentiating the Minkowski identity therefore yields
-\[
- dP=2\vec a\cdot d\vec p+2\vec p\cdot d\vec a
-    =2\vec a\cdot d\vec p+2dP.
-\]
-Thus $dP=-2\vec a\cdot d\vec p$. Since $V$ is open, $d\vec p$ is
-arbitrary, so $\nabla_{\vec p}P=-2\vec a$. Differentiating once more
-gives $H=D_{\vec p}^2P=-2D_{\vec p}\vec a$. In particular, the
-symmetry of the Hessian gives the reciprocity relations
-\[
- \frac{\partial a_i}{\partial p_j}
- =\frac{\partial a_j}{\partial p_i}
- \qquad (1\le i,j\le m).
-\]
-
-Finally, using this symmetry in the first variation formula, we obtain
-\[
- (D_{\vec p}\vec a\,\vec p)\cdot d\vec p
- =\vec p\cdot(D_{\vec p}\vec a\,d\vec p)
- =dP=-2\vec a\cdot d\vec p.
-\]
-Hence $D_{\vec p}\vec a\,\vec p=-2\vec a$, or equivalently
-$H\vec p=4\vec a$.
-\end{proof}
-
-If $D_{\vec p}\vec a$ is invertible at $\vec{\bar p}$, the inverse
-function theorem gives a smooth local inverse $\vec p(\vec a)$ near
-$\vec a(\vec{\bar p})$. Define the local stationary profile by
-$J(\vec a)=P(\vec p(\vec a))$. Since the areas are now independent
-coordinates, $dJ=\vec p\cdot d\vec a$ gives $\nabla_{\vec a}J=\vec p$.
-Differentiating this identity and using the derivative of the inverse
-map yields
-\[
- D_{\vec a}^2J=D_{\vec a}\vec p
- =(D_{\vec p}\vec a)^{-1}=-2H^{-1}.
-\]
-
-\subsection{From pressures to areas}
-A symmetric positive definite matrix with nonpositive off-diagonal
-entries is called a \emph{Stieltjes matrix}. The following criterion
-will let us deduce positive definiteness from the signs of the cross
-derivatives of the chamber areas.
-
-\begin{lemma}[Positive definiteness by diagonal scaling]\label{lem:diagonal-scaling}
-Let $H$ be a real symmetric $m\times m$ matrix with $H_{ij}\le 0$
-for $i\ne j$. If there exists a vector $\vec p$ such that
-$\vec p>0$ and $H\vec p>0$ componentwise, then $H$ is positive definite.
-\end{lemma}
-\begin{proof}
-Set $D=\operatorname{diag}(p_1,\ldots,p_m)$ and $B=DHD$.
-Since every $p_i$ is positive, $B_{ij}=p_ip_jH_{ij}\le0$ for $i\ne j$,
-and the row sums satisfy
-\[
- r_i=\sum_{j=1}^m B_{ij}=p_i(H\vec p)_i>0.
-\]
-Substituting $B_{ii}=r_i-\sum_{j\ne i}B_{ij}$ gives
-\begin{align*}
- \vec x^T B\vec x
- &=\sum_i B_{ii}x_i^2+\sum_{i\ne j}B_{ij}x_ix_j\\
- &=\sum_i r_ix_i^2-\sum_{i\ne j}B_{ij}(x_i^2-x_ix_j)\\
- &=\sum_i r_ix_i^2-\frac12\sum_{i\ne j}B_{ij}(x_i^2+x_j^2-2x_ix_j)\\
- &=\sum_i r_ix_i^2-\frac12\sum_{i\ne j}B_{ij}(x_i-x_j)^2.
-\end{align*}
-In the third line we used $B_{ij}=B_{ji}$ to average the second
-line with the expression obtained by interchanging $i$ and $j$.
-For $\vec x\ne0$ the first sum in the last line is strictly positive,
-and the second is nonpositive since $B_{ij}\le0$ for $i\ne j$.
-Hence $B$ is positive definite, and so is $H=D^{-1}BD^{-1}$.
-\end{proof}
-
-In particular, suppose the model is parametrized by positive pressures
-and that increasing one pressure cannot decrease any other chamber's
-area. Then $H_{ij}=-2\partial_{p_j}a_i\le0$ for $i\ne j$ and
-$H\vec p=4\vec a>0$, so $H$ is a Stieltjes matrix.
-Its inverse has nonnegative entries. Indeed, if $H\vec x\ge0$,
-write $\vec x=\vec x^+-\vec x^-$ with disjoint nonnegative parts.
-Then $0\le(\vec x^-)^TH\vec x\le-(\vec x^-)^TH\vec x^-$,
-which forces $\vec x^-=0$.
-
-\begin{proposition}[Injectivity in pressure coordinates]\label{global-coordinates}
-Let a smooth family as in \cref{prop:reciprocity} be defined on an
-open set containing a convex set $C\subset(0,\infty)^m$. Suppose
-$\partial_{p_j}a_i\ge0$ for $i\ne j$ throughout $C$. Then the area
-map is injective on $C$ and locally invertible at each point of $C$.
-The local perimeter profile satisfies
-\[
- \nabla J=\vec p,\qquad D^2J=-2H^{-1}<0.
-\]
-\end{proposition}
-\begin{proof}
-By the preceding argument $H=D^2P=-2D_{\vec p}\vec a$ is positive
-definite on $C$. Along any nonconstant segment in $C$ the derivative
-of $P$ in the direction of the segment is strictly increasing.
-Since $\nabla P=-2\vec a$, the areas at its endpoints cannot agree.
-The inverse function theorem and \cref{prop:reciprocity} give the
-remaining assertions.
-\end{proof}
-
-The following estimate is local, so we can also use it when the
-pressure parametrization is available only on a fixed branch.
-\begin{lemma}[Weighted Hessian domination]
-\label{Hbound}
-Suppose $H$ is a Stieltjes matrix, $H\vec p=4\vec a$,
-$D^2J=-2H^{-1}$ and $p_i\sqrt{a_i}\le\sqrt\pi$ for all $i$.
-Then for every $\vec v\in\mathbb R^m$,
-\[
- \vec v^TH^{-1}\vec v\le\sum_i\frac{p_i}{4a_i}v_i^2.
-\]
-Consequently
-\[
- D^2J[\vec v,\vec v]\ge-\sum_i\frac{\sqrt\pi}{2a_i^{3/2}}v_i^2.
-\]
-\end{lemma}
-\begin{proof}
-Write $v_i=a_ix_i$. The matrix $\operatorname{diag}(\vec a)H^{-1}\operatorname{diag}(\vec a)$
-has nonnegative entries and row sums $a_ip_i/4$. Apply
-$2x_ix_j\le x_i^2+x_j^2$ to each off-diagonal term. Then use
-$D^2J=-2H^{-1}$ and $p_i\sqrt{a_i}\le\sqrt\pi$.
-\end{proof}
-
 \section{Circular triangles and M\"obius transformations}\label{sec:triangles}
-The three chambers of a standard triple bubble are circular triangles.
-We need two properties of these triangles. The first bounds the average
-curvature in terms of area for convex triangles. The second compares
-areas even when some sides have negative curvature.
-
-\subsection{A sharp Reuleaux inequality for circular triangles}\label{sec:triangle-shape}
-
 \begin{definition}[Circular triangle]\label{def:circular-triangle}
 A \emph{circular triangle} is a bounded Jordan domain whose boundary
 consists of three circular arcs, possibly straight segments, meeting
@@ -538,179 +324,6 @@ at three distinct vertices with interior angles of $120^\circ$.
 We allow signed curvatures of either sign and assume convexity only
 when explicitly stated.
 \end{definition}
-
-We recall the curvature--angle coordinates of a strictly convex circular
-triangle and prove the only shape estimate needed in the global argument.
-
-Let $T$ be a strictly convex circular triangle with positive boundary curvatures $k_1,k_2,k_3$, and arc turning angles
-\[
- \theta_i=k_iL_i>0.
-\]
-By Hopf's theorem of turning tangents \cite{Hopf1935} (see also
-\cite{WichiramalaThesis2002}, \cite[Lemma~2.7]{PaoliniTamagnini2018} and
-\cite[Lemma~1.38]{TamagniniThesis}),
-\[
- \theta_1+\theta_2+\theta_3=\pi.
-\]
-Define
-\begin{equation}\label{eq:f-angle}
- f(t):=\frac{\sin t}{\sin(t+\pi/6)}.
-\end{equation}
-The chord of the $i$-th arc has length $2\sin(\theta_i/2)/k_i$, while the corresponding chord-triangle angle is $\theta_i/2+\pi/6$.  The Euclidean sine law in the chord triangle therefore gives
-\begin{equation}\label{eq:k-angle}
- k_i=k_T f(\theta_i/2),\qquad i=1,2,3,
-\end{equation}
-where $k_T=1/R>0$ is the curvature of the circle through the three
-vertices of $T$, and $R$ is its radius.
-Conversely, the positive triple $(\theta_1,\theta_2,\theta_3)$ with sum $\pi$, together with $k_T$, reconstructs the convex circular triangle up to a rigid motion.
-
-The area is the area of the chord triangle plus the three circular segments, hence
-\begin{equation}\label{eq:triangle-area-angle}
- |T|=\frac1{k_T^2}\left[
- 2\prod_{i=1}^3\sin\left(\frac{\theta_i}2+\frac\pi6\right)
- +\sum_{i=1}^3
- \frac{\theta_i-\sin\theta_i}{2f(\theta_i/2)^2}
- \right].
-\end{equation}
-Let $\bar k=(k_1+k_2+k_3)/3$ be the average of the side curvatures
-of $T$. By \eqref{eq:k-angle},
-\[
- \bar k=k_T\bar f,\qquad
- \bar f(\theta_1,\theta_2,\theta_3)=\frac13\sum_{i=1}^3f(\theta_i/2),
-\]
-so $\bar f$ is the average side curvature measured in units of $k_T$. Under a dilation of $T$
-the area scales as the square of lengths and $\bar k$ as their inverse, so
-$|T|\bar k^2$ depends only on the shape of $T$, that is, on its angles
-$\theta_i$. Multiplying \eqref{eq:triangle-area-angle} by $\bar k^2$, the
-constant $k_T$ cancels and we obtain
-\begin{equation}\label{eq:Phi-shape}
- \Phi(\theta_1,\theta_2,\theta_3):=|T|\bar k^2
- =\bar f^2\left[
- 2\prod_{i=1}^3\sin\left(\frac{\theta_i}2+\frac\pi6\right)
- +\sum_{i=1}^3
- \frac{\theta_i-\sin\theta_i}{2f(\theta_i/2)^2}
- \right].
-\end{equation}
-Let
-\[
- A_0:=\Phi\Bigl(\frac\pi3,\frac\pi3,\frac\pi3\Bigr)=\frac{\pi-\sqrt3}{2}
-\]
-be the area of the Reuleaux triangle of width one, whose three side
-curvatures all equal one.
-The functional $\Phi$ measures how large the area of $T$ is compared with
-its average curvature. The next theorem shows that, among all such
-triangles, $\Phi$ is maximal for the Reuleaux triangle. In other words,
-a triangle with average side curvature $\bar k$ has area at most $A_0/\bar k^2$.
-This is how the inequality is used later: for a triangular chamber
-the side curvatures are pressure differences, and the bound controls
-its area in terms of the pressures (\cref{K}). It is the essential
-shape input for the uniform transfer estimate.
-
-\begin{theorem}[Average-curvature Reuleaux inequality]\label{thm:reuleaux-mean}
-Let $T$ be a strictly convex circular triangle with side curvatures $k_1,k_2,k_3$, and let $\bar k=(k_1+k_2+k_3)/3$.
-Then
-\begin{equation}\label{eq:global-reuleaux}
- |T|\bar k^2\le A_0=\frac{\pi-\sqrt3}{2}.
-\end{equation}
-Equality holds if and only if the three side curvatures are equal, equivalently if and only if $T$ is a Reuleaux triangle.
-\end{theorem}
-
-\begin{proof}
-Let $\theta_i=k_iL_i>0$ be the turning angles of the three sides of
-$T$, where $k_i$ and $L_i$ are the curvature and the length of the
-$i$-th side, so that $\theta_1+\theta_2+\theta_3=\pi$ by Hopf's theorem.
-Set
-\[
-  f(t)=\frac{\sin(t)}{\sin(t+\pi/6)}, \qquad
-  f_i=f(\theta_i/2), \qquad
-  \bar f=\frac{f_1+f_2+f_3}3.
-\]
-We first prove
-\begin{equation}\label{eq:Fbound}
- \bar f\le\frac1{\sqrt3},
-\end{equation}
-with equality only at $\theta_1=\theta_2=\theta_3=\pi/3$.  Put $t_i=\tan(\theta_i/2)$.  Since $\theta_1+\theta_2+\theta_3=\pi$,\footnote{Indeed,
-$\tan\bigl((\theta_1+\theta_2)/2\bigr)=\cot(\theta_3/2)$, that is,
-$(t_1+t_2)/(1-t_1t_2)=1/t_3$ by the addition formula for the tangent.}
-\[
- t_1t_2+t_2t_3+t_3t_1=1,
-\]
-and
-\[
- f_i=\frac{2t_i}{1+\sqrt3t_i}.
-\]
-A direct elimination gives the exact identity
-\begin{equation}\label{eq:f-e2}
- f_1f_2+f_2f_3+f_3f_1=3\sqrt3\,\bar f-2.
-\end{equation}
-Since $3\bar f^2\ge f_1f_2+f_2f_3+f_3f_1$,\footnote{Indeed,
-$3\bar f^2-(f_1f_2+f_2f_3+f_3f_1)=\frac16\sum_{i<j}(f_i-f_j)^2$.}
-\[
- \Bigl(\bar f-\frac1{\sqrt3}\Bigr)\Bigl(\bar f-\frac2{\sqrt3}\Bigr)\ge0.
-\]
-On the other hand $0<f_i<2/\sqrt3$, and hence $\bar f<2/\sqrt3$.  This proves \eqref{eq:Fbound}; equality in the quadratic inequality forces $f_1=f_2=f_3$, hence $\theta_1=\theta_2=\theta_3$.
-
-It remains to control the normalized area factor in \eqref{eq:Phi-shape}.  Put
-\[
- g(t)=\frac{t-\sin t\cos t}{f(t)^2}
-\]
-and
-\begin{equation}\label{eq:Kdef}
- K(t)=\frac12\sin\left(2t+\frac\pi3\right)+g(t).
-\end{equation}
-Because $A_i:=\theta_i/2+\pi/6$ satisfy $A_1+A_2+A_3=\pi$, the classical identity
-\[
- \sin(2A_1)+\sin(2A_2)+\sin(2A_3)
- =4\sin A_1\sin A_2\sin A_3
-\]
-shows that the square bracket in \eqref{eq:Phi-shape} is exactly
-\begin{equation}\label{eq:BsumK}
- B(\theta_1,\theta_2,\theta_3)=K(\theta_1/2)+K(\theta_2/2)+K(\theta_3/2).
-\end{equation}
-We claim that $K$ is strictly concave on $(0,\pi/2)$.  Differentiation gives
-\begin{equation}\label{eq:Ksecond}
- K''(t)=\frac{N(2t)}{4\sin^4t},
-\end{equation}
-where, for $0<s<\pi$,
-\begin{equation}\label{eq:Ndef}
- N(s)=s(2+\cos s+\sqrt3\sin s)-3\sin s+2\sqrt3(\cos s-1).
-\end{equation}
-We prove $N(s)<0$.  One has $N(0)=N'(0)=N''(0)=0$ and
-\begin{align}
- N'(s)&=2s\cos(s+\pi/6)-\sqrt3\sin s-2\cos s+2,\label{eq:Nprime}\\
- N''(s)&=\sin s-2s\sin(s+\pi/6),\label{eq:Nsecond}\\
- N'''(s)&=-2s\cos(s+\pi/6)-\sqrt3\sin s.\label{eq:Nthird}
-\end{align}
-For $0<s\le\pi/3$, \eqref{eq:Nthird} is strictly negative, so $N''<0$ and then $N'<0$.  For $\pi/3\le s\le2\pi/3$, one has $\sin(s+\pi/6)\ge1/2$ and therefore
-\[
- N''(s)\le\sin s-s<0.
-\]
-Hence $N'<0$ throughout $(0,2\pi/3]$.  Finally, for $2\pi/3\le s<\pi$,
-\[
- \cos(s+\pi/6)\le-\frac{\sqrt3}{2},
-\]
-so
-\[
- N'(s)\le-H(s),
- \qquad
- H(s):=\sqrt3(s+\sin s)-2(1-\cos s).
-\]
-Moreover
-\[
- H'(s)=2\cos\frac s2\left(\sqrt3\cos\frac s2-2\sin\frac s2\right)<0
-\]
-on this interval, while $H(\pi)=\sqrt3\pi-4>0$.  Thus $H>0$ and $N'<0$ also on $[2\pi/3,\pi)$.  Since $N(0)=0$, this proves $N<0$, hence $K''<0$.
-
-Jensen's inequality and \eqref{eq:BsumK} now give
-\begin{equation}\label{eq:Bbound}
- B\le3K(\pi/6)=3A_0,
-\end{equation}
-with equality only at the symmetric point.  Combining \eqref{eq:Fbound}, \eqref{eq:Bbound}, and $\Phi=\bar f^2B$ yields
-\[
- \Phi\le\frac13\cdot3A_0=A_0.
-\]
-The equality statement follows from either strict step above.
-\end{proof}
 
 \subsection{M\"obius normal form of decorations}\label{sec:mobius-decoration}
 
@@ -1170,7 +783,7 @@ than the corresponding entry of the second, so $a_i>a_j$ by
 congruence. Interchanging $i$ and $j$ proves the equivalence.
 \end{proof}
 
-\section{Decorations of the double bubble}\label{sec:geometry}
+\section{Construction of the stationary sandwich}\label{sec:geometry}
 We construct the models with $m=2,3,4$ nonempty bounded chambers by
 decorating neither, one or both junctions of a standard double bubble.
 
@@ -1391,7 +1004,7 @@ On these open pressure domains write
  P(\vec p)=P(\vec E(\vec p)).
 \]
 For each fixed $m\ge2$ the interfaces depend smoothly on the pressures
-by the inverse formulas, so \cref{prop:reciprocity} applies.
+by the inverse formulas.
 
 \begin{theorem}[Ordered sandwich pressures]\label{thm:order}
 Let $\vec p=(p_1,p_2,p_3,p_4)$ be the pressure vector of a stationary
@@ -1571,7 +1184,187 @@ We now have $A_i/A_2=a_i/a_2$ for every $i$. Taking
 $k=\sqrt{a_2/A_2}$ gives $k^2A_i=a_i$ for all four chambers.
 \end{proof}
 
-\section{Pressure Hessian and perimeter of the sandwich}\label{sec:profile}
+\section{Uniqueness of the stationary sandwich}\label{sec:principles}
+We first work on a fixed face with $1\le m\le4$ nonempty bounded
+chambers. All variations in this section keep empty chambers empty.
+Thus area and pressure vectors have $m$ entries, even though the
+underlying clusters retain all four labels.
+
+\subsection{Variational identities in pressure variables}
+
+\begin{lemma}[Almgren's lemma]\label{lem:almgren}
+Let $\vec E$ be a regular stationary four-cluster with $m$ nonempty
+bounded chambers. Every smooth variation $\vec E_t$ with $\vec E_0=\vec E$
+satisfies
+\[
+ \left.\frac{d}{dt}P(\vec E_t)\right|_{t=0}
+ =\vec p(\vec E)\cdot
+ \left.\frac{d}{dt}\vec a(\vec E_t)\right|_{t=0}.
+\]
+Moreover, for every $\vec v\in\mathbb R^m$ there is such a variation,
+induced by compactly supported diffeomorphisms of the plane, with
+\[
+ \left.\frac{d}{dt}\vec a(\vec E_t)\right|_{t=0}=\vec v.
+\]
+\end{lemma}
+\begin{proof}
+On an interface between chambers $i$ and $j$, let $u$ be the normal
+velocity pointing out of $E_i$. The first variation of arc length
+contributes $(p_i-p_j)\int u\,ds$ to the perimeter derivative, apart
+from endpoint terms, since the inward curvature is $p_i-p_j$.
+At each triple junction the endpoint terms cancel because the three
+outgoing unit tangents sum to zero. The same interface contributes
+$\int u\,ds$ to the area derivative of $E_i$ and its negative to that
+of $E_j$. Summing over all interfaces and using $p_0=0$ gives the
+first identity. Only the initial cluster needs to be stationary.
+
+To prescribe the area derivatives, we use Almgren's volume-fixing
+argument. The adjacency graph of the $m+1$ nonempty chambers is connected, since
+a generic path from any chamber to the exterior crosses only regular
+interfaces. Choose a spanning tree and, for each edge $ij$, a small
+disc meeting only the interior of a corresponding interface, with all
+$m$ discs disjoint. In that disc choose a smooth vector field whose
+outward flux from $E_i$ across the interface is one. Its flow gives
+the area derivative $\vec e_i-\vec e_j$, where $\vec e_1,\ldots,\vec e_m$
+are the standard basis vectors and $\vec e_0=0$. These $m$ differences
+span $\mathbb R^m$, since summing them with appropriate signs along
+the tree path from $0$ to $i$ gives $\vec e_i$. The flow of a suitable
+linear combination of the fields therefore realizes $\vec v$.
+\end{proof}
+
+Let $V\subset\mathbb R^m$ be an open neighbourhood of $\vec{\bar p}$.
+Let $(\vec E(\vec p))_{\vec p\in V}$ be a smooth family of regular
+stationary four-clusters of fixed topology, with pressure vector
+$\vec p=(p_1,\ldots,p_m)$ and exterior pressure $p_0=0$.
+Denote the area vector and perimeter of $\vec E(\vec p)$ by
+$\vec a(\vec p)$ and $P(\vec p)$, respectively.
+
+\begin{proposition}[Pressure--area reciprocity]\label{prop:reciprocity}
+For every such family,
+\[
+ dP=\sum_{i=1}^mp_i\,da_i,
+ \qquad
+ P=2\sum_{i=1}^mp_ia_i,
+\]
+and consequently
+\[
+ \nabla_{\vec p}P=-2\vec a,
+ \qquad
+ D_{\vec p}\vec a=-\frac12D_{\vec p}^2P.
+\]
+In particular $D_{\vec p}\vec a$ is symmetric.  If $H=D_{\vec p}^2P$, then
+\[
+ H\vec p=4\vec a.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $\vec p\in V$ and apply \cref{lem:almgren} to the dilation
+$\vec E_t=(1+t)\vec E(\vec p)$. Its perimeter is $(1+t)P$ and its
+area vector is $(1+t)^2\vec a$.
+Taking derivatives at zero gives the Minkowski identity
+$P=2\vec p\cdot\vec a$.
+
+We now vary $\vec p$ in $V$. Since every cluster in the family is
+stationary, the Minkowski identity holds throughout $V$, and the
+first variation along any curve in $V$ gives $dP=\vec p\cdot d\vec a$.
+Differentiating the Minkowski identity therefore yields
+\[
+ dP=2\vec a\cdot d\vec p+2\vec p\cdot d\vec a
+    =2\vec a\cdot d\vec p+2dP.
+\]
+Thus $dP=-2\vec a\cdot d\vec p$. Since $V$ is open, $d\vec p$ is
+arbitrary, so $\nabla_{\vec p}P=-2\vec a$. Differentiating once more
+gives $H=D_{\vec p}^2P=-2D_{\vec p}\vec a$. In particular, the
+symmetry of the Hessian gives the reciprocity relations
+\[
+ \frac{\partial a_i}{\partial p_j}
+ =\frac{\partial a_j}{\partial p_i}
+ \qquad (1\le i,j\le m).
+\]
+
+Finally, using this symmetry in the first variation formula, we obtain
+\[
+ (D_{\vec p}\vec a\,\vec p)\cdot d\vec p
+ =\vec p\cdot(D_{\vec p}\vec a\,d\vec p)
+ =dP=-2\vec a\cdot d\vec p.
+\]
+Hence $D_{\vec p}\vec a\,\vec p=-2\vec a$, or equivalently
+$H\vec p=4\vec a$.
+\end{proof}
+
+If $D_{\vec p}\vec a$ is invertible at $\vec{\bar p}$, the inverse
+function theorem gives a smooth local inverse $\vec p(\vec a)$ near
+$\vec a(\vec{\bar p})$. Define the local stationary profile by
+$J(\vec a)=P(\vec p(\vec a))$. Since the areas are now independent
+coordinates, $dJ=\vec p\cdot d\vec a$ gives $\nabla_{\vec a}J=\vec p$.
+Differentiating this identity and using the derivative of the inverse
+map yields
+\[
+ D_{\vec a}^2J=D_{\vec a}\vec p
+ =(D_{\vec p}\vec a)^{-1}=-2H^{-1}.
+\]
+
+\subsection{From pressures to areas}
+A symmetric positive definite matrix with nonpositive off-diagonal
+entries is called a \emph{Stieltjes matrix}. The following criterion
+will let us deduce positive definiteness from the signs of the cross
+derivatives of the chamber areas.
+
+\begin{lemma}[Positive definiteness by diagonal scaling]\label{lem:diagonal-scaling}
+Let $H$ be a real symmetric $m\times m$ matrix with $H_{ij}\le 0$
+for $i\ne j$. If there exists a vector $\vec p$ such that
+$\vec p>0$ and $H\vec p>0$ componentwise, then $H$ is positive definite.
+\end{lemma}
+\begin{proof}
+Set $D=\operatorname{diag}(p_1,\ldots,p_m)$ and $B=DHD$.
+Since every $p_i$ is positive, $B_{ij}=p_ip_jH_{ij}\le0$ for $i\ne j$,
+and the row sums satisfy
+\[
+ r_i=\sum_{j=1}^m B_{ij}=p_i(H\vec p)_i>0.
+\]
+Substituting $B_{ii}=r_i-\sum_{j\ne i}B_{ij}$ gives
+\begin{align*}
+ \vec x^T B\vec x
+ &=\sum_i B_{ii}x_i^2+\sum_{i\ne j}B_{ij}x_ix_j\\
+ &=\sum_i r_ix_i^2-\sum_{i\ne j}B_{ij}(x_i^2-x_ix_j)\\
+ &=\sum_i r_ix_i^2-\frac12\sum_{i\ne j}B_{ij}(x_i^2+x_j^2-2x_ix_j)\\
+ &=\sum_i r_ix_i^2-\frac12\sum_{i\ne j}B_{ij}(x_i-x_j)^2.
+\end{align*}
+In the third line we used $B_{ij}=B_{ji}$ to average the second
+line with the expression obtained by interchanging $i$ and $j$.
+For $\vec x\ne0$ the first sum in the last line is strictly positive,
+and the second is nonpositive since $B_{ij}\le0$ for $i\ne j$.
+Hence $B$ is positive definite, and so is $H=D^{-1}BD^{-1}$.
+\end{proof}
+
+In particular, suppose the model is parametrized by positive pressures
+and that increasing one pressure cannot decrease any other chamber's
+area. Then $H_{ij}=-2\partial_{p_j}a_i\le0$ for $i\ne j$ and
+$H\vec p=4\vec a>0$, so $H$ is a Stieltjes matrix.
+Its inverse has nonnegative entries. Indeed, if $H\vec x\ge0$,
+write $\vec x=\vec x^+-\vec x^-$ with disjoint nonnegative parts.
+Then $0\le(\vec x^-)^TH\vec x\le-(\vec x^-)^TH\vec x^-$,
+which forces $\vec x^-=0$.
+
+\begin{proposition}[Injectivity in pressure coordinates]\label{global-coordinates}
+Let a smooth family as in \cref{prop:reciprocity} be defined on an
+open set containing a convex set $C\subset(0,\infty)^m$. Suppose
+$\partial_{p_j}a_i\ge0$ for $i\ne j$ throughout $C$. Then the area
+map is injective on $C$ and locally invertible at each point of $C$.
+The local perimeter profile satisfies
+\[
+ \nabla J=\vec p,\qquad D^2J=-2H^{-1}<0.
+\]
+\end{proposition}
+\begin{proof}
+By the preceding argument $H=D^2P=-2D_{\vec p}\vec a$ is positive
+definite on $C$. Along any nonconstant segment in $C$ the derivative
+of $P$ in the direction of the segment is strictly increasing.
+Since $\nabla P=-2\vec a$, the areas at its endpoints cannot agree.
+The inverse function theorem and \cref{prop:reciprocity} give the
+remaining assertions.
+\end{proof}
 
 \subsection{The pressure Hessian for two and three chambers}
 \begin{lemma}\label{small-hessian}
@@ -1890,6 +1683,7 @@ quadrangular labels fixed, so the identities apply to the ordered
 profile as long as the ordering is strict.
 \end{proof}
 
+\section{The perimeter profile}\label{sec:profile}
 \subsection{Concavity of the globally sorted stationary profile}
 For $a_1\ge a_2\ge a_3\ge a_4>0$, denote by $\vec S(\vec a)$ the ordered
 stationary sandwich with areas $\vec a$. For arbitrary positive areas, set
@@ -1934,6 +1728,530 @@ negative second derivative within cones with the downward derivative
 jumps proves global strict concavity.
 \end{proof}
 
+
+\subsection{Continuity of the sandwich profile}\label{boundary}
+For sorted areas we extend $\vec S(\vec a)$ to the boundary by taking
+the degenerate ordered sandwich. Its nonempty bounded chambers form
+a standard triple bubble, a standard double bubble or a disk according
+as $m=3,2,1$. For $m=0$ we take the empty cluster. Thus on the entire
+closed orthant $[0,\infty)^4$ we have
+\[
+ J(\vec a)=P(\vec S(\vec a^\downarrow)).
+\]
+Permuting equal-area labels does not change the perimeter.
+
+\begin{proposition}\label{four-boundary}
+The sandwich profile $J$ is continuous on $[0,\infty)^4$.
+\end{proposition}
+\begin{proof}
+By symmetry we may sort the areas in decreasing order. For $m=1$
+the formula $J(a_1)=2\sqrt{\pi a_1}$ gives continuity down to zero.
+For $m=2,3,4$ continuity while the first $m$ areas remain positive
+and the others vanish follows from
+\cref{ordered-unique,globalconcavity}.
+It remains to examine what happens as $a_m$ tends to zero.
+
+For $m=3,4$ remove chamber $m$ by \cref{triangle-removal}.
+For $m=2$ complete the exterior arc of chamber $1$ to its disk.
+Indeed, in the chart the half-plane bounded by the line through
+the common ray of $G_1$ and $G_0$ and containing $G_1$ differs
+from $G_1$ only by a subset of $G_2$, up to null sets. Its image
+is the disk of radius $1/p_1$. In every case the remaining chambers form
+the model with one fewer nonempty chamber. Their pressures are
+unchanged and their new areas $b_i=a_i+d_i$ satisfy
+\[
+ d_i\ge0,\qquad \sum_{i=1}^{m-1}d_i\le a_m,
+\]
+since only the deleted chamber is redistributed.
+
+The deleted chamber has maximal pressure. For $m=2,3$ this follows
+from symmetry and concavity of the differentiable profile on the
+face. Indeed, interchanging $a_i$ and $a_m$ in the tangent plane
+inequality gives $0\le(p_m-p_i)(a_i-a_m)$, and equal areas give
+equal pressures by symmetry. For $m=4$ use \cref{thm:order}.
+Thus $0<p_i\le p_m$. For $m=2,3$, \eqref{eq:disk-bound} gives
+$p_m\sqrt{a_m}<\sqrt\pi$. For $m=4$, consider a separate removal of chamber $3$
+from the original sandwich. This gives a standard triple bubble in which
+chamber $4$ is unchanged, with
+the same pressure, so \eqref{eq:disk-bound} gives the same estimate.
+Applying $P=2\vec p\cdot\vec a$ before and after removal gives
+\[
+ 0\le J(\vec a)-J(\vec b)
+ =2p_m a_m-2\sum_{i=1}^{m-1}p_i d_i
+ \le 2\sqrt{\pi a_m}.
+\]
+As $a_m\to0$, each $d_i$ tends to zero. Hence if $\vec a$ tends
+to a boundary vector $\bar{\vec a}$ with $\bar a_m=0$, then
+$\vec b$ tends to the same vector, with zeros appended.
+Continuity on the closed face with at most $m-1$ positive entries
+now gives $J(\vec b)\to J(\bar{\vec a})$, and the estimate gives
+the same limit for $J(\vec a)$. Applying this argument successively
+for $m=2,3,4$ covers simultaneous vanishing of several areas.
+\end{proof}
+
+By construction $J$ is symmetric and homogeneous of degree $1/2$.
+On the relative interior of each nonzero coordinate face it is
+strictly concave by the disk formula and
+\cref{ordered-unique,globalconcavity}, hence locally Lipschitz.
+It is also strictly increasing in each positive coordinate. Indeed,
+a nonpositive secant slope would, by strict concavity, give a strictly
+negative slope on a later interval and force $J$ eventually to become
+negative. Continuity extends coordinatewise monotonicity to the
+closed orthant.
+
+\subsection{Generalized pressures at ordering walls}
+\label{sec:walls}
+
+For every $\vec a\in(0,\infty)^4$, let $\vec p$ be the pressure vector
+of the ordered sandwich $\vec S(\vec a^\downarrow)$ and define
+\begin{equation}\label{pressure-hull}
+ \mathcal P(\vec a)=\operatorname{co}\{\sigma\vec p:
+ \sigma\in S_4,\ \sigma\vec a^\downarrow=\vec a\}.
+\end{equation}
+After relabelling, assume $a_1\ge a_2\ge a_3\ge a_4$. The permutations
+in \eqref{pressure-hull} then act only within equal-area blocks.
+We claim that $\mathcal P(\vec a)$ is a singleton if and only if $a_2>a_3$.
+Indeed, by \cref{thm:order}, $a_1=a_2$ implies $p_1=p_2$ and $a_3=a_4$
+implies $p_3=p_4$. Thus if $a_2>a_3$, every such permutation fixes
+$\vec p$. If $a_2=a_3$, exchanging labels $2$ and $3$ gives a distinct
+pressure vector because $p_2<p_3$.
+
+For each permutation $\sigma$ in \eqref{pressure-hull}, the function
+$\vec x\mapsto P(\vec S(\sigma^{-1}\vec x))$ is $C^2$ near $\vec a$
+and agrees with $J$ whenever $\sigma^{-1}\vec x$ is sorted.
+By the first variation formula, the gradient of
+$\vec x\mapsto P(\vec S(\vec x))$ at $\vec a$ is $\vec p$.
+Since $\sigma^{-1}\vec a=\vec a$ and $\sigma$ is orthogonal, the chain rule gives
+\[
+ \left.\nabla_{\vec x} P(\vec S(\sigma^{-1}\vec x))\right|_{\vec x=\vec a}
+ =(\sigma^{-1})^T\vec p=\sigma\vec p.
+\]
+Since $J$ is concave, its superdifferential is
+\[
+ \partial^+J(\vec a)=\mathcal P(\vec a).
+\]
+Here $\partial^+J(\vec a)$ is the set of vectors $\vec q$ such that
+$J(\vec b)\le J(\vec a)+\vec q\cdot(\vec b-\vec a)$ for all positive $\vec b$.
+We write $J'(\vec a;\vec v)$ for the right directional derivative
+\[
+ J'(\vec a;\vec v)=\lim_{t\to 0^+}
+ \frac{J(\vec a+t\vec v)-J(\vec a)}{t}.
+\]
+It follows from the superdifferential formula that
+\begin{equation}\label{eq:directional-minimum}
+ J'(\vec a;\vec v)=\min_{\vec q\in\mathcal P(\vec a)}\vec q\cdot\vec v.
+\end{equation}
+We can also derive \eqref{eq:directional-minimum} by restricting $J$ to a line.
+Within each equal-area block, sorting $\vec a+t\vec v$ in decreasing
+order for small $t>0$ amounts to sorting the corresponding components
+of $\vec v$ in decreasing order. Thus the smallest pressures are paired
+with the largest components of $\vec v$, realizing the minimum in
+\eqref{eq:directional-minimum}.
+
+\subsection{A bound on the Hessian of the profile}
+The following estimate is local, so we can also use it when the
+pressure parametrization is available only on a fixed branch.
+\begin{lemma}[Weighted Hessian domination]
+\label{Hbound}
+Suppose $H$ is a Stieltjes matrix, $H\vec p=4\vec a$,
+$D^2J=-2H^{-1}$ and $p_i\sqrt{a_i}\le\sqrt\pi$ for all $i$.
+Then for every $\vec v\in\mathbb R^m$,
+\[
+ \vec v^TH^{-1}\vec v\le\sum_i\frac{p_i}{4a_i}v_i^2.
+\]
+Consequently
+\[
+ D^2J[\vec v,\vec v]\ge-\sum_i\frac{\sqrt\pi}{2a_i^{3/2}}v_i^2.
+\]
+\end{lemma}
+\begin{proof}
+Write $v_i=a_ix_i$. The matrix $\operatorname{diag}(\vec a)H^{-1}\operatorname{diag}(\vec a)$
+has nonnegative entries and row sums $a_ip_i/4$. Apply
+$2x_ix_j\le x_i^2+x_j^2$ to each off-diagonal term. Then use
+$D^2J=-2H^{-1}$ and $p_i\sqrt{a_i}\le\sqrt\pi$.
+\end{proof}
+
+\section{The unified minimization problem}\label{sec:quotient}
+\subsection{The unified quotient}\label{sec:quotient-attainment}
+Following Lawlor \cite{Lawlor2019}, we compare clusters with different
+areas by minimizing the perimeter quotient over all nonempty four-clusters.
+We write
+\[
+ \nu(\vec E)=\frac{P(\vec E)}{J(\vec a(\vec E))},
+ \qquad \nu^*=\inf_{\vec a(\vec E)\ne\vec 0}\nu(\vec E)\le1.
+\]
+A cluster attaining this infimum is called a \emph{global quotient minimizer}.
+To prove existence, we use dilation invariance to restrict the area
+vector to the closed simplex
+\[
+ \Sigma=\left\{\vec a\in[0,\infty)^4:\sum_{i=1}^4 a_i=1\right\}.
+\]
+
+\begin{proposition}[Attainment and weak minimality]\label{quotient-attainment}
+A global quotient minimizer exists and
+\[
+ \nu^*=\min_{\vec a\in\Sigma}\frac{I(\vec a)}{J(\vec a)}.
+\]
+Every global quotient minimizer is a weak perimeter minimizer for
+its own area vector.
+\end{proposition}
+\begin{proof}
+First, $I$ is continuous when the set of positive coordinates is fixed. Indeed, for $\vec a,\vec b$ with the same
+support $S$, put
+\[
+ t=\min\left\{1,\min_{i\in S}\sqrt{a_i/b_i}\right\}.
+\]
+This is the largest scale factor at most one such that $t^2b_i\le a_i$
+for every $i$. Dilate a bounded minimizer for $\vec b$ by $t$ and
+add disjoint disks of areas $a_i-t^2b_i$ far from it. This gives
+\[
+ I(\vec a)\le t I(\vec b)+2\sqrt\pi\sum_{i\in S}\sqrt{a_i-t^2b_i}.
+\]
+Interchanging the vectors gives the reverse comparison, and both
+scale factors tend to one as $\vec b\to\vec a$ within the face.
+
+Now fix $\vec a\in\Sigma$ with support $S$ and let $\vec b\to\vec a$
+in the closed simplex. Write $\vec b_S$ for the vector obtained by
+setting the coordinates outside $S$ to zero. Relabelling the omitted
+chambers as exterior and, conversely, adding disjoint disks gives
+\[
+ I(\vec b_S)\le I(\vec b)
+ \le I(\vec b_S)+2\sqrt\pi\sum_{i\notin S}\sqrt{b_i}.
+\]
+By the preceding comparison,
+$I(\vec b_S)\to I(\vec a)$. Hence $I$ is continuous on $\Sigma$.
+
+By the isoperimetric inequality for the union of the bounded chambers,
+$J\ge I\ge2\sqrt\pi$ on $\Sigma$. Thus $I/J$ is continuous
+on the compact simplex and attains its minimum there. A perimeter
+minimizer for the minimizing area vector attains this quotient.
+
+Finally, by monotonicity we obtain weak minimality. For any global quotient minimizer
+$\vec E^*$ put $\vec a^*=\vec a(\vec E^*)$. If $\vec a(\vec F)\ge\vec a^*$,
+then
+\[
+ P(\vec F)\ge\nu^*J(\vec a(\vec F))
+ \ge\nu^*J(\vec a^*)=P(\vec E^*).
+\]
+\end{proof}
+
+We shall show that every global quotient minimizer is an ordered
+stationary sandwich. Since a minimizer exists, this will give
+$\nu^*=1$ and hence $I=J$ simultaneously on all faces of $\Sigma$.
+
+\subsection{First variation for four positive areas}
+\begin{proposition}[First variation of the unified quotient]
+\label{quotient-first-variation}
+Let $\vec E$ be a regular stationary four-cluster with area vector $\vec a>0$,
+pressures $\vec p(\vec E)$, and
+$\nu=P(\vec E)/J(\vec a)$. If $\vec E$ locally minimizes this quotient, then
+\[
+ \vec p(\vec E)/\nu\in\mathcal P(\vec a).
+\]
+The dilated cluster $\nu\vec E$ then has areas $\nu^2\vec a$
+and pressures $\vec p(\vec E)/\nu$.
+\end{proposition}
+\begin{proof}
+By \cref{lem:almgren}, for every $\vec v\in\mathbb R^4$ there is a
+smooth variation $\vec E_t$ of $\vec E$ such that
+\[
+ \vec a(\vec E_t)=\vec a+t\vec v+O(t^2),\qquad
+ P(\vec E_t)=P(\vec E)+t\,\vec p(\vec E)\cdot\vec v+O(t^2).
+\]
+All areas remain positive for sufficiently small $|t|$.
+
+Since $J$ is locally Lipschitz and $\vec a(\vec E_t)=\vec a+t\vec v+O(t^2)$,
+\[
+ \lim_{t\to0^+}\frac{J(\vec a(\vec E_t))-J(\vec a)}{t}
+ =J'(\vec a;\vec v).
+\]
+By local minimality, $P(\vec E_t)\ge\nu J(\vec a(\vec E_t))$ for
+sufficiently small $|t|$, with equality at $t=0$. Subtracting
+$P(\vec E)=\nu J(\vec a)$ and dividing by $t>0$, we obtain
+\[
+ \frac{P(\vec E_t)-P(\vec E)}{t}
+ \ge \nu\,\frac{J(\vec a(\vec E_t))-J(\vec a)}{t}.
+\]
+Letting $t\to0^+$ and using \eqref{eq:directional-minimum}, we obtain
+\[
+ \vec p(\vec E)\cdot\vec v\ge\nu J'(\vec a;\vec v)
+ =\nu\min_{\vec q\in\mathcal P(\vec a)}\vec q\cdot\vec v
+ \quad\text{for every }\vec v\in\mathbb R^4.
+\]
+The separation theorem for compact convex sets implies
+$\vec p(\vec E)/\nu\in\mathcal P(\vec a)$: if this vector lay outside that hull,
+a separating direction would contradict the displayed inequality.
+
+Finally, dilation by $\nu$ multiplies areas by $\nu^2$ and divides all
+curvatures, and hence the normalized pressures, by $\nu$.
+\end{proof}
+
+\subsection{Keeping every relabeling cost}
+\label{relabel}
+
+Fix $2\le m\le4$ and number the nonempty bounded chambers
+$1,\ldots,m$. We use only transfers to these chambers or to the
+exterior, so that the set of positive coordinates stays fixed.
+The quotient still compares the cluster with competitors on all faces.
+
+For $\vec a\in(0,\infty)^m$, $i\in\{1,\ldots,m\}$ and $0\le t<a_i$, define
+\[
+ \Delta_i^j(\vec a,t)=J(\vec a)-J(\vec a-t\vec e_i+t\vec e_j),
+ \qquad j=0,\ldots,m,\qquad \vec e_0=\vec 0.
+\]
+Thus $\Delta_i^0(\vec a,t)=J(\vec a)-J(\vec a-t\vec e_i)$ and
+$\Delta_i^i(\vec a,t)=0$.
+
+\begin{lemma}[Summed interface comparison]
+\label{interfaces}
+Let $\vec E^*$ be a global quotient minimizer,
+with $\vec a^*=\vec a(\vec E^*)$ and $\nu^*=P(\vec E^*)/J(\vec a^*)$.
+Suppose $E_i^*$ is disconnected and let $C$ be a connected component
+of $E_i^*$ with area $x=|C|$ satisfying $0<x\le a_i^*/2$.
+For $j\ne i$, let $\ell_j$ be the total interface length between $C$ and
+chamber $E_j^*$, and set $\ell_i=0$. Then
+\[
+ \ell_j\le\nu^*\Delta_i^j(\vec a^*,x),\qquad j=0,\ldots,m.
+\]
+This holds even when $C$ and $E_j^*$ are not adjacent, in which case $\ell_j=0$.
+Consequently,
+\begin{equation}\label{summed}
+ 2\sqrt{\pi x}\le P(C)=\sum_{j=0}^m \ell_j
+ \le\nu^*\sum_{j=0}^m\Delta_i^j(\vec a^*,x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j=i$ both sides vanish. For $j\ne i$, relabel all of $C$ as $j$.
+No interface is added, and precisely the interface
+of length $\ell_j$ disappears. The resulting cluster has perimeter $P(\vec E^*)-\ell_j$
+and area vector $\vec a^*-x\vec e_i+x\vec e_j$. All $m$ positive areas
+remain positive because $C$ is a proper component. Global quotient minimality
+gives
+\[
+ P(\vec E^*)-\ell_j\ge\nu^* J(\vec a^*-x\vec e_i+x\vec e_j).
+\]
+Since $P(\vec E^*)=\nu^* J(\vec a^*)$, this gives the claimed estimate.
+Sum over $j=0,\ldots,m$ and apply the planar
+isoperimetric inequality to $C$.
+\end{proof}
+
+For $\vec a\in(0,\infty)^m$ and $i\in\{1,\ldots,m\}$, set
+\[
+ D_i(\vec a)=\sum_{j=0}^m\Delta_i^j(\vec a,a_i/2).
+\]
+
+\begin{proposition}[Necessary half-component inequality]
+\label{half}
+Let $\vec E^*$ be a global quotient minimizer with $\vec a^*=\vec a(\vec E^*)$. Suppose that $E_i^*$ is disconnected for some $i\in\{1,\ldots,m\}$. Then
+\begin{equation}\label{necessary-half}
+ D_i(\vec a^*)\ge\frac{\sqrt{2\pi a_i^*}}{\nu^*}
+ \qquad\text{and}\qquad a_j^*\ge a_i^*/2
+ \quad\text{for every }j\in\{1,\ldots,m\}\setminus\{i\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose a connected component $C$ of $E_i^*$ with $0<x=|C|\le a_i^*/2$.
+By \cref{interfaces}, all deficits $\Delta_i^j(\vec a^*,x)$ are nonnegative.
+Fix $j\in\{1,\ldots,m\}\setminus\{i\}$. If $x<a_i^*-a_j^*$, then
+$(a_i^*-x,a_j^*+x)$ is a strict convex combination of $(a_i^*,a_j^*)$
+and $(a_j^*,a_i^*)$. By symmetry and strict concavity of $J$, this
+would give $\Delta_i^j(\vec a^*,x)<0$. Hence
+\[
+ a_j^*\ge a_i^*-x\ge a_i^*/2.
+\]
+
+Concavity of $J$ on this face makes every function $t\mapsto\Delta_i^j(\vec a^*,t)$ convex,
+and $\Delta_i^j(\vec a^*,0)=0$. Hence
+\[
+ \Delta_i^j(\vec a^*,x)\le\frac{2x}{a_i^*}\Delta_i^j(\vec a^*,a_i^*/2)
+ \qquad(0<x\le a_i^*/2).
+\]
+Substitute in \eqref{summed} to obtain
+\[
+ D_i(\vec a^*)\ge\frac{a_i^*\sqrt\pi}{\nu^*\sqrt x}
+ \ge\frac{\sqrt{2\pi a_i^*}}{\nu^*}.
+\]
+No differentiability at ordering walls is used here.
+\end{proof}
+
+\section{Quantitative pressure estimates}\label{sec:estimates}
+We estimate the rate of decrease of $J$ under a transfer of area
+and the jump of its gradient when two chambers exchange roles.
+Both estimates concern the stationary model for arbitrary positive
+areas on the face under consideration.
+
+\subsection{A sharp Reuleaux inequality for circular triangles}\label{sec:triangle-shape}
+
+We recall the curvature--angle coordinates of a strictly convex circular
+triangle and prove the only shape estimate needed in the global argument.
+
+Let $T$ be a strictly convex circular triangle with positive boundary curvatures $k_1,k_2,k_3$, and arc turning angles
+\[
+ \theta_i=k_iL_i>0.
+\]
+By Hopf's theorem of turning tangents \cite{Hopf1935} (see also
+\cite{WichiramalaThesis2002}, \cite[Lemma~2.7]{PaoliniTamagnini2018} and
+\cite[Lemma~1.38]{TamagniniThesis}),
+\[
+ \theta_1+\theta_2+\theta_3=\pi.
+\]
+Define
+\begin{equation}\label{eq:f-angle}
+ f(t):=\frac{\sin t}{\sin(t+\pi/6)}.
+\end{equation}
+The chord of the $i$-th arc has length $2\sin(\theta_i/2)/k_i$, while the corresponding chord-triangle angle is $\theta_i/2+\pi/6$.  The Euclidean sine law in the chord triangle therefore gives
+\begin{equation}\label{eq:k-angle}
+ k_i=k_T f(\theta_i/2),\qquad i=1,2,3,
+\end{equation}
+where $k_T=1/R>0$ is the curvature of the circle through the three
+vertices of $T$, and $R$ is its radius.
+Conversely, the positive triple $(\theta_1,\theta_2,\theta_3)$ with sum $\pi$, together with $k_T$, reconstructs the convex circular triangle up to a rigid motion.
+
+The area is the area of the chord triangle plus the three circular segments, hence
+\begin{equation}\label{eq:triangle-area-angle}
+ |T|=\frac1{k_T^2}\left[
+ 2\prod_{i=1}^3\sin\left(\frac{\theta_i}2+\frac\pi6\right)
+ +\sum_{i=1}^3
+ \frac{\theta_i-\sin\theta_i}{2f(\theta_i/2)^2}
+ \right].
+\end{equation}
+Let $\bar k=(k_1+k_2+k_3)/3$ be the average of the side curvatures
+of $T$. By \eqref{eq:k-angle},
+\[
+ \bar k=k_T\bar f,\qquad
+ \bar f(\theta_1,\theta_2,\theta_3)=\frac13\sum_{i=1}^3f(\theta_i/2),
+\]
+so $\bar f$ is the average side curvature measured in units of $k_T$. Under a dilation of $T$
+the area scales as the square of lengths and $\bar k$ as their inverse, so
+$|T|\bar k^2$ depends only on the shape of $T$, that is, on its angles
+$\theta_i$. Multiplying \eqref{eq:triangle-area-angle} by $\bar k^2$, the
+constant $k_T$ cancels and we obtain
+\begin{equation}\label{eq:Phi-shape}
+ \Phi(\theta_1,\theta_2,\theta_3):=|T|\bar k^2
+ =\bar f^2\left[
+ 2\prod_{i=1}^3\sin\left(\frac{\theta_i}2+\frac\pi6\right)
+ +\sum_{i=1}^3
+ \frac{\theta_i-\sin\theta_i}{2f(\theta_i/2)^2}
+ \right].
+\end{equation}
+Let
+\[
+ A_0:=\Phi\Bigl(\frac\pi3,\frac\pi3,\frac\pi3\Bigr)=\frac{\pi-\sqrt3}{2}
+\]
+be the area of the Reuleaux triangle of width one, whose three side
+curvatures all equal one.
+The functional $\Phi$ measures how large the area of $T$ is compared with
+its average curvature. The next theorem shows that, among all such
+triangles, $\Phi$ is maximal for the Reuleaux triangle. In other words,
+a triangle with average side curvature $\bar k$ has area at most $A_0/\bar k^2$.
+For a triangular chamber the side curvatures are pressure differences,
+so this inequality bounds its area in terms of the pressures.
+
+\begin{theorem}[Average-curvature Reuleaux inequality]\label{thm:reuleaux-mean}
+Let $T$ be a strictly convex circular triangle with side curvatures $k_1,k_2,k_3$, and let $\bar k=(k_1+k_2+k_3)/3$.
+Then
+\begin{equation}\label{eq:global-reuleaux}
+ |T|\bar k^2\le A_0=\frac{\pi-\sqrt3}{2}.
+\end{equation}
+Equality holds if and only if the three side curvatures are equal, equivalently if and only if $T$ is a Reuleaux triangle.
+\end{theorem}
+
+\begin{proof}
+Let $\theta_i=k_iL_i>0$ be the turning angles of the three sides of
+$T$, where $k_i$ and $L_i$ are the curvature and the length of the
+$i$-th side, so that $\theta_1+\theta_2+\theta_3=\pi$ by Hopf's theorem.
+Set
+\[
+  f(t)=\frac{\sin(t)}{\sin(t+\pi/6)}, \qquad
+  f_i=f(\theta_i/2), \qquad
+  \bar f=\frac{f_1+f_2+f_3}3.
+\]
+We first prove
+\begin{equation}\label{eq:Fbound}
+ \bar f\le\frac1{\sqrt3},
+\end{equation}
+with equality only at $\theta_1=\theta_2=\theta_3=\pi/3$.  Put $t_i=\tan(\theta_i/2)$.  Since $\theta_1+\theta_2+\theta_3=\pi$,\footnote{Indeed,
+$\tan\bigl((\theta_1+\theta_2)/2\bigr)=\cot(\theta_3/2)$, that is,
+$(t_1+t_2)/(1-t_1t_2)=1/t_3$ by the addition formula for the tangent.}
+\[
+ t_1t_2+t_2t_3+t_3t_1=1,
+\]
+and
+\[
+ f_i=\frac{2t_i}{1+\sqrt3t_i}.
+\]
+A direct elimination gives the exact identity
+\begin{equation}\label{eq:f-e2}
+ f_1f_2+f_2f_3+f_3f_1=3\sqrt3\,\bar f-2.
+\end{equation}
+Since $3\bar f^2\ge f_1f_2+f_2f_3+f_3f_1$,\footnote{Indeed,
+$3\bar f^2-(f_1f_2+f_2f_3+f_3f_1)=\frac16\sum_{i<j}(f_i-f_j)^2$.}
+\[
+ \Bigl(\bar f-\frac1{\sqrt3}\Bigr)\Bigl(\bar f-\frac2{\sqrt3}\Bigr)\ge0.
+\]
+On the other hand $0<f_i<2/\sqrt3$, and hence $\bar f<2/\sqrt3$.  This proves \eqref{eq:Fbound}; equality in the quadratic inequality forces $f_1=f_2=f_3$, hence $\theta_1=\theta_2=\theta_3$.
+
+It remains to control the normalized area factor in \eqref{eq:Phi-shape}.  Put
+\[
+ g(t)=\frac{t-\sin t\cos t}{f(t)^2}
+\]
+and
+\begin{equation}\label{eq:Kdef}
+ K(t)=\frac12\sin\left(2t+\frac\pi3\right)+g(t).
+\end{equation}
+Because $A_i:=\theta_i/2+\pi/6$ satisfy $A_1+A_2+A_3=\pi$, the classical identity
+\[
+ \sin(2A_1)+\sin(2A_2)+\sin(2A_3)
+ =4\sin A_1\sin A_2\sin A_3
+\]
+shows that the square bracket in \eqref{eq:Phi-shape} is exactly
+\begin{equation}\label{eq:BsumK}
+ B(\theta_1,\theta_2,\theta_3)=K(\theta_1/2)+K(\theta_2/2)+K(\theta_3/2).
+\end{equation}
+We claim that $K$ is strictly concave on $(0,\pi/2)$.  Differentiation gives
+\begin{equation}\label{eq:Ksecond}
+ K''(t)=\frac{N(2t)}{4\sin^4t},
+\end{equation}
+where, for $0<s<\pi$,
+\begin{equation}\label{eq:Ndef}
+ N(s)=s(2+\cos s+\sqrt3\sin s)-3\sin s+2\sqrt3(\cos s-1).
+\end{equation}
+We prove $N(s)<0$.  One has $N(0)=N'(0)=N''(0)=0$ and
+\begin{align}
+ N'(s)&=2s\cos(s+\pi/6)-\sqrt3\sin s-2\cos s+2,\label{eq:Nprime}\\
+ N''(s)&=\sin s-2s\sin(s+\pi/6),\label{eq:Nsecond}\\
+ N'''(s)&=-2s\cos(s+\pi/6)-\sqrt3\sin s.\label{eq:Nthird}
+\end{align}
+For $0<s\le\pi/3$, \eqref{eq:Nthird} is strictly negative, so $N''<0$ and then $N'<0$.  For $\pi/3\le s\le2\pi/3$, one has $\sin(s+\pi/6)\ge1/2$ and therefore
+\[
+ N''(s)\le\sin s-s<0.
+\]
+Hence $N'<0$ throughout $(0,2\pi/3]$.  Finally, for $2\pi/3\le s<\pi$,
+\[
+ \cos(s+\pi/6)\le-\frac{\sqrt3}{2},
+\]
+so
+\[
+ N'(s)\le-H(s),
+ \qquad
+ H(s):=\sqrt3(s+\sin s)-2(1-\cos s).
+\]
+Moreover
+\[
+ H'(s)=2\cos\frac s2\left(\sqrt3\cos\frac s2-2\sin\frac s2\right)<0
+\]
+on this interval, while $H(\pi)=\sqrt3\pi-4>0$.  Thus $H>0$ and $N'<0$ also on $[2\pi/3,\pi)$.  Since $N(0)=0$, this proves $N<0$, hence $K''<0$.
+
+Jensen's inequality and \eqref{eq:BsumK} now give
+\begin{equation}\label{eq:Bbound}
+ B\le3K(\pi/6)=3A_0,
+\end{equation}
+with equality only at the symmetric point.  Combining \eqref{eq:Fbound}, \eqref{eq:Bbound}, and $\Phi=\bar f^2B$ yields
+\[
+ \Phi\le\frac13\cdot3A_0=A_0.
+\]
+The equality statement follows from either strict step above.
+\end{proof}
 
 \subsection{Quantitative model pressure bounds}\label{pressure-bounds}
 The following pointwise estimates will be used in the finite-transfer inequality.
@@ -1985,6 +2303,101 @@ It consists of a chord triangle and a semicircle, so its area is
  \left(\frac{\sqrt3}{4}+\frac{3\pi}{8}\right)\rho^2
  =\frac{C_3}{p_i^2}.
 \]
+\end{proof}
+
+\subsection{Bounds on the transfer drift}
+Let $m=3$ or $4$. If chamber $i$ loses area
+at unit rate and each other nonempty bounded chamber gains $1/m$ of it, the
+direction and the \emph{transfer drift} at pressure $\vec p$ are
+\[
+ \vec v_i=-\vec e_i+\frac1m\sum_{1\le j\le m,\ j\ne i}\vec e_j,
+ \qquad
+ s_i(\vec p)=-\vec p\cdot\vec v_i
+ =\frac1m\sum_{j=0}^m(p_i-p_j),\qquad p_0=0.
+\]
+At points of differentiability with $\nabla J=\vec p$, the drift
+is the rate of decrease of $J$ in direction $\vec v_i$.
+
+\begin{lemma}[Transfer drift for three chambers]\label{three-drift}
+For $m=3$ and every $i=1,2,3$, the model pressures satisfy
+$3s_i(\vec p)\sqrt{a_i}\le2\sqrt\pi$.
+\end{lemma}
+\begin{proof}
+For any donor $i$ and the other two labels $j,k$,
+\[
+ 3s_i(\vec p)=3p_i-p_j-p_k.
+\]
+If $p_i\le\max\{p_j,p_k\}$, this is at most $2p_i$, so
+$3s_i(\vec p)\sqrt{a_i}\le2\sqrt\pi$ by \eqref{eq:disk-bound}.
+Otherwise the chamber is strictly convex, with inward curvatures
+$p_i,p_i-p_j,p_i-p_k$ of mean $s_i(\vec p)>0$.
+By \cref{thm:reuleaux-mean},
+\[
+ 3s_i(\vec p)\sqrt{a_i}\le3\sqrt{A_0}<2\sqrt\pi,
+\]
+where the last inequality reduces to $\pi<9\sqrt3$.
+\end{proof}
+
+For $m=4$ we must also account for ties in the ordering of the areas.
+At an ordering wall, \eqref{eq:directional-minimum} gives
+\[
+ -J'(\vec a;\vec v_i)=\max_{\vec q\in\mathcal P(\vec a)}s_i(\vec q).
+\]
+\begin{lemma}[Transfer drift for four chambers]
+\label{K}
+Let $\vec p$ be the pressure vector of the ordered sandwich with
+areas $a_1\ge a_2\ge a_3\ge a_4>0$.
+Let $A_0=(\pi-\sqrt3)/2$ be the area of the Reuleaux triangle
+of unit width. For $i=1,\ldots,4$, define
+\[
+ K_i(\vec p)=\sum_{j=0}^4(p_i-p_j)_+,
+\]
+where $p_0=0$ is the exterior pressure. Then
+\[
+ K_i(\vec p)\sqrt{a_i}\le4\sqrt{A_0}.
+\]
+The same estimate holds for every pressure vector in the generalized-gradient
+convex hull at an ordering wall. Consequently,
+\begin{equation}\label{linear-pressure-bound}
+ s_i(\vec p)
+ \le\frac{\sqrt{A_0}}{\sqrt{a_i}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the ordered pressure vector. For $i=1,2$, the pressure bounds of
+\cref{saturation} give
+\[
+ K_1\sqrt{a_1}<\sqrt\pi,\qquad
+ K_2\sqrt{a_2}=(2p_2-p_1)\sqrt{a_2}<2\sqrt{C_2}.
+\]
+Both bounds suffice since
+\begin{equation}\label{eq:uniform-transfer-constants}
+ \max\{\sqrt\pi,2\sqrt{C_2}\}<4\sqrt{A_0}.
+\end{equation}
+For an independent verification of \eqref{eq:uniform-transfer-constants},
+see Appendix~\ref{app:checks}.
+By \cref{thm:order}, the triangular chambers $S_3$ and $S_4$ are
+strictly convex. For $j=3,4$, the inward side curvatures of $S_j$ are
+$p_j,p_j-p_1,p_j-p_2$. The average-curvature Reuleaux inequality
+(\cref{thm:reuleaux-mean}) therefore gives
+\[
+ (3p_j-p_1-p_2)\sqrt{a_j}\le 3\sqrt{A_0}.
+\]
+For $j=3$ the left-hand side is $K_3\sqrt{a_3}$. For $j=4$, since
+$3p_3\ge p_1+p_2$, we obtain
+\[
+ K_4\sqrt{a_4}=(4p_4-p_1-p_2-p_3)\sqrt{a_4}
+ \le\tfrac43(3p_4-p_1-p_2)\sqrt{a_4}\le4\sqrt{A_0}.
+\]
+At ties, $K_i$ is convex in $\vec p$, and all compatible
+pressure permutations satisfy the same estimate with the same area $a_i$.
+Finally, since $p_0=0$,
+\[
+ 4s_i(\vec p)
+ =\sum_{j=0}^4(p_i-p_j)
+ \le K_i(\vec p),
+\]
+which proves \eqref{linear-pressure-bound}.
 \end{proof}
 
 \subsection{Area growth of decorations}
@@ -2309,229 +2722,215 @@ For an independent verification of the numerical bounds in this step,
 see Appendix~\ref{app:checks}.
 \end{proof}
 
-\subsection{Continuity of the sandwich profile}\label{boundary}
-For sorted areas we extend $\vec S(\vec a)$ to the boundary by taking
-the degenerate ordered sandwich. Its nonempty bounded chambers form
-a standard triple bubble, a standard double bubble or a disk according
-as $m=3,2,1$. For $m=0$ we take the empty cluster. Thus on the entire
-closed orthant $[0,\infty)^4$ we have
+\section{Finite transfers and connectivity}\label{outcome}
+We first bound $D_i(\vec a)$ for arbitrary areas satisfying the size
+condition in \cref{half}. Only at the end of the section do we apply
+this bound to a quotient minimizer.
+
+\subsection{Estimating a finite transfer by its mean and its Jensen deficit}
+\label{sec:mean-transfer}
+For three or four targets we estimate the decrease of $J$ along
+the mean transfer direction $\vec v_i$ and then bound the Jensen deficit.
+
+\begin{proposition}[Finite transfer estimate]\label{mean-transfer}
+Work on a face with $m=3$ or $4$ positive coordinates.
+Suppose $a_i=2c$ and $a_j\ge c>0$ for all other nonempty bounded chambers.
+Relabel so that $i=1$ and write $\vec a=(2c,\vec b)$.
+Suppose that, for constants $B,\delta\ge0$,
+\begin{enumerate}[label=(\alph*)]
+\item along $\vec a(t)=\vec a+t\vec v_1$ we have
+$\displaystyle -\frac{d}{dt}J(\vec a(t))\le B/\sqrt{2c-t}$
+for almost every $t\in(0,c)$,
+\item the following function is convex on $[c,\infty)^{m-1}$,
 \[
- J(\vec a)=P(\vec S(\vec a^\downarrow)).
+ \vec y\longmapsto J(c,\vec y)-2\sqrt\pi\sum_{j=1}^{m-1}\sqrt{y_j}
+ -\frac{\delta}{\sqrt c}\min_j y_j .
 \]
-Permuting equal-area labels does not change the perimeter.
-
-\begin{proposition}\label{four-boundary}
-The sandwich profile $J$ is continuous on $[0,\infty)^4$.
-\end{proposition}
-\begin{proof}
-By symmetry we may sort the areas in decreasing order. For $m=1$
-the formula $J(a_1)=2\sqrt{\pi a_1}$ gives continuity down to zero.
-For $m=2,3,4$ continuity while the first $m$ areas remain positive
-and the others vanish follows from
-\cref{ordered-unique,globalconcavity}.
-It remains to examine what happens as $a_m$ tends to zero.
-
-For $m=3,4$ remove chamber $m$ by \cref{triangle-removal}.
-For $m=2$ complete the exterior arc of chamber $1$ to its disk.
-Indeed, in the chart the half-plane bounded by the line through
-the common ray of $G_1$ and $G_0$ and containing $G_1$ differs
-from $G_1$ only by a subset of $G_2$, up to null sets. Its image
-is the disk of radius $1/p_1$. In every case the remaining chambers form
-the model with one fewer nonempty chamber. Their pressures are
-unchanged and their new areas $b_i=a_i+d_i$ satisfy
-\[
- d_i\ge0,\qquad \sum_{i=1}^{m-1}d_i\le a_m,
-\]
-since only the deleted chamber is redistributed.
-
-The deleted chamber has maximal pressure. For $m=2,3$ this follows
-from symmetry and concavity of the differentiable profile on the
-face. Indeed, interchanging $a_i$ and $a_m$ in the tangent plane
-inequality gives $0\le(p_m-p_i)(a_i-a_m)$, and equal areas give
-equal pressures by symmetry. For $m=4$ use \cref{thm:order}.
-Thus $0<p_i\le p_m$, and $p_m\sqrt{a_m}\le\sqrt\pi$ by
-\eqref{eq:disk-bound} for $m=2,3$ and \cref{saturation} for $m=4$.
-Applying $P=2\vec p\cdot\vec a$ before and after removal gives
-\[
- 0\le J(\vec a)-J(\vec b)
- =2p_m a_m-2\sum_{i=1}^{m-1}p_i d_i
- \le 2\sqrt{\pi a_m}.
-\]
-As $a_m\to0$, each $d_i$ tends to zero. Hence if $\vec a$ tends
-to a boundary vector $\bar{\vec a}$ with $\bar a_m=0$, then
-$\vec b$ tends to the same vector, with zeros appended.
-Continuity on the closed face with at most $m-1$ positive entries
-now gives $J(\vec b)\to J(\bar{\vec a})$, and the estimate gives
-the same limit for $J(\vec a)$. Applying this argument successively
-for $m=2,3,4$ covers simultaneous vanishing of several areas.
-\end{proof}
-
-By construction $J$ is symmetric and homogeneous of degree $1/2$.
-On the relative interior of each nonzero coordinate face it is
-strictly concave by the disk formula and
-\cref{ordered-unique,globalconcavity}, hence locally Lipschitz.
-It is also strictly increasing in each positive coordinate. Indeed,
-a nonpositive secant slope would, by strict concavity, give a strictly
-negative slope on a later interval and force $J$ eventually to become
-negative. Continuity extends coordinatewise monotonicity to the
-closed orthant.
-
-\section{One quotient for all four-clusters}\label{sec:quotient}
-\subsection{The unified quotient}\label{sec:quotient-attainment}
-Following Lawlor \cite{Lawlor2019}, we compare clusters with different
-areas by minimizing the perimeter quotient over all nonempty four-clusters.
-We write
-\[
- \nu(\vec E)=\frac{P(\vec E)}{J(\vec a(\vec E))},
- \qquad \nu^*=\inf_{\vec a(\vec E)\ne\vec 0}\nu(\vec E)\le1.
-\]
-A cluster attaining this infimum is called a \emph{global quotient minimizer}.
-To prove existence, we use dilation invariance to restrict the area
-vector to the closed simplex
-\[
- \Sigma=\left\{\vec a\in[0,\infty)^4:\sum_{i=1}^4 a_i=1\right\}.
-\]
-
-\begin{proposition}[Attainment and weak minimality]\label{quotient-attainment}
-A global quotient minimizer exists and
-\[
- \nu^*=\min_{\vec a\in\Sigma}\frac{I(\vec a)}{J(\vec a)}.
-\]
-Every global quotient minimizer is a weak perimeter minimizer for
-its own area vector.
-\end{proposition}
-\begin{proof}
-First, $I$ is continuous when the set of positive coordinates is fixed. Indeed, for $\vec a,\vec b$ with the same
-support $S$, put
-\[
- t=\min\left\{1,\min_{i\in S}\sqrt{a_i/b_i}\right\}.
-\]
-This is the largest scale factor at most one such that $t^2b_i\le a_i$
-for every $i$. Dilate a bounded minimizer for $\vec b$ by $t$ and
-add disjoint disks of areas $a_i-t^2b_i$ far from it. This gives
-\[
- I(\vec a)\le t I(\vec b)+2\sqrt\pi\sum_{i\in S}\sqrt{a_i-t^2b_i}.
-\]
-Interchanging the vectors gives the reverse comparison, and both
-scale factors tend to one as $\vec b\to\vec a$ within the face.
-
-Now fix $\vec a\in\Sigma$ with support $S$ and let $\vec b\to\vec a$
-in the closed simplex. Write $\vec b_S$ for the vector obtained by
-setting the coordinates outside $S$ to zero. Relabelling the omitted
-chambers as exterior and, conversely, adding disjoint disks gives
-\[
- I(\vec b_S)\le I(\vec b)
- \le I(\vec b_S)+2\sqrt\pi\sum_{i\notin S}\sqrt{b_i}.
-\]
-By the preceding comparison,
-$I(\vec b_S)\to I(\vec a)$. Hence $I$ is continuous on $\Sigma$.
-
-By the isoperimetric inequality for the union of the bounded chambers,
-$J\ge I\ge2\sqrt\pi$ on $\Sigma$. Thus $I/J$ is continuous
-on the compact simplex and attains its minimum there. A perimeter
-minimizer for the minimizing area vector attains this quotient.
-
-Finally, by monotonicity we obtain weak minimality. For any global quotient minimizer
-$\vec E^*$ put $\vec a^*=\vec a(\vec E^*)$. If $\vec a(\vec F)\ge\vec a^*$,
-then
-\[
- P(\vec F)\ge\nu^*J(\vec a(\vec F))
- \ge\nu^*J(\vec a^*)=P(\vec E^*).
-\]
-\end{proof}
-
-We shall show that every global quotient minimizer is an ordered
-stationary sandwich. Since a minimizer exists, this will give
-$\nu^*=1$ and hence $I=J$ simultaneously on all faces of $\Sigma$.
-
-\subsection{Keeping every relabeling cost}
-\label{relabel}
-
-Fix $2\le m\le4$ and number the nonempty bounded chambers
-$1,\ldots,m$. We use only transfers to these chambers or to the
-exterior, so that the set of positive coordinates stays fixed.
-The quotient still compares the cluster with competitors on all faces.
-
-For $\vec a\in(0,\infty)^m$, $i\in\{1,\ldots,m\}$ and $0\le t<a_i$, define
-\[
- \Delta_i^j(\vec a,t)=J(\vec a)-J(\vec a-t\vec e_i+t\vec e_j),
- \qquad j=0,\ldots,m,\qquad \vec e_0=\vec 0.
-\]
-Thus $\Delta_i^0(\vec a,t)=J(\vec a)-J(\vec a-t\vec e_i)$ and
-$\Delta_i^i(\vec a,t)=0$.
-
-\begin{lemma}[Summed interface comparison]
-\label{interfaces}
-Let $\vec E^*$ be a global quotient minimizer,
-with $\vec a^*=\vec a(\vec E^*)$ and $\nu^*=P(\vec E^*)/J(\vec a^*)$.
-Suppose $E_i^*$ is disconnected and let $C$ be a connected component
-of $E_i^*$ with area $x=|C|$ satisfying $0<x\le a_i^*/2$.
-For $j\ne i$, let $\ell_j$ be the total interface length between $C$ and
-chamber $E_j^*$, and set $\ell_i=0$. Then
-\[
- \ell_j\le\nu^*\Delta_i^j(\vec a^*,x),\qquad j=0,\ldots,m.
-\]
-This holds even when $C$ and $E_j^*$ are not adjacent, in which case $\ell_j=0$.
-Consequently,
-\begin{equation}\label{summed}
- 2\sqrt{\pi x}\le P(C)=\sum_{j=0}^m \ell_j
- \le\nu^*\sum_{j=0}^m\Delta_i^j(\vec a^*,x).
-\end{equation}
-\end{lemma}
-\begin{proof}
-For $j=i$ both sides vanish. For $j\ne i$, relabel all of $C$ as $j$.
-mo interface is added, and precisely the interface
-of length $\ell_j$ disappears. The resulting cluster has perimeter $P(\vec E^*)-\ell_j$
-and area vector $\vec a^*-x\vec e_i+x\vec e_j$. All $m$ positive areas
-remain positive because $C$ is a proper component. Global quotient minimality
-gives
-\[
- P(\vec E^*)-\ell_j\ge\nu^* J(\vec a^*-x\vec e_i+x\vec e_j).
-\]
-Since $P(\vec E^*)=\nu^* J(\vec a^*)$, this gives the claimed estimate.
-Sum over $j=0,\ldots,m$ and apply the planar
-isoperimetric inequality to $C$.
-\end{proof}
-
-For $\vec a\in(0,\infty)^m$ and $i\in\{1,\ldots,m\}$, set
-\[
- D_i(\vec a)=\sum_{j=0}^m\Delta_i^j(\vec a,a_i/2).
-\]
-
-\begin{proposition}[Necessary half-component inequality]
-\label{half}
-Let $\vec E^*$ be a global quotient minimizer with $\vec a^*=\vec a(\vec E^*)$. Suppose that $E_i^*$ is disconnected for some $i\in\{1,\ldots,m\}$. Then
-\begin{equation}\label{necessary-half}
- D_i(\vec a^*)\ge\frac{\sqrt{2\pi a_i^*}}{\nu^*}
- \qquad\text{and}\qquad a_j^*\ge a_i^*/2
- \quad\text{for every }j\in\{1,\ldots,m\}\setminus\{i\}.
+\end{enumerate}
+Then, with $h_m(u)=m\sqrt{u+1/m}-(m-1)\sqrt u-\sqrt{u+1}$,
+\begin{equation}\label{eq:common-transfer}
+ \frac{D_i(\vec a)}{\sqrt c}
+ \le 2mB(\sqrt2-1)+2(m-1)\sqrt\pi\,h_m(1)+\delta .
 \end{equation}
 \end{proposition}
 \begin{proof}
-Choose a connected component $C$ of $E_i^*$ with $0<x=|C|\le a_i^*/2$.
-By \cref{interfaces}, all deficits $\Delta_i^j(\vec a^*,x)$ are nonnegative.
-Fix $j\in\{1,\ldots,m\}\setminus\{i\}$. If $x<a_i^*-a_j^*$, then
-$(a_i^*-x,a_j^*+x)$ is a strict convex combination of $(a_i^*,a_j^*)$
-and $(a_j^*,a_i^*)$. By symmetry and strict concavity of $J$, this
-would give $\Delta_i^j(\vec a^*,x)<0$. Hence
+Let $\vec y_0=\vec b$ and $\vec y_j=\vec b+c\vec e_j$ for
+$j=1,\ldots,m-1$, now using the basis of $\mathbb R^{m-1}$.
+The $m$ possible transfers give $(c,\vec y_j)$ with mean
+$\bar{\vec a}=(c,\vec b+c\mathbf 1/m)=\vec a(c)$.
+We split the sum at this mean,
 \[
- a_j^*\ge a_i^*-x\ge a_i^*/2.
+ D_1(\vec a)=m[J(\vec a)-J(\bar{\vec a})]
+ +\left[mJ(\bar{\vec a})-\sum_{j=0}^{m-1}J(c,\vec y_j)\right].
 \]
+By absolute continuity, the first term is at most
+$mB\int_0^c(2c-t)^{-1/2}\,dt=2mB(\sqrt2-1)\sqrt c$.
 
-Concavity of $J$ on this face makes every function $t\mapsto\Delta_i^j(\vec a^*,t)$ convex,
-and $\Delta_i^j(\vec a^*,0)=0$. Hence
+For the term in brackets apply Jensen's inequality to the function
+in (b). If $b_*=\min_j b_j$, the deficit for the minimum function is
+at most $m(b_*+c/m)-mb_*=c$. For each coordinate $j$, the square root
+contributes a deficit of $\sqrt c\,h_m(b_j/c)$. Thus the bracket is
+at most
 \[
- \Delta_i^j(\vec a^*,x)\le\frac{2x}{a_i^*}\Delta_i^j(\vec a^*,a_i^*/2)
- \qquad(0<x\le a_i^*/2).
+ 2\sqrt{\pi c}\sum_{j=1}^{m-1}h_m(b_j/c)+\delta\sqrt c .
 \]
-Substitute in \eqref{summed} to obtain
+Finally $h_m$ is decreasing, since convexity of $x^{-1/2}$ gives
 \[
- D_i(\vec a^*)\ge\frac{a_i^*\sqrt\pi}{\nu^*\sqrt x}
- \ge\frac{\sqrt{2\pi a_i^*}}{\nu^*}.
+ 2h_m'(u)=m(u+1/m)^{-1/2}-(m-1)u^{-1/2}-(u+1)^{-1/2}\le0.
 \]
-mo differentiability at ordering walls is used here.
+As each $b_j/c\ge1$, this proves \eqref{eq:common-transfer}.
 \end{proof}
 
+\subsection{Convexity of the corrected profile for four chambers}
+We now verify hypothesis~(b) of \cref{mean-transfer}.
+After transferring half the area of chamber $i$, its area is $c$.
+We therefore fix $c>0$ and consider
+\[
+ J_c(\vec y)=J(c,y_1,y_2,y_3),\qquad y_j\ge c.
+\]
+The donor is now a smallest chamber. We use the pressure gap estimate
+of \cref{pressure-gap} to control the jump of the gradient when two
+recipient chambers exchange their triangular and quadrangular roles.
+
+\begin{theorem}[Convexity across all recipient role walls]
+\label{convex-barrier}
+With $\delta=1/7$, the function
+\begin{equation}\label{barrier}
+ F_c(\vec y)=J_c(\vec y)-2\sqrt\pi\sum_{j=1}^3\sqrt{y_j}
+                 -\frac{\delta}{\sqrt c}\min_j y_j
+\end{equation}
+is convex on $[c,\infty)^3$.
+\end{theorem}
+\begin{proof}
+First work on $(c,\infty)^3$. On each open ordering cone the
+hypotheses of \cref{Hbound} hold by \cref{stieltjes,ordered-unique,saturation}.
+That lemma, applied to vectors
+whose donor coordinate is zero, shows that
+$J_c-2\sqrt\pi\sum_j\sqrt{y_j}$ is convex on every open ordering cone.
+The minimum term is affine within each such cone.
+
+At a wall exchanging a quadrangular recipient and the triangular recipient,
+the derivative of $J_c$ along a crossing line jumps downward by
+$(p_3-p_2)|v_j-v_k|$. The derivative of $\min_j y_j$ jumps downward by
+$|v_j-v_k|$. Proposition~\ref{pressure-gap}, with $a_4=c$, shows that
+the derivative jump of $F_c$ is nonnegative. A wall exchanging only the two
+quadrangular roles has no pressure jump.
+
+At a triple recipient tie, $p_1=p_2$, and the jump of $J_c$ is
+\[
+ -(p_3-p_2)(\max_jv_j-\min_jv_j).
+\]
+The minimum function has the same jump with coefficient one, so the same
+bound applies. Lines persistently contained in a wall are treated by
+restriction to the closure of any compatible open ordering cone. Every remaining line meets
+only finitely many ordering walls. Convexity within cones and nonnegative
+derivative jumps therefore prove global convexity. Continuity extends it
+to the closed domain $[c,\infty)^3$.
+\end{proof}
+
+\subsection{The half-component inequality and connectivity}
+\begin{theorem}[Uniform half-component inequality]
+\label{finite-transfer}
+Let $2\le m\le4$ and $\vec a\in(0,\infty)^m$, with trailing zeros
+understood. Suppose $a_i=2c$ and $a_j\ge c>0$ for every
+$j\in\{1,\ldots,m\}\setminus\{i\}$. Then
+\begin{equation}\label{finite-bound}
+ D_i(\vec a)=\sum_{j=0}^m\Delta_i^j(\vec a,c)
+ <2\sqrt{\pi c}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Case $m=2$.}
+Let $j$ be the label of the other nonempty bounded chamber. Since $J$ is increasing
+in each coordinate,
+\[
+ J(\vec a-c\vec e_i+c\vec e_j)\ge J(\vec a-c\vec e_i).
+\]
+Subtracting these values from $J(\vec a)$ gives
+\[
+ \Delta_i^j(\vec a,c)\le\Delta_i^0(\vec a,c).
+\]
+Hence
+\[
+ \begin{aligned}
+ D_i(\vec a)&=\Delta_i^0(\vec a,c)+\Delta_i^j(\vec a,c)\\
+ &\le2\Delta_i^0(\vec a,c)
+ =2\bigl[J(\vec a)-J(\vec a-c\vec e_i)\bigr]\\
+ &=2\int_c^{2c}p_i\bigl(\vec a-(2c-t)\vec e_i\bigr)\,dt\\
+ &\le2\int_c^{2c}\sqrt{\frac{\pi}{t}}\,dt
+ =4(\sqrt2-1)\sqrt{\pi c}<2\sqrt{\pi c}.
+ \end{aligned}
+\]
+Here we used $\partial_{a_i}J=p_i$ by \cref{ordered-unique}.
+Along the integration path chamber $i$ has area $t$, so
+\eqref{eq:disk-bound} in \cref{small-hessian} gives $p_i<\sqrt{\pi/t}$.
+
+\emph{Case $m=3$.}
+We verify \cref{mean-transfer} with $B=2\sqrt\pi/3$ and $\delta=0$.
+Since $\nabla J=\vec p$, \cref{three-drift} gives (a) along
+the mean transfer, where the donor has area $2c-t$.
+By \cref{Hbound,small-hessian,ordered-unique}, the Hessian of
+$J(\vec a)-2\sqrt\pi\sum_j\sqrt{a_j}$ is positive semidefinite
+throughout the positive orthant. Restricting to $a_i=c$ proves (b).
+
+Thus \eqref{eq:common-transfer} yields
+\[
+ \frac{D_i(\vec a)}{\sqrt{\pi c}}
+ \le4(\sqrt2-1)+4h_3(1)
+ =4(\sqrt2-1)+4(2\sqrt3-2-\sqrt2)
+ =8\sqrt3-12<2.
+\]
+The last inequality uses only $\sqrt3<7/4$.
+
+\emph{Case $m=4$.}
+Apply \cref{mean-transfer} with $m=4$, $B=\sqrt{A_0}$ and
+$\delta=1/7$. Indeed, along the segment $\vec a(t)=\vec a+t\vec v_i$,
+\eqref{eq:directional-minimum} and \eqref{linear-pressure-bound} give
+\[
+ -\frac{d}{dt}J(\vec a(t))
+ =\max_{\vec q\in\mathcal P(\vec a(t))}s_i(\vec q)
+ \le\frac{\sqrt{A_0}}{\sqrt{2c-t}}
+\]
+for almost every $t\in(0,c)$. The convexity required in (b) is exactly
+\cref{convex-barrier}. Thus \eqref{eq:common-transfer} yields
+\begin{equation}\label{eq:finite-transfer-constants}
+ \frac{D_i(\vec a)}{\sqrt c}
+ \le 8\sqrt{A_0}(\sqrt2-1)+6\sqrt\pi\,h_4(1)+\frac17<2\sqrt\pi.
+\end{equation}
+For the last inequality, the elementary bounds
+\begin{equation}\label{eq:elementary-bounds}
+ 3.14<\pi<22/7,\quad 1.732<\sqrt3<1.733,\quad
+ 1.41421<\sqrt2<1.41422,\quad \sqrt5<2.23607
+\end{equation}
+give $\sqrt{A_0}<0.84$, $\sqrt\pi<1.773$ and
+$h_4(1)=2\sqrt5-3-\sqrt2<0.058$. Substituting these upper bounds
+gives a number whose square is less than $4\cdot3.14$.
+For an independent verification of \eqref{eq:finite-transfer-constants}
+and \eqref{eq:elementary-bounds}, see Appendix~\ref{app:checks}.
+\end{proof}
+
+\begin{theorem}[Connectivity of quotient minimizers]\label{exclusion}
+Every nonempty bounded chamber of a global quotient minimizer
+$\vec E^*$ is connected.
+\end{theorem}
+\begin{proof}
+Number the nonempty bounded chambers $1,\ldots,m$.
+For $m=1$ the isoperimetric inequality and $\nu^*\le1$ force
+the chamber to be a disk. Suppose $2\le m\le4$.
+Put $\vec a^*=\vec a(\vec E^*)$. If a chamber $E_i^*$ were disconnected,
+Proposition~\ref{half} would give both
+\[
+ a_j^*\ge a_i^*/2\qquad\text{for all }j\in\{1,\ldots,m\}\setminus\{i\}
+\]
+and
+\[
+ D_i(\vec a^*)\ge\frac{\sqrt{2\pi a_i^*}}{\nu^*}\ge\sqrt{2\pi a_i^*}.
+\]
+The first inequality allows us to apply Theorem~\ref{finite-transfer},
+which contradicts the second.
+\end{proof}
+
+\section{Classification of connected minimizers}\label{sec:completion}
 \subsection{The adjacency graph after connectivity}\label{sec:graph}
 \begin{lemma}\label{graph-count}
 Let $2\le m\le4$. If every nonempty bounded chamber of a global quotient
@@ -2604,247 +3003,9 @@ four. If both endpoints represent bounded chambers we obtain the
 sandwich. If one represents the exterior we obtain the flower.
 \end{proof}
 
-\section{Transfers with two or three nonempty chambers}\label{sec:few}
-Throughout this section $\vec E^*$ is a minimizer of the quotient
-over all nonempty four-clusters, and $\vec a^*=\vec a(\vec E^*)$.
-After relabelling, we assume that
-\[
- a_1^*\ge a_2^*\ge a_3^*\ge a_4^*\ge0.
-\]
-
-\subsection{Two possible relabellings}\label{double-case}
-Suppose $a_2^*>0$ and $a_3^*=a_4^*=0$, so that $m=2$.
-Assume chamber $i$ is disconnected and put $a_i^*=2c$.
-Let $j$ be the label of the other nonempty bounded chamber. Since $J$ is increasing
-in each coordinate,
-\[
- J(\vec a^*-c\vec e_i+c\vec e_j)\ge J(\vec a^*-c\vec e_i).
-\]
-Subtracting these values from $J(\vec a^*)$ gives
-\[
- \Delta_i^j(\vec a^*,c)\le\Delta_i^0(\vec a^*,c).
-\]
-Hence
-\[
- \begin{aligned}
- D_i(\vec a^*)&=\Delta_i^0(\vec a^*,c)+\Delta_i^j(\vec a^*,c)\\
- &\le2\Delta_i^0(\vec a^*,c)
- =2\bigl[J(\vec a^*)-J(\vec a^*-c\vec e_i)\bigr]\\
- &=2\int_c^{2c}p_i\bigl(\vec a^*-(2c-t)\vec e_i\bigr)\,dt\\
- &\le2\int_c^{2c}\sqrt{\frac{\pi}{t}}\,dt
- =4(\sqrt2-1)\sqrt{\pi c}<2\sqrt{\pi c}.
- \end{aligned}
-\]
-Here we used $\partial_{a_i}J=p_i$ by \cref{ordered-unique}.
-Along the integration path chamber $i$ has area $t$, so
-\eqref{eq:disk-bound} in \cref{small-hessian} gives $p_i<\sqrt{\pi/t}$.
-This contradicts \cref{half} since $\nu^*\le1$.
-Thus both nonempty bounded chambers are connected.
-By \cref{graph-count,ordered-unique} the minimizer is the unique
-standard double bubble for its areas, as required.
-
-\subsection{Estimating a finite transfer by its mean and its Jensen deficit}
-\label{sec:mean-transfer}
-For three targets, estimating each transfer separately as in the
-double bubble would give $6(\sqrt2-1)\sqrt{\pi c}$, which exceeds
-$2\sqrt{\pi c}$. We instead follow the mean of the possible transfers.
-The resulting estimate applies also to the four-bubble problem.
-
-Let $m=3$ or $4$. If chamber $i$ loses area
-at unit rate and each other nonempty bounded chamber gains $1/m$ of it, the
-direction and the \emph{transfer drift} at pressure $\vec p$ are
-\[
- \vec v_i=-\vec e_i+\frac1m\sum_{1\le j\le m,\ j\ne i}\vec e_j,
- \qquad
- s_i(\vec p)=-\vec p\cdot\vec v_i
- =\frac1m\sum_{j=0}^m(p_i-p_j),\qquad p_0=0.
-\]
-At points of differentiability with $\nabla J=\vec p$, the drift
-is the rate of decrease of $J$ in direction $\vec v_i$.
-
-\begin{proposition}[Finite transfer estimate]\label{mean-transfer}
-Work on a face with $m=3$ or $4$ positive coordinates.
-Suppose $a_i=2c$ and $a_j\ge c>0$ for all other nonempty bounded chambers.
-Relabel so that $i=1$ and write $\vec a=(2c,\vec b)$.
-Suppose that, for constants $B,\delta\ge0$,
-\begin{enumerate}[label=(\alph*)]
-\item along $\vec a(t)=\vec a+t\vec v_1$ we have
-$\displaystyle -\frac{d}{dt}J(\vec a(t))\le B/\sqrt{2c-t}$
-for almost every $t\in(0,c)$,
-\item the following function is convex on $[c,\infty)^{m-1}$,
-\[
- \vec y\longmapsto J(c,\vec y)-2\sqrt\pi\sum_{j=1}^{m-1}\sqrt{y_j}
- -\frac{\delta}{\sqrt c}\min_j y_j .
-\]
-\end{enumerate}
-Then, with $h_m(u)=m\sqrt{u+1/m}-(m-1)\sqrt u-\sqrt{u+1}$,
-\begin{equation}\label{eq:common-transfer}
- \frac{D_i(\vec a)}{\sqrt c}
- \le 2mB(\sqrt2-1)+2(m-1)\sqrt\pi\,h_m(1)+\delta .
-\end{equation}
-\end{proposition}
-\begin{proof}
-Let $\vec y_0=\vec b$ and $\vec y_j=\vec b+c\vec e_j$ for
-$j=1,\ldots,m-1$, now using the basis of $\mathbb R^{m-1}$.
-The $m$ possible transfers give $(c,\vec y_j)$ with mean
-$\bar{\vec a}=(c,\vec b+c\mathbf 1/m)=\vec a(c)$.
-We split the sum at this mean,
-\[
- D_1(\vec a)=m[J(\vec a)-J(\bar{\vec a})]
- +\left[mJ(\bar{\vec a})-\sum_{j=0}^{m-1}J(c,\vec y_j)\right].
-\]
-By absolute continuity, the first term is at most
-$mB\int_0^c(2c-t)^{-1/2}\,dt=2mB(\sqrt2-1)\sqrt c$.
-
-For the term in brackets apply Jensen's inequality to the function
-in (b). If $b_*=\min_j b_j$, the deficit for the minimum function is
-at most $m(b_*+c/m)-mb_*=c$. For each coordinate $j$, the square root
-contributes a deficit of $\sqrt c\,h_m(b_j/c)$. Thus the bracket is
-at most
-\[
- 2\sqrt{\pi c}\sum_{j=1}^{m-1}h_m(b_j/c)+\delta\sqrt c .
-\]
-Finally $h_m$ is decreasing, since convexity of $x^{-1/2}$ gives
-\[
- 2h_m'(u)=m(u+1/m)^{-1/2}-(m-1)u^{-1/2}-(u+1)^{-1/2}\le0.
-\]
-As each $b_j/c\ge1$, this proves \eqref{eq:common-transfer}.
-\end{proof}
-
-\subsection{Three possible relabellings}\label{triple-case}
-Suppose $a_3^*>0$ and $a_4^*=0$, so that $m=3$.
-We verify \cref{mean-transfer} with $B=2\sqrt\pi/3$ and $\delta=0$.
-For any donor $i$ and the other two labels $j,k$,
-\[
- 3s_i(\vec p)=3p_i-p_j-p_k.
-\]
-If $p_i\le\max\{p_j,p_k\}$, this is at most $2p_i$, so
-$3s_i(\vec p)\sqrt{a_i}\le2\sqrt\pi$ by \eqref{eq:disk-bound}.
-Otherwise the chamber is strictly convex, with inward curvatures
-$p_i,p_i-p_j,p_i-p_k$ of mean $s_i(\vec p)>0$.
-By \cref{thm:reuleaux-mean},
-\[
- 3s_i(\vec p)\sqrt{a_i}\le3\sqrt{A_0}<2\sqrt\pi,
-\]
-where the last inequality reduces to $\pi<9\sqrt3$.
-Since $\nabla J=\vec p$, this proves (a).
-By \cref{Hbound,small-hessian,ordered-unique}, the Hessian of
-$J(\vec a)-2\sqrt\pi\sum_j\sqrt{a_j}$ is positive semidefinite
-throughout the positive orthant. Restricting to $a_i=c$ proves (b).
-
-If chamber $i$ of $\vec E^*$ were disconnected,
-\cref{half} would give $a_j^*\ge c=a_i^*/2$ for $j\in\{1,2,3\}\setminus\{i\}$.
-But \eqref{eq:common-transfer} yields
-\[
- \frac{D_i(\vec a^*)}{\sqrt{\pi c}}
- \le4(\sqrt2-1)+4h_3(1)
- =4(\sqrt2-1)+4(2\sqrt3-2-\sqrt2)
- =8\sqrt3-12<2,
-\]
-contradicting the same proposition. The last inequality uses only
-$\sqrt3<7/4$. Thus all three bounded chambers are connected.
-By \cref{graph-count,ordered-unique}, $\vec E^*$ is the standard triple
-bubble for its areas, with the fourth chamber empty.
-
-\section{Triangle comparison for four positive areas}\label{sec:comparison}
-In this section and the next we work with $m=4$.
-\subsection{Triangle comparison across an ordering wall}
-\label{sec:walls}
-
-For every $\vec a\in(0,\infty)^4$, let $\vec p$ be the pressure vector
-of the ordered sandwich $\vec S(\vec a^\downarrow)$ and define
-\begin{equation}\label{pressure-hull}
- \mathcal P(\vec a)=\operatorname{co}\{\sigma\vec p:
- \sigma\in S_4,\ \sigma\vec a^\downarrow=\vec a\}.
-\end{equation}
-After relabelling, assume $a_1\ge a_2\ge a_3\ge a_4$. The permutations
-in \eqref{pressure-hull} then act only within equal-area blocks.
-We claim that $\mathcal P(\vec a)$ is a singleton if and only if $a_2>a_3$.
-Indeed, by \cref{thm:order}, $a_1=a_2$ implies $p_1=p_2$ and $a_3=a_4$
-implies $p_3=p_4$. Thus if $a_2>a_3$, every such permutation fixes
-$\vec p$. If $a_2=a_3$, exchanging labels $2$ and $3$ gives a distinct
-pressure vector because $p_2<p_3$.
-
-For each permutation $\sigma$ in \eqref{pressure-hull}, the function
-$\vec x\mapsto P(\vec S(\sigma^{-1}\vec x))$ is $C^2$ near $\vec a$
-and agrees with $J$ whenever $\sigma^{-1}\vec x$ is sorted.
-By the first variation formula, the gradient of
-$\vec x\mapsto P(\vec S(\vec x))$ at $\vec a$ is $\vec p$.
-Since $\sigma^{-1}\vec a=\vec a$ and $\sigma$ is orthogonal, the chain rule gives
-\[
- \left.\nabla_{\vec x} P(\vec S(\sigma^{-1}\vec x))\right|_{\vec x=\vec a}
- =(\sigma^{-1})^T\vec p=\sigma\vec p.
-\]
-Since $J$ is concave, its superdifferential is
-\[
- \partial^+J(\vec a)=\mathcal P(\vec a).
-\]
-Here $\partial^+J(\vec a)$ is the set of vectors $\vec q$ such that
-$J(\vec b)\le J(\vec a)+\vec q\cdot(\vec b-\vec a)$ for all positive $\vec b$.
-We write $J'(\vec a;\vec v)$ for the right directional derivative
-\[
- J'(\vec a;\vec v)=\lim_{t\to 0^+}
- \frac{J(\vec a+t\vec v)-J(\vec a)}{t}.
-\]
-It follows from the superdifferential formula that
-\begin{equation}\label{eq:directional-minimum}
- J'(\vec a;\vec v)=\min_{\vec q\in\mathcal P(\vec a)}\vec q\cdot\vec v.
-\end{equation}
-We can also derive \eqref{eq:directional-minimum} by restricting $J$ to a line.
-Within each equal-area block, sorting $\vec a+t\vec v$ in decreasing
-order for small $t>0$ amounts to sorting the corresponding components
-of $\vec v$ in decreasing order. Thus the smallest pressures are paired
-with the largest components of $\vec v$, realizing the minimum in
-\eqref{eq:directional-minimum}.
-
-\begin{proposition}[First variation of the unified quotient]
-\label{quotient-first-variation}
-Let $\vec E$ be a regular stationary four-cluster with area vector $\vec a>0$,
-pressures $\vec p(\vec E)$, and
-$\nu=P(\vec E)/J(\vec a)$. If $\vec E$ locally minimizes this quotient, then
-\[
- \vec p(\vec E)/\nu\in\mathcal P(\vec a).
-\]
-The dilated cluster $\nu\vec E$ then has areas $\nu^2\vec a$
-and pressures $\vec p(\vec E)/\nu$.
-\end{proposition}
-\begin{proof}
-By \cref{lem:almgren}, for every $\vec v\in\mathbb R^4$ there is a
-smooth variation $\vec E_t$ of $\vec E$ such that
-\[
- \vec a(\vec E_t)=\vec a+t\vec v+O(t^2),\qquad
- P(\vec E_t)=P(\vec E)+t\,\vec p(\vec E)\cdot\vec v+O(t^2).
-\]
-All areas remain positive for sufficiently small $|t|$.
-
-Since $J$ is locally Lipschitz and $\vec a(\vec E_t)=\vec a+t\vec v+O(t^2)$,
-\[
- \lim_{t\to0^+}\frac{J(\vec a(\vec E_t))-J(\vec a)}{t}
- =J'(\vec a;\vec v).
-\]
-By local minimality, $P(\vec E_t)\ge\nu J(\vec a(\vec E_t))$ for
-sufficiently small $|t|$, with equality at $t=0$. Subtracting
-$P(\vec E)=\nu J(\vec a)$ and dividing by $t>0$, we obtain
-\[
- \frac{P(\vec E_t)-P(\vec E)}{t}
- \ge \nu\,\frac{J(\vec a(\vec E_t))-J(\vec a)}{t}.
-\]
-Letting $t\to0^+$ and using \eqref{eq:directional-minimum}, we obtain
-\[
- \vec p(\vec E)\cdot\vec v\ge\nu J'(\vec a;\vec v)
- =\nu\min_{\vec q\in\mathcal P(\vec a)}\vec q\cdot\vec v
- \quad\text{for every }\vec v\in\mathbb R^4.
-\]
-The separation theorem for compact convex sets implies
-$\vec p(\vec E)/\nu\in\mathcal P(\vec a)$: if this vector lay outside that hull,
-a separating direction would contradict the displayed inequality.
-
-Finally, dilation by $\nu$ multiplies areas by $\nu^2$ and divides all
-curvatures, and hence the normalized pressures, by $\nu$.
-\end{proof}
-
-The following comparisons apply to these generalized model pressures,
-including every ordering wall.
+\subsection{Comparison of triangular components}\label{sec:comparison}
+For $m=4$ we use the generalized pressures of \cref{sec:walls}
+to exclude the flower and determine the ordering of the sandwich.
 
 \begin{lemma}[A symmetric comparison triangle]
 \label{auxiliary}
@@ -2996,285 +3157,21 @@ the coordinatewise curvature inequalities is strict, so $|T|>a_i$,
 as claimed.
 \end{proof}
 
-\section{Connectivity for four positive areas}
-\label{outcome}
-
-We prove that every bounded chamber of a nondegenerate global quotient minimizer
-is connected. As for the triple bubble, we compare the cost of
-transferring half the area of a chamber to each possible recipient.
-
-\paragraph{The unified minimizer.}
-Let $\vec E^*$ be a global quotient minimizer for four positive areas and put $\vec a^*=\vec a(\vec E^*)$.
-We first recall the comparison underlying the relabeling argument
-and its consequences for the completion of the proof in \cref{sec:completion}.
-\begin{enumerate}
-\item For every nonempty four-cluster $\vec F$,
-global quotient minimality gives
-\[
- P(\vec F)\ge\nu^* J(\vec a(\vec F)),\qquad P(\vec E^*)=\nu^* J(\vec a^*).
-\]
-In particular, we may relabel a component even when this changes the
-area vector, provided the resulting cluster is nonempty.
-\item By \cref{quotient-attainment}, $\vec E^*$ is a weak perimeter minimizer for $\vec a^*$.
-\item In particular, $\vec E^*$ minimizes perimeter at fixed areas
-and is therefore stationary. By \cref{quotient-first-variation},
-\[
- \vec p(\nu^*\vec E^*)=\vec p(\vec E^*)/\nu^*\in\mathcal P(\vec a^*).
-\]
-\item If $T$ is a triangular component of $E_i^*$, applying
-\cref{alltriangles} to $\nu^*\vec E^*$ with reference areas $\vec a^*$ gives
-\[
- a_i^*\le (\nu^*)^2|T|\le(\nu^*)^2a_i^*\le a_i^*.
-\]
-Thus no such component exists if $\nu^*<1$. If $\nu^*=1$, every
-triangular component fills its chamber and has an exterior edge,
-by the strict inequality in \cref{alltriangles}.
-\item If $E_i^*$ is disconnected, put $c=a_i^*/2$. By \cref{half}
-and $\nu^*\le1$ we have
-\[
- a_j^*\ge c\quad(1\le j\le4,\ j\ne i)
- \qquad\text{and}\qquad
- D_i(\vec a^*)\ge\frac{2\sqrt{\pi c}}{\nu^*}\ge2\sqrt{\pi c}.
-\]
-\end{enumerate}
-
-\paragraph{The finite transfer estimate.}
-To rule out the last possibility, it suffices to prove that whenever
-$a_i=2c$ and $a_j\ge c>0$ for every other bounded chamber,
-\[
- D_i(\vec a)=\sum_{j=0}^4\Delta_i^j(\vec a,c)<2\sqrt{\pi c}.
-\]
-As in \cref{triple-case}, we apply \cref{mean-transfer}.
-Hypothesis~(a) bounds the decrease of $J$ along the mean transfer
-by controlling the drift. We shall verify it with $B=\sqrt{A_0}$.
-Hypothesis~(b) bounds the Jensen deficit by convexity of a corrected
-profile. For three chambers the square-root correction alone sufficed.
-Here a triangular and a quadrangular chamber can exchange roles,
-causing a jump in the gradient of $J$. The pressure gap estimate
-of \cref{pressure-gap} will allow us to compensate for this jump
-by taking $\delta=1/7$.
-
-\paragraph{The ordered sandwich.}
-We recall the properties of $J(\vec a)=P(\vec S(\vec a^\downarrow))$ used below.
-\begin{enumerate}
-\item By construction, $J$ is positive and symmetric on $(0,\infty)^4$,
-and scaling gives $J(c\vec a)=\sqrt c\,J(\vec a)$ for $c>0$.
-It is continuous and strictly concave by \cref{globalconcavity}.
-In each open ordering cone, $J$ is $C^2$ and $\nabla J=\vec p$
-by \cref{ordered-unique}.
-\item For $a_1\ge a_2\ge a_3\ge a_4>0$, \cref{thm:order} gives
-$0<p_1\le p_2<p_3\le p_4$, with $p_1=p_2$ if $a_1=a_2$ and
-$p_3=p_4$ if $a_3=a_4$. By \cref{sec:walls}, the superdifferential
-of $J$ is the convex hull $\mathcal P(\vec a)$ in \eqref{pressure-hull}.
-\item By \cref{stieltjes}, the pressure Hessian $H=-2D_{\vec p}\vec a$
-is a Stieltjes matrix with entrywise positive inverse $H^{-1}$.
-By \cref{prop:reciprocity}, $H\vec p=4\vec a$, hence $H^{-1}\vec a=\vec p/4$.
-In each open ordering cone, \cref{ordered-unique} gives
-$D_{\vec a}^2J=-2H^{-1}$.
-\item By \cref{saturation}, for ordered areas we have
-\[
- p_i\sqrt{a_i}<\sqrt\pi\quad (i=1,\ldots,4),\qquad
- p_2\sqrt{a_2}<\sqrt{C_2},\qquad
- p_j\sqrt{a_j}<\sqrt{C_3}\quad (j=3,4),
-\]
-where $C_2=2\pi/3+\sqrt3/4$ and $C_3=\pi/2+1/\sqrt3$.
-\end{enumerate}
-
-\paragraph{An infinitesimal pressure bound.}
-Recall the transfer direction and drift of \cref{sec:mean-transfer}.
-For four chambers these are
-\[
- \vec v_i=-\vec e_i+\frac14\sum_{1\le j\le4,\ j\ne i}\vec e_j,
- \qquad s_i(\vec p)=-\vec p\cdot\vec v_i
- =\frac14\sum_{j=0}^4(p_i-p_j),\qquad p_0=0.
-\]
-Within an open ordering cone this is the rate of decrease of $J$.
-At an ordering wall, \eqref{eq:directional-minimum} gives
-\[
- -J'(\vec a;\vec v_i)=\max_{\vec q\in\mathcal P(\vec a)}s_i(\vec q).
-\]
-The following bound on the drift will give hypothesis~(a) of
-\cref{mean-transfer}.
-
-\begin{lemma}[Uniform infinitesimal transfer bound]
-\label{K}
-Let $A_0=(\pi-\sqrt3)/2$ be the area of the Reuleaux triangle
-of unit width. For $i=1,\ldots,4$, define
-\[
- K_i(\vec p)=\sum_{j=0}^4(p_i-p_j)_+,
-\]
-where $p_0=0$ is the exterior pressure. Then
-\[
- K_i(\vec p)\sqrt{a_i}\le4\sqrt{A_0}.
-\]
-The same estimate holds for every pressure vector in the generalized-gradient
-convex hull at an ordering wall. Consequently,
-\begin{equation}\label{linear-pressure-bound}
- s_i(\vec p)
- \le\frac{\sqrt{A_0}}{\sqrt{a_i}}.
-\end{equation}
-\end{lemma}
-\begin{proof}
-Use the ordered pressure vector. For $i=1,2$, the pressure bounds of
-\cref{saturation} give
-\[
- K_1\sqrt{a_1}<\sqrt\pi,\qquad
- K_2\sqrt{a_2}=(2p_2-p_1)\sqrt{a_2}<2\sqrt{C_2}.
-\]
-Both bounds suffice since
-\begin{equation}\label{eq:uniform-transfer-constants}
- \max\{\sqrt\pi,2\sqrt{C_2}\}<4\sqrt{A_0}.
-\end{equation}
-For an independent verification of \eqref{eq:uniform-transfer-constants},
-see Appendix~\ref{app:checks}.
-By \cref{thm:order}, the triangular chambers $S_3$ and $S_4$ are
-strictly convex. For $j=3,4$, the inward side curvatures of $S_j$ are
-$p_j,p_j-p_1,p_j-p_2$. The average-curvature Reuleaux inequality
-(\cref{thm:reuleaux-mean}) therefore gives
-\[
- (3p_j-p_1-p_2)\sqrt{a_j}\le 3\sqrt{A_0}.
-\]
-For $j=3$ the left-hand side is $K_3\sqrt{a_3}$. For $j=4$, since
-$3p_3\ge p_1+p_2$, we obtain
-\[
- K_4\sqrt{a_4}=(4p_4-p_1-p_2-p_3)\sqrt{a_4}
- \le\tfrac43(3p_4-p_1-p_2)\sqrt{a_4}\le4\sqrt{A_0}.
-\]
-At ties, $K_i$ is convex in $\vec p$, and all compatible
-pressure permutations satisfy the same estimate with the same area $a_i$.
-Finally, since $p_0=0$,
-\[
- 4s_i(\vec p)
- =\sum_{j=0}^4(p_i-p_j)
- \le K_i(\vec p),
-\]
-which proves \eqref{linear-pressure-bound}.
-\end{proof}
-
-\paragraph{Convexity of the corrected profile.}
-We now verify hypothesis~(b) of \cref{mean-transfer}.
-After transferring half the area of chamber $i$, its area is $c$.
-We therefore fix $c>0$ and consider
-\[
- J_c(\vec y)=J(c,y_1,y_2,y_3),\qquad y_j\ge c.
-\]
-The donor is now a smallest chamber. We use the pressure gap estimate
-of \cref{pressure-gap} to control the jump of the gradient when two
-recipient chambers exchange their triangular and quadrangular roles.
-
-\begin{theorem}[Convexity across all recipient role walls]
-\label{convex-barrier}
-With $\delta=1/7$, the function
-\begin{equation}\label{barrier}
- F_c(\vec y)=J_c(\vec y)-2\sqrt\pi\sum_{j=1}^3\sqrt{y_j}
-                 -\frac{\delta}{\sqrt c}\min_j y_j
-\end{equation}
-is convex on $[c,\infty)^3$.
-\end{theorem}
-\begin{proof}
-First work on $(c,\infty)^3$. On each open ordering cone the
-hypotheses of \cref{Hbound} hold by \cref{stieltjes,ordered-unique,saturation}.
-That lemma, applied to vectors
-whose donor coordinate is zero, shows that
-$J_c-2\sqrt\pi\sum_j\sqrt{y_j}$ is convex on every open ordering cone.
-The minimum term is affine within each such cone.
-
-At a wall exchanging a quadrangular recipient and the triangular recipient,
-the derivative of $J_c$ along a crossing line jumps downward by
-$(p_3-p_2)|v_j-v_k|$. The derivative of $\min_j y_j$ jumps downward by
-$|v_j-v_k|$. Proposition~\ref{pressure-gap}, with $a_4=c$, shows that
-the derivative jump of $F_c$ is nonnegative. A wall exchanging only the two
-quadrangular roles has no pressure jump.
-
-At a triple recipient tie, $p_1=p_2$, and the jump of $J_c$ is
-\[
- -(p_3-p_2)(\max_jv_j-\min_jv_j).
-\]
-The minimum function has the same jump with coefficient one, so the same
-bound applies. Lines persistently contained in a wall are treated by
-restriction to the closure of any compatible open ordering cone. Every remaining line meets
-only finitely many ordering walls. Convexity within cones and nonnegative
-derivative jumps therefore prove global convexity. Continuity extends it
-to the closed domain $[c,\infty)^3$.
-\end{proof}
-
-\begin{theorem}[Uniform half-component inequality]
-\label{finite-transfer}
-For $a_i=2c$ and $a_j\ge c$ for every $j\ne i$,
-\begin{equation}\label{finite-bound}
- D_i(\vec a)=\sum_{j=0}^4\Delta_i^j(\vec a,c)
- <2\sqrt{\pi c}.
-\end{equation}
-\end{theorem}
-\begin{proof}
-Apply \cref{mean-transfer} with $m=4$, $B=\sqrt{A_0}$ and
-$\delta=1/7$. Indeed, along the segment $\vec a(t)=\vec a+t\vec v_i$,
-\eqref{eq:directional-minimum} and \eqref{linear-pressure-bound} give
-\[
- -\frac{d}{dt}J(\vec a(t))
- =\max_{\vec q\in\mathcal P(\vec a(t))}s_i(\vec q)
- \le\frac{\sqrt{A_0}}{\sqrt{2c-t}}
-\]
-for almost every $t\in(0,c)$. The convexity required in (b) is exactly
-\cref{convex-barrier}. Thus \eqref{eq:common-transfer} yields
-\begin{equation}\label{eq:finite-transfer-constants}
- \frac{D_i(\vec a)}{\sqrt c}
- \le 8\sqrt{A_0}(\sqrt2-1)+6\sqrt\pi\,h_4(1)+\frac17<2\sqrt\pi.
-\end{equation}
-For the last inequality, the elementary bounds
-\begin{equation}\label{eq:elementary-bounds}
- 3.14<\pi<22/7,\quad 1.732<\sqrt3<1.733,\quad
- 1.41421<\sqrt2<1.41422,\quad \sqrt5<2.23607
-\end{equation}
-give $\sqrt{A_0}<0.84$, $\sqrt\pi<1.773$ and
-$h_4(1)=2\sqrt5-3-\sqrt2<0.058$. Substituting these upper bounds
-gives a number whose square is less than $4\cdot3.14$.
-For an independent verification of \eqref{eq:finite-transfer-constants}
-and \eqref{eq:elementary-bounds}, see Appendix~\ref{app:checks}.
-\end{proof}
-
-\begin{theorem}[Connectivity of nondegenerate quotient minimizers]
-\label{exclusion}
-Let $\vec E^*$ be a regular planar four-cluster with positive chamber areas
-that globally minimizes
-\[
- \frac{P(\vec E^*)}{J(\vec a(\vec E^*))}=\nu^*\le1
-\]
-among all nonempty four-clusters. Then every bounded
-chamber of $\vec E^*$ is connected. No a priori bound on the number of connected components is needed.
-\end{theorem}
-
-\begin{proof}
-Put $\vec a^*=\vec a(\vec E^*)$. If a chamber $E_i^*$ were disconnected,
-Proposition~\ref{half} would give both
-\[
- a_j^*\ge a_i^*/2\qquad\text{for all }j\in\{1,\ldots,4\}\setminus\{i\}
-\]
-and
-\[
- D_i(\vec a^*)\ge\frac{\sqrt{2\pi a_i^*}}{\nu^*}\ge\sqrt{2\pi a_i^*}.
-\]
-The first inequality allows us to apply Theorem~\ref{finite-transfer},
-which contradicts the second.
-\end{proof}
-
-\section{Completion of the proof}\label{sec:completion}
-
+\subsection{Proof of the main theorem}
 \begin{proof}[Completion of the proof of Theorem~\ref{main}]
 By \cref{quotient-attainment} a global quotient minimizer exists.
 Let $\vec E^*$ be any such minimizer and write $\vec a^*=\vec a(\vec E^*)$.
 We show that it is an ordered stationary sandwich.
+By \cref{quotient-attainment,exclusion}, $\vec E^*$ is a regular
+stationary weak perimeter minimizer with connected nonempty bounded
+chambers. Relabel so that $a_1^*\ge a_2^*\ge a_3^*\ge a_4^*$.
+For $m=1$ the only nonempty bounded chamber is a disk.
+If $a_2^*>0$ and $a_3^*=a_4^*=0$, then $m=2$ and
+\cref{graph-count,ordered-unique} give the standard double bubble.
+If $a_3^*>0$ and $a_4^*=0$, then $m=3$ and the same results give
+the standard triple bubble. All three are degenerate ordered sandwiches.
 
-If $m=1$, the isoperimetric inequality and $\nu^*\le1$ force the
-only nonempty bounded chamber to be a disk. For $m=2,3$ we proved
-in \cref{sec:few} that $\vec E^*$ is the standard double or triple
-bubble, respectively. All these are degenerate ordered sandwiches.
-
-Suppose now that $m=4$. By \cref{quotient-attainment}, $\vec E^*$
-is a weak perimeter minimizer for $\vec a^*$.
-In particular it is regular and stationary. By \cref{exclusion},
-its four bounded chambers are connected.
-
+Suppose now that $a_4^*>0$, so that $m=4$.
 By \cref{graph-count} the adjacency graph is $K_5$ with one edge
 removed. The endpoints of the missing edge have degree three and
 the other three vertices have degree four.
@@ -3292,8 +3189,7 @@ edge therefore cannot be the exterior. Both triangular chambers are
 bounded, and the graph gives exactly the sandwich of
 \cref{fig:sandwich-4321}.
 
-It remains to show that this sandwich is ordered. Relabel so that
-$a_1^*\ge a_2^*\ge a_3^*\ge a_4^*$ and write
+It remains to show that this sandwich is ordered. Write
 $\vec q=\vec p(\vec E^*)$ and $\vec p=\vec p(\vec S(\vec a^*))$.
 For either triangular chamber, equality holds throughout the area
 comparison in the proof of \cref{alltriangles}.
