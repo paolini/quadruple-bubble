@@ -15,8 +15,8 @@
 
 \geometry{margin=1in}
 \hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,
-pdftitle={The planar bubble problem for up to four prescribed areas},
-pdfauthor={Matteo Novaga and Emanuele Paolini},
+pdftitle={The planar quadruple bubble problem},
+pdfauthor={Matteo Novaga, Emanuele Paolini, Vincenzo M. Tortorelli},
 pdfsubject={Planar isoperimetric clusters},
 pdfkeywords={planar clusters, quadruple bubble, perimeter minimization}}
 \setlist{nosep}
@@ -55,7 +55,7 @@ pdfkeywords={planar clusters, quadruple bubble, perimeter minimization}}
 \renewcommand{\vec}[1]{\mathbf{#1}}
 
 
-\title[Planar bubbles with up to four prescribed areas]{The planar bubble problem for up to four prescribed areas}
+\title{The planar quadruple bubble problem}
 \author{Matteo Novaga}
 \address{Dipartimento di Matematica, Universit\`a di Pisa,
 Largo Bruno Pontecorvo 5, 56127 Pisa, Italy}
@@ -64,16 +64,18 @@ Largo Bruno Pontecorvo 5, 56127 Pisa, Italy}
 \address{Dipartimento di Matematica, Universit\`a di Pisa,
 Largo Bruno Pontecorvo 5, 56127 Pisa, Italy}
 \email{emanuele.paolini@unipi.it}
+\author{Vincenzo M. Tortorelli}
+\address{Dipartimento di Matematica, Universit\`a di Pisa,
+Largo Bruno Pontecorvo 5, 56127 Pisa, Italy}
+\email{vincenzo.tortorelli@unipi.it}
 \subjclass[2020]{49Q10, 53A10, 49Q05}
 \keywords{Planar clusters, quadruple bubble, perimeter minimization,
 stationary sandwich, pressure comparison}
 \date{}
 \begin{document}
+
 \begin{abstract}
-We prove that the planar perimeter minimizer for any four prescribed
-nonnegative areas is the ordered sandwich, uniquely up to isometry and
-relabelling of equal areas. We give a common proof for two, three and
-four areas, including the classical double- and triple-bubble theorems.
+We solve the planar quadruple bubble problem by proving that, for any four prescribed nonnegative areas, the so-called ordered sandwich uniquely minimizes perimeter, up to isometries and relabelling of equal areas. Our approach provides a unified proof of the planar double, triple and quadruple bubble theorems.
 \end{abstract}
 
 \maketitle
@@ -123,14 +125,14 @@ A standard double bubble is a stationary cluster with three interfaces
 joining two triple junctions. A standard triple bubble is a stationary cluster with the tetrahedral
 adjacency pattern, with three bounded triangular chambers and a connected
 exterior.
-A \emph{sandwich} is a planar four-cluster of one of the following types.
+A \emph{sandwich} is a planar four-cluster of one of the following types:
 \begin{itemize}
-\item In a \emph{nondegenerate} sandwich the four bounded chambers are
+\item[--] In a \emph{nondegenerate} sandwich the four bounded chambers are
 simply connected and have the adjacency pattern of
 \cref{fig:sandwich-4321}. The two quadrangular chambers are adjacent.
 The two triangular chambers are nonadjacent and each shares an edge
 with both quadrangular chambers. Each chamber has one exterior edge.
-\item In a \emph{degenerate} sandwich one or more chambers are empty.
+\item[--] In a \emph{degenerate} sandwich one or more chambers are empty.
 For three, two or one nonempty chambers, these form a standard triple
 bubble, a standard double bubble or a disk, respectively.
 The empty four-cluster is also a degenerate sandwich.
@@ -1442,8 +1444,9 @@ $\partial_{p_j}a_i\ge0$ for $i\ne j$ throughout $C$. Then the area
 map is injective on $C$ and locally invertible at each point of $C$.
 The local perimeter profile satisfies
 \[
- \nabla J=\vec p,\qquad D^2J=-2H^{-1}<0.
+ \nabla J=\vec p,\qquad D^2J=-2H^{-1},
 \]
+where $D^2J$ is negative definite.
 \end{proposition}
 \begin{proof}
 By the preceding argument $H=D^2P=-2D_{\vec p}\vec a$ is positive
@@ -1789,10 +1792,13 @@ pressures to smaller components of $\vec v$. By the rearrangement inequality,
 \]
 This also handles simultaneous ties. A line contained in a wall is
 handled by any compatible fixed ordering, because its tangent direction
-has equal entries on the persistent tied labels. Every line meets only
-finitely many ordering walls unless it lies in them. Combining the
-negative second derivative within cones with the downward derivative
-jumps proves global strict concavity.
+has equal entries on the persistent tied labels. On each interval with
+such a fixed ordering, the smooth local stationary profile described
+above has negative-definite Hessian by \cref{stieltjes}, including at
+persistent ties. Thus its restriction to a nonconstant line has strictly
+negative second derivative. There are only finitely many changes of
+ordering along a line. Combining strict concavity on the intervening
+intervals with the downward derivative jumps proves global strict concavity.
 \end{proof}
 
 
@@ -3009,7 +3015,7 @@ as claimed.
 \end{proof}
 
 \subsection{Proof of the main theorem}
-\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+\begin{proof}[Proof of Theorem~\ref{main}]
 By \cref{quotient-attainment} a global quotient minimizer exists.
 Let $\vec E^*$ be any such minimizer and write $\vec a^*=\vec a(\vec E^*)$.
 We show that it is an ordered stationary sandwich.
