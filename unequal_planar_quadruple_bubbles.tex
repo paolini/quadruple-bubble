@@ -2235,30 +2235,30 @@ the pole are $a\pm d$, where
 \]
 The sum $(a+d)^{-2}+(a-d)^{-2}$ decreases with $a$ and increases
 with $d\ge0$. Both extremes occur at $\theta=0$, $\alpha=\pi/3$,
-so this sum is at most
-$(1-r+r^2)^{-2}+(1+r)^{-4}\le2$. To check the last inequality, set
+so the sum is at most $D(r)^{-2}+(1+r)^{-4}$, where $D(r)=1-r+r^2$.
+By reflection symmetry the two rays meet $R_\lambda$ up to the same radius
+$R\le\lambda/\sqrt3\le1/2$. Thus to prove \eqref{eq:sector-contraction}
+it suffices to show that
 \[
- Q(r)=2r^7+4r^6+2r^5+4r^4+6r^3+2r^2-7r+2.
+ F(R):=R^2-\int_0^R\left(\frac1{D(r)^2}+\frac1{(1+r)^4}\right)r\,dr\ge0.
 \]
-Then
+Using
 \[
- 2-\frac1{(1-r+r^2)^2}-\frac1{(1+r)^4}
- =\frac{rQ(r)}{(1-r+r^2)^2(1+r)^4}.
+ \frac r{D(r)^2}=\left(\frac{r^2}{2D(r)}\right)'
+ +\frac{r^2}{2D(r)^2},\qquad
+ \int_0^R\frac r{(1+r)^4}\,dr=\frac{R^2(3+R)}{6(1+R)^3},
 \]
-For $r\ge0$, $Q''(r)\ge4$. At $r_0=5/12$, direct rational
-arithmetic gives
-\[
- Q(r_0)=\frac{637013}{17915904}>\frac1{32},\qquad
- |Q'(r_0)|=\frac{559649}{1492992}<\frac25.
-\]
-Hence
-\[
- Q(r)\ge Q(r_0)+Q'(r_0)(r-r_0)+2(r-r_0)^2
- \ge Q(r_0)-\frac{Q'(r_0)^2}{8}
- >\frac1{32}-\frac1{50}=\frac9{800}>0.
-\]
-The reflection preserves $R_\lambda\cap G_2$; integrating the paired
-density proves \eqref{eq:sector-contraction}.
+we substitute $r=Rt$ in the remaining integral and use $D\ge3/4$ to obtain
+\begin{align*}
+ \frac{2F(R)}{R^3}
+ &=\frac1{1+R}+\frac1{(1+R)^2}+\frac2{3(1+R)^3}
+ -\frac{1-R}{D(R)}-\int_0^1\frac{t^2}{D(Rt)^2}\,dt\\
+ &\ge\frac1{1+R}+\frac1{(1+R)^2}+\frac2{3(1+R)^3}
+ -\frac43(1-R)-\frac{16}{27}=:h(R).
+\end{align*}
+The function $h$ is convex and $h'(1/2)=-8/81<0$, so
+$h(R)\ge h(1/2)=4/81>0$ for $0<R\le1/2$. Integrating over $\alpha$
+gives $b(\lambda)\le |R_\lambda\cap G_2|=A_0\lambda^2/3$.
 
 Put $u=q-1$ and $T=t(\lambda)/\lambda^2$. By \eqref{eq:wall-increments},
 \[
