@@ -2607,22 +2607,38 @@ sandwich. If one represents the exterior we obtain the flower.
 \section{Transfers with two or three nonempty chambers}\label{sec:few}
 Throughout this section $\vec E^*$ is a minimizer of the quotient
 over all nonempty four-clusters, and $\vec a^*=\vec a(\vec E^*)$.
+After relabelling, we assume that
+\[
+ a_1^*\ge a_2^*\ge a_3^*\ge a_4^*\ge0.
+\]
 
 \subsection{Two possible relabellings}\label{double-case}
-Suppose $m=2$.
+Suppose $a_2^*>0$ and $a_3^*=a_4^*=0$, so that $m=2$.
 Assume chamber $i$ is disconnected and put $a_i^*=2c$.
-There are only two targets for relabelling a component. The transfer
-to the other nonempty bounded chamber costs at most the transfer to the
-exterior, since $J$ is increasing. Hence
+Let $j$ be the label of the other nonempty bounded chamber. Since $J$ is increasing
+in each coordinate,
+\[
+ J(\vec a^*-c\vec e_i+c\vec e_j)\ge J(\vec a^*-c\vec e_i).
+\]
+Subtracting these values from $J(\vec a^*)$ gives
+\[
+ \Delta_i^j(\vec a^*,c)\le\Delta_i^0(\vec a^*,c).
+\]
+Hence
 \[
  \begin{aligned}
- D_i(\vec a^*)&\le2\bigl[J(\vec a^*)-J(\vec a^*-c\vec e_i)\bigr]\\
- &\le2\int_c^{2c}\sqrt{\pi/t}\,dt
- =4(\sqrt2-1)\sqrt{\pi c}<2\sqrt{\pi c},
+ D_i(\vec a^*)&=\Delta_i^0(\vec a^*,c)+\Delta_i^j(\vec a^*,c)\\
+ &\le2\Delta_i^0(\vec a^*,c)
+ =2\bigl[J(\vec a^*)-J(\vec a^*-c\vec e_i)\bigr]\\
+ &=2\int_c^{2c}p_i\bigl(\vec a^*-(2c-t)\vec e_i\bigr)\,dt\\
+ &\le2\int_c^{2c}\sqrt{\frac{\pi}{t}}\,dt
+ =4(\sqrt2-1)\sqrt{\pi c}<2\sqrt{\pi c}.
  \end{aligned}
 \]
-where the integral uses $\partial_{a_i}J=p_i$ and
-\eqref{eq:disk-bound}. This contradicts \cref{half} since $\nu^*\le1$.
+Here we used $\partial_{a_i}J=p_i$ by \cref{ordered-unique}.
+Along the integration path chamber $i$ has area $t$, so
+\eqref{eq:disk-bound} in \cref{small-hessian} gives $p_i<\sqrt{\pi/t}$.
+This contradicts \cref{half} since $\nu^*\le1$.
 Thus both nonempty bounded chambers are connected.
 By \cref{graph-count,ordered-unique} the minimizer is the unique
 standard double bubble for its areas, as required.
@@ -2696,7 +2712,7 @@ As each $b_j/c\ge1$, this proves \eqref{eq:common-transfer}.
 \end{proof}
 
 \subsection{Three possible relabellings}\label{triple-case}
-Suppose $m=3$.
+Suppose $a_3^*>0$ and $a_4^*=0$, so that $m=3$.
 We verify \cref{mean-transfer} with $B=2\sqrt\pi/3$ and $\delta=0$.
 For any donor $i$ and the other two labels $j,k$,
 \[
