@@ -110,14 +110,24 @@ we relabel them $1,\ldots,m$ and suppress trailing zeros in area
 vectors. Thus $J(a_1,a_2)$, for example, will mean $J(a_1,a_2,0,0)$.
 Pressures and derivatives on such a face refer only to these $m$
 coordinates. The exterior always has label $0$.
+We write $\vec e_1,\ldots,\vec e_m$ for the standard basis of
+$\mathbb R^m$ and set $\vec e_0=\vec 0$.
+
 The competitors may be disconnected, and no a priori boundedness or
-topological restriction is imposed. Existence and planar regularity
-give minimizers with bounded chambers and finitely many circular arcs
-or straight segments meeting in triples at $120^\circ$; see
-\cite[Theorems~2.1--2.2]{PaoliniTortorelli2020}. For these regular
-representatives, the first variation gives one pressure $p_i$ per nonempty chamber,
-normalized by $p_0=0$, with inward interface curvature $p_i-p_j$.
-We use ``stationary'' with this global pressure compatibility included.
+topological restriction is imposed. We call a planar cluster \emph{regular}
+if it has a representative with open chambers, bounded except for the
+exterior, whose interfaces form a finite network of circular arcs or
+straight segments meeting only at triple junctions at $120^\circ$.
+We allow entire circles without junctions. A component is \emph{triangular}
+if its entire boundary is a simple closed curve consisting of three
+edges joining three distinct vertices.
+
+A regular cluster is \emph{stationary} if there is one pressure $p_i$
+per nonempty chamber, with $p_0=0$, such that the inward curvature
+of each interface of $E_i$ with $E_j$ is $p_i-p_j$.
+Existence and planar regularity give regular perimeter minimizers
+\cite[Theorems~2.1--2.2]{PaoliniTortorelli2020}, and the first variation
+gives stationarity.
 A weak minimizer for targets $\vec a$ minimizes perimeter under the
 inequalities $|E_i|\ge a_i$.
 
@@ -236,9 +246,10 @@ the quantitative estimates needed for connectivity are proved in
 disconnected chambers, and classify the remaining configurations in
 \cref{sec:quotient,sec:completion}.
 
-The central argument is a finite-transfer estimate. Suppose a global
-minimizer of $P(\vec E)/J(\vec a(\vec E))$, with quotient
-$\nu^*\le1$, has a chamber $E_i$ with a proper component of area
+The central argument is a finite-transfer estimate. Let $\vec E$ be a
+global minimizer of the quotient $P(\vec E)/J(\vec a(\vec E))$, write
+$\vec a=\vec a(\vec E)$ and denote the minimum by $\nu^*\le1$.
+Suppose $E_i$, $1\le i\le m$, has a proper component of area
 $x\le a_i/2$. Relabelling this component as another chamber or as
 the exterior removes their common interface. Summing these comparisons,
 using the isoperimetric inequality, and then using concavity of $J$
@@ -406,7 +417,8 @@ satisfies the local curvature balance at every junction, and in the
 setting described before \cref{lem:second-point} it is a stationary
 planar cluster.
 
-For $s>0$ let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$.  Its vertices lie at distance $s/\sqrt3$ from $0$, and each side is an arc of radius $s$ centred at the opposite vertex.  Two elementary facts will be used repeatedly.  At each vertex, the outward radial ray is the exterior angle bisector and forms an angle $2\pi/3$ with each of the two inward side tangents.  And $R_s$ is strictly star-shaped with respect to $0$: $z\cdot\nu>0$ on $\partial R_s$.
+For $s>0$ let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$.  Its vertices lie at distance $s/\sqrt3$ from $0$, and each side is an arc of radius $s$ centred at the opposite vertex.  Two elementary facts will be used repeatedly.  At each vertex, the outward radial ray is the exterior angle bisector and forms an angle $2\pi/3$ with each of the two inward side tangents.  And $R_s$ is strictly star-shaped with respect to $0$: $z\cdot\nu>0$ at every regular point $z$ of $\partial R_s$,
+where $\nu$ is the outward unit normal at $z$.
 
 \begin{definition}[Circular triangle]\label{def:circular-triangle}
 A \emph{circular triangle} is a bounded Jordan domain whose boundary
@@ -455,8 +467,9 @@ Let $T$ be a bounded triangular component of a regular stationary planar
 cluster, with vertices $V_1,V_2,V_3$, and let $C_k$ be the generalized
 circle containing the edge that leaves $V_k$ outside $T$. Then
 $C_1,C_2,C_3$ have exactly two common points $v$ and $v'$, with $v\in T$
-and $v'\notin\overline T$. The arcs of the $C_k$ from $V_k$ to $v$ lie in
-$T$, are disjoint except at $v$, and meet there at angles $2\pi/3$.
+and $v'\notin\overline T$. For each $k$, take the arc of $C_k$ from $V_k$ to $v$ that enters
+$T$ at $V_k$. Apart from their initial vertices these arcs lie in $T$.
+They are disjoint except at $v$ and meet there at angles $2\pi/3$.
 Moreover, every M\"obius map sending $v$ to $0$ and $v'$ to $\infty$
 maps $T$ onto a Reuleaux triangle centred at $0$.
 \end{lemma}
@@ -713,7 +726,7 @@ which proves both assertions.
 All triangle comparisons below are made through the following form, in
 which the cyclic order of the sides plays no role.
 \begin{corollary}[Sorted pressure comparison]\label{sorted-comparison}
-Let $T$ and $T'$ be triangular components of two possibly distinct
+Let $T$ and $T'$ be bounded triangular components of two possibly distinct
 regular stationary planar clusters. Denote their respective pressures
 by $p$ and $p'$ and list their neighbour pressures in increasing order,
 \[
@@ -947,7 +960,7 @@ $\Psi_\theta$. The normalization determines the widths, pole and scale.
 Let $(\theta,\lambda,\mu)\in U$, and let $\vec G$ and
 $\vec F(\lambda,\mu)$ be the partitions defined in
 \eqref{eq:chart-sectors} and \eqref{eq:chart-partition}, respectively.
-For an admissible width $s$, let $\Delta a_k(\theta,s)$ be the area
+For $s\ge0$ with $s\,g(\theta)<1$, let $\Delta a_k(\theta,s)$ be the area
 removed from $\Psi_\theta(G_k)$ by the decoration at $0$, and let
 $t(\theta,s)$ be the area of the resulting triangular chamber. Thus
 \begin{align*}
@@ -1085,7 +1098,8 @@ by the inverse formulas.
 
 \begin{theorem}[Ordered sandwich pressures]\label{thm:order}
 Let $\vec p=(p_1,p_2,p_3,p_4)$ be the pressure vector of a stationary
-sandwich $\vec E=\vec E(\vec p)$ and let $\vec a=\vec a(\vec E)$ be its area vector. If
+sandwich $\vec E=\vec E(\vec p)$ with quadrangular chambers $1,2$
+and triangular chambers $3,4$. Let $\vec a=\vec a(\vec E)$ be its area vector. If
 \[
  a_1\ge a_2\ge a_3\ge a_4>0,
 \]
@@ -1118,8 +1132,12 @@ Write $\vec p$ for the pressures of its nonempty bounded chambers.
 By \cref{lem:pressures}, the pressure of chamber $2$ is
 $p_2=\sqrt3\cos\theta+\sin\theta$, independently of $\lambda$ and $\mu$.
 Recall that $F_3=R_\lambda$ and $p_3=p(\theta,\lambda)$.
-Let $s_\theta$ be the unique value of $\lambda$ for which $p_3=p_2$.
-At $\lambda=s_\theta$ the interface between $E_2$ and $E_3$ is straight.
+There exists a unique $s_\theta>0$ such that
+\[
+ p(\theta,s_\theta)=\sqrt3\cos\theta+\sin\theta.
+\]
+At $\lambda=s_\theta$ we have $(\theta,s_\theta,\mu)\in U$ and
+$p_3=p_2$, so the interface between $E_2$ and $E_3$ is straight.
 Explicitly,
 \begin{equation}\label{L}
  s_\theta=\frac{2}{b_\theta+\sqrt{b_\theta^2+8/3}},
@@ -1368,15 +1386,13 @@ the tree path from $0$ to $i$ gives $\vec e_i$. The flow of a suitable
 linear combination of the fields therefore realizes $\vec v$.
 \end{proof}
 
-Let $V\subset\mathbb R^m$ be an open neighbourhood of $\vec{\bar p}$.
+\begin{proposition}[Pressure--area reciprocity]\label{prop:reciprocity}
+Let $\vec{\bar p}\in\mathbb R^m$ and let $V$ be an open neighbourhood of $\vec{\bar p}$.
 Let $(\vec E(\vec p))_{\vec p\in V}$ be a smooth family of regular
 stationary four-clusters of fixed topology, with pressure vector
 $\vec p=(p_1,\ldots,p_m)$ and exterior pressure $p_0=0$.
 Denote the area vector and perimeter of $\vec E(\vec p)$ by
-$\vec a(\vec p)$ and $P(\vec p)$, respectively.
-
-\begin{proposition}[Pressure--area reciprocity]\label{prop:reciprocity}
-For every such family,
+$\vec a(\vec p)$ and $P(\vec p)$, respectively. Then
 \[
  dP=\sum_{i=1}^mp_i\,da_i,
  \qquad
@@ -1431,13 +1447,18 @@ $H\vec p=4\vec a$.
 
 If $D_{\vec p}\vec a$ is invertible at $\vec{\bar p}$, the inverse
 function theorem gives a smooth local inverse $\vec p(\vec a)$ near
-$\vec a(\vec{\bar p})$. Define the local stationary profile by
-$J(\vec a)=P(\vec p(\vec a))$. Since the areas are now independent
-coordinates, $dJ=\vec p\cdot d\vec a$ gives $\nabla_{\vec a}J=\vec p$.
+$\vec a(\vec{\bar p})$. Write $\vec E(\vec a)$ for the same family
+parametrized locally by its areas, that is, the cluster of the given
+family at pressure $\vec p(\vec a)$. This notation presupposes a choice
+of family and keeps the topology and labelling fixed. Since the areas
+are now independent coordinates, \cref{prop:reciprocity} gives
+\[
+ \nabla_{\vec a}P(\vec E(\vec a))=\vec p(\vec a).
+\]
 Differentiating this identity and using the derivative of the inverse
 map yields
 \[
- D_{\vec a}^2J=D_{\vec a}\vec p
+ D_{\vec a}^2P(\vec E(\vec a))=D_{\vec a}\vec p
  =(D_{\vec p}\vec a)^{-1}=-2H^{-1}.
 \]
 
@@ -1478,11 +1499,13 @@ Let a smooth family as in \cref{prop:reciprocity} be defined on an
 open set containing a convex set $C\subset(0,\infty)^m$. Suppose
 $\partial_{p_j}a_i\ge0$ for $i\ne j$ throughout $C$. Then the area
 map is injective on $C$ and locally invertible at each point of $C$.
-The local perimeter profile satisfies
+Writing $\vec E(\vec a)$ for this family in local area coordinates,
+we have at each corresponding area vector
 \[
- \nabla J=\vec p,\qquad D^2J=-2H^{-1},
+ \nabla_{\vec a}P(\vec E(\vec a))=\vec p,\qquad
+ D^2_{\vec a}P(\vec E(\vec a))=-2H^{-1},
 \]
-where $D^2J$ is negative definite.
+and this Hessian is negative definite.
 \end{proposition}
 \begin{proof}
 By the preceding argument $H=D^2P=-2D_{\vec p}\vec a$ is positive
@@ -1695,17 +1718,19 @@ The second integral in \cref{lossderivative} therefore satisfies
 
 \begin{theorem}[Stieltjes pressure Hessian]
 \label{stieltjes}
-For every $\vec p\in C$, the positive-definite pressure
-Hessian $H=-2D_{\vec p}\vec a$ has nonpositive off-diagonal entries. More precisely,
+For every $\vec p\in C=\{\vec p:0<p_1\le p_2<p_3\le p_4\}$,
+the pressure Hessian $H=-2D_{\vec p}\vec a$ is positive definite
+and has nonpositive off-diagonal entries. More precisely,
 \[
  H_{34}=0,\qquad
  H_{12},H_{13},H_{23},H_{14},H_{24}<0.
 \]
-Consequently $H^{-1}$ is entrywise strictly positive. At the area vector
-of this sandwich, the local stationary profile $J$ defined after
-\cref{prop:reciprocity} satisfies
+Consequently $H^{-1}$ is entrywise strictly positive. Let $\vec E(\vec a)$ be the
+local family through this sandwich obtained by varying the areas while
+keeping chambers $1,2$ quadrangular and $3,4$ triangular. At the area
+vector of the given sandwich,
 \[
- \partial_{a_i}\partial_{a_j}J=-2(H^{-1})_{ij}<0
+ \partial_{a_i}\partial_{a_j}P(\vec E(\vec a))=-2(H^{-1})_{ij}<0
  \qquad(i\ne j).
 \]
 \end{theorem}
@@ -1802,10 +1827,11 @@ in nonincreasing order.
 At each sorted vector $\vec a$, including one with ties, the pressure
 vector lies in the open domain of the two-decoration chart and the
 differential of the area map is invertible. By the $C^2$ inverse
-function theorem, $\vec S(\vec x)$ is therefore defined locally for
-$\vec x$ near $\vec a$, keeping chambers $1,2$ quadrangular and $3,4$
-triangular even when the order of the areas changes. In particular,
-$\vec x\mapsto P(\vec S(\vec x))$ is $C^2$ there.
+function theorem, there is a local family $\vec E(\vec x)$ of stationary
+sandwiches with areas $\vec x$ near $\vec a$ and $\vec E(\vec a)=\vec S(\vec a)$.
+Chambers $1,2$ remain quadrangular and $3,4$ triangular even when the
+order of the areas changes. The function $\vec x\mapsto P(\vec E(\vec x))$
+is $C^2$ there.
 On each open ordering cone, $J$ is obtained by permuting the arguments of
 this function. These expressions agree on shared walls, so $J$ is
 continuous and locally Lipschitz.
@@ -1816,7 +1842,7 @@ For all $\vec x$ near $\vec a$, we still have
 $\min\{x_1,x_2\}>\max\{x_3,x_4\}$. Thus the local family above
 remains ordered even if the two quadrangular chambers or the two
 triangular chambers exchange ranks. By \cref{ordered-unique},
-$J(\vec x)=P(\vec S(\vec x))$ throughout this neighbourhood.
+$J(\vec x)=P(\vec E(\vec x))$ throughout this neighbourhood.
 
 \begin{theorem}[Concavity after sorting]
 \label{globalconcavity}
@@ -1849,6 +1875,8 @@ intervals with the downward derivative jumps proves global strict concavity.
 \subsection{Generalized pressures at ordering walls}
 \label{sec:walls}
 
+We let $\sigma\in S_4$ act on vectors by
+$(\sigma\vec x)_i=x_{\sigma^{-1}(i)}$.
 For every $\vec a\in(0,\infty)^4$, let $\vec p$ be the pressure vector
 of the ordered sandwich $\vec S(\vec a^\downarrow)$. By \cref{ordered-unique},
 the convex hull of the pressure vectors of all ordered stationary
@@ -1865,14 +1893,16 @@ implies $p_3=p_4$. Thus if $a_2>a_3$, every such permutation fixes
 $\vec p$. If $a_2=a_3$, exchanging labels $2$ and $3$ gives a distinct
 pressure vector because $p_2<p_3$.
 
+Consider the local family $\vec E(\vec x)$ through $\vec S(\vec a)$
+with fixed chamber roles from \cref{sec:sorted-profile}.
 For each permutation $\sigma$ in \eqref{pressure-hull}, the function
-$\vec x\mapsto P(\vec S(\sigma^{-1}\vec x))$ is $C^2$ near $\vec a$
+$\vec x\mapsto P(\vec E(\sigma^{-1}\vec x))$ is $C^2$ near $\vec a$
 and agrees with $J$ whenever $\sigma^{-1}\vec x$ is sorted.
 By the first variation formula, the gradient of
-$\vec x\mapsto P(\vec S(\vec x))$ at $\vec a$ is $\vec p$.
+$\vec x\mapsto P(\vec E(\vec x))$ at $\vec a$ is $\vec p$.
 Since $\sigma^{-1}\vec a=\vec a$ and $\sigma$ is orthogonal, the chain rule gives
 \[
- \left.\nabla_{\vec x} P(\vec S(\sigma^{-1}\vec x))\right|_{\vec x=\vec a}
+ \left.\nabla_{\vec x} P(\vec E(\sigma^{-1}\vec x))\right|_{\vec x=\vec a}
  =(\sigma^{-1})^T\vec p=\sigma\vec p.
 \]
 Since $J$ is concave, its superdifferential is
@@ -1968,7 +1998,9 @@ areas on the face under consideration.
 \subsection{Quantitative model pressure bounds}\label{pressure-bounds}
 The following pointwise estimates will be used in the finite-transfer inequality.
 \begin{lemma}[Pressure saturation by sorted rank]\label{saturation}
-On the ordered model $a_1\ge a_2\ge a_3\ge a_4>0$, put
+Let $a_1\ge a_2\ge a_3\ge a_4>0$ and let $\vec p$ be the pressure
+vector of $\vec S(\vec a)$, with chambers $1,2$ quadrangular and
+$3,4$ triangular even at ties. Put
 \[
  C_2=\frac{2\pi}{3}+\frac{\sqrt3}{4},\qquad
  C_3=\frac\pi2+\frac1{\sqrt3}.
@@ -2050,12 +2082,11 @@ of unit width. For $i=1,\ldots,4$, define
 \[
  K_i(\vec p)=\sum_{j=0}^4(p_i-p_j)_+,
 \]
-where $p_0=0$ is the exterior pressure. Then
+where $p_0=0$ is the exterior pressure and $x_+=\max\{x,0\}$. Then
 \[
  K_i(\vec p)\sqrt{a_i}\le4\sqrt{A_0}.
 \]
-The same estimate holds for every pressure vector in the generalized-gradient
-convex hull at an ordering wall. Consequently,
+The same estimate holds for every $\vec p\in\mathcal P(\vec a)$ at an ordering wall. Consequently,
 \begin{equation}\label{linear-pressure-bound}
  s_i(\vec p)
  \le\frac{\sqrt{A_0}}{\sqrt{a_i}}.
@@ -2429,8 +2460,8 @@ The following lemma gives the convexity estimates for both the triple
 and the four-bubble profiles.
 
 \begin{lemma}[Convexity of the corrected profile]\label{Hbound}
-Let $U\subset(0,\infty)^m$ be open and let $J\in C^2(U)$.
-Suppose that at each $\vec a\in U$ there is a Stieltjes matrix $H$
+Let $\Omega\subset(0,\infty)^m$ be open and let $J\in C^2(\Omega)$.
+Suppose that at each $\vec a\in \Omega$ there is a Stieltjes matrix $H$
 such that, with $\vec p=\nabla J(\vec a)$,
 \[
  H\vec p=4\vec a,\qquad D^2J(\vec a)=-2H^{-1},\qquad
@@ -2440,10 +2471,11 @@ Then the function
 \[
  \vec a\longmapsto J(\vec a)-2\sqrt\pi\sum_{i=1}^m\sqrt{a_i}
 \]
-is locally convex on $U$, and convex if $U$ is convex.
+is locally convex on $\Omega$, and convex if $\Omega$ is convex.
 \end{lemma}
 \begin{proof}
-Fix $\vec a\in U$ and write $v_i=a_ix_i$. The symmetric matrix
+Fix $\vec a\in\Omega$ and $\vec v\in\mathbb R^m$, and write
+$v_i=a_ix_i$ for $i=1,\ldots,m$. The symmetric matrix
 $B=\operatorname{diag}(\vec a)H^{-1}\operatorname{diag}(\vec a)$
 has nonnegative entries and row sums $a_ip_i/4$, since
 $H^{-1}\vec a=\vec p/4$. Thus
@@ -2460,7 +2492,7 @@ It follows that
 \]
 The last expression is the second directional derivative of
 $2\sqrt\pi\sum_i\sqrt{a_i}$. Hence the corrected profile has positive
-semidefinite Hessian and is convex on every convex subset of $U$.
+semidefinite Hessian and is convex on every convex subset of $\Omega$.
 \end{proof}
 
 
@@ -2671,8 +2703,9 @@ $\Delta_i^i(\vec a,t)=0$.
 
 \begin{lemma}[Summed interface comparison]
 \label{interfaces}
-Let $\vec E^*$ be a global quotient minimizer,
-with $\vec a^*=\vec a(\vec E^*)$ and $\nu^*=P(\vec E^*)/J(\vec a^*)$.
+Let $\vec E^*$ be a global quotient minimizer with $2\le m\le4$
+nonempty bounded chambers, and fix $i\in\{1,\ldots,m\}$.
+Write $\vec a^*=\vec a(\vec E^*)$ and $\nu^*=P(\vec E^*)/J(\vec a^*)$.
 Suppose $E_i^*$ is disconnected and let $C$ be a connected component
 of $E_i^*$ with area $x=|C|$ satisfying $0<x\le a_i^*/2$.
 For $j\ne i$, let $\ell_j$ be the total interface length between $C$ and
@@ -2763,9 +2796,8 @@ We first estimate the decrease along the mean transfer and then
 bound the Jensen deficit.
 
 \begin{proposition}[Finite transfer estimate]\label{mean-transfer}
-Work on a face with $m=3$ or $4$ positive coordinates.
-Suppose $a_i=2c$ and $a_j\ge c>0$ for all other nonempty bounded chambers.
-Relabel so that $i=1$ and write $\vec a=(2c,\vec b)$.
+Let $m=3$ or $4$, $c>0$ and $\vec a=(2c,\vec b)$ with
+$\vec b\in[c,\infty)^{m-1}$. By symmetry we take chamber $1$ as the donor.
 Suppose that, for constants $B,\delta\ge0$,
 \begin{enumerate}[label=(\alph*)]
 \item along $\vec a(t)=\vec a+t\vec v_1$ we have
@@ -2779,7 +2811,7 @@ for almost every $t\in(0,c)$,
 \end{enumerate}
 Then, with $h_m(u)=m\sqrt{u+1/m}-(m-1)\sqrt u-\sqrt{u+1}$,
 \begin{equation}\label{eq:common-transfer}
- \frac{D_i(\vec a)}{\sqrt c}
+ \frac{D_1(\vec a)}{\sqrt c}
  \le 2mB(\sqrt2-1)+2(m-1)\sqrt\pi\,h_m(1)+\delta .
 \end{equation}
 \end{proposition}
@@ -2787,7 +2819,8 @@ Then, with $h_m(u)=m\sqrt{u+1/m}-(m-1)\sqrt u-\sqrt{u+1}$,
 Let $\vec y_0=\vec b$ and $\vec y_j=\vec b+c\vec e_j$ for
 $j=1,\ldots,m-1$, now using the basis of $\mathbb R^{m-1}$.
 The $m$ possible transfers give $(c,\vec y_j)$ with mean
-$\bar{\vec a}=(c,\vec b+c\mathbf 1/m)=\vec a(c)$.
+$\bar{\vec a}=(c,\vec b+c\mathbf 1/m)=\vec a(c)$,
+where $\mathbf 1=(1,\ldots,1)\in\mathbb R^{m-1}$.
 We split the sum at this mean,
 \[
  D_1(\vec a)=m[J(\vec a)-J(\bar{\vec a})]
@@ -2869,7 +2902,7 @@ Continuity extends the result to $[c,\infty)^3$.
 \begin{theorem}[Uniform half-component inequality]
 \label{finite-transfer}
 Let $2\le m\le4$ and $\vec a\in(0,\infty)^m$, with trailing zeros
-understood. Suppose $a_i=2c$ and $a_j\ge c>0$ for every
+understood. Fix $i\in\{1,\ldots,m\}$. Suppose $a_i=2c$ and $a_j\ge c>0$ for every
 $j\in\{1,\ldots,m\}\setminus\{i\}$. Then
 \begin{equation}\label{finite-bound}
  D_i(\vec a)=\sum_{j=0}^m\Delta_i^j(\vec a,c)
@@ -2978,6 +3011,10 @@ which contradicts the second.
 
 \section{Classification of minimizers and proof of the main theorem}\label{sec:completion}
 \subsection{The adjacency graph after connectivity}\label{sec:graph}
+The adjacency graph has one vertex for each nonempty chamber,
+including the exterior. Two vertices are adjacent if the corresponding
+chambers share an edge.
+
 \begin{lemma}\label{graph-count}
 Let $2\le m\le4$. If every nonempty bounded chamber of a global quotient
 minimizer is connected, the adjacency graph of its nonempty chambers is $K_3$ for $m=2$,
@@ -3070,6 +3107,7 @@ to exclude the flower and determine the ordering of the sandwich.
 \label{alltriangles}
 Let $\vec a\in(0,\infty)^4$ and let $\vec E$ be a regular stationary
 four-cluster with $\vec p(\vec E)\in\mathcal P(\vec a)$.
+No relation between $\vec a(\vec E)$ and $\vec a$ is assumed.
 If $T$ is a triangular component of $E_i$, with $i\in\{1,2,3,4\}$, then
 \[
  |T|\ge a_i,
