@@ -136,8 +136,13 @@ ok("opposite ray comparison", sp.expand(
 primitive = R**2*(3+R)/(6*(1+R)**3)
 ok("opposite ray primitive", sp.simplify(sp.diff(primitive, R)-R/(1+R)**4) == 0
    and primitive.subs(R, 0) == 0)
-ok("growth exponent", sp.simplify(primitive*(1+R)**4/R**2-(1+R)*(3+R)/6) == 0
-   and ((1+R)*(3+R)/6).subs(R, sp.Rational(1, 2)) == sp.Rational(7, 8))
+# Compare the two scales directly on the opposite ray.
+X, Y = u/(1+R), 3*u/(3+R)
+ok("opposite ray ratio at R and R/q",
+   sp.cancel(primitive/primitive.subs(R, R/(1+u))-(1+X)**3/(1+Y)) == 0)
+ok("arithmetic mean and linear increment",
+   sp.cancel((1+(1+Y)+(1+3*X-Y))/3-(1+X)) == 0 and
+   sp.cancel(3*X-Y-6*u/((1+R)*(3+R))) == 0)
 d = 1-R+R**2
 # Reflected rays. Split the first integrand and normalize by R^3/2.
 boundary = R**2/(2*d)

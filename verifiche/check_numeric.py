@@ -132,12 +132,17 @@ for R in np.linspace(0.05, 0.5, 10):
         if actual < lower:
             FAILS.append(("three-ray lower bound", R, phi))
 
-# Single rays and the angular pairs in the lower sector.
+# Compare inner and outer areas on each ray, then pair reflected rays.
 for R in np.linspace(0.01, 0.5, 25):
-    for phi in np.linspace(0, math.pi, 31):
-        derivative = R / (1 + R**2 - 2*R*math.cos(phi))**2
-        if R*derivative + 1e-13 < (8/7)*radial(phi, 0, R):
-            FAILS.append(("single-ray growth", R, phi))
+    for u in (1e-6, 0.01, 0.1, 2/15, 0.5, 1):
+        inner = R/(1+u)
+        opposite = radial(math.pi, 0, R)/radial(math.pi, 0, inner)
+        if opposite + 1e-12 < 1 + 8*u/7:
+            FAILS.append(("opposite ray increment", R, u))
+        for phi in np.linspace(0, math.pi, 31):
+            ratio = radial(phi, 0, R)/radial(phi, 0, inner)
+            if ratio + 1e-12 < opposite:
+                FAILS.append(("two-scale ray comparison", R, u, phi))
     edge = radial(math.pi/3, 0, R) + radial(math.pi, 0, R)
     deficit = 2*(R**2-edge)/R**3
     x = 1/(1+R)
@@ -293,8 +298,13 @@ for th in np.linspace(0, math.pi / 3 - 1e-3, 13):
         gap = (r_th(th, lam) - (S3 * math.cos(th) + math.sin(th))) * math.sqrt(fdec(th, mu))
         worst = max(worst, gap)
         loss = m(2, th, lam)
-        if not (L/lam < 17/15 and loss <= A0*lam**2/3
-                and m(2, th, L) + 1e-12 >= (L/lam)**(8/7)*loss):
+        u = L/lam-1
+        outer = m(2, th, L)
+        balance = m(2, th, mu) + loss - outer
+        if not (u < 2/15 and loss <= A0*lam**2/3
+                and outer + 1e-12 >= (1+8*u/7)*loss
+                and u*(2+u)*fdec(th, lam) - 1e-10 <= balance
+                and balance <= (1-8*u/7)*loss + 1e-10):
             FAILS.append(("wall estimates", th, lam, mu))
 ok("max gap < 1/7", worst < 1 / 7, "max sampled gap %.4f (bound %.4f)" % (worst, 1 / 7))
 

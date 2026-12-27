@@ -30,7 +30,8 @@ identities in the paper.
   `b''(s) = s sin(s)` and the representation of `N` using the integral of `b`.
 - The directional minimum for each pattern of tied areas on a grid of directions.
 - The inversion comparison for the cross derivative.
-- The single-ray and three-ray area estimates, the radial deficit identity
+- The two-scale comparison on the opposite ray, the arithmetic mean identity,
+  the three-ray area estimate, the radial deficit identity
   and the convex lower bound for reflected rays and the pressure gap factor.
 - The difference between the triangular mean curvature and the drift,
   the quadrangular drift bounds and the mean transfer directions.
@@ -58,9 +59,11 @@ These tests provide numerical evidence and do not replace the proofs.
 - Test pressure ordering, saturation bounds, triangular mean curvature and uniform drift
   on randomly generated ordered sandwiches.
 - Test the Reuleaux inequality on 20,000 random triangles.
-- Test the single-ray growth bound and the normalized radial deficit identity.
+- Compare the area ratios at two scales with the opposite ray for 25 radii,
+  six scale ratios and 31 angles. Test the normalized radial deficit identity.
   Check that the area contributed by each pair of reflected rays is at most
   R² − 2R³/81 for 25 radii and 21 samples of each angle.
 - Sample the middle ordering wall at 13 angles and six widths per angle,
-  including the endpoint where `λ = μ`. The largest sampled pressure
+  including the endpoint where `λ = μ`. Check both inequalities in
+  `eq:wall-increments` for the combined sector areas. The largest sampled pressure
   gap was about 0.0822, below the bound `1/7 ≈ 0.143`.

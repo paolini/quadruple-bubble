@@ -2041,45 +2041,10 @@ $G_1$ since $\theta\ge0$. Compare the two area integrals in
 \end{proof}
 
 \subsection{Area growth of decorations}
-To bound the pressure gap we need lower bounds for the two increments
-in \eqref{eq:wall-balance} as the width increases from $\lambda$ to $L$.
-They concern the area $t$ of the whole decoration and the area $b$
-taken from chamber $2$. We use two estimates under M\"obius transformations.
-The first applies to each sector of a decoration separately. The second
-uses the threefold symmetry of the whole decoration to improve the exponent.
-
-\begin{lemma}[Area growth along rays]\label{sector-growth}
-Let $\Omega\subset B_1(0)$ be a domain such that $tz\in\Omega$ for
-every $z\in\Omega$ and $0<t<1$. Let $M$ be a M\"obius transformation
-whose pole has modulus one. Then
-\[
- s\longmapsto\frac{|M(s\Omega)|}{s^{8/7}}
-\]
-is nondecreasing for $0<s\le1/2$.
-\end{lemma}
-\begin{proof}
-On a ray making angle $\varphi$ with the direction of the pole, put
-\[
- D(r)=1-2r\cos\varphi+r^2,\qquad
- I(R)=\int_0^R\frac{r}{D(r)^2}\,dr.
-\]
-By the Jacobian formula, the area contributed per unit angle up to
-radius $R$ is $|M'(0)|^2 I(R)$. For $0\le r\le R\le1/2$,
-\[
- \frac{D(R)}{D(r)}\le\frac{(1+R)^2}{(1+r)^2},
-\]
-since $D(r)/(1+r)^2=1-2(1+\cos\varphi)r/(1+r)^2$ is nonincreasing.
-Thus the slowest relative growth occurs on the ray opposite the pole.
-For $0<R\le1/2$ we obtain
-\[
- \frac{I(R)}{RI'(R)}
- \le\frac{(1+R)^4}{R^2}\int_0^R\frac{r}{(1+r)^4}\,dr
- =\frac{(1+R)(3+R)}6\le\frac78.
-\]
-Hence $I(R)/R^{8/7}$ is nondecreasing. On each ray meeting $\Omega$,
-the outer radius of $s\Omega$ is proportional to $s$. Integrating
-the resulting monotonicity over the angles proves the claim.
-\end{proof}
+We first estimate the increase in the full decoration area $t$ in
+\eqref{eq:wall-balance} using threefold symmetry. We will compare the
+sector areas $b(\lambda)$ and $b(L)$ directly in the proof of
+\cref{pressure-gap}.
 
 \begin{lemma}[Quadratic area growth under M\"obius transformations]
 \label{mobius-area-growth}
@@ -2205,7 +2170,7 @@ By \eqref{eq:wall-balance},
 \[
  t(L)-t(\lambda)=b(\mu)-\bigl(b(L)-b(\lambda)\bigr).
 \]
-We estimate both increments. Put $q=L/\lambda>1$. Since
+We estimate both increments. Put $q=L/\lambda=1+u>1$. Since
 $L/\sqrt3\le1/2$, \cref{decoration-dilation} gives
 \[
  \frac{t(L)}{L^2}\ge\frac{t(\lambda)}{\lambda^2}
@@ -2213,14 +2178,37 @@ $L/\sqrt3\le1/2$, \cref{decoration-dilation} gives
  =|\Psi_\theta'(0)|^2|R_1|=A_0,
 \]
 where $A_0=(\pi-\sqrt3)/2$.
-Applying \cref{sector-growth} to $\sqrt3(R_1\cap G_2)$ at scales
-$\lambda/\sqrt3$ and $L/\sqrt3$ gives $b(L)\ge q^{8/7}b(\lambda)$.
-Since $b(\mu)\le b(\lambda)$, we conclude that
+
+To compare $b(L)$ and $b(\lambda)$, consider a ray in $G_2$ making
+an angle $\varphi$ with the direction of the pole. Its intersections
+with $R_L$ and $R_\lambda$ have radii $R\le L/\sqrt3\le1/2$ and $R/q$,
+respectively. The area per unit angle up to radius $R$ is
+\[
+ I_\varphi(R)=\int_0^R\frac{r\,dr}{(1-2r\cos\varphi+r^2)^2},
+ \qquad I_\pi(R)=\frac{R^2(3+R)}{6(1+R)^3}.
+\]
+The ratio of the two integrands is
+$\bigl(1-2(1+\cos\varphi)r/(1+r)^2\bigr)^{-2}$, which is nondecreasing
+for $0\le r\le1/2$. Its average with respect to $dI_\pi$ on $[0,R/q]$
+is therefore at most its average on $[0,R]$. Hence
+\[
+ \frac{I_\varphi(R)}{I_\varphi(R/q)}
+ \ge\frac{I_\pi(R)}{I_\pi(R/q)}
+ =\frac{(1+x)^3}{1+y},\qquad
+ x=\frac{u}{1+R},\quad y=\frac{3u}{3+R}.
+\]
+The three positive numbers $1,1+y,1+3x-y$ have arithmetic mean $1+x$.
+By the arithmetic--geometric mean inequality,
+\[
+ \frac{(1+x)^3}{1+y}\ge 1+3x-y
+ =1+\frac{6u}{(1+R)(3+R)}\ge 1+\frac87u.
+\]
+Integrating over the rays gives $b(L)\ge(1+8u/7)b(\lambda)$.
+Since $b(\mu)\le b(\lambda)$, the balance identity yields
 \begin{equation}\label{eq:wall-increments}
- (q^2-1)t(\lambda)\le(2-q^{8/7})b(\lambda)
- \le\left(1-\frac87(q-1)\right)b(\lambda),
+ (q^2-1)t(\lambda)\le b(\mu)+b(\lambda)-b(L)
+ \le\left(1-\frac87u\right)b(\lambda).
 \end{equation}
-where the last step uses convexity.
 
 We claim that
 \begin{equation}\label{eq:sector-contraction}
@@ -2240,13 +2228,12 @@ By reflection symmetry the two rays meet $R_\lambda$ up to the same radius
 $R\le\lambda/\sqrt3\le1/2$. Thus to prove \eqref{eq:sector-contraction}
 it suffices to show that
 \[
- F(R):=R^2-\int_0^R\left(\frac1{D(r)^2}+\frac1{(1+r)^4}\right)r\,dr\ge0.
+ F(R):=R^2-I_\pi(R)-\int_0^R\frac{r}{D(r)^2}\,dr\ge0.
 \]
-Using
+Using the formula for $I_\pi$ above and the identity
 \[
  \frac r{D(r)^2}=\left(\frac{r^2}{2D(r)}\right)'
- +\frac{r^2}{2D(r)^2},\qquad
- \int_0^R\frac r{(1+r)^4}\,dr=\frac{R^2(3+R)}{6(1+R)^3},
+ +\frac{r^2}{2D(r)^2},
 \]
 we substitute $r=Rt$ in the remaining integral and use $D\ge3/4$ to obtain
 \begin{align*}
@@ -2260,7 +2247,7 @@ The function $h$ is convex and $h'(1/2)=-8/81<0$, so
 $h(R)\ge h(1/2)=4/81>0$ for $0<R\le1/2$. Integrating over $\alpha$
 gives $b(\lambda)\le |R_\lambda\cap G_2|=A_0\lambda^2/3$.
 
-Put $u=q-1$ and $T=t(\lambda)/\lambda^2$. By \eqref{eq:wall-increments},
+Put $T=t(\lambda)/\lambda^2$. By \eqref{eq:wall-increments},
 \[
  u(2+u)A_0\le u(2+u)T\le\frac{A_0}3(1-8u/7).
 \]

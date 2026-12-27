@@ -30,6 +30,7 @@ check("linear-pressure-bound", max(pu, 4*cu) < 16*al)
 d_min = F(3, 4)
 remainder = 1/(3*d_min**2)
 R = F(1, 2)
+check("eq:wall-increments", 6/((1+R)*(3+R)) == F(8, 7))
 x = 1/(1+R)
 h = x + x**2 + 2*x**3/3 - (1-R)/d_min - remainder
 dh = -x**2 - 2*x**3 - 2*x**4 + 1/d_min
