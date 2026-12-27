@@ -25,16 +25,16 @@ check("saturation", cu < pl)
 check("three-drift", 9*au < 4*pl)
 check("linear-pressure-bound", max(pu, 4*cu) < 16*al)
 
-# The polynomial Q of the reflected density has Q'' >= 4 on r >= 0.
-r = F(5, 12)
-coeff = [2, -7, 2, 6, 4, 2, 4, 2]
-q = sum(c*r**k for k, c in enumerate(coeff))
-dq = sum(k*c*r**(k-1) for k, c in enumerate(coeff) if k)
-check("eq:sector-contraction",
-      2*coeff[2] == 4 and min(coeff[3:]) >= 0
-      and q == F(637013, 17915904) > F(1, 32)
-      and abs(dq) == F(559649, 1492992) < F(2, 5)
-      and F(1, 32)-F(2, 5)**2/8 == F(9, 800) > 0)
+# Bound the integrated remainder using D >= 3/4, then evaluate
+# the convex lower bound h and its derivative at R = 1/2.
+d_min = F(3, 4)
+remainder = 1/(3*d_min**2)
+R = F(1, 2)
+x = 1/(1+R)
+h = x + x**2 + 2*x**3/3 - (1-R)/d_min - remainder
+dh = -x**2 - 2*x**3 - 2*x**4 + 1/d_min
+check("eq:sector-contraction", remainder == F(16, 27)
+      and h == F(4, 81) > 0 and dh == -F(8, 81) < 0)
 
 u = F(2, 15)
 g = u*(1-8*u/7)/(2+u)*((3+2*u)/(2*(1+u)**2))**2

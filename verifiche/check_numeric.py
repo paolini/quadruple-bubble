@@ -139,11 +139,19 @@ for R in np.linspace(0.01, 0.5, 25):
         if R*derivative + 1e-13 < (8/7)*radial(phi, 0, R):
             FAILS.append(("single-ray growth", R, phi))
     edge = radial(math.pi/3, 0, R) + radial(math.pi, 0, R)
+    deficit = 2*(R**2-edge)/R**3
+    x = 1/(1+R)
+    terms = x + x*x + 2*x**3/3
+    remainder = quad(lambda t: t*t/(1-R*t+(R*t)**2)**2, 0, 1, **TOL)[0]
+    identity = terms - (1-R)/(1-R+R**2) - remainder
+    h = terms - 4*(1-R)/3 - 16/27
+    if abs(deficit-identity) > 1e-11 or deficit < h-1e-12 or h < 4/81-1e-12:
+        FAILS.append(("normalized radial deficit", R, deficit, identity, h))
     for theta in np.linspace(0, math.pi/3, 21):
         for alpha in np.linspace(0, math.pi/3, 21):
             pair = sum(radial(-2*math.pi/3+sign*alpha, theta, R)
                        for sign in (-1, 1))
-            if pair > edge + 1e-13 or edge > R**2 + 1e-13:
+            if pair > edge + 1e-13 or pair > R**2 - 2*R**3/81 + 1e-13:
                 FAILS.append(("sector pair", R, theta, alpha))
 
 # ---------------------------------------------------------------- inequalities on random sandwiches

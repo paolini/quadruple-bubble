@@ -139,10 +139,22 @@ ok("opposite ray primitive", sp.simplify(sp.diff(primitive, R)-R/(1+R)**4) == 0
 ok("growth exponent", sp.simplify(primitive*(1+R)**4/R**2-(1+R)*(3+R)/6) == 0
    and ((1+R)*(3+R)/6).subs(R, sp.Rational(1, 2)) == sp.Rational(7, 8))
 d = 1-R+R**2
-Q = 2*R**7+4*R**6+2*R**5+4*R**4+6*R**3+2*R**2-7*R+2
-ok("reflected sector density", sp.cancel(2-d**-2-(1+R)**-4
-   - R*Q/(d**2*(1+R)**4)) == 0)
-ok("Q double derivative >= 4", all(c >= 0 for c in sp.Poly(Q.diff(R,2)-4,R).all_coeffs()))
+# Reflected rays. Split the first integrand and normalize by R^3/2.
+boundary = R**2/(2*d)
+ok("sector primitive decomposition", boundary.subs(R, 0) == 0 and
+   sp.cancel(boundary.diff(R) + R**2/(2*d**2) - R/d**2) == 0)
+terms = 1/(1+R) + 1/(1+R)**2 + 2/(3*(1+R)**3)
+ok("normalized deficit boundary terms",
+   sp.cancel(2*(R**2-primitive-boundary)/R**3 - terms + (1-R)/d) == 0)
+t = sp.symbols("t", nonnegative=True)
+ok("normalized remainder after scaling",
+   sp.cancel((R**2/d**2).subs(R, R*t)*R/R**3 - t**2/(1-R*t+(R*t)**2)**2) == 0)
+ok("sector denominator lower bound", sp.expand(d-(R-sp.S.Half)**2) == sp.Rational(3,4))
+h = terms - 4*(1-R)/3 - sp.Rational(16,27)
+ok("convexity of the deficit bound",
+   sp.cancel(h.diff(R,2)-2*(R**2+5*R+8)/(1+R)**5) == 0)
+ok("endpoint of the deficit bound", h.subs(R,sp.S.Half) == sp.Rational(4,81)
+   and h.diff(R).subs(R,sp.S.Half) == -sp.Rational(8,81))
 g = u*(1-8*u/7)/(2+u)*((3+2*u)/(2*(1+u)**2))**2
 ok("pressure gap factor", sp.cancel(g-(1-8*u/7)/(u*(2+u))*
    (u/(1+u)*(1+1/(2*(1+u))))**2) == 0)
