@@ -257,10 +257,32 @@ differentiable when the two middle areas coincide: a triangular and
 a quadrangular chamber exchange roles, and their pressures jump.
 We call $a_j=a_k$ an \emph{ordering wall}; the components of their
 complement in the positive orthant are the \emph{open ordering cones}.
-The finite-transfer sum is split into the decrease along the mean
-transfer and a Jensen deficit. The first is controlled by a pressure
-drift bound. The second is controlled by a convex correction of the
-profile, whose wall term follows from
+
+To see how the pressure jump enters the estimate of $D_i$, write
+\[
+ \vec a^{\,j}=\vec a+\frac{a_i}{2}(\vec e_j-\vec e_i)
+ \quad (j\in\{0,\ldots,4\}\setminus\{i\}),\qquad
+ \bar{\vec a}=\frac14\sum_{j\ne i}\vec a^{\,j}.
+\]
+In the mean transfer, chamber $i$ loses half its area and each of the
+other three bounded chambers gains $a_i/8$. The remaining $a_i/8$
+goes to the exterior. Adding and subtracting $4J(\bar{\vec a})$ gives
+\[
+ D_i(\vec a)=4\bigl[J(\vec a)-J(\bar{\vec a})\bigr]
+ +\Bigl[4J(\bar{\vec a})-\sum_{j\ne i}J(\vec a^{\,j})\Bigr].
+\]
+We estimate the first term by integrating the rate of decrease of $J$
+along the mean transfer. This rate is an average of pressure differences,
+which we call the transfer drift.
+
+The second term is the Jensen deficit of $J$ at the four endpoints.
+To bound it from above, we subtract two explicit terms from $J$ to
+obtain a convex function of the three bounded recipient areas.
+Jensen's inequality then bounds the deficit by that of the terms
+we subtracted. A sum of square roots controls the curvature within
+each ordering cone. A multiple of the smallest recipient area
+compensates for the jump of the gradient across the middle wall,
+thanks to the estimate
 \[
  (p_3-p_2)\sqrt{a_4}<\frac17
  \qquad\text{when }a_1\ge a_2=a_3\ge a_4>0.
@@ -718,6 +740,14 @@ congruence. Interchanging $i$ and $j$ proves the equivalence.
 \end{proof}
 
 \subsection{A sharp Reuleaux inequality for circular triangles}\label{sec:triangle-shape}
+
+The preceding comparison controls the area of a circular triangle
+when we bound its three side curvatures separately. For a triangular
+chamber in a stationary cluster, each curvature is a pressure difference
+across a side. To estimate the transfer drift we need to control their
+sum. We therefore ask which triangle has the largest area for a given
+mean curvature $\bar k$. The product $|T|\bar k^2$ is invariant under
+dilations, so the comparison is independent of scale.
 
 Let $A_0=(\pi-\sqrt3)/2$ be the area of the Reuleaux triangle of width one.
 
@@ -1503,10 +1533,18 @@ and $p(\theta,s)$ decreases strictly in $s$. Thus $\lambda\mu<3$ and
 The chart therefore gives a smooth family in an open neighbourhood
 of $C$, with chambers $1,2$ quadrangular and $3,4$ triangular.
 
-By \cref{prop:reciprocity}, $H=-2D_{\vec p}\vec a$ is symmetric
-and satisfies $H\vec p=4\vec a>0$. The diagonal-scaling criterion
-therefore reduces the Stieltjes property to
-$\partial_{p_j}a_i\ge0$ for $i\ne j$.
+By \cref{prop:reciprocity}, $H$ is symmetric and $H\vec p=4\vec a>0$.
+The diagonal-scaling criterion therefore reduces positive definiteness
+to proving the off-diagonal inequalities
+\[
+ H_{ij}=-2\frac{\partial a_i}{\partial p_j}\le0
+ \qquad(i\ne j).
+\]
+Geometrically, we have to prove that increasing the pressure of one
+chamber while keeping all other pressures fixed cannot decrease the
+area of any other chamber. Positive definiteness will then give strict
+convexity of the perimeter in pressure coordinates, which we use to
+prove uniqueness for prescribed areas.
 
 For a triangular chamber, increasing a neighbour's pressure decreases
 the curvature of their common side while leaving the other two
@@ -2094,22 +2132,48 @@ M\"obius transformation whose pole has modulus one. Then
 has strictly positive derivative for $0<s\le1/2$.
 \end{lemma}
 \begin{proof}
-Write the pole as $e^{i\theta}$.
-By the Jacobian formula and rotational symmetry,
+Write the pole as $e^{i\theta}$. By the Jacobian formula above,
+$|M'(z)|^2=|M'(0)|^2|1-e^{-i\theta}z|^{-4}$. Writing $z=x+iy$, we obtain
 \[
  F(s):=\frac{|M(s\Omega)|}{s^2|M'(0)|^2}
- =\int_0^{2\pi}\int_0^{g(\alpha)}
- H(s\rho,\alpha-\theta)\rho\,d\rho\,d\alpha,
- \qquad
- H(r,\varphi)=\frac13\sum_{k=0}^2 d_k^{-2},
+ =\iint_\Omega |1-se^{-i\theta}z|^{-4}\,dx\,dy.
 \]
-where $\Omega=\{\rho e^{i\alpha}:0\le\rho<g(\alpha)\}$,
-$0<g\le1$, and
+In the proof of \cite[Lemma~3.7]{PaoliniTortorelli2020}, Paolini and
+Tortorelli compare the area distortion at pairs of points related by
+reflection. Here we use the same idea with rotations, averaging the
+normalized area distortion over triples of points on rays separated
+by angles of $2\pi/3$. In our case, the contribution of each triple
+of rays to $F'(s)$ becomes strictly positive after radial integration.
+Write $z=\rho e^{i\alpha}$, $r=s\rho$ and
+$\varphi=\alpha-\theta$. In polar coordinates the normalized area
+element in the integral for $F(s)$ is
 \[
- d_k=1+r^2-2rx_k,
- \qquad x_k=\cos(\varphi+2\pi k/3).
+ |1-se^{-i\theta}z|^{-4}\,dx\,dy
+ =|1-re^{i\varphi}|^{-4}\,\rho\,d\rho\,d\alpha.
 \]
-For $s\le1/2$ the denominators are bounded away from zero, so
+Let $\omega=e^{2\pi i/3}$. At $\omega^k z$ the distortion factor is
+$d_k^{-2}$, where
+\[
+ d_k=|1-\omega^k r e^{i\varphi}|^2=1+r^2-2rx_k,\qquad
+ x_k=\cos(\varphi+2\pi k/3),\quad k=0,1,2.
+\]
+The rotations preserve both $\Omega$ and $\rho\,d\rho\,d\alpha$.
+Thus each of the three factors gives the same integral over $\Omega$,
+so we may replace the normalized area element by its average
+\[
+ H(r,\varphi)\,\rho\,d\rho\,d\alpha,\qquad
+ H(r,\varphi):=\frac13\sum_{k=0}^2 d_k^{-2}.
+\]
+Since $\Omega$ is star-shaped,
+its intersection with the ray of angle $\alpha$ is given by
+$0\le\rho<g(\alpha)$ for some $0<g(\alpha)\le1$. Thus
+\[
+ F(s)=\int_0^{2\pi}\int_0^{g(\alpha)}
+ H(s\rho,\alpha-\theta)\,\rho\,d\rho\,d\alpha.
+\]
+We have $r\le s\le1/2$, so $d_k\ge(1-r)^2\ge1/4$.
+We may therefore differentiate under the integral sign. Substituting
+$r=s\rho$ gives
 \[
  F'(s)=\frac1{s^3}\int_0^{2\pi}\int_0^{s g(\alpha)}
  r^2\partial_rH(r,\alpha-\theta)\,dr\,d\alpha.
@@ -2384,6 +2448,12 @@ semidefinite Hessian and is convex on every convex subset of $U$.
 
 
 
+For the next two theorems, recall that for $m=3,4$ and $1\le i\le m$,
+\[
+ s_i(\vec q)=\frac1m\sum_{j=0}^m(q_i-q_j),
+ \qquad \vec q\in\mathbb R^m,\quad q_0=0.
+\]
+
 \begin{theorem}[The double and triple bubble profiles]\label{thm:small-profiles}
 For positive areas define
 \[
@@ -2426,29 +2496,72 @@ from (a) and \cref{three-drift}.
 \end{proof}
 
 \begin{theorem}[The four-bubble profile]\label{thm:four-profile}
-For the ordered profile $J$ on $(0,\infty)^4$ and the middle wall
-$\mathcal W$ defined in \cref{sec:sorted-profile}:
+Consider $J$ on $(0,\infty)^4$ and let
+\[
+ \mathcal W=\{\vec a\in(0,\infty)^4:a_2^\downarrow=a_3^\downarrow\}
+\]
+be the middle ordering wall. A vector belongs to $\mathcal W$ precisely
+when the two middle entries are equal after the four areas are sorted
+in nonincreasing order.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item $J$ is $C^2$ off $\mathcal W$ and is not differentiable on it.
-The function $J(\vec a)-2\sqrt\pi\sum_i\sqrt{a_i}$ is locally
-convex off $\mathcal W$.
-\item The superdifferential is the pressure hull \eqref{pressure-hull},
-and $J'(\vec a;\vec v)=\min_{\vec q\in\mathcal P(\vec a)}\vec q\cdot\vec v$.
-\item For every label $i$,
-$\max_{\vec q\in\mathcal P(\vec a)}s_i(\vec q)\sqrt{a_i}\le\sqrt{A_0}$.
-\item At sorted areas, $0<p_1\le p_2<p_3\le p_4$;
-$p_1=p_2$ exactly when $a_1=a_2$, and $p_3=p_4$ exactly when
-$a_3=a_4$. If $a_2>a_3$, then $\nabla J=\vec p$.
-\item At $a_1\ge a_2=a_3\ge a_4>0$,
-$(p_3-p_2)\sqrt{a_4}<1/7$.
+\item $J$ is $C^2$ on $(0,\infty)^4\setminus\mathcal W$ and is not
+differentiable at any point of $\mathcal W$.
+The function
+\[
+ \vec a\longmapsto J(\vec a)-2\sqrt\pi\sum_{i=1}^4\sqrt{a_i}
+\]
+is locally convex on $(0,\infty)^4\setminus\mathcal W$.
+
+\item The superdifferential $\mathcal P(\vec a)=\partial^+J(\vec a)$
+is the convex hull of the pressure vectors of all relabellings of
+$\vec S(\vec a^\downarrow)$ that give area vector $\vec a$. For every $\vec v\in\mathbb R^4$,
+\[
+ J'(\vec a;\vec v):=\lim_{t\downarrow0}\frac{J(\vec a+t\vec v)-J(\vec a)}t
+ =\min_{\vec q\in\mathcal P(\vec a)}\vec q\cdot\vec v.
+\]
+
+\item For $i=1,\ldots,4$, the transfer drift satisfies
+\[
+ \max_{\vec q\in\mathcal P(\vec a)}s_i(\vec q)\sqrt{a_i}\le\sqrt{A_0},
+ \qquad A_0=\frac{\pi-\sqrt3}{2}.
+\]
+\end{enumerate}
+
+Assume now that $a_1\ge a_2\ge a_3\ge a_4>0$ and let $\vec p$ be the
+pressure vector of $\vec S(\vec a)$, with chambers $1,2$ quadrangular
+and $3,4$ triangular, even at ties.
+\begin{enumerate}[label=\textup{(\alph*)},start=4]
+\item $0<p_1\le p_2<p_3\le p_4$, with $p_1=p_2$ exactly when
+$a_1=a_2$ and $p_3=p_4$ exactly when $a_3=a_4$.
+Moreover,
+\[
+ \mathcal P(\vec a)=\operatorname{co}\{\sigma\vec p:\sigma\in S_4,\quad
+ \sigma\vec a=\vec a\}.
+\]
+If $a_2>a_3$, then $\nabla J(\vec a)=\vec p$.
+
+\item If $a_2=a_3$, then $(p_3-p_2)\sqrt{a_4}<1/7$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Regularity and the pressure hull were proved in
-\cref{sec:sorted-profile,sec:walls}; the hull contains more than one
-point exactly on $\mathcal W$. The convexity assertion follows from
-\cref{Hbound}, using \cref{stieltjes,saturation,ordered-unique}.
-The remaining assertions are \cref{K,thm:order,pressure-gap}.
+The local parametrization in \cref{sec:sorted-profile} gives $C^2$
+regularity off $\mathcal W$. By \cref{sec:walls}, (b) holds and the
+superdifferential contains distinct vectors at every point of $\mathcal W$,
+which proves nondifferentiability there. Part (c) follows from \cref{K}
+by symmetry. For (d) use \cref{thm:order,sec:walls}. In particular,
+if $a_2>a_3$, every permutation preserving the areas fixes $\vec p$,
+so $\mathcal P(\vec a)=\{\vec p\}$. Part (e) is \cref{pressure-gap}.
+
+To prove local convexity in (a), by symmetry take the areas in decreasing
+order with $a_2>a_3$. The local inverse in \cref{sec:sorted-profile}
+keeps the quadrangular labels fixed even if $a_1=a_2$ or $a_3=a_4$.
+By \cref{prop:reciprocity}, $\nabla J=\vec p$ on this local family
+in the fixed labelling and $D_{\vec p}\vec a=-H/2$.
+Differentiating the inverse map gives $D^2J=-2H^{-1}$.
+By \cref{stieltjes,prop:reciprocity}, $H$ is a Stieltjes matrix with
+$H\vec p=4\vec a$. By \cref{saturation}, $p_i\sqrt{a_i}<\sqrt\pi$
+for all $i$. Thus \cref{Hbound} applies to $J$ on
+$(0,\infty)^4\setminus\mathcal W$, proving local convexity.
 \end{proof}
 
 \section{Unified minimization and connectivity}\label{sec:quotient}
