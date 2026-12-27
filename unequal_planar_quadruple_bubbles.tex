@@ -153,7 +153,7 @@ sandwich and is unique up to Euclidean isometry, modification on null
 sets and permutation of equal-area labels.
 \end{theorem}
 
-\paragraph{Connected chambers and standard bubbles.}
+\paragraph{\textbf{Connected chambers and standard bubbles.}}
 Heppes conjectured that every chamber of a perimeter-minimizing
 cluster in $\mathbb R^n$ is connected
 \cite[Problem~5]{SullivanMorgan1996}. He also asked whether the
@@ -181,13 +181,12 @@ prescribed areas the adjacency graph of the sandwich is $K_5$ with
 one edge missing. The proof below treats the three planar problems
 together and does not rely on these recent results.
 
-\paragraph{The planar models.}
+\paragraph{\textbf{The planar models.}}
 For $\vec a\in[0,\infty)^4$ we write $J(\vec a)$ for the perimeter of
 the ordered stationary sandwich with these areas. We establish its
 existence and uniqueness independently of minimality. By the convention
 for degenerate sandwiches, the restrictions of $J$ to faces with
 $m=2,3$ are the standard double- and triple-bubble profiles.
-For $m=1$ we have $J(a_1)=2\sqrt{\pi a_1}$, and $J(\vec 0)=0$.
 We prove $I=J$ by minimizing a single quotient over all nonempty
 four-clusters, allowing $m$ to vary.
 
@@ -226,7 +225,7 @@ $\lambda\approx0.6922$ and $\mu\approx0.5114$.}
 \label{fig:sandwich-4321}
 \end{figure}
 
-\paragraph{Plan of the proof.}
+\paragraph{\textbf{Plan of the proof.}}
 We construct and parametrize the stationary models before proving their
 minimality. Circular-triangle comparison and a sharp Reuleaux inequality
 are established in \cref{sec:triangles}. The M\"obius chart and the
@@ -292,23 +291,14 @@ thanks to the estimate
 The final strict numerical inequality is verified by explicit rational
 bounds in the proof. No computational certificate is required.
 
-\paragraph{Use of artificial intelligence.}
+\paragraph{\textbf{Use of large language models.}}
 Building on the existing literature, the authors used all the computational
 tools at their disposal in their search for a proof. The initial proof
-was obtained using artificial intelligence (AI). With continued assistance
-from AI tools, the authors then simplified and reorganized the proof to
-make it easier for readers to follow, and verified the resulting argument.
+was obtained using large language models (LLMs). The authors then
+simplified, reorganized and carefully checked the proof, with continued
+assistance from LLMs.
 
 \section{Circular triangles and M\"obius transformations}\label{sec:triangles}
-We begin with the geometry of the triangular chambers.
-
-\begin{definition}[Circular triangle]\label{def:circular-triangle}
-A \emph{circular triangle} is a bounded Jordan domain whose boundary
-consists of three circular arcs, possibly straight segments, meeting
-at three distinct vertices with interior angles of $120^\circ$.
-We allow signed curvatures of either sign and assume convexity only
-when explicitly stated.
-\end{definition}
 
 \subsection{M\"obius normal form of decorations}\label{sec:mobius-decoration}
 
@@ -416,6 +406,14 @@ setting described at the beginning of this subsection it is a stationary
 planar cluster.
 
 For $s>0$ let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$.  Its vertices lie at distance $s/\sqrt3$ from $0$, and each side is an arc of radius $s$ centred at the opposite vertex.  Two elementary facts will be used repeatedly.  At each vertex, the outward radial ray is the exterior angle bisector and forms an angle $2\pi/3$ with each of the two inward side tangents.  And $R_s$ is strictly star-shaped with respect to $0$: $z\cdot\nu>0$ on $\partial R_s$.
+
+\begin{definition}[Circular triangle]\label{def:circular-triangle}
+A \emph{circular triangle} is a bounded Jordan domain whose boundary
+consists of three circular arcs, possibly straight segments, meeting
+at three distinct vertices with interior angles of $120^\circ$.
+We allow signed curvatures of either sign and assume convexity only
+when explicitly stated.
+\end{definition}
 
 \begin{lemma}[Reuleaux normalization of a circular triangle]\label{lem:reuleaux-normalization}
 Let $T$ be a circular triangle.
