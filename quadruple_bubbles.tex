@@ -156,7 +156,7 @@ degenerate sandwich is ordered.
 Unless otherwise specified, statements about the geometry and pressures
 of sandwiches concern the nondegenerate case.
 
-\begin{theorem}[Four prescribed areas in the plane]\label{main}
+\begin{theorem}\label{main}
 Let $\vec a\in[0,\infty)^4$. Among all planar four-clusters with
 area vector $\vec a$, the perimeter minimizer is an ordered
 sandwich and is unique up to Euclidean isometry, modification on null
@@ -338,7 +338,7 @@ for every region $\Omega\subset\mathbb C$ not containing $z^*$. The same holds f
 anti-M\"obius maps such as $z\mapsto1/\bar z$, since conjugation does
 not change $|M'|$.
 
-\begin{lemma}[Curvature of the image of a circle]\label{lem:circle-image}
+\begin{lemma}\label{lem:circle-image}
 Let $M(z)=1/(z-q)$ and let $D=\{z\in\mathbb C:|z-c|<s\}$, where
 $c,q\in\mathbb C$ and $s>0$. The signed curvature of $M(\partial D)$
 with respect to the inward normal of $M(D)$ is
@@ -392,7 +392,7 @@ of the double, triple and sandwich normalizations used below.
 Pressures are normalized by $p_0=0$, and the inward curvature of an
 interface of chamber $i$ with chamber $j$ is $p_i-p_j$.
 
-\begin{lemma}[Second common point]\label{lem:second-point}
+\begin{lemma}\label{lem:second-point}
 Let $v$ be a triple junction of a stationary planar cluster.  The three circles or lines containing the three incident arcs pass through a second common point $v'\in\hCC$.  One has $v'=\infty$ if and only if the three arcs are straight.
 \end{lemma}
 This can be found in \cite{WichiramalaThesis2002}; see also
@@ -420,7 +420,7 @@ planar cluster.
 For $s>0$ let $R_s$ be the Reuleaux triangle of width $s$ centred at $0$.  Its vertices lie at distance $s/\sqrt3$ from $0$, and each side is an arc of radius $s$ centred at the opposite vertex.  Two elementary facts will be used repeatedly.  At each vertex, the outward radial ray is the exterior angle bisector and forms an angle $2\pi/3$ with each of the two inward side tangents.  And $R_s$ is strictly star-shaped with respect to $0$: $z\cdot\nu>0$ at every regular point $z$ of $\partial R_s$,
 where $\nu$ is the outward unit normal at $z$.
 
-\begin{definition}[Circular triangle]\label{def:circular-triangle}
+\begin{definition}\label{def:circular-triangle}
 A \emph{circular triangle} is a bounded Jordan domain whose boundary
 consists of three circular arcs, possibly straight segments, meeting
 at three distinct vertices with interior angles of $120^\circ$.
@@ -428,7 +428,7 @@ We allow signed curvatures of either sign and assume convexity only
 when explicitly stated.
 \end{definition}
 
-\begin{lemma}[Reuleaux normalization of a circular triangle]\label{lem:reuleaux-normalization}
+\begin{lemma}\label{lem:reuleaux-normalization}
 Let $T$ be a circular triangle.
 List its vertices $V_1,V_2,V_3$ in positive boundary order.
 Let $F$ be the M\"obius map sending them to the counterclockwise
@@ -462,7 +462,7 @@ triangle. Finally, $X_k$ lies outside its closure since $|X_k-A_k|$
 is $\sqrt3$ times its width. Pulling back by $F$ proves the last assertion.
 \end{proof}
 
-\begin{lemma}[Exterior circles of a triangular component]\label{lem:exterior-circles}
+\begin{lemma}\label{lem:exterior-circles}
 Let $T$ be a bounded triangular component of a regular stationary planar
 cluster, with vertices $V_1,V_2,V_3$, and let $C_k$ be the generalized
 circle containing the edge that leaves $V_k$ outside $T$. Then
@@ -494,7 +494,7 @@ and sends $c$ to $0$, so it has the form $z\mapsto a(z-c)$ with
 $a\ne0$. This similarity sends $F(T)$ to a Reuleaux triangle centred at $0$.
 \end{proof}
 
-\begin{proposition}[Removal of a triangular component]\label{triangle-removal}
+\begin{proposition}\label{triangle-removal}
 Let $T$ be a bounded triangular component of a regular stationary
 cluster. The three incident edges that are not sides of $T$ can be
 prolonged inside $T$ to a regular triple junction. Replacing $T$ by this
@@ -524,7 +524,7 @@ area comparison for circular triangles. The key observation is that we can incre
 one inward curvature while keeping the other two sides on their
 supporting circles and shrinking the triangle.
 
-\begin{definition}[Circular digon]\label{def:circular-digon}
+\begin{definition}\label{def:circular-digon}
 A \emph{circular digon} is a Jordan domain $B$ in $\hCC$ bounded by two
 arcs of generalized circles joining distinct vertices $v,v'$ and
 meeting at interior angles of $120^\circ$. A \emph{triangular cut} of
@@ -533,7 +533,7 @@ of each side by a circular arc or a straight segment inside $B$ and
 keeping the part adjacent to $v$.
 \end{definition}
 
-\begin{lemma}[Triangular cuts of a circular digon]\label{two-side}
+\begin{lemma}\label{two-side}
 Let $B$ be a circular digon with vertices $v,v'$, where $v$ is finite.
 Choose a M\"obius map $M$ sending $v$ to $0$, $v'$ to $\infty$ and
 $B$ onto the sector
@@ -601,7 +601,7 @@ $\infty$.}
 \label{fig:digon-cuts}
 \end{figure}
 
-\begin{theorem}[Signed coordinate monotonicity]\label{signed-monotonicity}
+\begin{theorem}\label{signed-monotonicity}
 Let $T$ and $T'$ be circular triangles with respective
 inward curvatures $k_i$ and $k'_i$, $i=1,2,3$. If $k_i\le k'_i$ for
 every $i$, there exists a Euclidean isometry $I$ such that
@@ -646,7 +646,7 @@ is congruent to $T'$. This proves both assertions.
 
 For triangular components we can compare curvatures by sorting the
 neighbour pressures, independently of the cyclic order of the sides.
-\begin{corollary}[Sorted pressure comparison]\label{sorted-comparison}
+\begin{corollary}\label{sorted-comparison}
 Let $T$ and $T'$ be bounded triangular components of two possibly distinct
 regular stationary planar clusters. Denote their respective pressures
 by $p$ and $p'$ and list their neighbour pressures in increasing order,
@@ -665,7 +665,7 @@ pressure inequality makes at least one curvature inequality strict.
 \end{proof}
 
 
-\begin{lemma}[Area and pressure ordering in a standard triple]\label{lem:triple-order}
+\begin{lemma}\label{lem:triple-order}
 For distinct bounded labels $i,j$ in a standard triple bubble, $a_i\ge a_j$ if and only if $p_i\le p_j$.
 Equal pressures give congruent chambers.
 \end{lemma}
@@ -693,7 +693,7 @@ dilations, so the comparison is independent of scale.
 
 Let $A_0=(\pi-\sqrt3)/2$ be the area of the Reuleaux triangle of width one.
 
-\begin{theorem}[Average-curvature Reuleaux inequality]\label{thm:reuleaux-mean}
+\begin{theorem}\label{thm:reuleaux-mean}
 Let $T$ be a strictly convex circular triangle with positive side
 curvatures $k_1,k_2,k_3$, and set $\bar k=(k_1+k_2+k_3)/3$. Then
 \begin{equation}\label{eq:global-reuleaux}
@@ -824,7 +824,7 @@ For $|\theta|<\pi/3$ put $\Psi_\theta(z)=1/(z-e^{i\theta})$, and
 U=\{(\theta,\lambda,\mu):|\theta|<\pi/3,\ \lambda,\mu\ge0,\ \lambda\mu<3,\ \lambda g(\theta)<1,\ \mu g(\theta)<1\}.
 \]
 
-\begin{proposition}[Sandwich chart]\label{prop:sandwich-chart}
+\begin{proposition}\label{prop:sandwich-chart}
 For $(\theta,\lambda,\mu)\in U$ and $k>0$ the cluster
 $k\Psi_\theta(\vec F(\lambda,\mu))$ is a stationary sandwich.
 With both widths zero it is a standard double bubble. With exactly
@@ -872,7 +872,7 @@ This proves stationarity in the chart and therefore after applying
 $\Psi_\theta$. The normalization determines the widths, pole and scale.
 \end{proof}
 
-\begin{proposition}[Chamber areas in the chart]\label{cor:areas}
+\begin{proposition}\label{cor:areas}
 Let $(\theta,\lambda,\mu)\in U$, and let $\vec G$ and
 $\vec F(\lambda,\mu)$ be the partitions defined in
 \eqref{eq:chart-sectors} and \eqref{eq:chart-partition}, respectively.
@@ -913,7 +913,7 @@ The following lemma reformulates in our chart the monotonicity and
 symmetry arguments of \cite[Lemmas~3.3 and~3.7, Corollary~3.4 and
 Remark~3.5]{PaoliniTortorelli2020}.
 
-\begin{lemma}[Order relations in the chart]\label{lem:chart-order}
+\begin{lemma}\label{lem:chart-order}
 On $U$:
 \begin{enumerate}[label=(\alph*)]
 \item $A_1>A_2$ if and only if $\theta>0$;
@@ -938,7 +938,7 @@ bounded uniformly for parameters near any admissible point.
 \subsection{Pressure coordinates and ordering}\label{sec:pressure-order}
 Write $p(\theta,s)$ for the pressure of a decoration of positive
 width $s$ at unit scale.
-\begin{lemma}[Pressure formula]\label{lem:pressures}
+\begin{lemma}\label{lem:pressures}
 Let $(\theta,\lambda,\mu)\in U$ and $k>0$. For the sandwich
 $k\Psi_\theta(\vec F(\lambda,\mu))$ we use only the formulas
 corresponding to nonempty chambers. Their pressures satisfy
@@ -1012,7 +1012,7 @@ On these open pressure domains write
 For each fixed $m\ge2$ the interfaces depend smoothly on the pressures
 by the inverse formulas.
 
-\begin{theorem}[Ordered sandwich pressures]\label{thm:order}
+\begin{theorem}\label{thm:order}
 Let $\vec p=(p_1,p_2,p_3,p_4)$ be the pressure vector of a stationary
 sandwich $\vec E=\vec E(\vec p)$ with quadrangular chambers $1,2$
 and triangular chambers $3,4$. Let $\vec a=\vec a(\vec E)$ be its area vector. If
@@ -1041,7 +1041,7 @@ The triangular side curvatures are $(p_j-p_1,p_j-p_2,p_j)$,
 $j=3,4$, and are all positive.
 \end{proof}
 
-\begin{lemma}[Threshold decoration]\label{threshold-decoration}
+\begin{lemma}\label{threshold-decoration}
 Fix $0\le\theta<\pi/3$. Consider $\vec E=\Psi_\theta(\vec F(\lambda,\mu))$
 with $(\theta,\lambda,\mu)\in U$ and $\lambda>0$, allowing $\mu=0$.
 Write $\vec p$ for the pressures of its nonempty bounded chambers.
@@ -1115,7 +1115,7 @@ We first choose the widths to prescribe the proportions of the last
 three areas, then move the pole to prescribe the ratio of the first
 two. Both steps use only the intermediate value theorem.
 
-\begin{theorem}[Global existence of the ordered stationary sandwich]\label{thm:global-sandwich-existence}
+\begin{theorem}\label{thm:global-sandwich-existence}
 For every $a_1\ge a_2\ge a_3\ge a_4\ge0$, there exists a possibly
 degenerate ordered stationary sandwich with chamber areas
 $(a_1,a_2,a_3,a_4)$. If $a_4>0$, chambers $1$ and $2$ are
@@ -1229,7 +1229,7 @@ For ordered positive areas, \cref{threshold-decoration} gives
 $0\le\theta<\pi/3$ and $0<\mu\le\lambda<s_\theta\le\sqrt3/2$,
 where $p(s_\theta)=kp_2$.
 
-\begin{lemma}[Removal of a chamber from the model]\label{lem:model-removal}
+\begin{lemma}\label{lem:model-removal}
 Let an ordered stationary sandwich have $m=2,3$ or $4$ nonempty bounded
 chambers, labelled as in \cref{thm:global-sandwich-existence}.
 Removing chamber $m$ gives the model with one fewer nonempty chamber.
@@ -1262,7 +1262,7 @@ We work on a face with $1\le m\le4$ nonempty bounded chambers,
 keeping empty chambers empty. All area and pressure vectors in this
 subsection have $m$ entries.
 
-\begin{lemma}[First variation and volume-fixing variations]\label{lem:almgren}
+\begin{lemma}\label{lem:almgren}
 Let $\vec E$ be a regular stationary four-cluster with $m$ nonempty
 bounded chambers. Every smooth variation $\vec E_t$ with $\vec E_0=\vec E$
 satisfies
@@ -1302,7 +1302,7 @@ the tree path from $0$ to $i$ gives $\vec e_i$. The flow of a suitable
 linear combination of the fields therefore realizes $\vec v$.
 \end{proof}
 
-\begin{proposition}[Pressure--area reciprocity]\label{prop:reciprocity}
+\begin{proposition}\label{prop:reciprocity}
 Let $\vec{\bar p}\in\mathbb R^m$ and let $V$ be an open neighbourhood of $\vec{\bar p}$.
 Let $(\vec E(\vec p))_{\vec p\in V}$ be a smooth family of regular
 stationary four-clusters of fixed topology, with pressure vector
@@ -1384,7 +1384,7 @@ entries is called a \emph{Stieltjes matrix}. The following criterion
 will let us deduce positive definiteness from the signs of the cross
 derivatives of the chamber areas.
 
-\begin{lemma}[Positive definiteness by diagonal scaling]\label{lem:diagonal-scaling}
+\begin{lemma}\label{lem:diagonal-scaling}
 Let $H$ be a real symmetric $m\times m$ matrix with $H_{ij}\le 0$
 for $i\ne j$. If there exists a vector $\vec p$ such that
 $\vec p>0$ and $H\vec p>0$ componentwise, then $H$ is positive definite.
@@ -1410,7 +1410,7 @@ write $\vec x=\vec x^+-\vec x^-$ with disjoint nonnegative parts.
 Then $0\le(\vec x^-)^TH\vec x\le-(\vec x^-)^TH\vec x^-$,
 which forces $\vec x^-=0$.
 
-\begin{proposition}[Injectivity in pressure coordinates]\label{global-coordinates}
+\begin{proposition}\label{global-coordinates}
 Let a smooth family as in \cref{prop:reciprocity} be defined on an
 open set containing a convex set $C\subset(0,\infty)^m$. Suppose
 $\partial_{p_j}a_i\ge0$ for $i\ne j$ throughout $C$. Then the area
@@ -1524,7 +1524,7 @@ inversion. All derivatives below are with respect to the physical
 pressures; the scale $k$ varies even when derivatives are evaluated
 at $k=1$.
 
-\begin{lemma}[An exact single-decoration cross derivative]
+\begin{lemma}
 \label{lossderivative}
 Consider the double bubble $k\Psi_\theta(\vec G)$ with pressures
 $p_1,p_2$. Insert the triangular chamber $E_3=k\Psi_\theta(R_s)$ at
@@ -1604,7 +1604,7 @@ The same loss formula holds for chamber $4$ with $s=\mu$ and $p_4$ in
 place of $p_3$, by reflection across the axis exchanging the two
 junctions of the double bubble.
 
-\begin{lemma}[Comparison by inversion]\label{lossbound}
+\begin{lemma}\label{lossbound}
 Under the hypotheses of \cref{lossderivative},
 \[
  0<\partial_{p_2}\mathcal M_1
@@ -1632,7 +1632,7 @@ The second integral in \cref{lossderivative} therefore satisfies
 \]
 \end{proof}
 
-\begin{theorem}[Stieltjes pressure Hessian]
+\begin{theorem}
 \label{stieltjes}
 For every $\vec p\in C=\{\vec p:0<p_1\le p_2<p_3\le p_4\}$,
 the pressure Hessian $H=-2D_{\vec p}\vec a$ is positive definite
@@ -1660,7 +1660,7 @@ argument following that lemma gives the assertion about $H^{-1}$.
 
 \subsection{Uniqueness by convexity in pressure coordinates}\label{uniqueness}
 
-\begin{theorem}[Ordered stationary uniqueness]\label{ordered-unique}
+\begin{theorem}\label{ordered-unique}
 For every ordered vector of nonnegative areas there is a unique
 ordered stationary sandwich up to isometry and permutation of
 equal-area labels. For $m=2,3,4$ its area differential in the $m$
@@ -1728,7 +1728,7 @@ remains ordered even if the two quadrangular chambers or the two
 triangular chambers exchange ranks. By \cref{ordered-unique},
 $J(\vec x)=P(\vec E(\vec x))$ throughout this neighbourhood.
 
-\begin{theorem}[Concavity after sorting]
+\begin{theorem}
 \label{globalconcavity}
 The sorted profile ${J}$ is strictly concave on the positive
 orthant.
@@ -1887,7 +1887,7 @@ areas on the face under consideration.
 
 \subsection{Quantitative model pressure bounds}\label{pressure-bounds}
 The following pointwise estimates will be used in the finite-transfer inequality.
-\begin{lemma}[Pressure saturation by sorted rank]\label{saturation}
+\begin{lemma}\label{saturation}
 Let $a_1\ge a_2\ge a_3\ge a_4>0$ and let $\vec p$ be the pressure
 vector of $\vec S(\vec a)$, with chambers $1,2$ quadrangular and
 $3,4$ triangular even at ties. Then
@@ -1927,7 +1927,7 @@ When the gradient of the profile equals $\vec p$, this is the rate of decrease o
 chamber $i$ loses area at unit rate and the other nonempty bounded
 chambers and the exterior share the gain equally.
 
-\begin{lemma}[Transfer drift for three chambers]\label{three-drift}
+\begin{lemma}\label{three-drift}
 For $m=3$ and every $i=1,2,3$, the model pressures satisfy
 $3s_i(\vec p)\sqrt{a_i}\le2\sqrt\pi$.
 \end{lemma}
@@ -1949,7 +1949,7 @@ where the last inequality reduces to $\pi<9\sqrt3$.
 
 For $m=4$ we must also account for ties in the ordering of the areas.
 
-\begin{lemma}[Transfer drift for four chambers]
+\begin{lemma}
 \label{four-drift}
 Let $\vec p$ be the pressure vector of the ordered sandwich with
 areas $a_1\ge a_2\ge a_3\ge a_4>0$.
@@ -1997,7 +1997,7 @@ bubble obtained by removing chamber $4$ and enlarging chamber $3$
 until its pressure drops to $p_2$. This gives both a comparison
 triangle for \cref{sec:comparison} and a bound on the pressure jump.
 
-\begin{lemma}[Comparison with the triple bubble on the middle wall]\label{auxiliary}
+\begin{lemma}\label{auxiliary}
 Suppose $a_1\ge a_2=a_3\ge a_4>0$ and let $\vec p$ be the pressures
 of $\vec S(\vec a)$. The standard triple bubble with pressures $(p_1,p_2,p_2)$ has a first
 chamber $T$ with inward curvatures $(p_1,p_1-p_2,p_1-p_2)$ and
@@ -2045,7 +2045,7 @@ We first estimate the increase in the full decoration area $t$ in
 sector areas $b(\lambda)$ and $b(L)$ directly in the proof of
 \cref{pressure-gap}.
 
-\begin{lemma}[Quadratic area growth under M\"obius transformations]
+\begin{lemma}
 \label{mobius-area-growth}
 Let $\Omega\subset B_1(0)$ be a domain star-shaped with respect to the
 origin and invariant under rotation by $2\pi/3$. Let $M$ be a
@@ -2135,7 +2135,7 @@ for $0<r\le1/2$. Consequently, for $0<b\le1/2$,
 Taking $b=s g(\alpha)$ proves $F'(s)>0$.
 \end{proof}
 
-\begin{corollary}[Quadratic growth of the decoration area]
+\begin{corollary}
 \label{decoration-dilation}
 Let $R_s=sR_1$ be the Reuleaux triangle of width $s$ centred at the
 origin, and let $M$ be a M\"obius transformation whose pole has
@@ -2154,7 +2154,7 @@ Apply \cref{mobius-area-growth} with $0<u\le1/2$.
 
 \subsection{The pressure gap on the middle ordering wall}
 
-\begin{proposition}[An analytic bound on the middle-wall pressure gap]
+\begin{proposition}
 \label{pressure-gap}
 Under the hypotheses of \cref{auxiliary},
 \[
@@ -2280,7 +2280,7 @@ Using $\pi<3.142$ and $\sqrt3>1.732$ gives $A_0<71/100$; hence
 We collect the properties of the stationary model needed to prove
 connectivity in \cref{sec:quotient}.
 
-\begin{theorem}[Global properties of the sandwich profile]\label{thm:profile}
+\begin{theorem}\label{thm:profile}
 For every $\vec a=(a_1,a_2,a_3,a_4)$ with $a_1\ge a_2\ge a_3\ge a_4\ge0$,
 let $\vec S(\vec a)$ be the ordered stationary sandwich with area vector
 $\vec a$ defined in \cref{sec:profile}.
@@ -2309,7 +2309,7 @@ following it.
 The following lemma gives the convexity estimates for both the triple
 and the four-bubble profiles.
 
-\begin{lemma}[Convexity of the corrected profile]\label{Hbound}
+\begin{lemma}\label{Hbound}
 Let $\Omega\subset(0,\infty)^m$ be open and let $J\in C^2(\Omega)$.
 Suppose that at each $\vec a\in \Omega$ there is a Stieltjes matrix $H$
 such that, with $\vec p=\nabla J(\vec a)$,
@@ -2353,7 +2353,7 @@ For the next two theorems, recall that for $m=3,4$ and $1\le i\le m$,
  \qquad \vec q\in\mathbb R^m,\quad q_0=0.
 \]
 
-\begin{theorem}[The double and triple bubble profiles]\label{thm:small-profiles}
+\begin{theorem}\label{thm:small-profiles}
 For positive areas define
 \[
  J_2(a_1,a_2)=J(a_1,a_2,0,0),\qquad
@@ -2394,7 +2394,7 @@ The drift estimate follows
 from (a) and \cref{three-drift}.
 \end{proof}
 
-\begin{theorem}[The four-bubble profile]\label{thm:four-profile}
+\begin{theorem}\label{thm:four-profile}
 Consider $J$ on $(0,\infty)^4$ and let
 \[
  \mathcal W=\{\vec a\in(0,\infty)^4:a_2^\downarrow=a_3^\downarrow\}
@@ -2483,7 +2483,7 @@ vector to the closed simplex
  \Sigma=\left\{\vec a\in[0,\infty)^4:\sum_{i=1}^4 a_i=1\right\}.
 \]
 
-\begin{proposition}[Attainment and weak minimality]\label{quotient-attainment}
+\begin{proposition}\label{quotient-attainment}
 A global quotient minimizer exists and
 \[
  \nu^*=\min_{\vec a\in\Sigma}\frac{I(\vec a)}{J(\vec a)}.
@@ -2551,7 +2551,7 @@ For $\vec a\in(0,\infty)^m$, $i\in\{1,\ldots,m\}$ and $0\le t<a_i$, define
 Thus $\Delta_i^0(\vec a,t)=J(\vec a)-J(\vec a-t\vec e_i)$ and
 $\Delta_i^i(\vec a,t)=0$.
 
-\begin{lemma}[Summed interface comparison]
+\begin{lemma}
 \label{interfaces}
 Let $\vec E^*$ be a global quotient minimizer with $2\le m\le4$
 nonempty bounded chambers, and fix $i\in\{1,\ldots,m\}$.
@@ -2590,7 +2590,7 @@ For $\vec a\in(0,\infty)^m$ and $i\in\{1,\ldots,m\}$, set
  D_i(\vec a)=\sum_{j=0}^m\Delta_i^j(\vec a,a_i/2).
 \]
 
-\begin{proposition}[Necessary half-component inequality]
+\begin{proposition}
 \label{half}
 Let $\vec E^*$ be a global quotient minimizer with $\vec a^*=\vec a(\vec E^*)$. Suppose that $E_i^*$ is disconnected for some $i\in\{1,\ldots,m\}$. Then
 \begin{equation}\label{necessary-half}
@@ -2645,7 +2645,7 @@ exterior gain area at rate $1/m$. Since $s_i(\vec q)=-\vec q\cdot\vec v_i$,
 We first estimate the decrease along the mean transfer and then
 bound the Jensen deficit.
 
-\begin{proposition}[Finite transfer estimate]\label{mean-transfer}
+\begin{proposition}\label{mean-transfer}
 Let $m=3$ or $4$, $c>0$ and $\vec a=(2c,\vec b)$ with
 $\vec b\in[c,\infty)^{m-1}$. By symmetry we take chamber $1$ as the donor.
 Suppose that, for constants $B,\delta\ge0$,
@@ -2705,7 +2705,7 @@ The donor is now a smallest chamber. We use the pressure gap estimate
 of \cref{thm:four-profile}\textup{(e)} to control the jump of the gradient when two
 recipients exchange the second and third positions in decreasing area order.
 
-\begin{theorem}[Convexity across all recipient role walls]
+\begin{theorem}
 \label{convex-barrier}
 With $\delta=1/7$, the function
 \begin{equation}\label{barrier}
@@ -2749,7 +2749,7 @@ Continuity extends the result to $[c,\infty)^3$.
 \end{proof}
 
 \subsection{The half-component inequality and connectivity}
-\begin{theorem}[Uniform half-component inequality]
+\begin{theorem}
 \label{finite-transfer}
 Let $2\le m\le4$ and $\vec a\in(0,\infty)^m$, with trailing zeros
 understood. Fix $i\in\{1,\ldots,m\}$. Suppose $a_i=2c$ and $a_j\ge c>0$ for every
@@ -2838,7 +2838,7 @@ $1.732<\sqrt3$. The left side of the strict inequality in
 \]
 \end{proof}
 
-\begin{theorem}[Connectivity of quotient minimizers]\label{exclusion}
+\begin{theorem}\label{exclusion}
 Every nonempty bounded chamber of a global quotient minimizer
 $\vec E^*$ is connected.
 \end{theorem}
@@ -2903,7 +2903,7 @@ To distinguish the two configurations in \cref{graph-count} for $m=4$,
 we first relate the pressures of a quotient minimizer to those of the
 ordered sandwich with the same areas.
 
-\begin{proposition}[First variation of the unified quotient]
+\begin{proposition}
 \label{quotient-first-variation}
 Let $\vec E$ be a regular stationary four-cluster with area vector $\vec a>0$,
 pressures $\vec p(\vec E)$, and
@@ -2953,7 +2953,7 @@ curvatures, and hence the normalized pressures, by $\nu$.
 For $m=4$ we use the generalized pressures of \cref{thm:four-profile}\textup{(b)}
 to exclude the flower and determine the ordering of the sandwich.
 
-\begin{theorem}[Area comparison for triangular components]
+\begin{theorem}
 \label{alltriangles}
 Let $\vec a\in(0,\infty)^4$ and let $\vec E$ be a regular stationary
 four-cluster with $\vec p(\vec E)\in\mathcal P(\vec a)$.
