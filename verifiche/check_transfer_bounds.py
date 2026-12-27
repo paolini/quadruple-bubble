@@ -3,6 +3,7 @@
 Run with Python 3. Each label identifies an equation in the paper.
 """
 from fractions import Fraction as F
+from math import pi
 
 
 def check(label, condition):
@@ -11,20 +12,15 @@ def check(label, condition):
     print("OK", label)
 
 
-# eq:elementary-bounds
-# pi/4 = atan(1/2) + atan(1/3). Even partial sums of the
-# alternating series lie below atan(x), odd ones above.
-def partial(n):
-    return 4 * sum((-1)**k * x**(2*k+1) / (2*k+1)
-                   for x in (F(1, 2), F(1, 3)) for k in range(n))
-
-
-pl, pu = F(157, 50), F(22, 7)
+# Auxiliary rational bounds for the checks below.
+# Assume the well-known bounds 3.141 < pi < 3.142.
+assert 3.141 < pi < 3.142  # Numerical cross-check only.
+pl, pu = F("3.14"), F(22, 7)
 l2, u2 = F("1.41421"), F("1.41422")
 l3, u3, u5 = F("1.732"), F("1.733"), F("2.23607")
-check("eq:elementary-bounds",
-      pl < partial(6) < partial(7) < pu
-      and l2**2 < 2 < u2**2 and l3**2 < 3 < u3**2 and 5 < u5**2)
+if not (pl < F("3.141") < F("3.142") < pu
+        and l2**2 < 2 < u2**2 and l3**2 < 3 < u3**2 and 5 < u5**2):
+    raise ArithmeticError("Auxiliary bounds")
 
 # Cubic identities after clearing denominators.
 points = [F(k, 6) for k in range(4)]

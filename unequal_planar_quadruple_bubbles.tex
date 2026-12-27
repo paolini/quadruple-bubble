@@ -1363,6 +1363,68 @@ We now have $A_i/A_2=a_i/a_2$ for every $i$. Taking
 $k=\sqrt{a_2/A_2}$ gives $k^2A_i=a_i$ for all four chambers.
 \end{proof}
 
+\subsection{The sandwich formulas and removal of a chamber}\label{sec:chart-summary}
+
+For later use we collect the formulas of \cref{cor:areas,lem:pressures}.
+The sandwich is $k\Psi_\theta(\vec F(\lambda,\mu))$, where $k>0$,
+$\Psi_\theta(z)=1/(z-e^{i\theta})$ and $(\theta,\lambda,\mu)\in U$.
+The widths $\lambda,\mu$ at $0,\infty$ give chambers $3,4$, respectively.
+At unit scale the undecorated chambers have areas
+$A_i^0(\theta)=|\Psi_\theta(G_i)|$ for $i=1,2$. A decoration of width
+$s$ takes area $\Delta a_j$ from each sector, including the exterior,
+and has total area $t$, where
+\[
+ \Delta a_j(\theta,s)=\int_{R_s\cap G_j}|z-e^{i\theta}|^{-4}\,dA(z),
+ \qquad t(\theta,s)=\sum_{j=0}^2\Delta a_j(\theta,s).
+\]
+At scale $k$, omitting $\theta$ from the arguments and writing
+$p(s)=1/s+2\cos\theta/\sqrt3-2s/3$, we have
+\[
+\begin{array}{c|l|l}
+ i & a_i/k^2 & kp_i\\ \hline
+ 1 & A_1^0-\Delta a_1(\lambda)-\Delta a_1(\mu)
+   & \sqrt3\cos\theta-\sin\theta\\
+ 2 & A_2^0-\Delta a_2(\lambda)-\Delta a_2(\mu)
+   & \sqrt3\cos\theta+\sin\theta\\
+ 3 & t(\lambda) & p(\lambda)\\
+ 4 & t(\mu) & p(\mu)
+\end{array}
+\]
+A zero width gives an empty chamber with no pressure entry.
+For the inverse formulas see
+\eqref{eq:inverse-base} and \eqref{eq:inverse-widths}.
+For ordered positive areas, \cref{threshold-decoration} gives
+$0\le\theta<\pi/3$ and $0<\mu\le\lambda<s_\theta\le\sqrt3/2$,
+where $p(s_\theta)=kp_2$.
+
+\begin{lemma}[Removal of a chamber from the model]\label{lem:model-removal}
+Let an ordered stationary sandwich have $m=2,3$ or $4$ nonempty bounded
+chambers, labelled as in \cref{thm:global-sandwich-existence}.
+Removing chamber $m$ gives the model with one fewer nonempty chamber.
+The surviving chambers retain their pressures and have areas
+\[
+ b_i=a_i+d_i,\qquad d_i\ge0,\qquad
+ \sum_{i=1}^{m-1}d_i\le a_m.
+\]
+For $m=4$, either triangular chamber can be removed. The other
+triangle is unchanged and both quadrangular chambers gain area.
+\end{lemma}
+\begin{proof}
+For $m=3,4$ set the corresponding width to zero, keeping all other
+parameters fixed. By \cref{prop:sandwich-chart} this gives a standard
+double or triple bubble. The table shows that only chambers $1,2$
+and the exterior gain area. Their gains are $k^2\Delta a_j(\theta,s)$
+for $j=1,2,0$, respectively, where $s$ is the deleted width.
+These gains are positive and sum to $k^2t(\theta,s)$.
+The surviving pressures do not depend on $s$.
+
+For $m=2$, complete the exterior arc of chamber $1$ to its disk.
+The half-plane containing $G_1$ bounded by the line through the common
+ray of $G_1$ and $G_0$ differs from $G_1$ only by a subset of $G_2$,
+up to null sets. Its image under $k\Psi_\theta$ is the disk of radius
+$1/p_1$. Thus chamber $1$ retains its pressure and gains at most $a_2$.
+\end{proof}
+
 \section{Uniqueness of the ordered stationary sandwich}\label{sec:principles}
 We first work on a fixed face with $1\le m\le4$ nonempty bounded
 chambers. All variations in this section keep empty chambers empty.
@@ -1944,18 +2006,9 @@ and the others vanish follows from
 \cref{ordered-unique,globalconcavity}.
 It remains to examine what happens as $a_m$ tends to zero.
 
-For $m=3,4$ remove chamber $m$ by \cref{triangle-removal}.
-For $m=2$ complete the exterior arc of chamber $1$ to its disk.
-Indeed, in the chart the half-plane bounded by the line through
-the common ray of $G_1$ and $G_0$ and containing $G_1$ differs
-from $G_1$ only by a subset of $G_2$, up to null sets. Its image
-is the disk of radius $1/p_1$. In every case the remaining chambers form
-the model with one fewer nonempty chamber. Their pressures are
-unchanged and their new areas $b_i=a_i+d_i$ satisfy
-\[
- d_i\ge0,\qquad \sum_{i=1}^{m-1}d_i\le a_m,
-\]
-since only the deleted chamber is redistributed.
+Apply \cref{lem:model-removal} to chamber $m$. The remaining model
+has the same pressures $p_i$ for $i<m$ and new areas $b_i=a_i+d_i$,
+where $d_i\ge0$ and $\sum_{i<m}d_i\le a_m$.
 
 The deleted chamber has maximal pressure. For $m=2,3$ this follows
 from symmetry and concavity of the differentiable profile on the
@@ -1963,10 +2016,9 @@ face. Indeed, interchanging $a_i$ and $a_m$ in the tangent plane
 inequality gives $0\le(p_m-p_i)(a_i-a_m)$, and equal areas give
 equal pressures by symmetry. For $m=4$ use \cref{thm:order}.
 Thus $0<p_i\le p_m$. For $m=2,3$, \eqref{eq:disk-bound} gives
-$p_m\sqrt{a_m}<\sqrt\pi$. For $m=4$, consider a separate removal of chamber $3$
-from the original sandwich. This gives a standard triple bubble in which
-chamber $4$ is unchanged, with
-the same pressure, so \eqref{eq:disk-bound} gives the same estimate.
+$p_m\sqrt{a_m}<\sqrt\pi$. For $m=4$, the same estimate follows
+by applying \eqref{eq:disk-bound} to the triple bubble obtained
+by removing chamber $3$, which leaves chamber $4$ unchanged.
 Applying $P=2\vec p\cdot\vec a$ before and after removal gives
 \[
  0\le J(\vec a)-J(\vec b)
@@ -2067,26 +2119,19 @@ $0<p_i\sqrt{a_i}<\sqrt\pi$ for $i=1,\ldots,4$.
 \end{lemma}
 \begin{proof}
 By \cref{thm:order}, $0<p_1\le p_2<p_3\le p_4$.
-In the chart of \cref{prop:sandwich-chart}, the line through the
-common ray of $G_1$ and $G_0$ separates $G_1$ from the pole $e^{i\theta}$.
-Thus $k\Psi_\theta$ maps the half-plane containing $G_1$ onto a disk.
-Its boundary supports the exterior arc of chamber $1$, so its radius
-is $1/p_1$. The decorations remove positive area from $k\Psi_\theta(G_1)$,
-giving $a_1<\pi/p_1^2$.
+Remove the two decorations to recover the underlying double bubble.
+By \cref{lem:model-removal}, chambers $1,2$ retain their pressures
+and both gain area. Thus $p_1^2a_1<\pi$ by \eqref{eq:disk-bound}.
 
-For chamber $2$, use the underlying standard double bubble. By \cref{prop:reciprocity}, applied to this
-smooth two-pressure family,
+Let $\mathcal B_2(p_1,p_2)$ denote the area of chamber $2$ in the
+double bubble. By \cref{small-hessian}, $\partial_{p_1}\mathcal B_2\ge0$.
+Since $p_1\le p_2$, we obtain
 \[
- \partial_{p_1}\mathcal B_2=\partial_{p_2}\mathcal B_1>0,
+ a_2<\mathcal B_2(p_1,p_2)\le\mathcal B_2(p_2,p_2).
 \]
-where the sign is the double-bubble part of \cref{lossderivative}
-(and the scaling factor is positive). Holding $p_2$ fixed and increasing
-$p_1$ to $p_2$ therefore bounds $\mathcal B_2$ by its equal-pressure
-value. In that case the internal interface is straight and the exterior
+At equal pressures the internal interface is straight and the exterior
 arc has radius $1/p_2$ and turning angle $4\pi/3$. Its circular segment
-has area $(4\pi/3-\sin(4\pi/3))/(2p_2^2)=C_2/p_2^2$. The actual
-quadrangular chamber is strictly smaller because the two decorations
-remove positive area.
+has area $(4\pi/3-\sin(4\pi/3))/(2p_2^2)=C_2/p_2^2$.
 
 For $i=3,4$, the triangular chamber has curvature triple
 $(p_i,p_i-p_1,p_i-p_2)$, with the last two entries strictly positive.
@@ -2352,67 +2397,68 @@ Putting $u=s/\sqrt3$ and ignoring boundaries of zero area, we have
 Apply \cref{mobius-area-growth} with $0<u\le1/2$.
 \end{proof}
 
-\subsection{An analytic estimate at the middle ordering wall}
+\subsection{A comparison triangle and the pressure gap on the middle ordering wall}
 \label{wall}
 
-Our goal is to prove that $(p_3-p_2)\sqrt{a_4}<1/7$ on the middle
-ordering wall $a_1\ge a_2=a_3\ge a_4>0$, thereby controlling the jump
-of the gradient of $J$ when chambers $2$ and $3$ exchange roles.
-Recall from \cref{cor:areas} that the area of a decoration of width $s$ is
+On the middle wall we compare the sandwich with the standard triple
+bubble obtained by removing chamber $4$ and enlarging chamber $3$
+until its pressure drops to $p_2$. This gives both a comparison
+triangle for \cref{sec:comparison} and a bound on the pressure jump.
+
+\begin{lemma}[Comparison with the triple bubble on the middle wall]\label{auxiliary}
+Suppose $a_1\ge a_2=a_3\ge a_4>0$ and let $\vec p$ be the pressures
+of $\vec S(\vec a)$. The standard triple bubble with pressures $(p_1,p_2,p_2)$ has a first
+chamber $T$ with inward curvatures $(p_1,p_1-p_2,p_1-p_2)$ and
+$|T|>a_1$.
+
+In the notation of \cref{sec:chart-summary}, set
+$L=s_\theta$, $t(s)=t(\theta,s)$ and $b(s)=\Delta a_2(\theta,s)$.
+Then
+\begin{equation}\label{eq:wall-balance}
+ t(L)-t(\lambda)+b(L)-b(\lambda)=b(\mu).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keep $k$ and $\theta$ fixed. By \cref{threshold-decoration},
+$0<\mu\le\lambda<L\le\sqrt3/2$. Replacing $(\lambda,\mu)$ by
+$(L,0)$ gives the stated triple bubble since $p(\theta,L)=kp_2$.
+Its first chamber has the indicated curvatures by the pressure differences.
+
+Chambers $2,3$ have equal areas in both clusters, by hypothesis in
+the sandwich and by \cref{lem:triple-order} in the triple bubble.
+Thus the area formulas of \cref{sec:chart-summary} give
 \[
- t(\theta,s):=|\Psi_\theta(R_s)|,\qquad \Psi_\theta(z)=\frac{1}{z-e^{i\theta}}.
+ A_2^0(\theta)=t(\lambda)+b(\lambda)+b(\mu)=t(L)+b(L),
 \]
+which proves \eqref{eq:wall-balance}.
+
+Write $d_j=\Delta a_j(\theta,L)-\Delta a_j(\theta,\lambda)$ for
+$j=0,1,2$. These increments are positive by \cref{lem:chart-order}
+and sum to $t(L)-t(\lambda)$. Hence
+\[
+ d_1<t(L)-t(\lambda)=b(\mu)-d_2<b(\mu)\le\Delta a_1(\theta,\mu).
+\]
+For the last inequality, conjugation maps $R_\mu\cap G_1$ onto
+$R_\mu\cap G_2$ and $|z-e^{i\theta}|\le|\bar z-e^{i\theta}|$ on
+$G_1$ since $\theta\ge0$. Compare the two area integrals in
+\cref{sec:chart-summary}. It follows that
+\[
+ |T|-a_1=k^2\bigl(\Delta a_1(\theta,\mu)-d_1\bigr)>0.
+\]
+\end{proof}
 
 \begin{proposition}[An analytic bound on the middle-wall pressure gap]
 \label{pressure-gap}
-On the middle ordering wall $a_1\ge a_2=a_3\ge a_4>0$,
+Under the hypotheses of \cref{auxiliary},
 \[
  (p_3-p_2)\sqrt{a_4}<\frac17.
 \]
 \end{proposition}
 \begin{proof}
 The product $(p_3-p_2)\sqrt{a_4}$ is invariant under dilations,
-so we may take $k=1$ in the parametrization of \cref{prop:sandwich-chart}
-and write
-\[
- \vec S(\vec a)=\Psi_\theta(\vec F(\lambda,\mu)).
-\]
-Here $e^{i\theta}$ is the pole of the map, and $\lambda$ and $\mu$ are
-the widths of the Reuleaux triangles used to decorate the two junctions
-of the underlying double bubble, giving chambers $3$ and $4$, respectively.
-By \cref{lem:chart-order}, $0\le\theta<\pi/3$ and $0<\mu\le\lambda$.
-
-Recall that a decoration of width $s$ takes
-area $\Delta a_j(\theta,s)$ from chamber $j$ of the double bubble,
-including the exterior for $j=0$. The resulting triangular chamber has area
-\[
- t(\theta,s)=\sum_{j=0}^2\Delta a_j(\theta,s).
-\]
-As shown in the proof of \cref{cor:areas}, the isometry
-$\Psi_\theta\circ\iota\circ\Psi_\theta^{-1}$ exchanges the two junctions
-of the double bubble. Thus the same function $t$ gives both areas:
-\[
- a_3=|\Psi_\theta(R_\lambda)|=t(\theta,\lambda),\qquad
- a_4=|\Psi_\theta(\iota(R_\mu))|=t(\theta,\mu).
-\]
-
-For fixed $\theta$, let $s_\theta$ be the unique value of $\lambda$
-for which $p_3=p_2$, that is, $p(\theta,s_\theta)=p_2$.
-By \cref{threshold-decoration}, the original width satisfies
-$\lambda<s_\theta\le\sqrt3/2$. Remove chamber $4$ and increase
-the width of the other decoration from $\lambda$ to $s_\theta$.
-In the resulting standard triple bubble, chambers $2$ and $3$ have
-equal pressures and hence equal areas by \cref{lem:triple-order}.
-Write $L=s_\theta$ and let $A_2^0$ denote the area of chamber $2$
-before either decoration. Expressing $A_2^0$ first in the triple bubble
-and then in the original sandwich, where $a_2=a_3$, gives
-\[
- A_2^0=t(\theta,L)+\Delta a_2(\theta,L)
-     =t(\theta,\lambda)+\Delta a_2(\theta,\lambda)+\Delta a_2(\theta,\mu).
-\]
-
-Write $t(s)=t(\theta,s)$ and $b(s)=\Delta a_2(\theta,s)$ for the
-rest of the proof. Subtracting the two expressions above gives
+so we may take $k=1$. Use $L,t,b$ from \cref{auxiliary}.
+In particular $a_3=t(\lambda)$ and $a_4=t(\mu)$.
+By \eqref{eq:wall-balance},
 \[
  t(L)-t(\lambda)=b(\mu)-\bigl(b(L)-b(\lambda)\bigr).
 \]
@@ -3103,16 +3149,10 @@ for almost every $t\in(0,c)$. The convexity required in (b) is exactly
  \frac{D_i(\vec a)}{\sqrt c}
  \le 8\sqrt{A_0}(\sqrt2-1)+6\sqrt\pi\,h_4(1)+\frac17<2\sqrt\pi.
 \end{equation}
-For the last inequality, the elementary bounds
-\begin{equation}\label{eq:elementary-bounds}
- 3.14<\pi<22/7,\quad 1.732<\sqrt3<1.733,\quad
- 1.41421<\sqrt2<1.41422,\quad \sqrt5<2.23607
-\end{equation}
-give $\sqrt{A_0}<0.84$, $\sqrt\pi<1.773$ and
-$h_4(1)=2\sqrt5-3-\sqrt2<0.058$. Substituting these upper bounds
-gives a number whose square is less than $4\cdot3.14$.
-For an independent verification of \eqref{eq:finite-transfer-constants}
-and \eqref{eq:elementary-bounds}, see Appendix~\ref{app:checks}.
+With $h_4(1)=2\sqrt5-3-\sqrt2$, the two constants in the strict
+inequality are approximately $3.541$ and $3.545$, respectively,
+a difference of about $0.004$. Appendix~\ref{app:checks} verifies
+the strict inequality using rational bounds.
 \end{proof}
 
 \begin{theorem}[Connectivity of quotient minimizers]\label{exclusion}
@@ -3213,67 +3253,6 @@ sandwich. If one represents the exterior we obtain the flower.
 For $m=4$ we use the generalized pressures of \cref{thm:four-profile}\textup{(b)}
 to exclude the flower and determine the ordering of the sandwich.
 
-\begin{lemma}[A symmetric comparison triangle]
-\label{auxiliary}
-Suppose $a_1>a_2=a_3\ge a_4>0$ and let $\vec p$ be the pressure
-vector of $\vec S(\vec a)$. There exists a circular triangle $T$
-with inward side curvatures
-\[
- (p_1,p_1-p_2,p_1-p_2)
-\]
-and area $|T|>a_1$.
-\end{lemma}
-\begin{proof}
-By \cref{prop:sandwich-chart}, up to an isometry we can write
-\[
- \vec S(\vec a)=k\Psi_\theta(\vec F(\lambda,\mu)),
- \qquad (\theta,\lambda,\mu)\in U,\quad k>0.
-\]
-Here $\theta$ is the argument of the pole of $\Psi_\theta$,
-$\lambda$ and $\mu$ are the decoration parameters of chambers $3$ and $4$,
-respectively, and $k$ is the scale factor. By scaling, we may assume
-that $k=1$. At this scale, \cref{lem:pressures} gives
-$p_3=p(\theta,\lambda)$. By \cref{threshold-decoration},
-$\lambda_*=s_\theta$ is the unique value at which
-$p(\theta,\lambda_*)=p_2$. Ordered pressure inequalities give
-$0<\lambda<\lambda_*\le\sqrt3/2$.
-Remove the fourth chamber of the sandwich and enlarge the third
-by increasing $\lambda$ to $\lambda_*$. This gives a standard triple
-bubble with pressures $(p_1,p_2,p_2)$. Let $T$ be its first chamber.
-It is a circular triangle with inward curvature $p_1$ along the exterior
-arc and $p_1-p_2$ along each of the other two arcs. The second and third
-areas therefore agree by \cref{thm:small-profiles}\textup{(a)}, so
-\[
- A_2^0-\Delta a_2(\theta,\lambda_*)=t(\theta,\lambda_*).
-\]
-On the other hand, the sandwich equality $a_2=a_3$ says
-\[
- A_2^0-\Delta a_2(\theta,\lambda)-t(\theta,\lambda)=\Delta a_2(\theta,\mu).
-\]
-Write $d_i=\Delta a_i(\theta,\lambda_*)-\Delta a_i(\theta,\lambda)$
-for $i=0,1,2$
-and $d=t(\theta,\lambda_*)-t(\theta,\lambda)$. Subtracting gives
-\[
- d_2+d=\Delta a_2(\theta,\mu).
-\]
-By \cref{cor:areas}, $d=d_0+d_1+d_2$. Since $\lambda_*>\lambda$,
-\cref{lem:chart-order}(b) gives $d_i>0$ for all three sectors.
-Thus $d_1<d$ and $d<\Delta a_2(\theta,\mu)$.
-Moreover, $a_1>a_2$ implies $\theta>0$ by \cref{lem:chart-order}(a).
-As in the proof of that lemma, complex conjugation maps $R_\mu\cap G_1$
-onto $R_\mu\cap G_2$, and $|z-e^{i\theta}|<|\bar z-e^{i\theta}|$
-for $z\in G_1$. Comparing the integrals in \cref{cor:areas} therefore gives
-\[
- d_1<d<\Delta a_2(\theta,\mu)<\Delta a_1(\theta,\mu).
-\]
-Consequently, the area of $T$ satisfies
-\[
- |T|=A_1^0-\Delta a_1(\theta,\lambda_*)
- =A_1^0-\Delta a_1(\theta,\lambda)-d_1
- >A_1^0-\Delta a_1(\theta,\lambda)-\Delta a_1(\theta,\mu)=a_1.
-\]
-\end{proof}
-
 \begin{theorem}[Area comparison for triangular components]
 \label{alltriangles}
 Let $\vec a\in(0,\infty)^4$ and let $\vec E$ be a regular stationary
@@ -3307,7 +3286,7 @@ Then $\mathcal P(\vec a)=\{\vec p\}$, so $\vec q=\vec p$.
 We choose a comparison triangle $C_i$ as follows.
 
 \noindent\emph{Subcase 1a.} Suppose $i<4$.
-Remove $S_4$ to obtain a standard triple bubble $(C_1,C_2,C_3)$
+By \cref{lem:model-removal}, remove $S_4$ to obtain a standard triple bubble $(C_1,C_2,C_3)$
 with pressures $(p_1,p_2,p_3)$. The first two chambers gain area
 and $C_3=S_3$, so $|C_i|\ge a_i$. The neighbours of $C_i$ have
 labels $\{0,1,2,3\}\setminus\{i\}$. The omitted chamber $S_4$ has
@@ -3429,27 +3408,27 @@ is the only competitor up to null sets.
 \section{Exact verification of numerical inequalities}\label{app:checks}
 
 The following Python 3 script checks the arithmetic in the proofs
-using only rational numbers. The proofs do not depend on running it.
+using rational arithmetic and the well-known bounds $3.141<\pi<3.142$.
 Each check prints the corresponding \LaTeX{} label on success and
 raises an exception on failure.
 
 \begin{itemize}
-\item The area growth lemma uses \eqref{eq:radial-tangent} and
-\eqref{eq:radial-primitive}.
-\item The loss estimate uses \eqref{eq:loss-constants}.
-\item The pressure gap estimate uses \eqref{eq:sector-opposite},
-\eqref{eq:sector-primitive}, \eqref{eq:sector-sum} and
-\eqref{eq:pressure-gap-constants}.
-\item The uniform drift and finite transfer estimates use
-\eqref{eq:uniform-transfer-constants}, \eqref{eq:finite-transfer-constants}
-and \eqref{eq:elementary-bounds}.
+\item \Cref{lossbound} uses \eqref{eq:loss-constants} for the uniform
+cross-derivative bound.
+\item \Cref{K} uses \eqref{eq:uniform-transfer-constants} to bound
+the transfer drift for four chambers.
+\item \Cref{mobius-area-growth} uses \eqref{eq:radial-tangent} and
+\eqref{eq:radial-primitive} to prove quadratic area growth.
+\item \Cref{pressure-gap} uses \eqref{eq:sector-opposite}--\eqref{eq:sector-sum}
+and \eqref{eq:pressure-gap-constants} to bound the pressure gap on the
+middle ordering wall.
+\item The script verifies the strict inequality in
+\eqref{eq:finite-transfer-constants} used in \cref{finite-transfer}
+by bounding the square roots by rational numbers and checking the
+bounds by squaring.
 \end{itemize}
 
-For \eqref{eq:elementary-bounds}, the addition formula gives
-$\pi/4=\arctan(1/2)+\arctan(1/3)$. Truncating each alternating
-series after six and seven terms gives lower and upper bounds,
-respectively. The script checks bounds on positive square roots
-by squaring. For \eqref{eq:radial-tangent} and \eqref{eq:radial-primitive},
+For \eqref{eq:radial-tangent} and \eqref{eq:radial-primitive},
 clearing denominators and cancelling the common factor
 $4r^3/(1-r^2)^3$ in the derivative reduces each identity to a polynomial
 identity of degree at most three. Four distinct rational arguments therefore

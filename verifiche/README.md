@@ -14,8 +14,10 @@ python3 verifiche/check_transfer_bounds.py
 ## Exact bounds in Appendix A
 
 The paper includes [check_transfer_bounds.py](check_transfer_bounds.py)
-directly in Appendix A. It checks 10 groups of estimates using exact
-fractions and requires only the Python 3 standard library. Each successful
+directly in Appendix A. It checks nine groups of estimates using exact
+fractions and requires only the Python 3 standard library. It assumes the
+well-known bounds `3.141 < π < 3.142` and checks that they imply
+`3.14 < π < 22/7`. Each successful
 check prints the corresponding equation label from the LaTeX source.
 
 ## Symbolic checks
