@@ -13,7 +13,6 @@ from scipy.optimize import brentq, root
 S3 = math.sqrt(3)
 A0 = (math.pi - S3) / 2
 C2 = 2 * math.pi / 3 + S3 / 4
-C3 = math.pi / 2 + 1 / S3
 TOL = dict(epsabs=1e-13, epsrel=1e-12, limit=200)
 SECT = {0: (-math.pi / 3, math.pi / 3), 1: (math.pi / 3, math.pi), 2: (-math.pi, -math.pi / 3)}
 FAILS = []
@@ -70,10 +69,6 @@ def chart_from_pressures(p1, p2, p3):
     return theta, kappa, s
 
 
-def G(t):
-    return 1 / 6 if t == 0 else (2 * t - math.sin(2 * t)) / (8 * math.sin(t) ** 3)
-
-
 # ---------------------------------------------------------------- lossderivative
 print("== Lemma lossderivative / lossbound: d/dp2 of B_1 and M_1 at fixed p1, p3 ==")
 worst_rel, worst_ratio = 0, 0
@@ -91,13 +86,17 @@ for theta in (0.05, 0.3, 0.6, 0.9, 1.0):
         dM = (phys(h, "M") - phys(-h, "M")) / (2 * h)
         dB = (phys(h, "B") - phys(-h, "B")) / (2 * h)
         r = s / S3
-        D = 1 + 2 * r * math.cos(theta) + r * r
-        beta = math.atan2(r * math.sin(theta), 1 + r * math.cos(theta))
-        dM_formula = r ** 3 / (D * (1 + 2 * r * r)) + (2 * beta - math.sin(2 * beta)) / (8 * math.sin(theta) ** 3)
-        worst_rel = max(worst_rel, abs(dM - dM_formula) / dM_formula, abs(dB - G(theta)) / G(theta))
+        def density(x):
+            return 0.5 / (1 + 2*x*math.cos(theta) + x*x)**2
+
+        dM_formula = quad(lambda x: density(x)*(x*x+2*r*r)/(1+2*r*r), 0, r, **TOL)[0]
+        dB_formula = quad(lambda x: density(x)*x*x, 0, np.inf, **TOL)[0]
+        worst_rel = max(worst_rel, abs(dM/dM_formula-1), abs(dB/dB_formula-1))
+        if not 0 < dM < dB/2:
+            FAILS.append(("loss by inversion", theta, s))
         worst_ratio = max(worst_ratio, dM / dB)
-ok("exactloss formula and d B_1/dp2 = G(theta) (20 points)", worst_rel < 1e-6, "max rel err %.2e" % worst_rel)
-ok("ratio dM1/dB1 <= 23/56", worst_ratio <= 23 / 56, "max ratio %.4f (23/56=%.4f)" % (worst_ratio, 23 / 56))
+ok("cross derivative integrals (20 points)", worst_rel < 1e-6, "max rel err %.2e" % worst_rel)
+ok("ratio dM1/dB1 < 1/2", 0 < worst_ratio < 0.5, "max ratio %.4f" % worst_ratio)
 
 # ---------------------------------------------------------------- threshold identity
 print("== Lemma threshold-decoration: B_2 = f(L) + m_2(L) ==")
@@ -119,7 +118,7 @@ def ray_derivative(r, cosines):
     return sum(4*(x-r)/(1+r*r-2*r*x)**3 for x in cosines)/3
 
 def radial_bound(r):
-    G = 2*(3+r*r)/(3*(1+r)**2) - 1
+    G = (1+2*r*r)*(3+r*r)/(1+r)**4 - 1
     return 4*r**3*G/(1-r*r)**3
 
 for R in np.linspace(0.05, 0.5, 10):
@@ -148,7 +147,7 @@ for R in np.linspace(0.01, 0.5, 25):
                 FAILS.append(("sector pair", R, theta, alpha))
 
 # ---------------------------------------------------------------- inequalities on random sandwiches
-print("== Random ordered sandwiches (scale one): ordering, saturation, K-bounds, Reuleaux ==")
+print("== Random ordered sandwiches (scale one): ordering, saturation, drift, Reuleaux ==")
 
 
 def chart_areas(theta, lam, mu):
@@ -223,8 +222,8 @@ ok("figure caption rounded to four decimals",
 
 random.seed(1)
 n_ord = 0
-viol = {k: 0 for k in ("order", "disk", "C2", "C3", "K", "drift")}
-worst_K = 0
+viol = {k: 0 for k in ("order", "disk", "C2", "mean curvature", "drift")}
+worst_drift = 0
 for _ in range(120):
     th = random.uniform(0, math.pi / 3 - 1e-3)
     L = L_th(th)
@@ -240,20 +239,22 @@ for _ in range(120):
         viol["disk"] += 1
     if not p[1] ** 2 * a[1] < C2:
         viol["C2"] += 1
-    if not (p[2] ** 2 * a[2] < C3 and p[3] ** 2 * a[3] < C3):
-        viol["C3"] += 1
-    for i in range(4):
-        Ki = p[i] + sum(max(p[i] - p[j], 0) for j in range(4) if j != i)
-        worst_K = max(worst_K, Ki * math.sqrt(a[i]) / (4 * math.sqrt(A0)))
-        si = p[i] - sum(p[j] for j in range(4) if j != i) / 4
-        if min(a[j] for j in range(4) if j != i) <= 9 * a[i] / 4 and si * math.sqrt(a[i]) > math.sqrt(C2) / 2:
+    for i, pi in enumerate(p):
+        si = sum(pi-pj for pj in (0, *p))/4
+        ratio = si * math.sqrt(a[i]/A0)
+        worst_drift = max(worst_drift, ratio)
+        if ratio > 1 + 1e-12:
             viol["drift"] += 1
-    if worst_K > 1:
-        viol["K"] += 1
+        if i >= 2:
+            mean = pi - (p[0] + p[1])/3
+            if si > mean + 1e-12 or mean*math.sqrt(a[i]) > math.sqrt(A0) + 1e-12:
+                viol["mean curvature"] += 1
+ok("nonempty ordered sample", n_ord > 0)
 print("     ordered samples:", n_ord)
 for k, v in viol.items():
     ok("no violation of %s" % k, v == 0)
-print("     max K_i sqrt(a_i)/(4 sqrt A0) = %.4f" % worst_K)
+print("     max s_i sqrt(a_i/A0) = %.4f" % worst_drift)
+
 
 # Reuleaux inequality |T| m^2 <= A0, random half-angles
 worst = 0
