@@ -1,4 +1,4 @@
-"""Numerical checks of the chart-integral claims in unequal_planar_quadruple_bubbles.tex.
+"""Numerical checks of the chart-integral claims in quadruple_bubbles.tex.
 
 Chart conventions (eq:chart-sectors): sectors G_0=(-pi/3,pi/3), G_1=(pi/3,pi), G_2=(-pi,-pi/3);
 R_s = Reuleaux triangle of width s centred at 0 with vertices on the rays pi/3, pi, -pi/3;

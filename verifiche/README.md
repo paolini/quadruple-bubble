@@ -1,7 +1,7 @@
 # Computational checks
 
 These scripts check algebraic identities, numerical bounds, and integral
-formulas in `unequal_planar_quadruple_bubbles.tex`. Run the following
+formulas in `quadruple_bubbles.tex`. Run the following
 commands from the repository root.
 
 ```sh

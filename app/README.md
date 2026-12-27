@@ -36,8 +36,8 @@ for chamber labels. Include the figure in LaTeX with `\input{figura.tikz}`.
 ## Circular digons
 
 `digon-cli.js` draws a circular digon and a family of triangular cuts at
-vertex $v$ using exact circular arcs in TikZ. See the lemma *Triangular
-cuts of a circular digon*. The script maps the sector $W$ and the cuts
+vertex $v$ using exact circular arcs in TikZ. See the lemma
+labelled `two-side` in `quadruple_bubbles.tex`. The script maps the sector $W$ and the cuts
 $D_\rho$ under $Z(w)=w/(w-q)$. The pole specified by `--pole` determines
 whether the digon is bounded ($q\notin\overline W$) or unbounded ($q\in W$).
 

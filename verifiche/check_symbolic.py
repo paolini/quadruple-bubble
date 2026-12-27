@@ -1,4 +1,4 @@
-"""Symbolic / exact-arithmetic checks of identities in unequal_planar_quadruple_bubbles.tex."""
+"""Symbolic / exact-arithmetic checks of identities in quadruple_bubbles.tex."""
 from itertools import permutations, product
 
 import sympy as sp
