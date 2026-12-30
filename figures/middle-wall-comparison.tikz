@@ -1,0 +1,55 @@
+% Illustrative wall example: theta=0.22, mu=0.63, lambda=0.7370764698351163, L=0.771576140151902.
+% lambda is selected numerically from the balance identity solely for the drawing.
+% Geometry generated from the circular-arc formulas in the manuscript.
+\begin{tikzpicture}[line width=.75pt,line join=round,font=\small]
+\begin{scope}[shift={(0,0)},scale=1.9]
+\fill[blue!13] (-0.6768406,-0.5177665) arc[start angle=-55.1096197,delta angle=20.0129812,radius=1.9226259] arc[start angle=24.9033615,delta angle=2.5880118,radius=11.9527520] arc[start angle=87.4913733,delta angle=157.3990070,radius=0.5019586] -- cycle;
+\fill[gray!16] (0.6780479,-0.4184085) arc[start angle=-116.5020550,delta angle=-27.5982393,radius=1.2164021] arc[start angle=155.8997057,delta angle=-10.7383701,radius=2.5931101] arc[start angle=85.1613356,delta angle=-141.6633906,radius=0.4358873] -- cycle;
+\draw (-0.6768406,-0.5177665) arc[start angle=-175.1096197,delta angle=178.6075647,radius=0.6793135];
+\draw (-0.2035376,-0.0461643) arc[start angle=-95.0966385,delta angle=10.9963443,radius=2.2911647];
+\draw (-0.4418631,0.4382333) arc[start angle=147.4913733,delta angle=-122.3300377,radius=0.5239625];
+\draw (-0.6768406,-0.5177665) arc[start angle=-55.1096197,delta angle=20.0129812,radius=1.9226259] arc[start angle=24.9033615,delta angle=2.5880118,radius=11.9527520] arc[start angle=87.4913733,delta angle=157.3990070,radius=0.5019586] -- cycle;
+\draw (0.6780479,-0.4184085) arc[start angle=-116.5020550,delta angle=-27.5982393,radius=1.2164021] arc[start angle=155.8997057,delta angle=-10.7383701,radius=2.5931101] arc[start angle=85.1613356,delta angle=-141.6633906,radius=0.4358873] -- cycle;
+\node[inner sep=1pt] at (0.0000000,-0.3673206) {$E_1$};
+\node[inner sep=1pt] at (0.0000000,0.2194583) {$E_2$};
+\node at (-0.5000000,0.0000000) {$E_3$};
+\node at (0.5000000,0.0000000) {$E_4$};
+\node at (.87,.89) {$E_0$};
+\end{scope}
+\begin{scope}[shift={(4.75,0)},scale=1.9]
+\fill[blue!13] (-0.6732040,-0.5507574) arc[start angle=-52.3099149,delta angle=17.4574932,radius=2.2911647] -- (-0.4299776,0.4560679) arc[start angle=85.1475783,delta angle=162.5425068,radius=0.5239625] -- cycle;
+\draw (-0.6732040,-0.5507574) arc[start angle=-172.3099149,delta angle=214.9149864,radius=0.6793135];
+\draw (-0.1938085,-0.0470111) arc[start angle=-94.8524217,delta angle=17.4574932,radius=2.2911647];
+\draw (-0.4299776,0.4560679) arc[start angle=145.1475783,delta angle=-162.5425068,radius=0.5239625];
+\draw (-0.6732040,-0.5507574) arc[start angle=-52.3099149,delta angle=17.4574932,radius=2.2911647] -- (-0.4299776,0.4560679) arc[start angle=85.1475783,delta angle=162.5425068,radius=0.5239625] -- cycle;
+\node[inner sep=1pt] at (0.0000000,-0.3673206) {$T$};
+\node[inner sep=1pt] at (0.0000000,0.2194583) {$E_2$};
+\node at (-0.5000000,0.0000000) {$E_3$};
+\node at (.87,.89) {$E_0$};
+\end{scope}
+\draw[->] (1.82,0) -- (2.66,0);
+\node at (0,-2.5) {Sandwich};
+\node at (4.75,-2.5) {Auxiliary triple bubble};
+\begin{scope}[shift={(10.25,-0.05)},scale=4.65]
+\fill[blue!10] (0.2227348,0.3857881) arc[start angle=90.0000000,delta angle=60.0000000,radius=0.7715761] arc[start angle=-150.0000000,delta angle=60.0000000,radius=0.7715761] arc[start angle=-30.0000000,delta angle=60.0000000,radius=0.7715761] -- cycle;
+\fill[white] (0.2127756,0.3685382) arc[start angle=90.0000000,delta angle=60.0000000,radius=0.7370765] arc[start angle=-150.0000000,delta angle=60.0000000,radius=0.7370765] arc[start angle=-30.0000000,delta angle=60.0000000,radius=0.7370765] -- cycle;
+\begin{scope}\clip (0,0) -- (180:1.2) -- (300:1.2) -- cycle;
+\fill[blue!35,even odd rule] (0.2227348,0.3857881) arc[start angle=90.0000000,delta angle=60.0000000,radius=0.7715761] arc[start angle=-150.0000000,delta angle=60.0000000,radius=0.7715761] arc[start angle=-30.0000000,delta angle=60.0000000,radius=0.7715761] -- cycle (0.2127756,0.3685382) arc[start angle=90.0000000,delta angle=60.0000000,radius=0.7370765] arc[start angle=-150.0000000,delta angle=60.0000000,radius=0.7370765] arc[start angle=-30.0000000,delta angle=60.0000000,radius=0.7370765] -- cycle;
+\end{scope}
+\draw[gray,densely dashed] (0,0) -- (0.2850000,0.4936345);
+\draw[gray,densely dashed] (0,0) -- (-0.5700000,0.0000000);
+\draw[gray,densely dashed] (0,0) -- (0.2850000,-0.4936345);
+\draw (0.2227348,0.3857881) arc[start angle=90.0000000,delta angle=60.0000000,radius=0.7715761] arc[start angle=-150.0000000,delta angle=60.0000000,radius=0.7715761] arc[start angle=-30.0000000,delta angle=60.0000000,radius=0.7715761] -- cycle;
+\draw (0.2127756,0.3685382) arc[start angle=90.0000000,delta angle=60.0000000,radius=0.7370765] arc[start angle=-150.0000000,delta angle=60.0000000,radius=0.7370765] arc[start angle=-30.0000000,delta angle=60.0000000,radius=0.7370765] -- cycle;
+\draw[densely dashed] (0.1818653,0.3150000) arc[start angle=90.0000000,delta angle=60.0000000,radius=0.6300000] arc[start angle=-150.0000000,delta angle=60.0000000,radius=0.6300000] arc[start angle=-30.0000000,delta angle=60.0000000,radius=0.6300000] -- cycle;
+\node at (.06,.12) {$R_\mu$};
+\node[anchor=west] at (.51,.34) {$R_L$};
+\draw[gray,thin] (.51,.34) -- (0.2227348,0.3857881);
+\node[anchor=west] at (.52,-.12) {$R_\lambda$};
+\draw[gray,thin] (.52,-.12) -- (0.3079890,-0.0721136);
+\node at (-.53,-.42) {$G_2$};
+\end{scope}
+\node at (10.25,-2.65) {Nested decorations};
+\pgfresetboundingbox
+\path[use as bounding box] (-2.05,-2.98) rectangle (13.55,2.40);
+\end{tikzpicture}

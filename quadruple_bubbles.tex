@@ -159,7 +159,7 @@ of sandwiches concern the nondegenerate case.
 \begin{theorem}\label{main}
 Let $\vec a\in[0,\infty)^4$. Among all planar four-clusters with
 area vector $\vec a$, the perimeter minimizer is an ordered
-sandwich and is unique up to Euclidean isometry, modification on null
+stationary sandwich and is unique up to Euclidean isometry, modification on null
 sets and permutation of equal-area labels.
 \end{theorem}
 
@@ -171,7 +171,13 @@ minimum perimeter is strictly increasing in each prescribed volume
 and strictly concave in the volume vector
 \cite[Problem~4]{SullivanMorgan1996}. In the plane, \cref{main} and
 the profile estimates proved below answer all three questions
-affirmatively for up to four prescribed areas. Connectedness of the
+affirmatively for up to four prescribed areas. Milman and Neeman
+\cite{MNplateau} obtained concavity of the isoperimetric profile in a
+much broader setting through their analysis of the index of the Jacobi
+operator on minimizing clusters. Here we prove strict concavity and
+quantitative estimates for the stationary-model profile, independently
+of its identification with the isoperimetric profile; we also describe
+its one-sided derivatives at the ordering walls. Connectedness of the
 union of all interfaces, proved in much greater generality by
 Milman and Neeman \cite{MNboundary}, does not by itself imply
 connectedness of the individual chambers.
@@ -203,7 +209,11 @@ four-clusters, allowing $m$ to vary.
 For $m=4$ the ordered assignment places the two largest areas in the
 quadrangular chambers. The nine interfaces and six triple junctions are shown in
 \cref{fig:sandwich-4321} for the ordered stationary sandwich with areas
-$(4,3,2,1)$. The planar double-bubble minimization theorem
+$(4,3,2,1)$. In the chart introduced in \cref{sec:chart}, this example
+has $\theta\approx0.0829$, $\lambda\approx0.6922$ and $\mu\approx0.5114$.
+Its pressures are $\vec p\approx(0.7454,\,0.8205,\,0.9679,\,1.2543)$,
+and $J(\vec a)=2\sum_i p_i a_i\approx17.2659$.
+The planar double-bubble minimization theorem
 was established by Foisy et al. \cite{FoisyEtAl1993}. For three chambers,
 Wichiramala proved the minimization theorem, and Montesinos Amilibia
 established existence and uniqueness of standard clusters of prescribed
@@ -227,11 +237,7 @@ handle these role changes and exclude disconnected competitors.
 \input{figures/sandwich-4321.tikz}
 \caption{The ordered stationary sandwich with areas
 $\vec a=(4,3,2,1)$: the quadrangular chambers $E_1,E_2$ have the two
-largest areas. Its pressures are
-$\vec p\approx(0.7454,\,0.8205,\,0.9679,\,1.2543)$ and its perimeter is
-$J(\vec a)=2\sum_i p_ia_i\approx17.2659$. In the chart of
-\cref{sec:chart} it corresponds to $\theta\approx0.0829$,
-$\lambda\approx0.6922$ and $\mu\approx0.5114$.}
+largest areas.}
 \label{fig:sandwich-4321}
 \end{figure}
 
@@ -301,13 +307,6 @@ thanks to the estimate
 \]
 The final strict numerical inequality is verified by explicit rational
 bounds in the proof. No computational certificate is required.
-
-\paragraph{\textbf{Use of large language models.}}
-Building on the existing literature, the authors used all the computational
-tools at their disposal in their search for a proof. The initial proof
-was obtained using large language models (LLMs). The authors then
-simplified, reorganized and carefully checked the proof, with continued
-assistance from LLMs.
 
 \section{Circular triangles and M\"obius transformations}\label{sec:triangles}
 
@@ -792,6 +791,9 @@ The equality statement follows from either strict step above.
 \section{The stationary sandwich: existence and uniqueness}\label{sec:geometry}
 We construct the models with $m=2,3,4$ nonempty bounded chambers by
 decorating neither, one or both junctions of a standard double bubble.
+The geometric construction gives global pressure coordinates. The key
+step in proving uniqueness is then to show that the negative area Jacobian in
+pressure coordinates is a positive definite Stieltjes matrix on the ordered domain.
 
 \subsection{A M\"obius chart and area bookkeeping}\label{sec:chart}
 
@@ -823,6 +825,24 @@ For $|\theta|<\pi/3$ put $\Psi_\theta(z)=1/(z-e^{i\theta})$, and
 \[
 U=\{(\theta,\lambda,\mu):|\theta|<\pi/3,\ \lambda,\mu\ge0,\ \lambda\mu<3,\ \lambda g(\theta)<1,\ \mu g(\theta)<1\}.
 \]
+
+The two decorations and their images in the physical plane are shown
+in \cref{fig:mobius-chart}. The inequality $\lambda\mu<3$ prevents the
+decorations from meeting, and the other two inequalities defining $U$
+keep the pole in the exterior sector outside the decorations.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/mobius-chart.tikz}
+\caption{The M\"obius chart (top) and its images under $\Psi_\theta$
+(bottom, up to a common rigid motion). From left to right: no decoration,
+one decoration at $0$, and two decorations at $0$ and $\infty$.
+The pole $q=e^{i\theta}$ lies on the dotted unit circle in $G_0$;
+it maps to planar infinity. The shaded regions correspond to the
+inserted chambers $3$ and $4$. The parameters are chosen for illustration;
+the chart does not require the resulting areas to be ordered.}
+\label{fig:mobius-chart}
+\end{figure}
 
 \begin{proposition}\label{prop:sandwich-chart}
 For $(\theta,\lambda,\mu)\in U$ and $k>0$ the cluster
@@ -1543,16 +1563,25 @@ Writing $D(x)=1+2x\cos\theta+x^2$, we have
 \begin{proof}
 The region removed from chamber $1$ is $\Psi_\theta(R_s\cap G_1)$.
 Two of its sides lie on the interfaces between chambers $1,0$ and
-$1,3$, or their prolongations. Their curvatures and their angle of
-intersection are fixed. By a rigid motion we can therefore keep both
-supporting circles fixed as $p_2$ increases to $p_2+t$. Only the arc
+$1,3$, or their prolongations. Their signed curvatures are $p_1$ and
+$p_1-p_3$, and their angle at the common triple junction is fixed.
+Choose a continuously varying rigid motion that sends that junction
+and the oriented tangent of the $1,0$ interface to their initial
+position and direction. The tangent of the $1,3$ interface is then
+also fixed, by the junction-angle condition. A point, an oriented
+tangent and a signed curvature determine a supporting circle or line.
+Hence both supports remain fixed as $p_2$ increases to $p_2+t$.
+Only the arc
 on the underlying double bubble's $1,2$ interface contributes to the
 area derivative.
 
 Pull the variation back by the \emph{fixed} map $\Psi_\theta^{-1}$
 of the initial configuration. Use coordinates $z=-x-iy$, so the
 moving arc initially coincides with $0\le x\le r$, $y=0$, with the removed region
-on the side $y<0$. Write the equation of the moving circle as
+on the side $y<0$ (see \cref{fig:loss-derivative}).
+The fixed straight support is the line $y=\sqrt3 x$; the fixed circular
+support and the two initial endpoints are indicated in the figure.
+Write the equation of the moving circle as
 \[
  F_t(z)=a_t(x^2+y^2)+b_tx+c_ty+d_t=0,
  \qquad b_t^2+c_t^2-4a_td_t=1,
@@ -1565,6 +1594,18 @@ we have $\dot c_0=0$. Thus for some constants $A,B,C$,
 \]
 Along the initial segment the outward normal speed is therefore
 $v(x)=A+Bx+Cx^2$.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/loss-derivative.tikz}
+\caption{The area-loss region in the fixed chart $z=-x-iy$.
+The two fixed sides of $R_s\cap G_1$ are prolonged by dashed lines.
+The moving side initially occupies $[0,r]$ on the $x$-axis;
+its endpoints slide along the fixed supports with the junction angles
+preserved. The arrows indicate the outward normal velocity $v(x)$
+(with magnified lengths). The centre $C_*$ is that of the fixed circle.}
+\label{fig:loss-derivative}
+\end{figure}
 
 We first determine the effect of the prescribed pressure change.
 For a normalized equation $a|w|^2+b\cdot w+c=0$ with the region on
@@ -1706,7 +1747,9 @@ We call the set
 \]
 the \emph{middle ordering wall}. A vector belongs to $\mathcal W$ precisely
 when the two middle entries are equal after the four areas are sorted
-in nonincreasing order.
+in nonincreasing order. This wall is not a geometric degeneration of
+the stationary sandwich: it is where two equal-area labels can exchange
+quadrangular and triangular roles.
 
 At each sorted vector $\vec a$, including one with ties, the pressure
 vector lies in the open domain of the two-decoration chart and the
@@ -1883,7 +1926,11 @@ use strict increase on that face.
 We estimate the rate of decrease of $J$ under a transfer of area
 and the jump of its gradient when two chambers exchange roles.
 Both estimates concern the stationary model for arbitrary positive
-areas on the face under consideration.
+areas on the face under consideration. The main quantitative issue is
+at the middle ordering wall: the pressure jump must be small enough
+that a single correction term compensates for it in the finite-transfer
+argument. The comparison triangle constructed below also enters the
+final exclusion of the flower topology.
 
 \subsection{Quantitative model pressure bounds}\label{pressure-bounds}
 The following pointwise estimates will be used in the finite-transfer inequality.
@@ -1996,6 +2043,22 @@ On the middle wall we compare the sandwich with the standard triple
 bubble obtained by removing chamber $4$ and enlarging chamber $3$
 until its pressure drops to $p_2$. This gives both a comparison
 triangle for \cref{sec:comparison} and a bound on the pressure jump.
+The construction is illustrated in \cref{fig:wall-comparison}; the two
+bounded base pressures and the scale are kept fixed throughout.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/middle-wall-comparison.tikz}
+\caption{Comparison at the middle ordering wall. The replacement $(\lambda,\mu)\mapsto(L,0)$ removes the decoration at
+$\infty$ and enlarges the decoration at $0$ until its pressure equals $p_2$. The first chamber of the resulting triple bubble
+is $T$. In the enlarged chart panel, the annulus $R_L\setminus R_\lambda$
+represents the total added area after applying the M\"obius map;
+its darker part in $G_2$ represents the sector increment
+$b(L)-b(\lambda)$ at unit scale. The dashed triangle $R_\mu$
+represents the removed decoration after inversion. The images use an
+illustrative choice of middle-wall parameters, rounded for drawing.}
+\label{fig:wall-comparison}
+\end{figure}
 
 \begin{lemma}\label{auxiliary}
 Suppose $a_1\ge a_2=a_3\ge a_4>0$ and let $\vec p$ be the pressures
@@ -2119,7 +2182,10 @@ Averaging and using $\sum x_k=0$, $\sum x_k^2=3/2$, we obtain
  \qquad
  A(r)=\frac{(1+2r^2)(3+r^2)}{(1+r)^4}-1.
 \]
-Define $\Xi(r)=2r^4(1-2r)/(3(1-r^2)^2)$. Direct differentiation
+Rather than requiring this pointwise lower bound to be positive, we
+seek an integrable lower bound for $r^2\partial_r H$ whose primitive
+is nonnegative on $[0,1/2]$ and vanishes at $0$. For this purpose set
+$\Xi(r)=2r^4(1-2r)/(3(1-r^2)^2)$. Direct differentiation
 and simplification give
 \begin{align*}
  A(r)-\frac{(1-r^2)^3\Xi'(r)}{4r^3}
@@ -2894,9 +2960,38 @@ and $3(m-1)$ edges. For $m=2$ it is $K_3$, giving the standard double
 bubble. For $m=3$ it is $K_4$, giving the standard triple bubble.
 For $m=4$ it is $K_5$ with one edge removed. The endpoints of the
 missing edge have degree three and the remaining vertices have degree
-four. If both endpoints represent bounded chambers, the configuration
-is a sandwich; if one represents the exterior, it is a flower.
+four.
+
+To see that the graph determines the topology, consider its planar
+dual description on the sphere: the bounded chambers are simply
+connected, and their union of closures is connected (their induced
+adjacency graph is connected). The connected exterior is therefore
+also simply connected on the sphere. The embedded adjacency graph is
+obtained by placing one dual vertex in each chamber and crossing each
+interface once; its faces correspond to the triple junctions.
+For $K_4$ the embedding is the tetrahedral one. For $K_5-e$ the three
+vertices of degree four form a cycle, and each of the two remaining
+vertices is adjacent to all three vertices of this cycle. By the Jordan
+curve theorem the two degree-three vertices must lie on opposite sides
+of the cycle: inserting one on a given side subdivides that side into
+three triangular faces, none of which has all three original vertices
+on its boundary. Thus the spherical embedding, and hence the dual
+cluster topology, is unique up to homeomorphism. If both endpoints of
+the missing edge represent bounded chambers, the configuration is a
+sandwich; if one represents the exterior, it is a flower (see
+\cref{fig:sandwich-flower}).
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/sandwich-flower.tikz}
+\caption{The two possible four-chamber topologies and their embedded
+adjacency graphs. In each graph the shaded vertices are the endpoints
+of the unique missing edge. Vertex $0$ represents the exterior chamber.
+In the sandwich the nonadjacent chambers are bounded; in the flower
+one is the exterior. The flower is drawn schematically.}
+\label{fig:sandwich-flower}
+\end{figure}
 
 \subsection{First variation for four positive areas}
 To distinguish the two configurations in \cref{graph-count} for $m=4$,
@@ -3087,6 +3182,13 @@ is the only competitor up to null sets.
 \end{proof}
 
 
+
+\paragraph{\textbf{Use of large language models.}}
+Building on the existing literature, the authors used all the computational
+tools at their disposal in their search for a proof. The initial proof
+was obtained using large language models (LLMs). The authors then
+simplified, reorganized and carefully checked the proof, with continued
+assistance from LLMs.
 
 \begin{thebibliography}{99}
 

@@ -1,0 +1,108 @@
+% theta=0.22, nonzero widths lambda=mu=1.12; physical row uses a common rigid motion.
+% Geometry generated from the circular-arc formulas in the manuscript.
+\begin{tikzpicture}[line width=.75pt,line join=round,font=\small]
+\begin{scope}[shift={(0.0,0)},scale=0.8]
+\begin{scope}\clip (-2.55,-2.55) rectangle (2.55,2.55);
+\draw[gray!65,densely dotted] (0,0) circle[radius=1];
+\draw (0.0000000,0.0000000) -- (2.0000000,3.4641016);
+\draw (-0.0000000,0.0000000) -- (-4.0000000,0.0000000);
+\draw (0.0000000,0.0000000) -- (2.0000000,-3.4641016);
+\draw[gray,densely dashed] (0,0) -- (0.9758974,0.2182296);
+\draw[gray,densely dashed] (0,0) -- (1,0);
+\fill (0.9758974,0.2182296) circle[radius=1.8pt] node[above right,inner sep=1pt] {$q$};
+\fill (0,0) circle[radius=1.25pt] node[below,inner sep=1pt] {$0$};
+\draw[gray] (0.6,0) arc[start angle=0,end angle=12.60507149287811,radius=.6];
+\node[gray,inner sep=1pt] at (.78,-.29) {$\theta$};
+\node at (1.55,-.37) {$G_0$};
+\node at (-.73,1.19) {$G_1$};
+\node at (-.73,-1.19) {$G_2$};
+\end{scope}
+\draw[gray!50,thin] (-2.55,-2.55) rectangle (2.55,2.55);
+\end{scope}
+\draw[->,thin] (0.0,-2.18) -- (0.0,-2.85) node[midway,right] {$\Psi_\theta$};
+\begin{scope}[shift={(0.0,-4.65)},scale=1.65]
+\draw (-0.5000000,0.0000000) arc[start angle=137.3949285,delta angle=265.2101430,radius=0.6793135];
+\draw (-0.5000000,0.0000000) arc[start angle=-102.6050715,delta angle=25.2101430,radius=2.2911647];
+\draw (-0.5000000,0.0000000) arc[start angle=-162.6050715,delta angle=-214.7898570,radius=0.5239625];
+\node[inner sep=1pt] at (0.0000000,-0.3673206) {$E_1$};
+\node[inner sep=1pt] at (0.0000000,0.2194583) {$E_2$};
+\node at (.87,.89) {$E_0$};
+\end{scope}
+\node at (0.0,-6.75) {Double bubble};
+\begin{scope}[shift={(4.55,0)},scale=0.8]
+\begin{scope}\clip (-2.55,-2.55) rectangle (2.55,2.55);
+\draw[gray!65,densely dotted] (0,0) circle[radius=1];
+\fill[blue!13] (0.3233162,0.5600000) arc[start angle=90.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-150.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-30.0000000,delta angle=60.0000000,radius=1.1200000] -- cycle;
+\draw (0.3233162,0.5600000) -- (2.0000000,3.4641016);
+\draw (-0.6466323,0.0000000) -- (-4.0000000,0.0000000);
+\draw (0.3233162,-0.5600000) -- (2.0000000,-3.4641016);
+\draw (0.3233162,0.5600000) arc[start angle=90.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-150.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-30.0000000,delta angle=60.0000000,radius=1.1200000] -- cycle;
+\draw[gray,densely dashed] (0,0) -- (0.9758974,0.2182296);
+\draw[gray,densely dashed] (0,0) -- (1,0);
+\fill (0.9758974,0.2182296) circle[radius=1.8pt] node[above right,inner sep=1pt] {$q$};
+\fill (0,0) circle[radius=1.25pt] node[below,inner sep=1pt] {$0$};
+\draw[gray] (0.6,0) arc[start angle=0,end angle=12.60507149287811,radius=.6];
+\node[gray,inner sep=1pt] at (.78,-.29) {$\theta$};
+\node at (1.55,-.37) {$G_0$};
+\node at (-.73,1.19) {$G_1$};
+\node at (-.73,-1.19) {$G_2$};
+\node[inner sep=1pt] at (-1.38,.55) {$R_\lambda$};
+\draw[gray,thin] (-1.08,.46) -- (-.44,.19);
+\end{scope}
+\draw[gray!50,thin] (-2.55,-2.55) rectangle (2.55,2.55);
+\end{scope}
+\draw[->,thin] (4.55,-2.18) -- (4.55,-2.85) node[midway,right] {$\Psi_\theta$};
+\begin{scope}[shift={(4.55,-4.65)},scale=1.65]
+\fill[blue!13] (-0.5361153,-0.8770450) arc[start angle=157.8890408,delta angle=-10.6045472,radius=5.0247581] arc[start angle=-152.7155065,delta angle=-24.7166645,radius=1.5736290] arc[start angle=62.5678290,delta angle=215.3212118,radius=0.7855091] -- cycle;
+\draw (-0.5361153,-0.8770450) arc[start angle=-142.1109592,delta angle=184.7160307,radius=0.6793135];
+\draw (-0.1085480,-0.0526501) arc[start angle=-92.7155065,delta angle=15.3205780,radius=2.2911647];
+\draw (-0.2820478,0.5982138) arc[start angle=122.5678290,delta angle=-139.9627575,radius=0.5239625];
+\draw (-0.5361153,-0.8770450) arc[start angle=157.8890408,delta angle=-10.6045472,radius=5.0247581] arc[start angle=-152.7155065,delta angle=-24.7166645,radius=1.5736290] arc[start angle=62.5678290,delta angle=215.3212118,radius=0.7855091] -- cycle;
+\node[inner sep=1pt] at (0.0000000,-0.3673206) {$E_1$};
+\node[inner sep=1pt] at (0.0000000,0.2194583) {$E_2$};
+\node at (-0.5000000,0.0000000) {$E_3$};
+\node at (.87,.89) {$E_0$};
+\end{scope}
+\node at (4.55,-6.75) {Triple bubble};
+\begin{scope}[shift={(9.1,0)},scale=0.8]
+\begin{scope}\clip (-2.55,-2.55) rectangle (2.55,2.55);
+\draw[gray!65,densely dotted] (0,0) circle[radius=1];
+\fill[gray!16,even odd rule] (-2.55,-2.55) rectangle (2.55,2.55) (0.7732370,1.3392857) arc[start angle=30.0000000,delta angle=180.0000000,radius=1.3392857] arc[start angle=150.0000000,delta angle=180.0000000,radius=1.3392857] arc[start angle=-90.0000000,delta angle=180.0000000,radius=1.3392857] -- cycle;
+\fill[blue!13] (0.3233162,0.5600000) arc[start angle=90.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-150.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-30.0000000,delta angle=60.0000000,radius=1.1200000] -- cycle;
+\draw (0.3233162,0.5600000) -- (0.7732370,1.3392857);
+\draw (-0.6466323,0.0000000) -- (-1.5464739,0.0000000);
+\draw (0.3233162,-0.5600000) -- (0.7732370,-1.3392857);
+\draw (0.3233162,0.5600000) arc[start angle=90.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-150.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-30.0000000,delta angle=60.0000000,radius=1.1200000] -- cycle;
+\draw (0.7732370,1.3392857) arc[start angle=30.0000000,delta angle=180.0000000,radius=1.3392857] arc[start angle=150.0000000,delta angle=180.0000000,radius=1.3392857] arc[start angle=-90.0000000,delta angle=180.0000000,radius=1.3392857] -- cycle;
+\draw[gray,densely dashed] (0,0) -- (0.9758974,0.2182296);
+\draw[gray,densely dashed] (0,0) -- (1,0);
+\fill (0.9758974,0.2182296) circle[radius=1.8pt] node[above right,inner sep=1pt] {$q$};
+\fill (0,0) circle[radius=1.25pt] node[below,inner sep=1pt] {$0$};
+\draw[gray] (0.6,0) arc[start angle=0,end angle=12.60507149287811,radius=.6];
+\node[gray,inner sep=1pt] at (.78,-.29) {$\theta$};
+\node at (1.55,-.37) {$G_0$};
+\node at (-.73,1.19) {$G_1$};
+\node at (-.73,-1.19) {$G_2$};
+\node[inner sep=1pt] at (-1.38,.55) {$R_\lambda$};
+\draw[gray,thin] (-1.08,.46) -- (-.44,.19);
+\node[fill=gray!16,inner sep=1pt] at (-1.68,2.18) {$\iota(R_\mu)$};
+\end{scope}
+\draw[gray!50,thin] (-2.55,-2.55) rectangle (2.55,2.55);
+\end{scope}
+\draw[->,thin] (9.1,-2.18) -- (9.1,-2.85) node[midway,right] {$\Psi_\theta$};
+\begin{scope}[shift={(9.1,-4.65)},scale=1.65]
+\fill[blue!13] (-0.5361153,-0.8770450) arc[start angle=157.8890408,delta angle=-10.6045472,radius=5.0247581] arc[start angle=-152.7155065,delta angle=-24.7166645,radius=1.5736290] arc[start angle=62.5678290,delta angle=215.3212118,radius=0.7855091] -- cycle;
+\fill[gray!16] (0.5361153,-0.8770450) arc[start angle=22.1109592,delta angle=10.6045472,radius=5.0247581] arc[start angle=-27.2844935,delta angle=24.7166645,radius=1.5736290] arc[start angle=117.4321710,delta angle=-215.3212118,radius=0.7855091] -- cycle;
+\draw (-0.5361153,-0.8770450) arc[start angle=-142.1109592,delta angle=104.2219185,radius=0.6793135];
+\draw (-0.1085480,-0.0526501) arc[start angle=-92.7155065,delta angle=5.4310129,radius=2.2911647];
+\draw (-0.2820478,0.5982138) arc[start angle=122.5678290,delta angle=-65.1356580,radius=0.5239625];
+\draw (-0.5361153,-0.8770450) arc[start angle=157.8890408,delta angle=-10.6045472,radius=5.0247581] arc[start angle=-152.7155065,delta angle=-24.7166645,radius=1.5736290] arc[start angle=62.5678290,delta angle=215.3212118,radius=0.7855091] -- cycle;
+\draw (0.5361153,-0.8770450) arc[start angle=22.1109592,delta angle=10.6045472,radius=5.0247581] arc[start angle=-27.2844935,delta angle=24.7166645,radius=1.5736290] arc[start angle=117.4321710,delta angle=-215.3212118,radius=0.7855091] -- cycle;
+\node[inner sep=1pt] at (0.0000000,-0.3673206) {$E_1$};
+\node[inner sep=1pt] at (0.0000000,0.2194583) {$E_2$};
+\node at (-0.5000000,0.0000000) {$E_3$};
+\node at (0.5000000,0.0000000) {$E_4$};
+\node at (.87,.89) {$E_0$};
+\end{scope}
+\node at (9.1,-6.75) {Sandwich};
+\end{tikzpicture}
