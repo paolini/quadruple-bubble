@@ -32,7 +32,7 @@
 \begin{scope}[shift={(4.55,0)},scale=0.8]
 \begin{scope}\clip (-2.55,-2.55) rectangle (2.55,2.55);
 \draw[gray!65,densely dotted] (0,0) circle[radius=1];
-\fill[blue!13] (0.3233162,0.5600000) arc[start angle=90.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-150.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-30.0000000,delta angle=60.0000000,radius=1.1200000] -- cycle;
+\fill[black!22] (0.3233162,0.5600000) arc[start angle=90.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-150.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-30.0000000,delta angle=60.0000000,radius=1.1200000] -- cycle;
 \draw (0.3233162,0.5600000) -- (2.0000000,3.4641016);
 \draw (-0.6466323,0.0000000) -- (-4.0000000,0.0000000);
 \draw (0.3233162,-0.5600000) -- (2.0000000,-3.4641016);
@@ -53,7 +53,7 @@
 \end{scope}
 \draw[->,thin] (4.55,-2.18) -- (4.55,-2.85) node[midway,right] {$\Psi_\theta$};
 \begin{scope}[shift={(4.55,-4.65)},scale=1.65]
-\fill[blue!13] (-0.5361153,-0.8770450) arc[start angle=157.8890408,delta angle=-10.6045472,radius=5.0247581] arc[start angle=-152.7155065,delta angle=-24.7166645,radius=1.5736290] arc[start angle=62.5678290,delta angle=215.3212118,radius=0.7855091] -- cycle;
+\fill[black!22] (-0.5361153,-0.8770450) arc[start angle=157.8890408,delta angle=-10.6045472,radius=5.0247581] arc[start angle=-152.7155065,delta angle=-24.7166645,radius=1.5736290] arc[start angle=62.5678290,delta angle=215.3212118,radius=0.7855091] -- cycle;
 \draw (-0.5361153,-0.8770450) arc[start angle=-142.1109592,delta angle=184.7160307,radius=0.6793135];
 \draw (-0.1085480,-0.0526501) arc[start angle=-92.7155065,delta angle=15.3205780,radius=2.2911647];
 \draw (-0.2820478,0.5982138) arc[start angle=122.5678290,delta angle=-139.9627575,radius=0.5239625];
@@ -68,7 +68,7 @@
 \begin{scope}\clip (-2.55,-2.55) rectangle (2.55,2.55);
 \draw[gray!65,densely dotted] (0,0) circle[radius=1];
 \fill[gray!16,even odd rule] (-2.55,-2.55) rectangle (2.55,2.55) (0.7732370,1.3392857) arc[start angle=30.0000000,delta angle=180.0000000,radius=1.3392857] arc[start angle=150.0000000,delta angle=180.0000000,radius=1.3392857] arc[start angle=-90.0000000,delta angle=180.0000000,radius=1.3392857] -- cycle;
-\fill[blue!13] (0.3233162,0.5600000) arc[start angle=90.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-150.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-30.0000000,delta angle=60.0000000,radius=1.1200000] -- cycle;
+\fill[black!22] (0.3233162,0.5600000) arc[start angle=90.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-150.0000000,delta angle=60.0000000,radius=1.1200000] arc[start angle=-30.0000000,delta angle=60.0000000,radius=1.1200000] -- cycle;
 \draw (0.3233162,0.5600000) -- (0.7732370,1.3392857);
 \draw (-0.6466323,0.0000000) -- (-1.5464739,0.0000000);
 \draw (0.3233162,-0.5600000) -- (0.7732370,-1.3392857);
@@ -91,7 +91,7 @@
 \end{scope}
 \draw[->,thin] (9.1,-2.18) -- (9.1,-2.85) node[midway,right] {$\Psi_\theta$};
 \begin{scope}[shift={(9.1,-4.65)},scale=1.65]
-\fill[blue!13] (-0.5361153,-0.8770450) arc[start angle=157.8890408,delta angle=-10.6045472,radius=5.0247581] arc[start angle=-152.7155065,delta angle=-24.7166645,radius=1.5736290] arc[start angle=62.5678290,delta angle=215.3212118,radius=0.7855091] -- cycle;
+\fill[black!22] (-0.5361153,-0.8770450) arc[start angle=157.8890408,delta angle=-10.6045472,radius=5.0247581] arc[start angle=-152.7155065,delta angle=-24.7166645,radius=1.5736290] arc[start angle=62.5678290,delta angle=215.3212118,radius=0.7855091] -- cycle;
 \fill[gray!16] (0.5361153,-0.8770450) arc[start angle=22.1109592,delta angle=10.6045472,radius=5.0247581] arc[start angle=-27.2844935,delta angle=24.7166645,radius=1.5736290] arc[start angle=117.4321710,delta angle=-215.3212118,radius=0.7855091] -- cycle;
 \draw (-0.5361153,-0.8770450) arc[start angle=-142.1109592,delta angle=104.2219185,radius=0.6793135];
 \draw (-0.1085480,-0.0526501) arc[start angle=-92.7155065,delta angle=5.4310129,radius=2.2911647];

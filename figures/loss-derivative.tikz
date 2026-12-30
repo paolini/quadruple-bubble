@@ -6,7 +6,7 @@
 \coordinate (Q) at (1,0);
 \coordinate (B) at (-.5,{-sqrt(3)/2});
 \coordinate (K) at (-.5,{sqrt(3)/2});
-\fill[blue!13] (O) -- (B) arc[start angle=-90,end angle=-30,radius={sqrt(3)}] -- cycle;
+\fill[black!12] (O) -- (B) arc[start angle=-90,end angle=-30,radius={sqrt(3)}] -- cycle;
 \draw[gray,densely dashed] (B) -- (.65,{.65*sqrt(3)});
 \draw[gray,densely dashed] (K) ++(-110:{sqrt(3)}) arc[start angle=-110,end angle=15,radius={sqrt(3)}];
 \draw[gray,thin,->] (-.83,0) -- (1.57,0) node[right] {$x$};
@@ -18,9 +18,9 @@
 \fill (O) circle[radius=1.5pt] node[below left,inner sep=2pt] {$0$};
 \fill (Q) circle[radius=1.5pt] node[below right,inner sep=2pt] {$r$};
 \foreach \x in {.12,.35,.58,.81,1} {
-  \draw[blue!65!black,->,line width=.8pt] (\x,0) -- (\x,{.22+.11*\x*\x});
+  \draw[black,->,line width=.8pt] (\x,0) -- (\x,{.22+.11*\x*\x});
 }
-\node[blue!65!black] at (.68,.49) {$v(x)$};
+\node[black] at (.68,.49) {$v(x)$};
 \node at (.15,-.43) {$R_s\cap G_1$};
 \node[anchor=east,align=right] at (-.7,-.32) {fixed straight\\side};\draw[gray,thin] (-.7,-.35) -- (-.26,-.45);
 \node[anchor=west,align=left] at (1.15,-.5) {fixed circular\\side};
